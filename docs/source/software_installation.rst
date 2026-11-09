@@ -69,17 +69,20 @@ In Schritt 2 wird die Software (Firmware) auf den Seeed XIAO ESP32-S3 Sense
    :alt: Firmware installieren
    :width: 100%
 
-Es öffnet sich ein weiterer Dialog, welcher Details zur Software anzeigt. Im Feld
-Umgebungsprüfung wird angezeigt, ob der verwendete Browser die USB-Anbindung
-unterstützt. Das orangene Label mit der Beschriftung „Umgebung unterstützt“
-bedeutet, dass man fortfahren kann, indem man auf „Installation starten“ klickt.
+Es öffnet sich ein weiterer Dialog, welcher unter „Software-Details“ die zu
+installierende Version anzeigt. Unter „Browser-Prüfung“ wird angezeigt, ob der
+verwendete Browser die USB-Anbindung unterstützt. Erscheint dort „Browser ist
+geeignet“, kann man fortfahren, indem man auf „Installation starten“ klickt.
 
 .. note::
 
-   Mittels „Locktopf komplett zurücksetzen“ werden vorherige
-   Software-Installationen auf der Platine vor der Installation wieder gelöscht.
-   Dies beinhaltet auch alle Pins, Namen etc. Daten, welche sich bereits auf der
-   SD-Karte befinden, bleiben unberührt.
+   Mit der Option „Locktopf-Einstellungen auf Werkszustand zurücksetzen“ wird
+   der Locktopf in den Werkszustand versetzt: Die WLAN-Zugangsdaten werden
+   gelöscht und ein neuer Geräteschlüssel sowie ein neues Hotspot-Passwort
+   erzeugt. Das ist hilfreich, wenn der Locktopf hängen geblieben ist, sein
+   eigenes WLAN nicht mehr erscheint oder er an einem neuen Ort eingerichtet
+   wird. Die auf dem Geräte-Aufkleber aufgedruckte PIN funktioniert danach
+   nicht mehr. Daten auf der SD-Karte bleiben unberührt.
 
 .. image:: _static/aufbauanleitung/26-bildschirmfoto-2026-05-22-um-07-57-58.png
    :alt: Umgebungsprüfung
@@ -111,6 +114,12 @@ Anschließend muss das Kameramodul einmal vom Strom getrennt werden. Ziehen Sie
 dazu den USB-C-Stecker aus dem Computer. Nach ein paar Sekunden kann der Stecker
 wieder eingesteckt werden. Das Kameramodul startet nun neu und lädt die eben
 übertragene Software.
+
+.. tip::
+
+   Nach dem Neustart blinkt die kleine LED auf dem Kameramodul langsam – das
+   Gerät hat sein eigenes WLAN geöffnet und ist bereit. Was die übrigen
+   Blinkmuster bedeuten, steht unter :ref:`status-led`.
 
 Betriebsmodus wählen
 --------------------
@@ -308,19 +317,27 @@ vollumfänglich einsatzbereit.
 Update Software
 ---------------
 
-Ein Software-Update aktualisiert die Firmware auf dem Gerät auf eine neuere
-Version. Der Ablauf entspricht der Erstinstallation über den Cloud-Installer:
+Neue Firmware-Versionen enthalten neben Fehlerbehebungen immer auch das
+neueste KI-Erkennungsmodell. Es lohnt sich daher, den Locktopf regelmäßig zu
+aktualisieren. Die Versionshinweise werden im Forum unter `Hivora Sense
+Firmware Releases
+<https://hivora.discourse.group/t/hivora-sense-firmware-releases/28>`_
+veröffentlicht.
 
-1. Gerät per USB verbinden und einschalten.
-2. Cloud-Installer im Browser öffnen und über WebSerial verbinden.
-3. Die neue Firmware-Version auswählen und den Flash-Vorgang starten.
-4. Abschlussmeldung abwarten und Gerät neu starten.
-5. Nach dem Neustart die installierte Version und die Basisfunktion prüfen.
+1. Bei `hivora.eu <https://hivora.eu/>`_ einloggen und in den Bereich „Meine
+   Locktöpfe“ wechseln.
+2. In der Liste beim gewünschten Locktopf auf das Symbol zum Installieren der
+   Firmware klicken.
+3. Den Locktopf per USB mit einem Desktop-Rechner verbinden (Chrome oder Edge).
+4. Auf „Installation starten“ klicken und im folgenden Dialog den Zugriff auf
+   die USB-Schnittstelle mit „Verbinden“ bestätigen.
+5. Den Fortschritt abwarten und die Installation mit „Schließen“ beenden.
 
 .. note::
 
-   Vor einem Update sollten bestehende Konfigurationen (z. B. Netzwerk- und
-   Kalibrierungswerte) gesichert werden, falls diese beim Flash-Vorgang
-   zurückgesetzt werden.
+   Die Einstellungen des Locktopfs (z. B. WLAN-Zugangsdaten) bleiben bei einem
+   Update erhalten. Die HornetLog App sollte gleichzeitig ebenfalls auf den
+   neuesten Stand gebracht werden, da Firmware und App aufeinander abgestimmt
+   sind.
 
 Ausführlichere Hinweise finden sich im Abschnitt :doc:`troubleshooting`.

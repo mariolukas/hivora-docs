@@ -1,5 +1,57 @@
 {% extends "!layout.html" %}
 
+{# Beschriftungen des Darstellungs-Umschalters. Eigene Strings des Templates
+   liegen nicht in den .po-Katalogen, daher wie beim Sprachumschalter direkt
+   hier – ausgewaehlt ueber die Build-Sprache. #}
+{%- set _appearance_labels = {
+      'de': {'group': 'Darstellung', 'light': 'Hell', 'dark': 'Dunkel', 'system': 'System'},
+      'en': {'group': 'Appearance', 'light': 'Light', 'dark': 'Dark', 'system': 'System'},
+    } %}
+{%- set appearance = _appearance_labels.get((language or 'de')[:2], _appearance_labels['de']) %}
+
+{# Setzt die Theme-Klasse noch vor dem ersten Paint, sonst blitzt beim Laden
+   kurz der Hellmodus auf. Gleiche Logik wie theme-provider.tsx im Frontend;
+   die Bedienelemente uebernimmt danach _static/js/hivora-theme.js. #}
+{% block extrahead %}
+  {{ super() }}
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var stored = null;
+      try { stored = window.localStorage.getItem("vite-ui-theme"); } catch (e) {}
+      var theme = stored || "system";
+      var resolved = theme === "system"
+        ? (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")
+        : theme;
+      root.classList.add(resolved);
+      root.setAttribute("data-hivora-theme", theme);
+    })();
+  </script>
+{% endblock %}
+
+{# Umschalter unter das Suchfeld im Sidebar-Kopf, analog zur ModeToggle im
+   Header des Frontends. #}
+{% block sidebartitle %}
+  {{ super() }}
+  <div class="hivora-appearance" role="radiogroup" aria-label="{{ appearance.group }}">
+    <button type="button" class="hivora-appearance__option" role="radio" aria-checked="false"
+            data-hivora-theme-set="light" title="{{ appearance.light }}">
+      <span class="fa fa-sun-o" aria-hidden="true"></span>
+      <span class="hivora-appearance__label">{{ appearance.light }}</span>
+    </button>
+    <button type="button" class="hivora-appearance__option" role="radio" aria-checked="false"
+            data-hivora-theme-set="dark" title="{{ appearance.dark }}">
+      <span class="fa fa-moon-o" aria-hidden="true"></span>
+      <span class="hivora-appearance__label">{{ appearance.dark }}</span>
+    </button>
+    <button type="button" class="hivora-appearance__option" role="radio" aria-checked="false"
+            data-hivora-theme-set="system" title="{{ appearance.system }}">
+      <span class="fa fa-desktop" aria-hidden="true"></span>
+      <span class="hivora-appearance__label">{{ appearance.system }}</span>
+    </button>
+  </div>
+{% endblock %}
+
 {# Eigener Sprachumschalter für GitHub Pages.
    Auf Read the Docs ausblenden – dort gibt es ein eigenes Sprach-Flyout. #}
 {% block menu %}

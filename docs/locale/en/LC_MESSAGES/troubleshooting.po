@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Hivora Sense \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-07-05 20:38+0200\n"
+"POT-Creation-Date: 2026-10-22 22:50+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -27,48 +27,409 @@ msgstr "Troubleshooting"
 #: ../../source/troubleshooting.rst:4
 msgid ""
 "Dieser Abschnitt fasst häufige Probleme und Lösungsansätze rund um "
-"Aufbau, Installation und Betrieb der Hivora-Sense-Station zusammen."
+"Aufbau, Installation und Betrieb des Hivora-Sense-Locktopfs zusammen."
 msgstr ""
 "This section summarizes common problems and solutions related to the "
-"assembly, installation, and operation of the Hivora Sense station."
+"assembly, installation and operation of the Hivora Sense bait station."
 
-#: ../../source/troubleshooting.rst:8
+#: ../../source/troubleshooting.rst:10
+msgid "Die Status-LED verstehen"
+msgstr "Understanding the status LED"
+
+#: ../../source/troubleshooting.rst:12
+msgid ""
+"Der Locktopf zeigt seinen Zustand über eine kleine LED auf dem "
+"Kameramodul an. Damit lässt sich ohne Computer und ohne App erkennen, ob "
+"alles in Ordnung ist – ein Blick auf den Locktopf genügt."
+msgstr ""
+"The bait station shows its state through a small LED on the camera "
+"module. That way you can tell whether everything is fine without a "
+"computer and without the app – a glance at the trap is enough."
+
+#: ../../source/troubleshooting.rst:20
+msgid "Was die LED macht"
+msgstr "What the LED does"
+
+#: ../../source/troubleshooting.rst:21
+msgid "Was das bedeutet"
+msgstr "What it means"
+
+#: ../../source/troubleshooting.rst:22
+msgid "Was zu tun ist"
+msgstr "What to do"
+
+#: ../../source/troubleshooting.rst:23
+msgid "**Aus**"
+msgstr "**Off**"
+
+#: ../../source/troubleshooting.rst:24
+msgid ""
+"Alles in Ordnung. Der Locktopf beobachtet und wartet auf Besuch. Das ist "
+"der normale Zustand im Betrieb – auch nachts."
+msgstr ""
+"All good. The bait station is watching and waiting for visitors. This is "
+"the normal state during operation – at night as well."
+
+#: ../../source/troubleshooting.rst:26
+msgid "Nichts. Alles läuft."
+msgstr "Nothing. Everything is running."
+
+#: ../../source/troubleshooting.rst:27
+msgid "**Kurz aufblitzen** (einmal, sehr kurz)"
+msgstr "**A short flash** (once, very brief)"
+
+#: ../../source/troubleshooting.rst:28
+msgid "Es wurde eine Asiatische Hornisse erkannt und ein Bild gespeichert."
+msgstr "An Asian hornet was detected and an image was saved."
+
+#: ../../source/troubleshooting.rst:29
+msgid ""
+"Nichts. Praktisch beim Ausrichten der Kamera: So sieht man sofort, ob der"
+" Locktopf wirklich auslöst."
+msgstr ""
+"Nothing. Handy when aligning the camera: you can see straight away "
+"whether the trap really triggers."
+
+#: ../../source/troubleshooting.rst:31
+msgid "**Langsames Blinken** (gemächlich, etwa im Sekundentakt)"
+msgstr "**Slow blinking** (leisurely, roughly once per second)"
+
+#: ../../source/troubleshooting.rst:32
+msgid ""
+"Der Locktopf hat sein eigenes WLAN geöffnet. In diesem Zustand kann man "
+"sich mit ihm verbinden, um ihn einzurichten oder Bilder abzuholen."
+msgstr ""
+"The bait station has opened its own WiFi network. In this state you can "
+"connect to it to set it up or to collect images."
+
+#: ../../source/troubleshooting.rst:34
+msgid ""
+"Nichts, wenn der Locktopf gerade eingerichtet wird. Das eigene WLAN wird "
+"bei jedem Start automatisch geöffnet."
+msgstr ""
+"Nothing, if the trap is being set up right now. The trap's own WiFi is "
+"opened automatically on every start."
+
+#: ../../source/troubleshooting.rst:36
+msgid "**Dreimal kurz blinken, danach bleibt sie aus**"
+msgstr "**Three short blinks, then it stays off**"
+
+#: ../../source/troubleshooting.rst:37
+msgid ""
+"Es ist dunkel geworden: Der Locktopf geht in den Nachtmodus und ruht bis "
+"zum Morgen."
+msgstr ""
+"Darkness has fallen: the bait station switches to night mode and rests "
+"until morning."
+
+#: ../../source/troubleshooting.rst:39
+msgid "Nichts. Am nächsten Morgen wacht der Locktopf von selbst wieder auf."
+msgstr "Nothing. The trap wakes up again by itself the next morning."
+
+#: ../../source/troubleshooting.rst:40
+msgid "**Schnelles, hektisches Dauerblinken**"
+msgstr "**Fast, frantic continuous blinking**"
+
+#: ../../source/troubleshooting.rst:41
+msgid ""
+"Störung beim Start – der Locktopf konnte zum Beispiel die Kamera nicht in"
+" Betrieb nehmen. In diesem Zustand wird **nicht** überwacht."
+msgstr ""
+"A fault during start-up – for example, the trap could not bring the "
+"camera into operation. In this state it does **not** monitor."
+
+#: ../../source/troubleshooting.rst:43
+msgid ""
+"Stromversorgung kurz trennen und wieder herstellen. Blinkt es danach "
+"erneut schnell, siehe :ref:`status-led-fehler`."
+msgstr ""
+"Briefly disconnect the power supply and reconnect it. If it blinks fast "
+"again afterwards, see :ref:`status-led-fehler`."
+
+#: ../../source/troubleshooting.rst:48
+msgid ""
+"Die LED sitzt auf der Platine des Kameramoduls und ist je nach Gehäuse "
+"nur von nahem oder durch das Gehäuse hindurch schwach zu erkennen. Eine "
+"zusätzliche, dauerhaft leuchtende rote LED direkt daneben ist die "
+"Betriebs- bzw. Ladeanzeige des Moduls – sie sagt nichts über den Zustand "
+"der Software aus."
+msgstr ""
+"The LED sits on the circuit board of the camera module and, depending on "
+"the housing, is only faintly visible up close or through the housing. An "
+"additional red LED right next to it that is permanently lit is the "
+"module's power/charge indicator – it says nothing about the state of the "
+"software."
+
+#: ../../source/troubleshooting.rst:54
+msgid ""
+"Wenn mehrere Dinge gleichzeitig zutreffen, hat die Störungsanzeige immer "
+"Vorrang: Blinkt die LED schnell, bleibt auch das kurze Aufblitzen bei "
+"Erkennungen aus. Ansonsten unterbricht ein Aufblitzen das langsame "
+"Blinken nur ganz kurz, danach blinkt die LED wie zuvor weiter."
+msgstr ""
+"If several things apply at the same time, the fault indication always "
+"takes precedence: if the LED blinks fast, the short flash on detections "
+"stays off as well. Otherwise a flash interrupts the slow blinking only "
+"very briefly, after which the LED continues blinking as before."
+
+#: ../../source/troubleshooting.rst:62
+msgid "Schnelles Dauerblinken – was tun?"
+msgstr "Fast continuous blinking – what to do?"
+
+#: ../../source/troubleshooting.rst:64
+msgid ""
+"Blinkt die LED nach einem Neustart weiterhin schnell, hilft folgende "
+"Reihenfolge:"
+msgstr ""
+"If the LED still blinks fast after a restart, work through the following "
+"in order:"
+
+#: ../../source/troubleshooting.rst:67
+msgid ""
+"Sitzt die Kamera richtig? Das flache Kamerakabel muss sauber und "
+"vollständig im Steckplatz des Moduls stecken (siehe "
+":doc:`hardware_setup`)."
+msgstr ""
+"Is the camera seated correctly? The flat camera cable must sit cleanly "
+"and fully in the module's slot (see :doc:`hardware_setup`)."
+
+#: ../../source/troubleshooting.rst:69
+msgid ""
+"Ist die Stromversorgung stabil? Ein schwaches Netzteil oder ein reines "
+"Ladekabel ohne Datenleitungen kann einen Fehlstart verursachen."
+msgstr ""
+"Is the power supply stable? A weak power adapter or a charge-only cable "
+"without data lines can cause a failed start."
+
+#: ../../source/troubleshooting.rst:71
+msgid ""
+"Hilft beides nicht, die Software über den Cloud-Installer erneut "
+"installieren (siehe :doc:`software_installation`)."
+msgstr ""
+"If neither helps, reinstall the software via the cloud installer (see "
+":doc:`software_installation`)."
+
+#: ../../source/troubleshooting.rst:77
+msgid "Tastenkürzel im seriellen Monitor"
+msgstr "Keyboard shortcuts in the serial monitor"
+
+#: ../../source/troubleshooting.rst:79
+msgid ""
+"Für die Fehlersuche am Schreibtisch lässt sich der Locktopf per USB an "
+"den Computer hängen und über einen seriellen Monitor (115200 Baud) "
+"beobachten. Dort schreibt die Firmware mit, was sie gerade tut – und "
+"einzelne Tastendrücke schalten Funktionen sofort um, ohne die Software "
+"neu zu installieren und ohne den Umweg über das Einrichtungs-WLAN."
+msgstr ""
+"For troubleshooting at your desk, you can connect the bait station to a "
+"computer via USB and watch it through a serial monitor (115200 baud). "
+"There the firmware reports what it is currently doing – and single key "
+"presses switch functions on and off right away, without reinstalling the "
+"software and without the detour via the setup Wi-Fi."
+
+#: ../../source/troubleshooting.rst:85
+msgid ""
+"Die Taste wird einfach in das Monitorfenster getippt, **ohne Enter**. "
+"Groß- und Kleinschreibung spielt keine Rolle."
+msgstr ""
+"Simply type the key into the monitor window, **without pressing Enter**. "
+"Upper and lower case do not matter."
+
+#: ../../source/troubleshooting.rst:92
+msgid "Taste"
+msgstr "Key"
+
+#: ../../source/troubleshooting.rst:93
+msgid "Schaltet um"
+msgstr "What it toggles"
+
+#: ../../source/troubleshooting.rst:94
+msgid "Wozu das gut ist"
+msgstr "What it is good for"
+
+#: ../../source/troubleshooting.rst:95
+msgid "``w``"
+msgstr "``w``"
+
+#: ../../source/troubleshooting.rst:96
+msgid "WLAN an/aus"
+msgstr "Wi-Fi on/off"
+
+#: ../../source/troubleshooting.rst:97
+msgid ""
+"Schaltet Funk komplett ab: eigenes WLAN geschlossen, Verbindung zum "
+"Heimnetz getrennt. Beim Wiedereinschalten verhält sich der Locktopf wie "
+"nach einem Neustart."
+msgstr ""
+"Switches the radio off completely: the trap's own Wi-Fi is closed and the"
+" connection to the home network is dropped. When switched back on, the "
+"bait station behaves as it does after a restart."
+
+#: ../../source/troubleshooting.rst:100
+msgid "``b``"
+msgstr "``b``"
+
+#: ../../source/troubleshooting.rst:101
+msgid "Bluetooth an/aus"
+msgstr "Bluetooth on/off"
+
+#: ../../source/troubleshooting.rst:102
+msgid ""
+"Bluetooth wird für die HornetLog App gebraucht. Ausschalten gibt Speicher"
+" frei – hilfreich, wenn der Locktopf unter Last instabil wirkt."
+msgstr ""
+"Bluetooth is needed for the HornetLog app. Switching it off frees up "
+"memory – helpful if the bait station seems unstable under load."
+
+#: ../../source/troubleshooting.rst:104
+msgid "``c``"
+msgstr "``c``"
+
+#: ../../source/troubleshooting.rst:105
+msgid "Kamera an/aus"
+msgstr "Camera on/off"
+
+#: ../../source/troubleshooting.rst:106
+msgid ""
+"Legt den Bildsensor schlafen. Solange die Kamera aus ist, wird auch nicht"
+" erkannt."
+msgstr ""
+"Puts the image sensor to sleep. As long as the camera is off, nothing is "
+"detected either."
+
+#: ../../source/troubleshooting.rst:108
+msgid "``k``"
+msgstr "``k``"
+
+#: ../../source/troubleshooting.rst:109
+msgid "Erkennung an/aus"
+msgstr "Detection on/off"
+
+#: ../../source/troubleshooting.rst:110
+msgid ""
+"Schaltet nur die KI-Erkennung ab. Kamera und Live-Bild laufen weiter – "
+"praktisch zum Ausrichten der Kamera ohne ständige Auslöser."
+msgstr ""
+"Switches off the AI detection only. The camera and the live image keep "
+"running – handy for aligning the camera without constant triggers."
+
+#: ../../source/troubleshooting.rst:112
+msgid "``d``"
+msgstr "``d``"
+
+#: ../../source/troubleshooting.rst:113
+msgid "Ausführliche Protokolle an/aus"
+msgstr "Verbose logs on/off"
+
+#: ../../source/troubleshooting.rst:114
+msgid ""
+"Zeigt zusätzlich die laufende Erkennung mit Einzelwerten. Standardmäßig "
+"aus, weil es sehr viel Text erzeugt."
+msgstr ""
+"Additionally shows the running detection with individual values. Off by "
+"default, because it produces a lot of text."
+
+#: ../../source/troubleshooting.rst:116
+msgid "``r``"
+msgstr "``r``"
+
+#: ../../source/troubleshooting.rst:117
+msgid "Neustart"
+msgstr "Restart"
+
+#: ../../source/troubleshooting.rst:118
+msgid "Startet den Locktopf neu, ohne die Stromversorgung zu trennen."
+msgstr "Restarts the bait station without disconnecting the power supply."
+
+#: ../../source/troubleshooting.rst:119
+msgid "``s``"
+msgstr "``s``"
+
+#: ../../source/troubleshooting.rst:120
+msgid "Status anzeigen"
+msgstr "Show status"
+
+#: ../../source/troubleshooting.rst:121
+msgid ""
+"Eine Zeile mit dem Zustand aller Funktionen und dem freien Speicher. "
+"Erste Anlaufstelle, wenn etwas nicht wie erwartet läuft."
+msgstr ""
+"A single line with the state of every function and the free memory. The "
+"first place to look when something is not running as expected."
+
+#: ../../source/troubleshooting.rst:123
+msgid "``h`` oder ``?``"
+msgstr "``h`` or ``?``"
+
+#: ../../source/troubleshooting.rst:124
+msgid "Hilfe"
+msgstr "Help"
+
+#: ../../source/troubleshooting.rst:125
+msgid "Zeigt diese Tastenliste erneut an (sie erscheint auch einmal beim Start)."
+msgstr "Shows this list of keys again (it also appears once at startup)."
+
+#: ../../source/troubleshooting.rst:129
+msgid ""
+"Keine dieser Umschaltungen wird gespeichert. Nach einem Neustart oder "
+"nach dem Trennen der Stromversorgung ist wieder alles im Normalzustand."
+msgstr ""
+"None of these toggles are saved. After a restart or after disconnecting "
+"the power supply, everything is back in its normal state."
+
+#: ../../source/troubleshooting.rst:132
+msgid ""
+"Ist der Locktopf gerade im Nachtmodus (siehe :ref:`status-led`), wecken "
+"die Tasten ``w``, ``b``, ``c`` und ``k`` ihn auf, statt etwas "
+"umzuschalten. ``d``, ``r``, ``s`` und ``h`` funktionieren wie gewohnt. "
+"Ruht der Locktopf im stromsparenden Tiefschlaf, reagiert er auf gar keine"
+" Taste – dann weckt ihn nur ein Druck auf den BOOT-Taster des "
+"Kameramoduls."
+msgstr ""
+"If the bait station is currently in night mode (see :ref:`status-led`), "
+"the keys ``w``, ``b``, ``c`` and ``k`` wake it up instead of toggling "
+"anything. ``d``, ``r``, ``s`` and ``h`` work as usual. If the bait "
+"station is resting in power-saving deep sleep, it does not react to any "
+"key at all – only a press of the BOOT button on the camera module wakes "
+"it then."
+
+#: ../../source/troubleshooting.rst:139
 msgid "Erste Beobachtungen prüfen"
 msgstr "Checking your first observations"
 
-#: ../../source/troubleshooting.rst:10
+#: ../../source/troubleshooting.rst:141
 msgid "Nach der ersten Inbetriebnahme sollte regelmäßig geprüft werden:"
 msgstr "After the first setup, you should check the following regularly:"
 
-#: ../../source/troubleshooting.rst:12
+#: ../../source/troubleshooting.rst:143
 msgid "Sind Bilder verwertbar?"
 msgstr "Are the images usable?"
 
-#: ../../source/troubleshooting.rst:13
+#: ../../source/troubleshooting.rst:144
 msgid "Gibt es Fehlalarme?"
 msgstr "Are there any false alarms?"
 
-#: ../../source/troubleshooting.rst:14
+#: ../../source/troubleshooting.rst:145
 msgid "Ist der Lockstoff noch vorhanden?"
 msgstr "Is there still bait present?"
 
-#: ../../source/troubleshooting.rst:15
+#: ../../source/troubleshooting.rst:146
 msgid "Beschlägt die Kamera?"
 msgstr "Is the camera fogging up?"
 
-#: ../../source/troubleshooting.rst:16
+#: ../../source/troubleshooting.rst:147
 msgid "Bleibt die Stromversorgung stabil?"
 msgstr "Does the power supply remain stable?"
 
-#: ../../source/troubleshooting.rst:17
+#: ../../source/troubleshooting.rst:148
 msgid "Ist das Gehäuse dicht?"
 msgstr "Is the housing sealed?"
 
-#: ../../source/troubleshooting.rst:18
+#: ../../source/troubleshooting.rst:149
 msgid "Muss die Kamera neu ausgerichtet werden?"
 msgstr "Does the camera need to be realigned?"
 
-#: ../../source/troubleshooting.rst:20
+#: ../../source/troubleshooting.rst:151
 msgid ""
 "Erfahrungen aus dem Außeneinsatz sind besonders wertvoll. Wenn du etwas "
 "beobachtest, teile es gerne in der Community."
@@ -76,11 +437,11 @@ msgstr ""
 "Experiences from outdoor use are especially valuable. If you observe "
 "anything, feel free to share it with the community."
 
-#: ../../source/troubleshooting.rst:24
+#: ../../source/troubleshooting.rst:155
 msgid "Software-Installation"
 msgstr "Software installation"
 
-#: ../../source/troubleshooting.rst:26
+#: ../../source/troubleshooting.rst:157
 msgid ""
 "**Serieller Port nicht sichtbar**: USB-Kabel (Datenkabel, nicht nur "
 "Ladekabel) und Browserrechte für WebSerial prüfen."
@@ -88,7 +449,7 @@ msgstr ""
 "**Serial port not visible**: Check the USB cable (a data cable, not just "
 "a charging cable) and the browser permissions for WebSerial."
 
-#: ../../source/troubleshooting.rst:28
+#: ../../source/troubleshooting.rst:159
 msgid ""
 "**Flash-Vorgang fehlgeschlagen**: Verbindung trennen, Gerät neu starten "
 "und den Vorgang erneut ausführen."
@@ -96,7 +457,7 @@ msgstr ""
 "**Flashing process failed**: Disconnect, restart the device, and run the "
 "process again."
 
-#: ../../source/troubleshooting.rst:30
+#: ../../source/troubleshooting.rst:161
 msgid ""
 "**Keine Gerätedaten nach dem Flash**: Baudrate und Board-Profil im "
 "Installer verifizieren."
@@ -104,7 +465,7 @@ msgstr ""
 "**No device data after flashing**: Verify the baud rate and board profile"
 " in the installer."
 
-#: ../../source/troubleshooting.rst:32
+#: ../../source/troubleshooting.rst:163
 msgid ""
 "**Browser unterstützt WebSerial nicht**: Ein aktuelles Chromium-basiertes"
 " Release verwenden (empfohlen: Google Chrome)."
@@ -112,7 +473,7 @@ msgstr ""
 "**Browser does not support WebSerial**: Use a current Chromium-based "
 "release (recommended: Google Chrome)."
 
-#: ../../source/troubleshooting.rst:34
+#: ../../source/troubleshooting.rst:165
 msgid ""
 "**Mehrere Geräte in der Portauswahl**: Alle anderen USB-Geräte vom "
 "Computer trennen, sodass nur noch das Kameramodul übrig bleibt."
@@ -120,11 +481,11 @@ msgstr ""
 "**Multiple devices in the port selection**: Disconnect all other USB "
 "devices from the computer so that only the camera module remains."
 
-#: ../../source/troubleshooting.rst:38
+#: ../../source/troubleshooting.rst:169
 msgid "XIAO ESP32-S3 nicht mehr erreichbar (Firmware-Recovery)"
 msgstr "XIAO ESP32-S3 no longer reachable (firmware recovery)"
 
-#: ../../source/troubleshooting.rst:40
+#: ../../source/troubleshooting.rst:171
 msgid ""
 "In seltenen Fällen kann es vorkommen, dass ein Seeed Studio XIAO ESP32-S3"
 " Sense nach fehlgeschlagenen Flash-Versuchen weder unter Windows noch "
@@ -141,7 +502,7 @@ msgstr ""
 "<https://hivora.discourse.group/t/aufbauanleitung-hivora-sense-"
 "locktopf/12/8>`_) can help in that case:"
 
-#: ../../source/troubleshooting.rst:47
+#: ../../source/troubleshooting.rst:178
 msgid ""
 "Mit **Google Chrome** den Meshtastic-Flasher öffnen: "
 "https://flasher.meshtastic.org"
@@ -149,7 +510,7 @@ msgstr ""
 "Open the Meshtastic flasher in **Google Chrome**: "
 "https://flasher.meshtastic.org"
 
-#: ../../source/troubleshooting.rst:49
+#: ../../source/troubleshooting.rst:180
 msgid ""
 "Das Seeed-Studio-XIAO-ESP32-S3-Modul mit **gedrücktem BOOT-Taster** (sehr"
 " klein) per USB anschließen."
@@ -157,7 +518,7 @@ msgstr ""
 "Connect the Seeed Studio XIAO ESP32-S3 module via USB while holding the "
 "**pressed BOOT button** (very small)."
 
-#: ../../source/troubleshooting.rst:51
+#: ../../source/troubleshooting.rst:182
 msgid ""
 "„Zielgerät auswählen“ aufrufen. Der *Seeed Studio XIAO ESP32-S3* findet "
 "sich ganz unten in der Abteilung „Eigenbaugeräte“."
@@ -165,7 +526,7 @@ msgstr ""
 "Open \"Select target device\". The *Seeed Studio XIAO ESP32-S3* is "
 "located at the very bottom in the \"DIY devices\" section."
 
-#: ../../source/troubleshooting.rst:53
+#: ../../source/troubleshooting.rst:184
 msgid ""
 "Eine Firmware auswählen (z. B. die aktuell vorgeschlagene Beta) und den "
 "Anweisungen folgen."
@@ -173,7 +534,7 @@ msgstr ""
 "Select a firmware (for example, the currently suggested beta) and follow "
 "the instructions."
 
-#: ../../source/troubleshooting.rst:55
+#: ../../source/troubleshooting.rst:186
 msgid ""
 "Modul von USB trennen, nach ca. 5 Sekunden mit **gedrückter BOOT-Taste** "
 "wieder einschalten."
@@ -181,7 +542,7 @@ msgstr ""
 "Disconnect the module from USB and turn it back on after about 5 seconds "
 "while holding the **pressed BOOT button**."
 
-#: ../../source/troubleshooting.rst:57
+#: ../../source/troubleshooting.rst:188
 msgid ""
 "Anschließend über `hivora.eu <https://hivora.eu/>`_ einen neuen Locktopf "
 "anlegen und die Hivora-Sense-Firmware erneut installieren."
@@ -189,11 +550,11 @@ msgstr ""
 "Then create a new bait station via `hivora.eu <https://hivora.eu/>`_ and "
 "reinstall the Hivora Sense firmware."
 
-#: ../../source/troubleshooting.rst:61
+#: ../../source/troubleshooting.rst:192
 msgid "Hardware / Aufbau"
 msgstr "Hardware / assembly"
 
-#: ../../source/troubleshooting.rst:63
+#: ../../source/troubleshooting.rst:194
 msgid ""
 "**Gerät startet nicht**: Stromversorgung und USB-C-Kabel kontrollieren "
 "(Datenkabel verwenden)."
@@ -201,7 +562,7 @@ msgstr ""
 "**Device does not start**: Check the power supply and the USB-C cable "
 "(use a data cable)."
 
-#: ../../source/troubleshooting.rst:65
+#: ../../source/troubleshooting.rst:196
 msgid ""
 "**Kein Bild / schlechte Bildqualität**: Prüfen, ob die Schutzfolie von "
 "der Linse entfernt wurde und die Kamera korrekt im Gehäuse und am Ständer"
@@ -211,7 +572,7 @@ msgstr ""
 "been removed from the lens and that the camera is correctly seated in the"
 " housing and on the stand."
 
-#: ../../source/troubleshooting.rst:67
+#: ../../source/troubleshooting.rst:198
 msgid ""
 "**Kamera beschlägt / Kondensation**: Auf ausreichende Belüftung und "
 "Dichtheit des Gehäuses achten."
@@ -219,13 +580,13 @@ msgstr ""
 "**The camera fogs up / condensation**: Ensure adequate ventilation and "
 "that the housing is properly sealed."
 
-#: ../../source/troubleshooting.rst:69
+#: ../../source/troubleshooting.rst:200
 msgid "**WiFi-Verbindung instabil**: Festen Sitz der WLAN-Antenne prüfen."
 msgstr ""
 "**WiFi connection unstable**: Check that the Wi-Fi antenna is firmly "
 "seated."
 
-#: ../../source/troubleshooting.rst:70
+#: ../../source/troubleshooting.rst:201
 msgid ""
 "**Keine Sichtungen auf der SD-Karte**: Prüfen, ob die SD-Karte korrekt im"
 " Slot unter dem Kameramodul sitzt (sie ragt sichtbar heraus)."
@@ -233,11 +594,481 @@ msgstr ""
 "**No sightings on the SD card**: Check that the SD card is correctly "
 "seated in the slot beneath the camera module (it sticks out visibly)."
 
-#: ../../source/troubleshooting.rst:74
+#: ../../source/troubleshooting.rst:203
+msgid ""
+"**Dach oder Ständer verformen sich in der Sonne**: Schwarze Druckteile "
+"werden im Sommer sehr heiß, das Dach neigt sich nach vorne und die Kamera"
+" verliert den Docht aus dem Blick. Teile in einer hellen Farbe aus PETG "
+"oder ASA drucken (siehe :doc:`material`) und den Kühlkörper der Kamera "
+"unbedingt montieren."
+msgstr ""
+"**Roof or stand warps in the sun**: Black printed parts get very hot in "
+"summer, the roof tilts forward and the camera loses sight of the wick. "
+"Print the parts in a light colour from PETG or ASA (see :doc:`material`) "
+"and always fit the camera's heat sink."
+
+#: ../../source/troubleshooting.rst:207
+msgid ""
+"**Locktopf kippt um**: Der hohe Aufbau verlagert den Schwerpunkt. Den "
+"Aufsteller aus den Druckdateien verwenden, den Locktopf mit einer "
+"Halterung befestigen oder auf ein schwereres Glas umsteigen."
+msgstr ""
+"**Bait station tips over**: The tall assembly shifts the centre of "
+"gravity. Use the base from the print files, fix the bait station with a "
+"holder or switch to a heavier jar."
+
+#: ../../source/troubleshooting.rst:210
+msgid ""
+"**Lockstoff ist schnell leer**: Vor allem ab Hochsommer trinken Wespen "
+"einen kleinen Urinbecher teils innerhalb eines Tages leer. Ein größeres "
+"Glas (z. B. 250 g oder 500 g) mit passendem Deckelring hält deutlich "
+"länger."
+msgstr ""
+"**Bait runs out quickly**: Especially from midsummer on, wasps can empty "
+"a small urine cup within a day. A larger jar (e.g. 250 g or 500 g) with a"
+" matching lid ring lasts much longer."
+
+#: ../../source/troubleshooting.rst:213
+msgid ""
+"**USB-C-Kabel drückt gegen das Dach**: Steife Kabel üben eingesteckt "
+"Druck auf das Dach aus. Ein dünnes, abgewinkeltes USB-C-Kabel schafft "
+"Abhilfe."
+msgstr ""
+"**USB-C cable presses against the roof**: Stiff cables push against the "
+"roof when plugged in. A thin, angled USB-C cable solves this."
+
+#: ../../source/troubleshooting.rst:219
+msgid "Kameramodul und Bildqualität"
+msgstr "Camera module and image quality"
+
+#: ../../source/troubleshooting.rst:221
+msgid ""
+"Seeed Studio hat beim XIAO ESP32-S3 Sense mehrfach das Kameramodul "
+"gewechselt. Welche Kamera verbaut ist, hat großen Einfluss auf den "
+"richtigen Abstand zum Docht und damit auf die Erkennung:"
+msgstr ""
+"Seeed Studio has changed the camera module of the XIAO ESP32-S3 Sense "
+"several times. Which camera is installed has a big impact on the right "
+"distance to the wick and therefore on detection:"
+
+#: ../../source/troubleshooting.rst:229
+msgid "Revision"
+msgstr "Revision"
+
+#: ../../source/troubleshooting.rst:230
+msgid "Kamera"
+msgstr "Camera"
+
+#: ../../source/troubleshooting.rst:231
+msgid "Hinweise"
+msgstr "Notes"
+
+#: ../../source/troubleshooting.rst:232
+msgid "**Rev. A**"
+msgstr "**Rev. A**"
+
+#: ../../source/troubleshooting.rst:233
+msgid "OV2640"
+msgstr "OV2640"
+
+#: ../../source/troubleshooting.rst:234
+msgid "Ältere Module. Funktioniert mit dem Standard-Ständer."
+msgstr "Older modules. Works with the standard stand."
+
+#: ../../source/troubleshooting.rst:235
+msgid "**Rev. B**"
+msgstr "**Rev. B**"
+
+#: ../../source/troubleshooting.rst:236
+msgid "OV3660"
+msgstr "OV3660"
+
+#: ../../source/troubleshooting.rst:237
+msgid ""
+"Größeres Sichtfeld. Benötigt den kürzeren Ständer ``stand_REV_B.stl`` und"
+" ggf. eine Fokus-Einstellung (siehe unten)."
+msgstr ""
+"Wider field of view. Requires the shorter stand ``stand_REV_B.stl`` and "
+"possibly a focus adjustment (see below)."
+
+#: ../../source/troubleshooting.rst:239
+msgid "–"
+msgstr "–"
+
+#: ../../source/troubleshooting.rst:240
+msgid "OV5640 (Autofokus)"
+msgstr "OV5640 (autofocus)"
+
+#: ../../source/troubleshooting.rst:241
+msgid ""
+"Neueste Module, die Seeed inzwischen ausliefert. Werden von der Firmware "
+"**derzeit noch nicht unterstützt**. Einzeln gekaufte OV5640-Kameras "
+"passen wegen unterschiedlicher Pinbelegung teils nicht auf das Board – "
+"davon wird abgeraten."
+msgstr ""
+"Newest modules now being shipped by Seeed. **Not yet supported** by the "
+"firmware. Separately purchased OV5640 cameras sometimes do not fit the "
+"board due to different pinouts – this is not recommended."
+
+#: ../../source/troubleshooting.rst:246
+msgid ""
+"Die Revision wird in der HornetLog App nach einer Synchronisation in der "
+"Locktopf-Kachel angezeigt (z. B. „Rev. B – FW 1.6.0“). Sie steht außerdem"
+" auf dem Flachbandkabel der Kamera."
+msgstr ""
+"After a sync, the HornetLog app shows the revision in the bait station "
+"tile (e.g. “Rev. B – FW 1.6.0”). It is also printed on the camera's "
+"ribbon cable."
+
+#: ../../source/troubleshooting.rst:250
+msgid ""
+"**Keine Bilder, Hornissen werden nicht erkannt**: Bei Rev.-B-Modulen fast"
+" immer ein zu großer Abstand. Ständer ``stand_REV_B.stl`` verwenden und "
+"die neueste Firmware installieren."
+msgstr ""
+"**No images, hornets are not detected**: With Rev. B modules this is "
+"almost always caused by too large a distance. Use the ``stand_REV_B.stl``"
+" stand and install the latest firmware."
+
+#: ../../source/troubleshooting.rst:253
+msgid ""
+"**Bild ist unscharf**: Zuerst prüfen, ob die Schutzfolie von der Linse "
+"entfernt wurde – das wird erstaunlich oft vergessen. Danach den Fokus wie"
+" unter :ref:`fokus-einstellen` beschrieben anpassen."
+msgstr ""
+"**Image is blurry**: First check that the protective film has been "
+"removed from the lens – this is forgotten surprisingly often. Then adjust"
+" the focus as described under :ref:`fokus-einstellen`."
+
+#: ../../source/troubleshooting.rst:256
+msgid ""
+"**Bild ist spiegelverkehrt oder gedreht**: Die Bildrichtung (spiegeln, "
+"drehen) lässt sich in der Weboberfläche des Locktopfs im Tab „Kamera“ "
+"einstellen."
+msgstr ""
+"**Image is mirrored or rotated**: The image orientation (mirror, rotate) "
+"can be set in the bait station's web interface on the “Camera” tab."
+
+#: ../../source/troubleshooting.rst:259
+msgid ""
+"**Bild ist violett überstrahlt**: Deutet auf ein defektes Kameramodul "
+"hin, z. B. nach Überhitzung. Kamera tauschen."
+msgstr ""
+"**Image has a violet cast**: Indicates a defective camera module, e.g. "
+"after overheating. Replace the camera."
+
+#: ../../source/troubleshooting.rst:261
+msgid ""
+"**Live-Bild prüfen**: Die aktuelle HornetLog App zeigt ein Live-Bild der "
+"Kamera. Alternativ ist es in der Weboberfläche des Locktopfs im Tab "
+"„Kamera“ zu sehen. So lässt sich die Ausrichtung auf den Docht "
+"kontrollieren."
+msgstr ""
+"**Checking the live image**: The current HornetLog app shows a live image"
+" from the camera. It is also available in the bait station's web "
+"interface on the “Camera” tab. Use it to check that the camera is aimed "
+"at the wick."
+
+#: ../../source/troubleshooting.rst:268
+msgid "Fokus der Kamera einstellen"
+msgstr "Adjusting the camera focus"
+
+#: ../../source/troubleshooting.rst:270
+msgid ""
+"Die Linse der OV3660-Kamera lässt sich durch Drehen scharf stellen. Dafür"
+" gibt es ein druckbares Werkzeug in zwei Größen sowie eine Einspannung "
+"für das Kameramodul (`Forumsbeitrag mit den Dateien "
+"<https://hivora.discourse.group/t/schlechte-bildqualitaet-falsche-"
+"bestimmung-keine-synchonisation-moeglich/37/5>`_):"
+msgstr ""
+"The lens of the OV3660 camera can be focused by turning it. There is a "
+"printable tool in two sizes plus a holder for the camera module (`forum "
+"post with the files <https://hivora.discourse.group/t/schlechte-"
+"bildqualitaet-falsche-bestimmung-keine-synchonisation-moeglich/37/5>`_):"
+
+#: ../../source/troubleshooting.rst:275
+msgid ""
+"Die **große Version** ragt über das Kameragehäuse hinaus und lässt sich "
+"auch im montierten Zustand gut drehen."
+msgstr ""
+"The **large version** extends beyond the camera housing and is easy to "
+"turn even when assembled."
+
+#: ../../source/troubleshooting.rst:277
+msgid ""
+"Die **kleinere Version** funktioniert ebenfalls im montierten Zustand, "
+"ist aber etwas schwerer zu drehen."
+msgstr ""
+"The **smaller version** also works when assembled, but is a little harder"
+" to turn."
+
+#: ../../source/troubleshooting.rst:279
+msgid ""
+"Die **Einspannung** hält das ausgebaute Kameramodul fest, damit es beim "
+"Drehen an der Linse nicht beschädigt wird. Ist die Kamera im Gehäuse "
+"eingebaut, wird sie nicht benötigt."
+msgstr ""
+"The **holder** keeps the removed camera module in place so it is not "
+"damaged while turning the lens. It is not needed when the camera is "
+"mounted in the housing."
+
+#: ../../source/troubleshooting.rst:283
+msgid "Vorgehen:"
+msgstr "Procedure:"
+
+#: ../../source/troubleshooting.rst:285
+msgid "Das Live-Bild der Kamera öffnen (App oder Weboberfläche)."
+msgstr "Open the camera's live image (app or web interface)."
+
+#: ../../source/troubleshooting.rst:286
+msgid ""
+"Das Werkzeug auf die Linse setzen und vorsichtig drehen. Beim ersten "
+"Drehen ist ein leichter Widerstand zu spüren, da die Linse mit einem "
+"Klebepunkt fixiert ist. Ein leises Knacken beim Aufbrechen des "
+"Klebepunkts ist normal."
+msgstr ""
+"Place the tool on the lens and turn it carefully. You will feel slight "
+"resistance the first time because the lens is fixed with a dot of glue. A"
+" quiet crack when the glue breaks is normal."
+
+#: ../../source/troubleshooting.rst:289
+msgid ""
+"Die Linse in kleinen Schritten hinein- oder herausdrehen und nach jedem "
+"Schritt das Live-Bild kontrollieren, bis der Docht scharf ist."
+msgstr ""
+"Turn the lens in or out in small steps and check the live image after "
+"each step until the wick is in focus."
+
+#: ../../source/troubleshooting.rst:293
+msgid "Erkennung"
+msgstr "Detection"
+
+#: ../../source/troubleshooting.rst:295
+msgid ""
+"**Wespen oder Europäische Hornissen werden als Asiatische Hornisse "
+"erkannt**: Fehlerkennungen kommen bei so kleinen KI-Modellen vor. Das "
+"Modell wird laufend mit den eingesandten Bildern nachtrainiert und kommt "
+"mit neuen Firmware-Versionen auf den Locktopf. Falsch erkannte Bilder "
+"bitte **nicht löschen**, sondern synchronisieren – gerade sie helfen beim"
+" Training."
+msgstr ""
+"**Wasps or European hornets are detected as Asian hornets**: False "
+"detections happen with such small AI models. The model is continuously "
+"retrained with submitted images and reaches the bait station with new "
+"firmware versions. Please **do not delete** misdetected images but sync "
+"them – they are especially valuable for training."
+
+#: ../../source/troubleshooting.rst:300
+msgid ""
+"**Empfindlichkeit anpassen**: Im Tab „KI“ der Weboberfläche lassen sich "
+"die Empfindlichkeit (Vorsichtig, Normal, Empfindlich), die Anzahl der "
+"Bilder pro Stunde und die gespeicherten Arten einstellen. Abgewählte "
+"Arten werden weder gespeichert noch gemeldet."
+msgstr ""
+"**Adjusting sensitivity**: On the “AI” tab of the web interface you can "
+"set the sensitivity (Cautious, Normal, Sensitive), the number of images "
+"per hour and which species are saved. Deselected species are neither "
+"saved nor reported."
+
+#: ../../source/troubleshooting.rst:304
+msgid ""
+"**Tiere sind schlecht im Bild**: Den Docht nur 2–3 mm aus dem Deckel "
+"ragen lassen. Die Tiere laufen dann flach darüber und sind in voller "
+"Länge im Bild. Alternativ kann ein Streifen Schwammtuch durch zwei Löcher"
+" im Deckel gezogen werden, der flach auf dem Deckel aufliegt."
+msgstr ""
+"**Insects are poorly visible in the image**: Let the wick protrude only "
+"2–3 mm from the lid. The insects then walk flat across it and are visible"
+" at full length. Alternatively, pull a strip of sponge cloth through two "
+"holes in the lid so it lies flat on top."
+
+#: ../../source/troubleshooting.rst:308
+msgid ""
+"**Hunderte gleiche Sichtungen durch ein totes Tier oder Präparat**: Ab "
+"Firmware 1.6.0 speichert der Locktopf keine weiteren Bilder mehr, wenn "
+"alle erkannten Objekte 90 Sekunden an derselben Stelle bleiben. Firmware "
+"aktualisieren."
+msgstr ""
+"**Hundreds of identical sightings caused by a dead insect or specimen**: "
+"From firmware 1.6.0 on, the bait station stops saving images when all "
+"detected objects stay in the same place for 90 seconds. Update the "
+"firmware."
+
+#: ../../source/troubleshooting.rst:314
+msgid "Synchronisation mit der App"
+msgstr "Syncing with the app"
+
+#: ../../source/troubleshooting.rst:316
+msgid ""
+"**Synchronisation bricht ab oder dauert sehr lange**: Bei vielen Bildern "
+"auf der SD-Karte gab es in älteren Versionen Probleme. Firmware **und** "
+"HornetLog App auf mindestens Version 1.6.0 aktualisieren – beides "
+"zusammen behebt das Problem."
+msgstr ""
+"**Sync aborts or takes very long**: Older versions had problems with many"
+" images on the SD card. Update the firmware **and** the HornetLog app to "
+"at least version 1.6.0 – together they fix the problem."
+
+#: ../../source/troubleshooting.rst:320
+msgid ""
+"**„Index wird aufgebaut“ nach einem Update**: Ab Firmware 1.6.0 legt der "
+"Locktopf Aufnahmen in Tagesordnern ab und baut nach dem Update einmalig "
+"einen Index auf. Bestehende Aufnahmen bleiben erhalten. Die Meldung "
+"verschwindet von selbst."
+msgstr ""
+"**“Index is being built” after an update**: From firmware 1.6.0 on, the "
+"bait station stores captures in daily folders and builds an index once "
+"after the update. Existing captures are kept. The message disappears on "
+"its own."
+
+#: ../../source/troubleshooting.rst:324
+msgid ""
+"**Sync und Live-Bild in der App funktionieren nicht, obwohl der Locktopf "
+"im WLAN ist**: Ein bekannter Fehler der App, vor allem unter Android. Bis"
+" zur Behebung hilft folgender Workaround: In der Weboberfläche des "
+"Locktopfs im Tab „Netzwerk“ auf „WLAN vergessen“ klicken. Der Locktopf "
+"ist dann nicht mehr im WLAN, die Synchronisation über die App "
+"funktioniert aber wieder."
+msgstr ""
+"**Sync and live image in the app do not work although the bait station is"
+" on Wi-Fi**: A known app bug, mainly on Android. Until it is fixed, use "
+"this workaround: in the bait station's web interface, click “Forget Wi-"
+"Fi” on the “Network” tab. The bait station is then no longer on Wi-Fi, "
+"but syncing via the app works again."
+
+#: ../../source/troubleshooting.rst:329
+msgid ""
+"**Nach einigen Minuten sind Sync und Live-Bild nicht mehr möglich**: In "
+"Firmware 1.6.0 behoben. Firmware aktualisieren."
+msgstr ""
+"**Sync and live image stop working after a few minutes**: Fixed in "
+"firmware 1.6.0. Update the firmware."
+
+#: ../../source/troubleshooting.rst:331
+msgid ""
+"**Locktopf wird in der App nicht gefunden**: Bluetooth und Standort am "
+"Smartphone einschalten und der App die Berechtigungen „Geräte in der "
+"Nähe“ und „Standort“ erteilen. Nachts ruht der Locktopf und ist nicht "
+"erreichbar (siehe unten)."
+msgstr ""
+"**Bait station is not found in the app**: Turn on Bluetooth and location "
+"on the smartphone and grant the app the “Nearby devices” and “Location” "
+"permissions. At night the bait station rests and cannot be reached (see "
+"below)."
+
+#: ../../source/troubleshooting.rst:337
+msgid "WLAN- und Offline-Betrieb"
+msgstr "Wi-Fi and offline operation"
+
+#: ../../source/troubleshooting.rst:339
+msgid ""
+"Einen eigenen Schalter für WLAN- oder Offline-Betrieb gibt es nicht. Der "
+"Modus ergibt sich aus den gespeicherten WLAN-Zugangsdaten:"
+msgstr ""
+"There is no separate switch for Wi-Fi or offline operation. The mode "
+"follows from the stored Wi-Fi credentials:"
+
+#: ../../source/troubleshooting.rst:342
+msgid ""
+"Nach jedem Start öffnet der Locktopf sein eigenes Einrichtungs-WLAN (Name"
+" = Gerätekennung, Weboberfläche unter http://192.168.4.1)."
+msgstr ""
+"After every start the bait station opens its own setup Wi-Fi (name = "
+"device ID, web interface at http://192.168.4.1)."
+
+#: ../../source/troubleshooting.rst:344
+msgid ""
+"Wird im Tab „Netzwerk“ ein Heim-WLAN eingetragen, verbindet sich der "
+"Locktopf damit, schließt das Einrichtungs-WLAN und meldet Sichtungen an "
+"die Cloud."
+msgstr ""
+"If a home Wi-Fi is entered on the “Network” tab, the bait station "
+"connects to it, closes the setup Wi-Fi and reports sightings to the "
+"cloud."
+
+#: ../../source/troubleshooting.rst:347
+msgid ""
+"Für den **Offline-Betrieb** im selben Tab das gespeicherte Netz vergessen"
+" (oder gar keins eintragen). Bilder landen dann nur auf der SD-Karte und "
+"werden über die Galerie im Einrichtungs-WLAN oder per App abgeholt."
+msgstr ""
+"For **offline operation**, forget the stored network on the same tab (or "
+"don't enter one at all). Images are then only stored on the SD card and "
+"are collected via the gallery in the setup Wi-Fi or via the app."
+
+#: ../../source/troubleshooting.rst:350
+msgid ""
+"Das Einrichtungs-WLAN schließt sich nach 5 Minuten ohne Zugriff von "
+"selbst. Wieder öffnen lässt es sich über die App per Bluetooth oder durch"
+" einen Neustart."
+msgstr ""
+"The setup Wi-Fi closes on its own after 5 minutes without access. It can "
+"be reopened from the app via Bluetooth or by restarting."
+
+#: ../../source/troubleshooting.rst:353
+msgid ""
+"**WLAN-Passwort wird nicht akzeptiert**: In der Weboberfläche lässt sich "
+"das Passwort über das Augen-Symbol sichtbar machen, um Tippfehler zu "
+"erkennen."
+msgstr ""
+"**Wi-Fi password is not accepted**: In the web interface the password can"
+" be revealed with the eye icon to spot typos."
+
+#: ../../source/troubleshooting.rst:357
+msgid "Stromversorgung und Nachtmodus"
+msgstr "Power supply and night mode"
+
+#: ../../source/troubleshooting.rst:359
+msgid ""
+"Der Locktopf misst jede Minute die Helligkeit. Wird es dunkel, geht er in"
+" den Nachtmodus und prüft danach alle 45 Minuten, ob es wieder hell ist. "
+"Morgens kann es daher bis zu 45 Minuten dauern, bis er wieder aktiv ist. "
+"Von Hand lässt er sich mit dem BOOT-Taster wecken."
+msgstr ""
+"The bait station measures the brightness every minute. When it gets dark "
+"it enters night mode and then checks every 45 minutes whether it is light"
+" again. In the morning it can therefore take up to 45 minutes until it is"
+" active again. It can be woken manually with the BOOT button."
+
+#: ../../source/troubleshooting.rst:364
+msgid ""
+"**Locktopf nachts nicht erreichbar oder in der Cloud „offline“**: Das ist"
+" im Nachtmodus normal und kein Fehler. Steht der Locktopf sehr schattig "
+"und schläft schon tagsüber ein, die Helligkeitsschwelle in den "
+"Einstellungen senken oder den Nachtmodus abschalten."
+msgstr ""
+"**Bait station unreachable at night or “offline” in the cloud**: This is "
+"normal in night mode and not an error. If the bait station is in deep "
+"shade and already falls asleep during the day, lower the brightness "
+"threshold in the settings or turn night mode off."
+
+#: ../../source/troubleshooting.rst:368
+msgid ""
+"**Powerbank schaltet sich ab und der Locktopf bleibt aus**: Viele "
+"Powerbanks schalten ihren Ausgang ab, wenn kaum Strom fließt. In den "
+"Einstellungen den Ruhezustand „Peripherie aus“ (Standard) statt "
+"„Tiefschlaf“ wählen. „Tiefschlaf“ eignet sich nur für Netzteile oder "
+"Solarregler mit Dauerausgang."
+msgstr ""
+"**Power bank switches off and the bait station stays off**: Many power "
+"banks turn off their output when hardly any current flows. In the "
+"settings choose the “Peripherals off” sleep mode (default) instead of "
+"“Deep sleep”. “Deep sleep” is only suitable for mains adapters or solar "
+"controllers with a permanent output."
+
+#: ../../source/troubleshooting.rst:373
+msgid ""
+"**Wie lange hält eine Powerbank?** Mit einer Powerbank mit 20.000 mAh "
+"läuft der Locktopf erfahrungsgemäß bis zu fünf Tage."
+msgstr ""
+"**How long does a power bank last?** In practice, a 20,000 mAh power bank"
+" runs the bait station for up to five days."
+
+#: ../../source/troubleshooting.rst:377
 msgid "Weitere Hilfe"
 msgstr "Further help"
 
-#: ../../source/troubleshooting.rst:76
+#: ../../source/troubleshooting.rst:379
 msgid ""
 "Lässt sich ein Problem nicht beheben, kann ein Issue im Projekt-"
 "Repository angelegt werden: https://github.com/mariolukas/hivora-sense"
@@ -245,7 +1076,7 @@ msgstr ""
 "If you cannot resolve a problem, you can open an issue in the project "
 "repository: https://github.com/mariolukas/hivora-sense"
 
-#: ../../source/troubleshooting.rst:79
+#: ../../source/troubleshooting.rst:382
 msgid ""
 "Weiterer Austausch und Hilfe ist im `Hivora Community Forum "
 "<https://hivora.discourse.group/>`_ möglich."

@@ -1,8 +1,8 @@
 Aufbau Hardware
 ===============
 
-Dieser Abschnitt beschreibt den mechanischen und elektronischen Aufbau der
-Hivora-Sense-Station. Der Aufbau besteht grob aus diesen Schritten:
+Dieser Abschnitt beschreibt den mechanischen und elektronischen Aufbau des
+Hivora-Sense-Locktopfs. Der Aufbau besteht grob aus diesen Schritten:
 
 1. Locktopf vorbereiten
 2. Hivora Sense Aufbau
@@ -128,6 +128,13 @@ Kamera am Ständer montieren
 
 Das so zusammengebaute Kameragehäuse wird nun oben in die obere Aussparung des
 Ständers gedrückt. Dabei sind USB-C-Anschluss und SD-Karte nach hinten gerichtet.
+
+.. important::
+
+   Für die neueren Kameramodule (**Rev. B**, OV3660) muss der kürzere Ständer
+   ``stand_REV_B.stl`` verwendet werden. Mit dem alten Ständer ist die Kamera
+   zu weit vom Docht entfernt und Hornissen werden schlecht erkannt. Welche
+   Revision verbaut ist, steht unter :ref:`kamera-revision`.
 
 .. image:: _static/aufbauanleitung/13-bildschirmfoto-2026-05-21-um-23-59-09.png
    :alt: Kameragehäuse in den Ständer einsetzen

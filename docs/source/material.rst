@@ -72,6 +72,28 @@ man auf der Karte unter https://maker-faire.de/makerspaces/.
    geeignet als PLA. PLA kann sich bei Wärme verformen und ist langfristig
    draußen weniger robust.
 
+   Außerdem sollten **helle Farben** (z. B. Weiß, Gelb, Hellgrün oder Hellgrau)
+   gewählt werden. Schwarze Teile heizen sich in der Sonne so stark auf, dass
+   sich Dach und Ständer verformen können und die Kamera den Docht aus dem Blick
+   verliert.
+
+.. important::
+
+   Für den Ständer gibt es zwei Varianten, passend zum verbauten Kameramodul
+   (siehe :ref:`kamera-revision`):
+
+   - **Rev. A** (ältere Kamera OV2640): Standard-Ständer
+   - **Rev. B** (neuere Kamera OV3660): ``stand_REV_B.stl`` – etwas kürzer, damit
+     die Kamera näher am Docht sitzt und das größere Sichtfeld ausgeglichen wird
+
+   Neu gekaufte Module sind in der Regel Rev. B.
+
+Ergänzend gibt es einen kleinen **Aufsteller**, da der hohe Aufbau den
+Schwerpunkt des Locktopfs verlagert und ein leichter Becher sonst schnell
+umkippt. Für Gläser mit 250 g gibt es zusätzlich einen passenden Deckelring
+(``Deckel_Ring_Neutralglas_250.stl``). Alle Dateien liegen bei den übrigen
+Druckteilen.
+
 Ständer und Gehäuseteile müssen mit Support gedruckt werden. Beim Dach wird ein
 Brim von 5 mm empfohlen, um eine bessere Haftung am Druckbett zu erhalten.
 

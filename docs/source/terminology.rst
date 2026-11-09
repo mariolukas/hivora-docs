@@ -7,12 +7,12 @@ Terminologie
    * - Deutsch
      - Englisch
      - Französisch
-   * - Locktopf
-     - Wick Trap
-     - Piège à mèche
+   * - Locktopf (Dochttopf)
+     - Bait station
+     - Station d'appât
    * - Asiatische Hornisse
-     - Asian Hornet
+     - Asian hornet
      - Frelon asiatique
-   * - KI-Edge-Monitoring
-     - AI Edge Monitoring
-     - Supervision IA en périphérie
+   * - Edge-KI
+     - Edge AI
+     - IA embarquée

@@ -1,162 +1,846 @@
 /*
- * Hivora Sense Doku-Theme
- * Farben abgeglichen mit dem hivora-cloud Frontend
- * (shadcn/Tailwind Design-Tokens, siehe hivora-frontend/src/index.css).
- *   --primary:    hsl(35 92% 50%)      -> #f5930a
- *   --foreground: hsl(222.2 84% 4.9%)  -> #020817
- *   --secondary:  hsl(217.2 32.6% 17.5%) -> #1e293b (dark surface)
- *   --border:     hsl(214.3 31.8% 91.4%) -> #e2e8f0
- *   --muted:      hsl(210 40% 96.1%)   -> #f1f5f9
- *   --destructive:hsl(0 84.2% 60.2%)   -> #ef4444
+ * Hivora Doku-Theme
+ * ─────────────────
+ * Bildet das Look & Feel des hivora-cloud Frontends auf das
+ * sphinx_rtd_theme ab. Die Tokens sind 1:1 aus
+ * hivora-frontend/src/index.css bzw. tailwind.config.js uebernommen
+ * (shadcn/Tailwind), damit Doku und Web-App zusammen gehoeren:
+ *
+ *   Schrift    Inter (self-hosted, wie @fontsource/inter im Frontend)
+ *   Primary    hsl(35 92% 50%)        Deep Amber
+ *   Foreground hsl(222.2 84% 4.9%)    Slate 950
+ *   Muted      hsl(210 40% 96.1%)     Slate 100
+ *   Border     hsl(214.3 31.8% 91.4%) Slate 200
+ *   Radius     0.75rem (--radius, lg) / 0.625rem (md) / 0.5rem (sm)
+ *
+ * Struktur analog zum Frontend: helle Sidebar (`bg-card` + `border-r`)
+ * mit abgerundeten Nav-Pills, aktiver Eintrag als `bg-primary/10 text-primary`,
+ * Inhalte als Karten mit `rounded-lg border shadow-sm`.
  */
-:root {
-  --hivora-primary: #f5930a;
-  --hivora-primary-light: #f7a833;
-  --hivora-primary-dark: #d97d08;
-  --hivora-primary-rgb: 245, 147, 10;
-  --hivora-slate-950: #020817;
-  --hivora-slate-900: #0f172a;
-  --hivora-slate-800: #1e293b;
-  --hivora-slate-700: #334155;
-  --hivora-border: #e2e8f0;
-  --hivora-muted: #f1f5f9;
-  --hivora-destructive: #ef4444;
-  --hivora-text: #020817;
+
+/* ── Inter, self-hosted (kein Google-Fonts-CDN, DSGVO-konform) ───────── */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url("fonts/inter-latin-400-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-/* Left navigation (RTD theme) */
-.wy-nav-side {
-  background: var(--hivora-slate-950);
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url("fonts/inter-latin-500-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-.wy-side-nav-search {
-  background: linear-gradient(135deg, var(--hivora-slate-950), var(--hivora-slate-800));
-  border-bottom: 1px solid rgba(var(--hivora-primary-rgb), 0.25);
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url("fonts/inter-latin-600-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-.wy-side-nav-search input[type="text"] {
-  border-color: rgba(var(--hivora-primary-rgb), 0.35);
-}
-
-.wy-menu-vertical a {
-  color: #d1d5db;
-}
-
-.wy-menu-vertical a:hover,
-.wy-menu-vertical a:focus {
-  background-color: rgba(var(--hivora-primary-rgb), 0.14);
-  color: #ffffff;
-}
-
-.wy-menu-vertical li.current > a,
-.wy-menu-vertical li.current > a:hover {
-  background: rgba(var(--hivora-primary-rgb), 0.24);
-  color: #020817;
-  border-right: 3px solid var(--hivora-primary);
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-display: swap;
   font-weight: 700;
+  src: url("fonts/inter-latin-700-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-.wy-menu-vertical li.current > a span.toctree-expand {
-  color: #020817;
+/* Latin Extended – deckt u. a. tschechische/polnische Diakritika ab. */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url("fonts/inter-latin-ext-400-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7,
+    U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF,
+    U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
-.wy-menu-vertical li.current > ul li.toctree-l2 > a {
-  color: #374151;
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url("fonts/inter-latin-ext-500-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7,
+    U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF,
+    U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
-.wy-menu-vertical li.current > ul li.toctree-l2.current > a,
-.wy-menu-vertical li.current > ul li.toctree-l2 > a:hover {
-  color: #020817;
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url("fonts/inter-latin-ext-600-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7,
+    U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF,
+    U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
-/* Header + content accents */
-.wy-nav-top {
-  background: var(--hivora-primary-dark);
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url("fonts/inter-latin-ext-700-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7,
+    U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF,
+    U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
-.wy-nav-content {
-  max-width: 1100px;
+/* ── Design-Tokens (Spiegel von hivora-frontend/src/index.css) ───────── */
+:root {
+  --hivora-background: #ffffff;
+  --hivora-foreground: #020817;
+  --hivora-card: #ffffff;
+  --hivora-primary: #f5930a;
+  --hivora-primary-foreground: #f8fafc;
+  --hivora-primary-hover: #dc8409; /* entspricht bg-primary/90 */
+  --hivora-secondary: #f1f5f9;
+  --hivora-secondary-foreground: #0f172a;
+  --hivora-muted: #f1f5f9;
+  --hivora-muted-foreground: #5b6b7f;
+  --hivora-border: #e2e8f0;
+  --hivora-destructive: #ef4444;
+  --hivora-success: #16a34a;
+  --hivora-info: #0284c7;
+
+  --hivora-primary-rgb: 245, 147, 10;
+  --hivora-destructive-rgb: 239, 68, 68;
+  --hivora-success-rgb: 22, 163, 74;
+  --hivora-info-rgb: 2, 132, 199;
+
+  /* Ueberschriften der Admonitions – auf der jeweils getoenten Flaeche. */
+  --hivora-on-primary-tint: #92400e;
+  --hivora-on-destructive-tint: #b91c1c;
+  --hivora-on-success-tint: #15803d;
+  --hivora-on-info-tint: #0369a1;
+
+  /* hover:bg-muted/50 bzw. bg-background/80 des Frontends. */
+  --hivora-hover: rgba(241, 245, 249, 0.6);
+  --hivora-translucent: rgba(255, 255, 255, 0.8);
+
+  --hivora-radius: 0.75rem; /* --radius / rounded-lg */
+  --hivora-radius-md: 0.625rem;
+  --hivora-radius-sm: 0.5rem;
+
+  --hivora-shadow-sm: 0 1px 2px 0 rgba(2, 8, 23, 0.05);
+  --hivora-shadow: 0 1px 3px 0 rgba(2, 8, 23, 0.1),
+    0 1px 2px -1px rgba(2, 8, 23, 0.1);
+
+  --hivora-font: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --hivora-font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
+    "Liberation Mono", monospace;
+
+  color-scheme: light;
 }
 
-.wy-nav-content-wrap {
-  background: #ffffff;
+/*
+ * Dunkelmodus – die `.dark`-Tokens aus hivora-frontend/src/index.css.
+ * Die Klasse setzt _templates/layout.html noch vor dem ersten Paint auf
+ * <html>, gesteuert von _static/js/hivora-theme.js. Weil hier nur die
+ * Variablen neu belegt werden, ziehen alle Bausteine automatisch mit.
+ *
+ *   --background 222.2 84% 4.9%   -> #020817
+ *   --foreground 210 40% 98%      -> #f8fafc
+ *   --muted      217.2 32.6% 17.5% -> #1e293b
+ *   --muted-fg   215 20.2% 65.1%  -> #94a3b8
+ *   --primary    unveraendert amber, --primary-foreground wird dunkel
+ */
+html.dark {
+  --hivora-background: #020817;
+  --hivora-foreground: #f8fafc;
+  --hivora-card: #020817;
+  --hivora-primary: #f5930a;
+  --hivora-primary-foreground: #0f172a;
+  --hivora-primary-hover: #f7a833;
+  --hivora-secondary: #1e293b;
+  --hivora-secondary-foreground: #f8fafc;
+  --hivora-muted: #1e293b;
+  --hivora-muted-foreground: #94a3b8;
+  --hivora-border: #1e293b;
+  --hivora-destructive: #df3a3a;
+  --hivora-success: #22c55e;
+  --hivora-info: #0ea5e9;
+
+  --hivora-destructive-rgb: 223, 58, 58;
+  --hivora-success-rgb: 34, 197, 94;
+  --hivora-info-rgb: 14, 165, 233;
+
+  /* Auf dunklem Grund tragen die Tint-Flaechen helle Schrift. */
+  --hivora-on-primary-tint: #fcd34d;
+  --hivora-on-destructive-tint: #fca5a5;
+  --hivora-on-success-tint: #86efac;
+  --hivora-on-info-tint: #7dd3fc;
+
+  --hivora-hover: rgba(30, 41, 59, 0.6);
+  --hivora-translucent: rgba(2, 8, 23, 0.8);
+
+  --hivora-shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.4);
+  --hivora-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.5),
+    0 1px 2px -1px rgba(0, 0, 0, 0.5);
+
+  color-scheme: dark;
+}
+
+/* ── Basis-Typografie ────────────────────────────────────────────────── */
+body,
+.rst-content,
+.wy-menu-vertical,
+.wy-side-nav-search,
+.wy-nav-top,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+input,
+select,
+textarea,
+.btn {
+  font-family: var(--hivora-font);
+  font-feature-settings: "rlig" 1, "calt" 1;
+}
+
+/* Das RTD-Theme setzt Lato per Attribut-Selektor auf Formularfelder; die
+   Selektoren sind spezifischer als ein blosses `input`. Ohne diese Zeilen
+   laedt die Seite Lato nur wegen des versteckten Suchfeldes nach. */
+input[type="text"],
+input[type="search"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+input[type="url"],
+input[type="button"],
+input[type="reset"],
+input[type="submit"],
+textarea {
+  font-family: var(--hivora-font);
+}
+
+body {
+  color: var(--hivora-foreground);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 .rst-content,
 .rst-content p,
+.rst-content li,
+.rst-content dl dt {
+  color: var(--hivora-foreground);
+}
+
+.rst-content p,
 .rst-content li {
-  color: var(--hivora-text);
-}
-
-.rst-content a,
-a {
-  color: var(--hivora-primary-dark);
-}
-
-.rst-content a:hover,
-a:hover {
-  color: #b3660a;
+  line-height: 1.7;
 }
 
 .rst-content h1,
 .rst-content h2,
 .rst-content h3,
-.rst-content h4 {
-  color: var(--hivora-slate-950);
+.rst-content h4,
+.rst-content h5,
+.rst-content h6,
+.rst-content .toctree-wrapper p.caption {
+  color: var(--hivora-foreground);
+  font-weight: 700;
+  letter-spacing: -0.02em; /* tracking-tight */
 }
 
-/* Admonitions and code blocks */
-.rst-content .note,
-.rst-content .admonition {
-  border-left: 4px solid var(--hivora-primary);
+.rst-content h1 {
+  font-size: 2.25rem;
+  line-height: 1.15;
+  margin-bottom: 0.75em;
 }
 
-.rst-content .note .admonition-title,
-.rst-content .admonition .admonition-title {
-  background: rgba(var(--hivora-primary-rgb), 0.14);
+.rst-content h2 {
+  font-size: 1.6rem;
+  font-weight: 600;
+  margin-top: 1.8em;
+  padding-bottom: 0.35em;
+  border-bottom: 1px solid var(--hivora-border);
 }
 
-/* Warning-/Danger-Admonitions in der Frontend-Fehlerfarbe */
-.rst-content .warning,
-.rst-content .danger,
-.rst-content .error,
-.rst-content .caution {
-  border-left-color: var(--hivora-destructive);
+.rst-content h3 {
+  font-size: 1.2rem;
+  font-weight: 600;
 }
 
-.rst-content .warning .admonition-title,
-.rst-content .danger .admonition-title,
-.rst-content .error .admonition-title,
-.rst-content .caution .admonition-title {
-  background: rgba(239, 68, 68, 0.14);
+/* ── Sidebar: hell wie `aside.bg-card border-r` im Dashboard ─────────── */
+.wy-nav-side {
+  background: var(--hivora-card);
+  border-right: 1px solid var(--hivora-border);
+  padding-bottom: 0;
 }
 
-.rst-content pre,
-.rst-content div[class^="highlight"] {
+.wy-side-scroll {
+  padding-bottom: 2rem;
+}
+
+/* Kopfbereich der Sidebar entspricht dem 4rem hohen Header des Frontends:
+   Logo + Wortmarke auf hellem Grund mit unterer Trennlinie. */
+.wy-side-nav-search {
+  background: var(--hivora-card);
+  border-bottom: 1px solid var(--hivora-border);
+  padding: 1rem 1.25rem 1.25rem;
+  margin-bottom: 0;
+}
+
+/* Das Theme rendert erst den Schriftzug, dann das Logo. `row-reverse` dreht
+   das in die Frontend-Reihenfolge (Logo links, Wortmarke rechts, gap-2.5). */
+.wy-side-nav-search > a,
+.wy-side-nav-search > a.icon,
+.wy-side-nav-search .wy-dropdown > a {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  color: var(--hivora-foreground);
+  font-weight: 700;
+  font-size: 1.125rem;
+  letter-spacing: -0.02em;
+  margin: 0 0 0.875rem;
+  padding: 0;
+}
+
+.wy-side-nav-search > a:hover,
+.wy-side-nav-search .wy-dropdown > a:hover {
+  background: transparent;
+}
+
+/* Das Haus-Icon des Themes ist neben dem Logo redundant. */
+.wy-side-nav-search > a.icon-home::before {
+  content: none;
+}
+
+.wy-side-nav-search > a img.logo,
+.wy-side-nav-search > a.icon img.logo,
+.wy-side-nav-search .wy-dropdown > a img.logo {
+  width: 2rem;
+  height: 2rem;
+  border-radius: var(--hivora-radius-sm);
+  padding: 0;
+  margin: 0;
+  display: block;
+}
+
+.wy-side-nav-search > div.version {
+  color: var(--hivora-muted-foreground);
+  font-size: 0.75rem;
+}
+
+/* Suchfeld im Stil von `components/ui/input.tsx`. */
+.wy-side-nav-search input[type="text"] {
   border: 1px solid var(--hivora-border);
-  border-radius: 6px;
+  border-radius: var(--hivora-radius-md);
+  background: var(--hivora-background);
+  color: var(--hivora-foreground);
+  box-shadow: var(--hivora-shadow-sm);
+  font-size: 0.875rem;
+  padding: 0.5rem 0.75rem;
 }
 
-/* Tables */
-.rst-content table.docutils thead th,
-.rst-content table.docutils thead th p {
-  background: var(--hivora-slate-800);
-  color: #ffffff;
+.wy-side-nav-search input[type="text"]:focus {
+  outline: none;
+  border-color: var(--hivora-primary);
+  box-shadow: 0 0 0 2px rgba(var(--hivora-primary-rgb), 0.35);
 }
 
-.rst-content table.docutils tbody tr:nth-child(even) {
+.wy-side-nav-search input[type="text"]::placeholder {
+  color: var(--hivora-muted-foreground);
+}
+
+/* ── Darstellungs-Umschalter (Pendant zur ModeToggle im Frontend) ────── */
+.hivora-appearance {
+  display: flex;
+  gap: 0.25rem;
+  margin-top: 0.75rem;
+  padding: 0.25rem;
+  border: 1px solid var(--hivora-border);
+  border-radius: var(--hivora-radius-md);
   background: var(--hivora-muted);
 }
 
-.rst-content table.docutils {
-  border-color: var(--hivora-border);
+.hivora-appearance__option {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  border: none;
+  border-radius: var(--hivora-radius-sm);
+  background: transparent;
+  color: var(--hivora-muted-foreground);
+  cursor: pointer;
+  font-family: var(--hivora-font);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  line-height: 1;
+  padding: 0.4rem 0.25rem;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-/* App-Store-Karten (Badges + QR-Codes) */
+.hivora-appearance__option .fa {
+  font-size: 0.8125rem;
+}
+
+.hivora-appearance__option:hover {
+  color: var(--hivora-foreground);
+}
+
+.hivora-appearance__option:focus-visible {
+  outline: 2px solid var(--hivora-primary);
+  outline-offset: 1px;
+}
+
+/* Aktiver Zustand wie ein ausgewaehlter Tab: angehobene Flaeche in
+   `bg-background` mit weichem Schatten. */
+.hivora-appearance__option.is-active {
+  background: var(--hivora-background);
+  color: var(--hivora-foreground);
+  box-shadow: var(--hivora-shadow-sm);
+}
+
+.hivora-appearance__option.is-active .fa {
+  color: var(--hivora-primary);
+}
+
+/* Auf sehr schmalen Sidebars nur die Symbole zeigen. */
+@media (max-width: 400px) {
+  .hivora-appearance__label {
+    display: none;
+  }
+}
+
+/* Abschnitts-Captions = Gruppenlabels der Dashboard-Navigation:
+   winzig, fett, versal, gesperrt, in gedaempftem Amber. */
+.wy-menu-vertical p.caption {
+  color: rgba(var(--hivora-primary-rgb), 0.75);
+  font-size: 0.625rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin: 1.5rem 0 0.5rem;
+  padding: 0 1.25rem;
+}
+
+.wy-menu-vertical p.caption .caption-text {
+  color: inherit;
+}
+
+.wy-menu-vertical {
+  padding: 0 0.75rem;
+}
+
+/* Nav-Eintraege als abgerundete Pills (`rounded-lg px-3 py-2.5`). */
+.wy-menu-vertical li a,
+.wy-menu-vertical li.toctree-l1 a,
+.wy-menu-vertical li.toctree-l2 a,
+.wy-menu-vertical li.toctree-l3 a {
+  color: var(--hivora-muted-foreground);
+  background: transparent;
+  border: none;
+  border-radius: var(--hivora-radius-md);
+  font-size: 0.875rem;
+  font-weight: 500;
+  padding: 0.55rem 0.75rem;
+  margin: 0.125rem 0;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.wy-menu-vertical li a:hover,
+.wy-menu-vertical li a:focus,
+.wy-menu-vertical li.toctree-l2 a:hover,
+.wy-menu-vertical li.toctree-l3 a:hover {
+  background: var(--hivora-muted);
+  color: var(--hivora-foreground);
+}
+
+/* Aktive Seite: `bg-primary/10 text-primary shadow-sm` wie im Dashboard. */
+.wy-menu-vertical li.current > a,
+.wy-menu-vertical li.current > a:hover,
+.wy-menu-vertical li.toctree-l1.current > a,
+.wy-menu-vertical li.toctree-l2.current > a,
+.wy-menu-vertical li.toctree-l3.current > a,
+.wy-menu-vertical li.current > a:focus {
+  background: rgba(var(--hivora-primary-rgb), 0.1);
+  color: var(--hivora-primary);
+  font-weight: 600;
+  border: none;
+  border-radius: var(--hivora-radius-md);
+  box-shadow: var(--hivora-shadow-sm);
+}
+
+/* Untermenue der aktiven Seite: eingerueckt, ohne eigenen Hintergrund. */
+.wy-menu-vertical li.current,
+.wy-menu-vertical li.toctree-l1.current > ul,
+.wy-menu-vertical li.toctree-l2.current > ul,
+.wy-menu-vertical li.toctree-l2 ul,
+.wy-menu-vertical li.toctree-l3 ul {
+  background: transparent;
+}
+
+/* Ab der dritten Ebene legt das RTD-Theme feste Graustufen unter die
+   Eintraege (#c9c9c9 fuer l3, #bdbdbd fuer l4), um Verschachtelung zu
+   zeigen. Auf der hellen wie auf der dunklen Sidebar wirken diese Balken
+   wie Fremdkoerper – die Tiefe zeigt hier allein die Einrueckung.
+   Die Selektoren sind absichtlich so lang wie die des Themes, sonst
+   gewinnt dessen hoehere Spezifitaet. */
+.wy-menu-vertical li.toctree-l2.current li.toctree-l3 > a,
+.wy-menu-vertical li.toctree-l3.current li.toctree-l4 > a {
+  background: transparent;
+  color: var(--hivora-muted-foreground);
+}
+
+.wy-menu-vertical li.toctree-l2.current li.toctree-l3 > a:hover,
+.wy-menu-vertical li.toctree-l3.current li.toctree-l4 > a:hover {
+  background: var(--hivora-muted);
+  color: var(--hivora-foreground);
+}
+
+/* Die aktive Seite behaelt auch in der Tiefe die Amber-Pille. */
+.wy-menu-vertical li.toctree-l2.current li.toctree-l3.current > a,
+.wy-menu-vertical li.toctree-l3.current li.toctree-l4.current > a {
+  background: rgba(var(--hivora-primary-rgb), 0.1);
+  color: var(--hivora-primary);
+  font-weight: 600;
+  box-shadow: var(--hivora-shadow-sm);
+}
+
+.wy-menu-vertical li.toctree-l2 a,
+.wy-menu-vertical li.toctree-l3 a,
+.wy-menu-vertical li.toctree-l4 a {
+  font-size: 0.8125rem;
+  padding-left: 1.5rem;
+}
+
+.wy-menu-vertical li.toctree-l3 a {
+  padding-left: 2.25rem;
+}
+
+.wy-menu-vertical li.toctree-l4 a {
+  padding-left: 3rem;
+}
+
+.wy-menu-vertical li.current a {
+  border-right: none;
+}
+
+.wy-menu-vertical li span.toctree-expand,
+.wy-menu-vertical li.current > a span.toctree-expand,
+.wy-menu-vertical li.toctree-l2 span.toctree-expand {
+  color: var(--hivora-muted-foreground);
+}
+
+.wy-menu-vertical li.current > a span.toctree-expand {
+  color: var(--hivora-primary);
+}
+
+/* ── Mobile-Header: `sticky border-b bg-background/80 backdrop-blur` ─── */
+.wy-nav-top {
+  background: var(--hivora-translucent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--hivora-border);
+  color: var(--hivora-foreground);
+  line-height: 3rem;
+}
+
+.wy-nav-top a,
+.wy-nav-top i {
+  color: var(--hivora-foreground);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.wy-nav-top img {
+  border-radius: var(--hivora-radius-sm);
+  background: transparent;
+  margin-right: 0.75rem;
+}
+
+/* ── Inhaltsflaeche ──────────────────────────────────────────────────── */
+.wy-nav-content-wrap {
+  background: var(--hivora-background);
+}
+
+.wy-nav-content {
+  max-width: 1100px;
+  padding: 2.5rem 3rem;
+  background: var(--hivora-background);
+}
+
+.wy-body-for-nav {
+  background: var(--hivora-background);
+}
+
+/* Links: `text-primary underline-offset-4 hover:underline`. */
+.rst-content a,
+.rst-content a:visited,
+a {
+  color: var(--hivora-primary-hover);
+  text-decoration: none;
+  text-underline-offset: 4px;
+}
+
+.rst-content a:hover,
+a:hover {
+  color: var(--hivora-primary);
+  text-decoration: underline;
+}
+
+/* ── Admonitions als Karten (`rounded-lg border shadow-sm`) ──────────── */
+.rst-content .admonition,
+.rst-content .note,
+.rst-content .tip,
+.rst-content .hint,
+.rst-content .warning,
+.rst-content .danger,
+.rst-content .error,
+.rst-content .caution,
+.rst-content .attention,
+.rst-content .important,
+.rst-content .seealso {
+  background: var(--hivora-card);
+  border: 1px solid var(--hivora-border);
+  border-left: 4px solid var(--hivora-primary);
+  border-radius: var(--hivora-radius);
+  box-shadow: var(--hivora-shadow-sm);
+  overflow: hidden;
+  padding: 0;
+  margin: 1.5rem 0;
+}
+
+.rst-content .admonition > .admonition-title,
+.rst-content .note > .admonition-title,
+.rst-content .tip > .admonition-title,
+.rst-content .hint > .admonition-title,
+.rst-content .warning > .admonition-title,
+.rst-content .danger > .admonition-title,
+.rst-content .error > .admonition-title,
+.rst-content .caution > .admonition-title,
+.rst-content .attention > .admonition-title,
+.rst-content .important > .admonition-title,
+.rst-content .seealso > .admonition-title {
+  background: rgba(var(--hivora-primary-rgb), 0.1);
+  color: var(--hivora-on-primary-tint);
+  font-weight: 600;
+  font-size: 0.875rem;
+  letter-spacing: -0.01em;
+  padding: 0.625rem 1rem;
+  margin: 0;
+}
+
+.rst-content .admonition > p:not(.admonition-title),
+.rst-content .admonition > ul,
+.rst-content .admonition > ol,
+.rst-content .admonition > div {
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+.rst-content .admonition > p:last-child {
+  padding-bottom: 1rem;
+}
+
+.rst-content .admonition p:not(.admonition-title),
+.rst-content .admonition li {
+  color: var(--hivora-foreground);
+}
+
+/* Fehlerfarbe (`--destructive`) fuer Warnungen. */
+.rst-content .warning,
+.rst-content .danger,
+.rst-content .error,
+.rst-content .caution,
+.rst-content .attention {
+  border-left-color: var(--hivora-destructive);
+}
+
+.rst-content .warning > .admonition-title,
+.rst-content .danger > .admonition-title,
+.rst-content .error > .admonition-title,
+.rst-content .caution > .admonition-title,
+.rst-content .attention > .admonition-title {
+  background: rgba(var(--hivora-destructive-rgb), 0.1);
+  color: var(--hivora-on-destructive-tint);
+}
+
+/* Tipp/Hinweis in Gruen bzw. Blau, analog zu den Toast-Varianten. */
+.rst-content .tip,
+.rst-content .hint {
+  border-left-color: var(--hivora-success);
+}
+
+.rst-content .tip > .admonition-title,
+.rst-content .hint > .admonition-title {
+  background: rgba(var(--hivora-success-rgb), 0.1);
+  color: var(--hivora-on-success-tint);
+}
+
+.rst-content .note,
+.rst-content .seealso {
+  border-left-color: var(--hivora-info);
+}
+
+.rst-content .note > .admonition-title,
+.rst-content .seealso > .admonition-title {
+  background: rgba(var(--hivora-info-rgb), 0.1);
+  color: var(--hivora-on-info-tint);
+}
+
+/* ── Code ────────────────────────────────────────────────────────────── */
+.rst-content pre,
+.rst-content div[class^="highlight"],
+.rst-content .highlight {
+  background: var(--hivora-muted);
+  border: 1px solid var(--hivora-border);
+  border-radius: var(--hivora-radius);
+  font-family: var(--hivora-font-mono);
+}
+
+.rst-content div[class^="highlight"] pre {
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  padding: 0.875rem 1rem;
+}
+
+.rst-content code.literal,
+.rst-content tt.literal {
+  background: var(--hivora-muted);
+  border: 1px solid var(--hivora-border);
+  border-radius: var(--hivora-radius-sm);
+  color: var(--hivora-foreground);
+  font-family: var(--hivora-font-mono);
+  font-size: 0.8125rem;
+  padding: 0.1rem 0.35rem;
+}
+
+.rst-content a code.literal,
+.rst-content a tt.literal {
+  color: var(--hivora-primary-hover);
+}
+
+/* ── Tabellen (`components/ui/table.tsx`) ────────────────────────────── */
+.rst-content table.docutils,
+.rst-content table.field-list,
+.wy-table {
+  border: 1px solid var(--hivora-border);
+  border-radius: var(--hivora-radius);
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+  box-shadow: var(--hivora-shadow-sm);
+  font-size: 0.875rem;
+}
+
+.rst-content table.docutils caption,
+.rst-content table.docutils caption .caption-text,
+.wy-table caption {
+  color: var(--hivora-muted-foreground);
+  font-size: 0.8125rem;
+  font-style: normal;
+  font-weight: 500;
+  text-align: left;
+  margin-bottom: 0.5rem;
+}
+
+.rst-content table.docutils thead th,
+.rst-content table.field-list thead th,
+.wy-table thead th {
+  background: var(--hivora-muted);
+  color: var(--hivora-muted-foreground);
+  font-weight: 600;
+  text-align: left;
+}
+
+/* Nur Farbe erben – eine eigene Rahmenlinie am <p> wuerde als kurzer
+   Strich unter dem Spaltentitel erscheinen. */
+.rst-content table.docutils thead th p,
+.wy-table thead th p {
+  background: transparent;
+  border: 0 none;
+  color: inherit;
+}
+
+/* Das RTD-Theme zeichnet Zellen mit `border-left` und streift ueber
+   `tr:nth-child(2n-1) td`. Beides ersetzen wir durch das ruhige
+   Zeilenraster aus `components/ui/table.tsx`. */
+.rst-content table.docutils td,
+.rst-content table.docutils th,
+html.writer-html5 .rst-content table.docutils th,
+.wy-table td,
+.wy-table th {
+  border: 0 none;
+  border-bottom: 1px solid var(--hivora-border);
+  vertical-align: top;
+}
+
+.rst-content table.docutils tbody > tr:last-child td {
+  border-bottom: 0 none;
+}
+
+.rst-content table.docutils:not(.field-list) tr td,
+.rst-content table.docutils:not(.field-list) tr:nth-child(2n-1) td,
+.wy-table-odd td,
+.wy-table-striped tr:nth-child(2n-1) td {
+  background-color: var(--hivora-card);
+  transition: background-color 0.15s ease;
+}
+
+.rst-content table.docutils:not(.field-list) tbody tr:hover td {
+  background-color: var(--hivora-hover); /* hover:bg-muted/50 */
+}
+
+/* ── Bilder & Figuren ────────────────────────────────────────────────── */
+.rst-content img {
+  border-radius: var(--hivora-radius);
+}
+
+.rst-content div.figure,
+.rst-content figure {
+  margin: 1.75rem 0;
+}
+
+.rst-content div.figure p.caption,
+.rst-content figure figcaption {
+  color: var(--hivora-muted-foreground);
+  font-size: 0.8125rem;
+  font-style: normal;
+  margin-top: 0.5rem;
+}
+
+/* ── App-Store-Karten (`components/ui/card.tsx`) ─────────────────────── */
 .rst-content .store-grid {
   display: flex;
   flex-wrap: wrap;
-  gap: 56px; /* großer Abstand zwischen den beiden Boxen */
+  gap: 56px; /* grosser Abstand zwischen den beiden Boxen */
   justify-content: center;
   margin: 1.6em 0;
 }
@@ -164,15 +848,19 @@ a:hover {
 .rst-content .store-card {
   width: 240px;
   border: 1px solid var(--hivora-border);
-  border-radius: 12px;
+  border-radius: var(--hivora-radius);
   overflow: hidden;
-  background: #ffffff;
+  background: var(--hivora-card);
+  box-shadow: var(--hivora-shadow-sm);
 }
 
 .rst-content .store-card__title {
-  background: var(--hivora-slate-800);
-  color: #ffffff; /* lesbar auf dunklem Hintergrund */
-  font-weight: 700;
+  background: var(--hivora-muted);
+  color: var(--hivora-foreground);
+  border-bottom: 1px solid var(--hivora-border);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  letter-spacing: -0.01em;
   text-align: center;
   padding: 12px 16px;
 }
@@ -188,23 +876,109 @@ a:hover {
   width: 180px;
   height: auto;
   margin: 0 auto;
+  border-radius: 0;
 }
 
 .rst-content .store-card__badge {
   margin-bottom: 18px;
 }
 
-/* Buttons */
+/* ── Buttons (`components/ui/button.tsx`) ────────────────────────────── */
 .btn,
 .wy-dropdown .btn,
-.btn-neutral {
+.rst-content .btn {
   background: var(--hivora-primary);
-  border-color: var(--hivora-primary-dark);
-  color: #020817 !important;
+  background-image: none;
+  border: none;
+  border-radius: var(--hivora-radius-md);
+  box-shadow: var(--hivora-shadow-sm);
+  color: var(--hivora-primary-foreground) !important;
+  font-weight: 500;
+  font-size: 0.875rem;
+  padding: 0.5rem 1rem;
+  text-shadow: none;
+  transition: background-color 0.2s ease;
 }
 
 .btn:hover,
-.btn-neutral:hover {
-  background: var(--hivora-primary-light);
-  border-color: var(--hivora-primary);
+.rst-content .btn:hover {
+  background: var(--hivora-primary-hover);
+  background-image: none;
+  color: var(--hivora-primary-foreground) !important;
+}
+
+.btn:active {
+  padding: 0.5rem 1rem;
+  box-shadow: var(--hivora-shadow-sm);
+}
+
+.btn .fa {
+  color: inherit !important;
+}
+
+/* Vor/Zurueck entspricht der `outline`-Variante: heller Grund, Rahmen,
+   dunkle Schrift. Das RTD-Theme setzt hier `!important`, daher auch hier. */
+.btn-neutral,
+.rst-content .btn-neutral,
+.btn-neutral:visited,
+.rst-content .btn-neutral:visited {
+  background: var(--hivora-background) !important;
+  background-image: none;
+  border: 1px solid var(--hivora-border) !important;
+  color: var(--hivora-foreground) !important;
+}
+
+.btn-neutral:hover,
+.rst-content .btn-neutral:hover {
+  background: var(--hivora-muted) !important;
+  color: var(--hivora-foreground) !important;
+}
+
+.btn-neutral .fa,
+.rst-content .btn-neutral .fa {
+  color: var(--hivora-muted-foreground) !important;
+}
+
+/* ── Vor/Zurueck-Navigation und Footer ───────────────────────────────── */
+.rst-footer-buttons {
+  margin-top: 2.5rem;
+}
+
+footer {
+  color: var(--hivora-muted-foreground);
+  font-size: 0.8125rem;
+}
+
+footer hr {
+  border-top: 1px solid var(--hivora-border);
+}
+
+footer p,
+footer div,
+.rst-content footer span {
+  color: var(--hivora-muted-foreground);
+}
+
+/* ── Suchergebnisse ──────────────────────────────────────────────────── */
+.rst-content .search li {
+  border-bottom: 1px solid var(--hivora-border);
+  padding: 0.75rem 0;
+}
+
+.rst-content .highlighted {
+  background: rgba(var(--hivora-primary-rgb), 0.25);
+  border-radius: var(--hivora-radius-sm);
+  padding: 0 0.2em;
+  box-shadow: none;
+  font-weight: 600;
+}
+
+/* ── Bewegungsreduktion respektieren (wie im Frontend) ───────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

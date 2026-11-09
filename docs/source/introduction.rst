@@ -5,9 +5,11 @@ Einführung
    :alt: Hivora Sense Blue Print
    :width: 100%
 
-**Hivora Sense** ist ein AI-Edge-System zur Echtzeit-Erkennung von *Vespa velutina* (Asiatische Hornisse) an Wick Traps.
+**Hivora Sense** ist der digitale Beobachtungs-Locktopf mit lokaler Edge-KI zur
+Echtzeit-Erkennung der Asiatischen Hornisse (*Vespa velutina*) an Locktöpfen.
 
-Das AI-Edge-Konzept bedeutet, dass die KI-Auswertung direkt am Gerät ("am Rand" des Netzwerks) stattfindet:
+Edge-KI bedeutet, dass die KI-Auswertung direkt am Gerät („am Rand“ des
+Netzwerks) stattfindet:
 
 - Bilder und Sensordaten werden lokal verarbeitet.
 - Erkennungsereignisse werden in Echtzeit erzeugt.

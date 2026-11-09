@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Hivora Sense \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-07-02 10:55+0200\n"
+"POT-Creation-Date: 2026-10-22 22:51+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -20,50 +20,50 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.18.0\n"
 
-#: ../../../../../../../Users/mariolukas/workspace/beeguard/hivora-sense/docs/source/hardware_setup.rst:2
+#: ../../source/hardware_setup.rst:2
 msgid "Aufbau Hardware"
 msgstr "Hardware Assembly"
 
-#: ../../../../../../../Users/mariolukas/workspace/beeguard/hivora-sense/docs/source/hardware_setup.rst:4
+#: ../../source/hardware_setup.rst:4
 msgid ""
 "Dieser Abschnitt beschreibt den mechanischen und elektronischen Aufbau "
-"der Hivora-Sense-Station. Der Aufbau besteht grob aus diesen Schritten:"
+"des Hivora-Sense-Locktopfs. Der Aufbau besteht grob aus diesen Schritten:"
 msgstr ""
 "This section describes the mechanical and electronic assembly of the "
-"Hivora Sense station. The build roughly consists of these steps:"
+"Hivora Sense bait station. The build roughly consists of these steps:"
 
-#: ../../../../../../../Users/mariolukas/workspace/beeguard/hivora-sense/docs/source/hardware_setup.rst:7
+#: ../../source/hardware_setup.rst:7
 msgid "Locktopf vorbereiten"
 msgstr "Prepare the bait station"
 
-#: ../../../../../../../Users/mariolukas/workspace/beeguard/hivora-sense/docs/source/hardware_setup.rst:8
+#: ../../source/hardware_setup.rst:8
 msgid "Hivora Sense Aufbau"
 msgstr "Hivora Sense assembly"
 
-#: ../../../../../../../Users/mariolukas/workspace/beeguard/hivora-sense/docs/source/hardware_setup.rst:9
+#: ../../source/hardware_setup.rst:9
 msgid "Software installieren (siehe :doc:`software_installation`)"
 msgstr "Install the software (see :doc:`software_installation`)"
 
-#: ../../../../../../../Users/mariolukas/workspace/beeguard/hivora-sense/docs/source/hardware_setup.rst:10
+#: ../../source/hardware_setup.rst:10
 msgid "Gerät testen (siehe :doc:`troubleshooting`)"
 msgstr "Test the device (see :doc:`troubleshooting`)"
 
-#: ../../../../../../../Users/mariolukas/workspace/beeguard/hivora-sense/docs/source/hardware_setup.rst:13
+#: ../../source/hardware_setup.rst:13
 msgid "1. Locktopf vorbereiten"
 msgstr "1. Prepare the bait station"
 
-#: ../../../../../../../Users/mariolukas/workspace/beeguard/hivora-sense/docs/source/hardware_setup.rst:15
+#: ../../source/hardware_setup.rst:15
 msgid ""
 "Zunächst wird der Locktopf selbst vorbereitet. Im Prinzip kann jedes "
 "geeignete Gefäß dazu genutzt werden. Der Hivora-Sense-Aufbau ist "
 "standardgemäß auf die Verwendung von Urinbechern ausgelegt, so wie sie "
 "oft auch sonst verbaut werden."
 msgstr ""
-"First, prepare the bait station itself. In principle, any suitable vessel "
-"can be used for this. By default, the Hivora Sense build is designed for "
-"the use of urine cups, as they are often used elsewhere too."
+"First, prepare the bait station itself. In principle, any suitable vessel"
+" can be used for this. By default, the Hivora Sense build is designed for"
+" the use of urine cups, as they are often used elsewhere too."
 
-#: ../../../../../../../Users/mariolukas/workspace/beeguard/hivora-sense/docs/source/hardware_setup.rst:19
+#: ../../source/hardware_setup.rst:19
 msgid ""
 "Da es bereits unzählige Aufbauanleitungen im Internet gibt, gehen wir "
 "hier nicht weiter auf den Grundaufbau ein. Eine sehr detaillierte "
@@ -75,11 +75,11 @@ msgstr ""
 "description of bait stations is available from the Velutina Army: https"
 "://velutina-army.de/locktopf/"
 
-#: ../../../../../../../Users/mariolukas/workspace/beeguard/hivora-sense/docs/source/hardware_setup.rst:23
+#: ../../source/hardware_setup.rst:23
 msgid "Einige Aufbauten unter Verwendung von Urinbechern:"
 msgstr "Some builds using urine cups:"
 
-#: ../../../../../../../Users/mariolukas/workspace/beeguard/hivora-sense/docs/source/hardware_setup.rst:25
+#: ../../source/hardware_setup.rst:25
 msgid ""
 "`SWR: Locktopf basteln <https://www.swr.de/swraktuell/baden-"
 "wuerttemberg/karlsruhe/asiatische-hornisse-kampf-gegen-invasion-locktopf-"
@@ -89,7 +89,7 @@ msgstr ""
 "wuerttemberg/karlsruhe/asiatische-hornisse-kampf-gegen-invasion-locktopf-"
 "basteln-100.html>`_"
 
-#: ../../../../../../../Users/mariolukas/workspace/beeguard/hivora-sense/docs/source/hardware_setup.rst:26
+#: ../../source/hardware_setup.rst:26
 msgid ""
 "`Velutina-Service: Effektive Ködermischungen <https://www.velutina-"
 "service.com/2024/09/02/effektive-koedermischungen-zur-"
@@ -99,7 +99,7 @@ msgstr ""
 "service.com/2024/09/02/effektive-koedermischungen-zur-"
 "hornissenueberwachung-dochttoepfe-in-aktion/>`_"
 
-#: ../../../../../../../Users/mariolukas/workspace/beeguard/hivora-sense/docs/source/hardware_setup.rst:28
+#: ../../source/hardware_setup.rst:28
 msgid ""
 "Hier noch eine geeignete Halterung für Rohrmontage, beispielsweise für "
 "den Balkon: https://cbrell.de/blog/vespa-velutina-locktopf-halterung/"
@@ -107,95 +107,95 @@ msgstr ""
 "Here is also a suitable mount for pole mounting, for example on a "
 "balcony: https://cbrell.de/blog/vespa-velutina-locktopf-halterung/"
 
-#: ../../../../../../../Users/mariolukas/workspace/beeguard/hivora-sense/docs/source/hardware_setup.rst:32
+#: ../../source/hardware_setup.rst:32
 msgid "2. Hivora Sense Aufbau"
 msgstr "2. Hivora Sense assembly"
 
-#: ../../../../../../../Users/mariolukas/workspace/beeguard/hivora-sense/docs/source/hardware_setup.rst:34
+#: ../../source/hardware_setup.rst:34
 msgid "Das Gehäuse schützt Elektronik und Kamera vor Witterung. Wichtige Punkte:"
 msgstr ""
 "The housing protects the electronics and camera from the weather. "
 "Important points:"
 
-#: ../../../../../../../Users/mariolukas/workspace/beeguard/hivora-sense/docs/source/hardware_setup.rst:36
+#: ../../source/hardware_setup.rst:36
 msgid "Schutz vor Regen"
 msgstr "Protection from rain"
 
-#: ../../../../../../../Users/mariolukas/workspace/beeguard/hivora-sense/docs/source/hardware_setup.rst:37
+#: ../../source/hardware_setup.rst:37
 msgid "Schutz vor direkter Feuchtigkeit"
 msgstr "Protection from direct moisture"
 
-#: ../../../../../../../Users/mariolukas/workspace/beeguard/hivora-sense/docs/source/hardware_setup.rst:38
+#: ../../source/hardware_setup.rst:38
 msgid "ausreichende Belüftung gegen Kondensation"
 msgstr "sufficient ventilation against condensation"
 
-#: ../../../../../../../Users/mariolukas/workspace/beeguard/hivora-sense/docs/source/hardware_setup.rst:39
+#: ../../source/hardware_setup.rst:39
 msgid "stabile Befestigung"
 msgstr "stable mounting"
 
-#: ../../../../../../../Users/mariolukas/workspace/beeguard/hivora-sense/docs/source/hardware_setup.rst:40
+#: ../../source/hardware_setup.rst:40
 msgid "zugänglicher USB-C-Anschluss"
 msgstr "accessible USB-C port"
 
-#: ../../../../../../../Users/mariolukas/workspace/beeguard/hivora-sense/docs/source/hardware_setup.rst:41
+#: ../../source/hardware_setup.rst:41
 msgid "Sichtöffnung für die Kamera"
 msgstr "Viewing opening for the camera"
 
-#: ../../../../../../../Users/mariolukas/workspace/beeguard/hivora-sense/docs/source/hardware_setup.rst:42
+#: ../../source/hardware_setup.rst:42
 msgid "Möglichkeit zur späteren Wartung"
 msgstr "Option for later maintenance"
 
-#: ../../../../../../../Users/mariolukas/workspace/beeguard/hivora-sense/docs/source/hardware_setup.rst:44
+#: ../../source/hardware_setup.rst:44
 msgid "Gehäuse für Elektronik und Kamera"
 msgstr "Housing for electronics and camera"
 
-#: ../../../../../../../Users/mariolukas/workspace/beeguard/hivora-sense/docs/source/hardware_setup.rst:49
+#: ../../source/hardware_setup.rst:49
 msgid "Sensor zusammenbauen"
 msgstr "Assemble the sensor"
 
-#: ../../../../../../../Users/mariolukas/workspace/beeguard/hivora-sense/docs/source/hardware_setup.rst:51
+#: ../../source/hardware_setup.rst:51
 msgid ""
 "Zunächst muss der Sensor **Seeed Studio XIAO ESP32-S3 Sense** "
 "zusammengebaut werden. Alle Teile müssen bereitliegen. Alle Teile bis auf"
 " die SD-Karte sind beim Controller enthalten."
 msgstr ""
-"First, the **Seeed Studio XIAO ESP32-S3 Sense** sensor must be assembled. "
-"Have all parts ready. All parts except the SD card are included with the "
-"controller."
+"First, the **Seeed Studio XIAO ESP32-S3 Sense** sensor must be assembled."
+" Have all parts ready. All parts except the SD card are included with the"
+" controller."
 
-#: ../../../../../../../Users/mariolukas/workspace/beeguard/hivora-sense/docs/source/hardware_setup.rst:55
+#: ../../source/hardware_setup.rst:55
 msgid "kleine Hauptplatine mit USB-C-Anschluss"
 msgstr "small main board with USB-C port"
 
-#: ../../../../../../../Users/mariolukas/workspace/beeguard/hivora-sense/docs/source/hardware_setup.rst:56
+#: ../../source/hardware_setup.rst:56
 msgid "kleine Kameraplatine"
 msgstr "small camera board"
 
-#: ../../../../../../../Users/mariolukas/workspace/beeguard/hivora-sense/docs/source/hardware_setup.rst:57
+#: ../../source/hardware_setup.rst:57
 msgid "Kühlkörper"
 msgstr "heat sink"
 
-#: ../../../../../../../Users/mariolukas/workspace/beeguard/hivora-sense/docs/source/hardware_setup.rst:58
+#: ../../source/hardware_setup.rst:58
 msgid "WiFi-Antenne"
 msgstr "Wi-Fi antenna"
 
-#: ../../../../../../../Users/mariolukas/workspace/beeguard/hivora-sense/docs/source/hardware_setup.rst:59
+#: ../../source/hardware_setup.rst:59
 msgid "SD-Karte (nicht enthalten beim Seeed Studio XIAO ESP32-S3 Sense)"
 msgstr "SD card (not included with the Seeed Studio XIAO ESP32-S3 Sense)"
 
-#: ../../../../../../../Users/mariolukas/workspace/beeguard/hivora-sense/docs/source/hardware_setup.rst:61
+#: ../../source/hardware_setup.rst:61
 msgid "Seeed Studio XIAO ESP32-S3 Sense im Auslieferungszustand"
 msgstr "Seeed Studio XIAO ESP32-S3 Sense as delivered"
 
-#: ../../../../../../../Users/mariolukas/workspace/beeguard/hivora-sense/docs/source/hardware_setup.rst:67
+#: ../../source/hardware_setup.rst:67
 msgid ""
 "Im Auslieferungszustand ist auf der Linse noch eine kleine Schutzfolie, "
 "diese muss natürlich vorher entfernt werden."
 msgstr ""
-"As delivered, there is still a small protective film on the lens, which of "
-"course must be removed beforehand."
+"As delivered, there is still a small protective film on the lens, which "
+"of course must be removed beforehand."
 
-#: ../../../../../../../Users/mariolukas/workspace/beeguard/hivora-sense/docs/source/hardware_setup.rst:70
+#: ../../source/hardware_setup.rst:70
 msgid ""
 "Anschließend beginnt man damit, die WLAN-Antenne an die kleine "
 "Hauptplatine mit USB-C-Anschluss zu stecken. Der Anschluss befindet sich "
@@ -205,18 +205,18 @@ msgid ""
 msgstr ""
 "Next, start by plugging the Wi-Fi antenna into the small main board with "
 "the USB-C port. The connector is located at the top right edge of the "
-"main board (when the USB-C socket is facing down). Apply light pressure to "
-"make the connection. The antenna must be firmly connected."
+"main board (when the USB-C socket is facing down). Apply light pressure "
+"to make the connection. The antenna must be firmly connected."
 
-#: ../../../../../../../Users/mariolukas/workspace/beeguard/hivora-sense/docs/source/hardware_setup.rst:76
+#: ../../source/hardware_setup.rst:76
 msgid "Einzelteile des Seeed XIAO ESP32-Sense Sets"
 msgstr "Individual parts of the Seeed XIAO ESP32-Sense set"
 
-#: ../../../../../../../Users/mariolukas/workspace/beeguard/hivora-sense/docs/source/hardware_setup.rst:80
+#: ../../source/hardware_setup.rst:80
 msgid "WiFi-Antenne anbringen"
 msgstr "Attach the Wi-Fi antenna"
 
-#: ../../../../../../../Users/mariolukas/workspace/beeguard/hivora-sense/docs/source/hardware_setup.rst:84
+#: ../../source/hardware_setup.rst:84
 msgid ""
 "Danach werden die kleine Hauptplatine mit USB-C-Anschluss und die "
 "Kameraplatine miteinander verbunden. Auf beiden Platinen ist dazu ein "
@@ -227,28 +227,29 @@ msgid ""
 "versenkt werden kann!)."
 msgstr ""
 "After that, connect the small main board with the USB-C port and the "
-"camera board together. Both boards have a connector for this purpose. Push "
-"the two parts together with gentle pressure. Finally, slide the SD card "
-"into the slot beneath the camera module. The SD card protrudes from the "
-"slot (this is not a slot in which the SD card can be fully recessed!)."
+"camera board together. Both boards have a connector for this purpose. "
+"Push the two parts together with gentle pressure. Finally, slide the SD "
+"card into the slot beneath the camera module. The SD card protrudes from "
+"the slot (this is not a slot in which the SD card can be fully "
+"recessed!)."
 
-#: ../../../../../../../Users/mariolukas/workspace/beeguard/hivora-sense/docs/source/hardware_setup.rst:91
+#: ../../source/hardware_setup.rst:91
 msgid "Beide PCBs miteinander verbinden"
 msgstr "Connect the two PCBs together"
 
-#: ../../../../../../../Users/mariolukas/workspace/beeguard/hivora-sense/docs/source/hardware_setup.rst:95
+#: ../../source/hardware_setup.rst:95
 msgid "PCB-Stack bereit"
 msgstr "PCB stack ready"
 
-#: ../../../../../../../Users/mariolukas/workspace/beeguard/hivora-sense/docs/source/hardware_setup.rst:99
+#: ../../source/hardware_setup.rst:99
 msgid "SD-Karte unter dem Kameramodul einführen"
 msgstr "Insert the SD card beneath the camera module"
 
-#: ../../../../../../../Users/mariolukas/workspace/beeguard/hivora-sense/docs/source/hardware_setup.rst:104
+#: ../../source/hardware_setup.rst:104
 msgid "Kamera in das Gehäuse einbauen"
 msgstr "Install the camera into the housing"
 
-#: ../../../../../../../Users/mariolukas/workspace/beeguard/hivora-sense/docs/source/hardware_setup.rst:106
+#: ../../source/hardware_setup.rst:106
 msgid ""
 "Die Kamera wird von beiden Gehäuseteilen eingefasst. Am einfachsten "
 "funktioniert das, indem man die Kamera in eines der beiden Gehäuseteile "
@@ -264,26 +265,26 @@ msgstr ""
 "bring the second housing part into place and clamp both housing parts "
 "together with gentle pressure. On the side opposite the USB-C port, the "
 "housing has a pass-through for the Wi-Fi antenna. Finally, the heat sink "
-"can be glued to the camera module. You can use the opening provided in the "
-"housing for this purpose."
+"can be glued to the camera module. You can use the opening provided in "
+"the housing for this purpose."
 
-#: ../../../../../../../Users/mariolukas/workspace/beeguard/hivora-sense/docs/source/hardware_setup.rst:114
+#: ../../source/hardware_setup.rst:114
 msgid "XIAO Sense Board in das Gehäuse einbauen"
 msgstr "Install the XIAO Sense board into the housing"
 
-#: ../../../../../../../Users/mariolukas/workspace/beeguard/hivora-sense/docs/source/hardware_setup.rst:118
+#: ../../source/hardware_setup.rst:118
 msgid "WiFi-Kabel in der Aussparung anbringen"
 msgstr "Place the Wi-Fi cable in the recess"
 
-#: ../../../../../../../Users/mariolukas/workspace/beeguard/hivora-sense/docs/source/hardware_setup.rst:122
+#: ../../source/hardware_setup.rst:122
 msgid "Kühlkörper anbringen"
 msgstr "Attach the heat sink"
 
-#: ../../../../../../../Users/mariolukas/workspace/beeguard/hivora-sense/docs/source/hardware_setup.rst:127
+#: ../../source/hardware_setup.rst:127
 msgid "Kamera am Ständer montieren"
 msgstr "Mount the camera on the stand"
 
-#: ../../../../../../../Users/mariolukas/workspace/beeguard/hivora-sense/docs/source/hardware_setup.rst:129
+#: ../../source/hardware_setup.rst:129
 msgid ""
 "Das so zusammengebaute Kameragehäuse wird nun oben in die obere "
 "Aussparung des Ständers gedrückt. Dabei sind USB-C-Anschluss und SD-Karte"
@@ -292,15 +293,27 @@ msgstr ""
 "The assembled camera housing is now pressed into the upper recess at the "
 "top of the stand. The USB-C port and SD card face toward the rear."
 
-#: ../../../../../../../Users/mariolukas/workspace/beeguard/hivora-sense/docs/source/hardware_setup.rst:132
+#: ../../source/hardware_setup.rst:134
+msgid ""
+"Für die neueren Kameramodule (**Rev. B**, OV3660) muss der kürzere "
+"Ständer ``stand_REV_B.stl`` verwendet werden. Mit dem alten Ständer ist "
+"die Kamera zu weit vom Docht entfernt und Hornissen werden schlecht "
+"erkannt. Welche Revision verbaut ist, steht unter :ref:`kamera-revision`."
+msgstr ""
+"For the newer camera modules (**Rev. B**, OV3660) the shorter stand "
+"``stand_REV_B.stl`` must be used. With the old stand the camera is too "
+"far from the wick and hornets are poorly detected. How to find out which "
+"revision is installed is described under :ref:`kamera-revision`."
+
+#: ../../source/hardware_setup.rst:139
 msgid "Kameragehäuse in den Ständer einsetzen"
 msgstr "Insert the camera housing into the stand"
 
-#: ../../../../../../../Users/mariolukas/workspace/beeguard/hivora-sense/docs/source/hardware_setup.rst:136
+#: ../../source/hardware_setup.rst:143
 msgid "USB-C-Kabel durch die Gabelung führen"
 msgstr "Route the USB-C cable through the fork"
 
-#: ../../../../../../../Users/mariolukas/workspace/beeguard/hivora-sense/docs/source/hardware_setup.rst:140
+#: ../../source/hardware_setup.rst:147
 msgid ""
 "Die Kamera wird nun gegen Herausrutschen mittels des Kamera-Clips "
 "fixiert. Der Clip wird dabei von vorne über Kamera und Stativ geschoben. "
@@ -309,41 +322,41 @@ msgid ""
 "Befestigungsring verbunden werden. Dazu wird der Ständer in die dafür "
 "vorgesehene Nut im Locktopf-Befestigungsring geschoben."
 msgstr ""
-"The camera is now secured against slipping out using the camera clip. The "
-"clip is pushed from the front over the camera and stand. The side with the "
-"smaller recess on the clip faces upward and encloses the camera's heat "
-"sink. The stand can now be connected to the bait station mounting ring. To "
-"do so, slide the stand into the groove provided in the bait station "
-"mounting ring."
+"The camera is now secured against slipping out using the camera clip. The"
+" clip is pushed from the front over the camera and stand. The side with "
+"the smaller recess on the clip faces upward and encloses the camera's "
+"heat sink. The stand can now be connected to the bait station mounting "
+"ring. To do so, slide the stand into the groove provided in the bait "
+"station mounting ring."
 
-#: ../../../../../../../Users/mariolukas/workspace/beeguard/hivora-sense/docs/source/hardware_setup.rst:147
+#: ../../source/hardware_setup.rst:154
 msgid "Kamera-Clip fixieren (siehe Hinweis)"
 msgstr "Secure the camera clip (see note)"
 
-#: ../../../../../../../Users/mariolukas/workspace/beeguard/hivora-sense/docs/source/hardware_setup.rst:151
+#: ../../source/hardware_setup.rst:158
 msgid "Ständer mit Befestigungsring verbinden"
 msgstr "Connect the stand to the mounting ring"
 
-#: ../../../../../../../Users/mariolukas/workspace/beeguard/hivora-sense/docs/source/hardware_setup.rst:155
+#: ../../source/hardware_setup.rst:162
 msgid "Detail Befestigung"
 msgstr "Mounting detail"
 
-#: ../../../../../../../Users/mariolukas/workspace/beeguard/hivora-sense/docs/source/hardware_setup.rst:161
+#: ../../source/hardware_setup.rst:168
 msgid ""
 "Das Teil mit den Aussparungen, welches über die Kamera geschoben wird, "
 "muss genau um 180° gedreht werden. Die Abbildung ist hier falsch. Die "
 "Seite mit der längeren Aussparung muss über den Kühlkörper geschoben "
 "werden."
 msgstr ""
-"The part with the recesses that is pushed over the camera must be rotated "
-"by exactly 180°. The illustration is incorrect here. The side with the "
+"The part with the recesses that is pushed over the camera must be rotated"
+" by exactly 180°. The illustration is incorrect here. The side with the "
 "longer recess must be pushed over the heat sink."
 
-#: ../../../../../../../Users/mariolukas/workspace/beeguard/hivora-sense/docs/source/hardware_setup.rst:166
+#: ../../source/hardware_setup.rst:173
 msgid "USB-C-Kabel verbinden und Dach anbringen"
 msgstr "Connect the USB-C cable and attach the roof"
 
-#: ../../../../../../../Users/mariolukas/workspace/beeguard/hivora-sense/docs/source/hardware_setup.rst:168
+#: ../../source/hardware_setup.rst:175
 msgid ""
 "Das USB-C-Kabel kann nun mit der Kamera verbunden werden. Dabei wird das "
 "Kabel durch die „Gabelung“ nach hinten weg am Ständer geführt."
@@ -351,36 +364,36 @@ msgstr ""
 "The USB-C cable can now be connected to the camera. The cable is routed "
 "through the \"fork\" toward the rear away from the stand."
 
-#: ../../../../../../../Users/mariolukas/workspace/beeguard/hivora-sense/docs/source/hardware_setup.rst:171
+#: ../../source/hardware_setup.rst:178
 msgid "USB-C-Kabel mit der Kamera verbinden"
 msgstr "Connect the USB-C cable to the camera"
 
-#: ../../../../../../../Users/mariolukas/workspace/beeguard/hivora-sense/docs/source/hardware_setup.rst:175
+#: ../../source/hardware_setup.rst:182
 msgid "Kabeldurchführung unter dem Dach"
 msgstr "Cable pass-through beneath the roof"
 
-#: ../../../../../../../Users/mariolukas/workspace/beeguard/hivora-sense/docs/source/hardware_setup.rst:179
+#: ../../source/hardware_setup.rst:186
 msgid ""
 "Abschließend wird das Dach angebracht. Auch hier wieder auf die "
 "USB-C-Kabeldurchführung achten. Das Kabel kann dabei vorsichtig nach "
 "unten entlang des Ständers gehalten werden."
 msgstr ""
-"Finally, attach the roof. Again, pay attention to the USB-C cable "
-"pass-through. The cable can be held carefully downward along the stand."
+"Finally, attach the roof. Again, pay attention to the USB-C cable pass-"
+"through. The cable can be held carefully downward along the stand."
 
-#: ../../../../../../../Users/mariolukas/workspace/beeguard/hivora-sense/docs/source/hardware_setup.rst:183
+#: ../../source/hardware_setup.rst:190
 msgid ""
 "Der Aufbau ist nun einsatzbereit und die Software kann installiert "
 "werden. Zur Stromversorgung kann ein USB-C-Ladegerät verwendet werden."
 msgstr ""
-"The build is now ready for use and the software can be installed. A USB-C "
-"charger can be used for power supply."
+"The build is now ready for use and the software can be installed. A USB-C"
+" charger can be used for power supply."
 
-#: ../../../../../../../Users/mariolukas/workspace/beeguard/hivora-sense/docs/source/hardware_setup.rst:186
+#: ../../source/hardware_setup.rst:193
 msgid "Dach anbringen"
 msgstr "Attach the roof"
 
-#: ../../../../../../../Users/mariolukas/workspace/beeguard/hivora-sense/docs/source/hardware_setup.rst:190
+#: ../../source/hardware_setup.rst:197
 msgid "Fertiger Locktopf"
 msgstr "Finished bait station"
 

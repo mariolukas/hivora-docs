@@ -11,7 +11,19 @@ extensions = [
 ]
 
 templates_path = ["_templates"]
-exclude_patterns = []
+
+# Cloud- und HornetLog-Kapitel sind vorerst aus der Menuestruktur genommen.
+# Die Quelldateien bleiben erhalten und werden nur nicht gebaut; zum
+# Reaktivieren hier austragen und die Toctrees in ``index.rst`` ergaenzen.
+exclude_patterns = [
+    "configuration.rst",
+    "terminology.rst",
+    "cloud_introduction.rst",
+    "cloud_account.rst",
+    "cloud_locktoepfe.rst",
+    "cloud_sichtungen.rst",
+    "cloud_hornetlog.rst",
+]
 
 # Quellsprache; wird beim Build pro Sprache via ``-D language=<code>``
 # (bzw. durch Read the Docs) überschrieben.
@@ -27,7 +39,24 @@ figure_language_filename = "{path}{language}/{basename}{ext}"
 
 html_theme = "sphinx_rtd_theme"
 html_static_path = ["_static"]
-html_css_files = ["hivora-cloud-theme.css"]
+html_css_files = ["hivora-cloud-theme.css", "pygments-dark.css"]
+html_js_files = ["js/hivora-theme.js"]
+
+# Wortmarke wie im Frontend-Header: Logo plus Schriftzug "Hivora".
+html_logo = "_static/hivora-logo.svg"
+html_favicon = "_static/hivora-logo.svg"
+
+# ``style_nav_header_background`` ist hier bewusst nicht gesetzt: die Option
+# schreibt eine feste Farbe als Inline-Style in den Sidebar-Kopf und liesse
+# sich im Dunkelmodus nicht mehr ueberschreiben. Die Farbe kommt aus
+# _static/hivora-cloud-theme.css.
+html_theme_options = {
+    "logo_only": False,
+    "collapse_navigation": False,
+    "navigation_depth": 3,
+    "sticky_navigation": True,
+    "prev_next_buttons_location": "bottom",
+}
 
 # Verfügbare Sprachen für den eigenen Umschalter (GitHub Pages).
 # DE liegt im Wurzelverzeichnis, weitere Sprachen im Unterordner ``<code>/``.
