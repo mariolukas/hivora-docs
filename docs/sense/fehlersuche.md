@@ -244,16 +244,27 @@ Erkennung:
   - OV3660
   - Größeres Sichtfeld. Benötigt ggf. eine Fokus-Einstellung (siehe unten).
 - - –
+  - OV5640 (Fixfokus)
+  - Neueste Module, die Seeed inzwischen mit dem XIAO ESP32-S3 Sense
+    ausliefert. Das mitgelieferte OV5640-Modul hat immer einen festen Fokus,
+    keinen Autofokus. Wird von der Firmware **derzeit noch nicht
+    unterstützt**.
+- - –
   - OV5640 (Autofokus)
-  - Neueste Module, die Seeed inzwischen ausliefert. Werden von der
-    Firmware **derzeit noch nicht unterstützt**. Einzeln gekaufte
-    OV5640-Kameras passen wegen unterschiedlicher Pinbelegung teils nicht
-    auf das Board – davon wird abgeraten.
+  - Wird von Seeed nur als separates Zubehör verkauft, nicht mit dem
+    XIAO ESP32-S3 Sense. Wird von der Firmware **derzeit noch nicht
+    unterstützt**. Einzeln gekaufte OV5640-Kameras passen wegen
+    unterschiedlicher Pinbelegung teils nicht auf das Board – davon wird
+    abgeraten.
 :::
 
 Die Revision wird in der HornetLog App nach einer Synchronisation in der
 Locktopf-Kachel angezeigt (z. B. „Rev. B – FW 1.6.0“). Sie steht außerdem auf
 dem Flachbandkabel der Kamera.
+
+Die beiden OV5640-Varianten sind nur an der Bauform zu unterscheiden: Das
+Kameramodul mit Autofokus ist länger als das mit festem Fokus. Eine
+Kennzeichnung auf dem Flachbandkabel gibt es bisher nicht.
 
 - **Keine Bilder, Hornissen werden nicht erkannt**: Die neueste Firmware
   installieren (siehe {doc}`/sense/software`) und im Live-Bild prüfen, ob der

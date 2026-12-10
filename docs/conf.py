@@ -41,6 +41,7 @@ exclude_patterns = [
     "sense/konfiguration.md",
     "hilfe/glossar.md",
     "app/hornetlog.md",
+    "select/index.md",  # Hivora Select is not part of the docs yet
 ]
 
 # -- Internationalisation -----------------------------------------------------
