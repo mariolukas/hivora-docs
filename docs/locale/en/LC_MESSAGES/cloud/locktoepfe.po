@@ -3,300 +3,544 @@
 # This file is distributed under the same license as the Hivora package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
 #
-#, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version:  Hivora\n"
+"Project-Id-Version: Hivora\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-07-09 17:29+0200\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"POT-Creation-Date: 2026-12-10 14:59+0100\n"
+"PO-Revision-Date: 2026-12-10 15:00+0100\n"
+"Last-Translator: Hivora Team\n"
+"Language-Team: en\n"
 "Language: en\n"
-"Language-Team: en <LL@li.org>\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.18.0\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Generated-By: Babel 2.19.0\n"
 
-#: ../../source/cloud_locktoepfe.rst:2
-msgid "Locktöpfe verwalten"
-msgstr "Managing bait stations"
-
-#: ../../source/cloud_locktoepfe.rst:4
+#: ../../cloud/locktoepfe.md:1
 msgid ""
-"Unter **Meine Locktöpfe** verwaltest du alle Hivora Sense Locktöpfe, die "
-"mit deinem Konto verbunden sind. Die Seite zeigt eine Übersicht aller "
-"Geräte mit Status und letztem Kontakt und bietet die Aktionen, um "
-"Locktöpfe hinzuzufügen, anzupassen und wieder zu entfernen."
+"Wie füge ich Hivora Sense Locktöpfe in der Hivora Cloud hinzu, passe sie an "
+"und entferne sie?"
 msgstr ""
-"Under **My Bait Stations** you manage all Hivora Sense bait stations "
-"connected to your account. The page shows an overview of all devices with"
-" status and last contact and offers the actions to add, edit and remove "
-"bait stations."
+"How do I add, edit and remove Hivora Sense bait stations in Hivora Cloud?"
 
-#: ../../source/cloud_locktoepfe.rst:11
+#: ../../cloud/locktoepfe.md:9
+msgid "Locktöpfe in der Hivora Cloud verwalten"
+msgstr "Manage bait stations in Hivora Cloud"
+
+#: ../../cloud/locktoepfe.md:11
 msgid ""
-"Die vollständige Locktopf-Verwaltung ist Teil des Plans **Community Pro**"
-" (*Unterstützer*). Siehe :doc:`cloud_account`."
+"Unter **Meine Locktöpfe** verwalten Sie in der Hivora Cloud alle Hivora "
+"Sense Locktöpfe, die mit Ihrem Konto verbunden sind. Von hier aus fügen Sie "
+"Locktöpfe hinzu, übernehmen vorbereitete Locktöpfe, ändern Namen und "
+"Einstellungen und entfernen Locktöpfe wieder."
 msgstr ""
-"Full bait station management is part of the **Community Pro** "
-"(*Supporter*) plan. See :doc:`cloud_account`."
+"Under **My Bait Stations** you manage all Hivora Sense bait stations linked "
+"to your Hivora Cloud account. From here you add bait stations, claim pre-"
+"provisioned ones, change names and settings, and remove bait stations again."
 
-#: ../../source/cloud_locktoepfe.rst:15
-msgid "Einen Locktopf verbinden"
-msgstr "Connecting a bait station"
+#: ../../cloud/locktoepfe.md:16
+msgid "Die Liste „Meine Locktöpfe“"
+msgstr "The “My Bait Stations” list"
 
-#: ../../source/cloud_locktoepfe.rst:17
-msgid "Es gibt zwei Wege, einen Locktopf mit deinem Konto zu verbinden:"
-msgstr "There are two ways to connect a bait station to your account:"
-
-#: ../../source/cloud_locktoepfe.rst:19
-msgid "**Eigener, neuer Locktopf**"
-msgstr "**Your own, new bait station**"
-
-#: ../../source/cloud_locktoepfe.rst:20
+#: ../../cloud/locktoepfe.md:18
 msgid ""
-"Über die Schaltfläche **Locktopf hinzufügen** legst du einen neuen "
-"Locktopf an. Dabei wird ein einmaliges **Geräte-Secret** erzeugt."
+"Öffnen Sie im Menü links **Meine Locktöpfe**. Die Liste **Locktöpfe** zeigt "
+"je Hivora Sense Locktopf:"
 msgstr ""
-"Use the **Add bait station** button to create a new bait station. A one-"
-"time **device secret** is generated in the process."
+"In the menu on the left, open **My Bait Stations**. The **Bait stations** "
+"list shows for each Hivora Sense bait station:"
 
-#: ../../source/cloud_locktoepfe.rst:25
-msgid ""
-"Das Geräte-Secret wird **nur ein einziges Mal** angezeigt. Bewahre es "
-"sicher auf – es verbindet das Gerät mit deinem Konto."
-msgstr ""
-"The device secret is shown **only once**. Keep it safe – it links the "
-"device to your account."
-
-#: ../../source/cloud_locktoepfe.rst:28
-msgid "**Workshop-Locktopf übernehmen**"
-msgstr "**Claiming a workshop bait station**"
-
-#: ../../source/cloud_locktoepfe.rst:29
-msgid ""
-"Vorbereitete Locktöpfe aus Workshops übernimmst du über **Workshop-"
-"Locktopf**. **Geräte-ID** und **PIN** stehen auf dem Aufkleber des "
-"Geräts. Du kannst den **QR-Code auf dem Aufkleber scannen** oder Geräte-"
-"ID und PIN manuell eingeben."
-msgstr ""
-"You claim bait stations prepared at workshops via **Workshop bait "
-"station**. The **device ID** and **PIN** are printed on the device's "
-"sticker. You can **scan the QR code on the sticker** or enter the device "
-"ID and PIN manually."
-
-#: ../../source/cloud_locktoepfe.rst:33
-msgid ""
-"Bist du beim Scannen des QR-Codes noch nicht angemeldet, wirst du "
-"zunächst zur Anmeldung bzw. Registrierung geführt. Öffne den QR-Code "
-"danach erneut, um die Übernahme abzuschließen."
-msgstr ""
-"If you are not yet signed in when scanning the QR code, you are first "
-"taken to sign-in or registration. Open the QR code again afterwards to "
-"complete the claim."
-
-#: ../../source/cloud_locktoepfe.rst:39
-msgid ""
-"Der Ablauf, mit dem ein frisch aufgebauter Locktopf zum ersten Mal "
-"eingerichtet und mit dem Konto verbunden wird, ist ausführlich unter "
-":doc:`software_installation` beschrieben."
-msgstr ""
-"The procedure for setting up a freshly built bait station for the first "
-"time and connecting it to your account is described in detail under "
-":doc:`software_installation`."
-
-#: ../../source/cloud_locktoepfe.rst:43
-msgid ""
-"Nach dem Verbinden solltest du als Nächstes den **Standort** des "
-"Locktopfs festlegen – er wird für das öffentliche Lagebild und für die "
-"Alarmierung über die :doc:`HornetLog App <cloud_hornetlog>` benötigt."
-msgstr ""
-"After connecting, you should next set the **location** of the bait "
-"station – it is needed for the public situational picture and for "
-"alerting via the :doc:`HornetLog app <cloud_hornetlog>`."
-
-#: ../../source/cloud_locktoepfe.rst:48
-msgid "Die Locktopf-Liste"
-msgstr "The bait station list"
-
-#: ../../source/cloud_locktoepfe.rst:50
-msgid "Die Liste **Locktöpfe** zeigt zu jedem Gerät folgende Spalten:"
-msgstr "The **Bait stations** list shows the following columns for each device:"
-
-#: ../../source/cloud_locktoepfe.rst:56
+#: ../../cloud/locktoepfe.md:25
 msgid "Spalte"
 msgstr "Column"
 
-#: ../../source/cloud_locktoepfe.rst:57 ../../source/cloud_locktoepfe.rst:76
+#: ../../cloud/locktoepfe.md:26
 msgid "Bedeutung"
 msgstr "Meaning"
 
-#: ../../source/cloud_locktoepfe.rst:58
-msgid "**Geräte-ID**"
-msgstr "**Device ID**"
-
-#: ../../source/cloud_locktoepfe.rst:59
-msgid "Eindeutige Kennung des Locktopfs (SSID)."
-msgstr "Unique identifier of the bait station (SSID)."
-
-#: ../../source/cloud_locktoepfe.rst:60
+#: ../../cloud/locktoepfe.md:27
 msgid "**Name**"
 msgstr "**Name**"
 
-#: ../../source/cloud_locktoepfe.rst:61
-msgid "Frei wählbarer Name zur Wiedererkennung."
-msgstr "Freely chosen name for recognition."
+#: ../../cloud/locktoepfe.md:28
+msgid ""
+"Der Name, den Sie vergeben haben, und darunter die Geräte-ID (zum Beispiel "
+"`hivora-9ad5yfyx`)."
+msgstr ""
+"The name you gave it, with the device ID below (for example "
+"`hivora-9ad5yfyx`)."
 
-#: ../../source/cloud_locktoepfe.rst:62
+#: ../../cloud/locktoepfe.md:30
 msgid "**Status**"
 msgstr "**Status**"
 
-#: ../../source/cloud_locktoepfe.rst:63
-msgid "Aktueller Zustand des Geräts (siehe unten)."
-msgstr "Current state of the device (see below)."
+#: ../../cloud/locktoepfe.md:31
+msgid ""
+"**Online**, wenn der Locktopf sich in den letzten 10 Minuten bei der Hivora "
+"Cloud gemeldet hat, sonst **Offline**. Außerdem gibt es **Einrichtung "
+"ausstehend** und **Widerrufen**."
+msgstr ""
+"**Online** if the bait station has reported to Hivora Cloud within the last "
+"10 minutes, otherwise **Offline**. There are also **Setup pending** and "
+"**Revoked**."
 
-#: ../../source/cloud_locktoepfe.rst:64
+#: ../../cloud/locktoepfe.md:34
+msgid "**Erkennungen heute**, **Erkennungen gesamt**"
+msgstr "**Detections today**, **Detections total**"
+
+#: ../../cloud/locktoepfe.md:35
+msgid "Anzahl der Erkennungen des Locktopfs."
+msgstr "Number of detections of the bait station."
+
+#: ../../cloud/locktoepfe.md:36
 msgid "**Letzter Kontakt**"
 msgstr "**Last contact**"
 
-#: ../../source/cloud_locktoepfe.rst:65
-msgid "Zeitpunkt der letzten Verbindung mit der Cloud."
-msgstr "Time of the last connection with the cloud."
+#: ../../cloud/locktoepfe.md:37
+msgid "Zeitpunkt der letzten Verbindung mit der Hivora Cloud."
+msgstr "Time of the last connection to Hivora Cloud."
 
-#: ../../source/cloud_locktoepfe.rst:66
+#: ../../cloud/locktoepfe.md:38
 msgid "**Erstellt**"
 msgstr "**Created**"
 
-#: ../../source/cloud_locktoepfe.rst:67
-msgid "Zeitpunkt, zu dem der Locktopf angelegt wurde."
-msgstr "Time at which the bait station was created."
+#: ../../cloud/locktoepfe.md:39
+msgid "Datum, an dem der Locktopf angelegt wurde."
+msgstr "Date the bait station was created."
 
-#: ../../source/cloud_locktoepfe.rst:69
-msgid "Mögliche Status-Werte:"
-msgstr "Possible status values:"
-
-#: ../../source/cloud_locktoepfe.rst:75
-msgid "Status"
-msgstr "Status"
-
-#: ../../source/cloud_locktoepfe.rst:77
-msgid "**Online**"
-msgstr "**Online**"
-
-#: ../../source/cloud_locktoepfe.rst:78
-msgid "Der Locktopf ist aktiv und hatte kürzlich Kontakt zur Cloud."
-msgstr "The bait station is active and had recent contact with the cloud."
-
-#: ../../source/cloud_locktoepfe.rst:79
-msgid "**Offline**"
-msgstr "**Offline**"
-
-#: ../../source/cloud_locktoepfe.rst:80
-msgid "Aktuell keine Verbindung – z. B. ausgeschaltet oder ohne Netz."
-msgstr "No connection at the moment – e.g. switched off or without network."
-
-#: ../../source/cloud_locktoepfe.rst:81
-msgid "**Einrichtung ausstehend**"
-msgstr "**Setup pending**"
-
-#: ../../source/cloud_locktoepfe.rst:82
-msgid "Der Locktopf ist angelegt, aber noch nicht vollständig eingerichtet."
-msgstr "The bait station has been created but is not yet fully set up."
-
-#: ../../source/cloud_locktoepfe.rst:83
-msgid "**Widerrufen**"
-msgstr "**Revoked**"
-
-#: ../../source/cloud_locktoepfe.rst:84
+#: ../../cloud/locktoepfe.md:42
 msgid ""
-"Das Geräte-Secret wurde ungültig gemacht; das Gerät kann keine neuen "
-"Erkennungen mehr übermitteln."
+"Die Spalten **Erkennungen heute** und **Erkennungen gesamt** zeigt die "
+"Hivora Cloud nur, wenn Ihr Plan die Erkennungsdetails enthält. Unter "
+"**Filter** stellen Sie ein, ob die Liste alle, nur aktive oder nur "
+"widerrufene Locktöpfe zeigt. Voreingestellt ist **Nur aktive**."
 msgstr ""
-"The device secret has been invalidated; the device can no longer submit "
-"new detections."
+"Hivora Cloud shows the columns **Detections today** and **Detections total**"
+" only if your plan includes detection details. Under **Filters** you choose "
+"whether the list shows all, only active or only revoked bait stations. The "
+"default is **Active only**."
 
-#: ../../source/cloud_locktoepfe.rst:88
-msgid "Software-Updates"
-msgstr "Software updates"
-
-#: ../../source/cloud_locktoepfe.rst:90
+#: ../../cloud/locktoepfe.md:47
 msgid ""
-"Ist für einen Locktopf eine neuere Software verfügbar, erscheint in der "
-"Liste der Hinweis **Update verfügbar (v…)**. Ein Tooltip zeigt die "
-"installierte und die in der Cloud verfügbare Version. Über das Symbol "
-"**Software installieren** lässt sich die neue Software direkt aus dem "
-"Browser auf den Locktopf übertragen."
+"Seite Meine Locktöpfe in der Hivora Cloud mit drei Demo-Locktöpfen, ihren "
+"Spalten Status, Erkennungen heute, Erkennungen gesamt, Letzter Kontakt und "
+"Erstellt sowie Aktions-Symbolen; die Schaltfläche „Locktopf hinzufügen“ ist "
+"hervorgehoben."
 msgstr ""
-"If newer software is available for a bait station, the note **Update "
-"available (v…)** appears in the list. A tooltip shows the installed "
-"version and the version available in the cloud. Using the **Install "
-"software** icon, the new software can be transferred to the bait station "
-"directly from the browser."
+"My Bait Stations page in Hivora Cloud with three demo bait stations, their "
+"Status, Detections today, Detections total, Last contact and Created columns"
+" and action icons; the “Add bait station” button is highlighted."
 
-#: ../../source/cloud_locktoepfe.rst:96
-msgid "Weitere Aktionen je Locktopf"
-msgstr "Further per-trap actions"
+#: ../../cloud/locktoepfe.md:52
+msgid "Die Symbole rechts in jeder Zeile bedeuten, von links nach rechts:"
+msgstr "The icons on the right of each row mean, from left to right:"
 
-#: ../../source/cloud_locktoepfe.rst:99
-msgid "Locktopf anpassen"
-msgstr "Editing a bait station"
+#: ../../cloud/locktoepfe.md:54
+msgid "**Auge**: öffnet die **Locktopf-Sichtungen** dieses Locktopfs."
+msgstr "**Eye**: opens the **Station Sightings** of this bait station."
 
-#: ../../source/cloud_locktoepfe.rst:101
-msgid "Über **Locktopf anpassen** änderst du z. B. den Namen des Geräts."
-msgstr "Via **Edit bait station** you change, for example, the device's name."
-
-#: ../../source/cloud_locktoepfe.rst:104
-msgid "Secret rotieren"
-msgstr "Rotating the secret"
-
-#: ../../source/cloud_locktoepfe.rst:106
+#: ../../cloud/locktoepfe.md:55
 msgid ""
-"Mit **Secret rotieren** erzeugst du ein neues Geräte-Secret. Das "
-"bisherige Secret wird dabei **sofort ungültig**; das neue Secret wird – "
-"wie beim Anlegen – nur einmalig angezeigt. Nutze dies, wenn das alte "
-"Secret kompromittiert sein könnte."
+"**Pfeil aus dem Kasten**: **Im lokalen Netzwerk öffnen**. Öffnet die Seite "
+"des Locktopfs, wenn Ihr Computer im selben WLAN ist wie der Locktopf. Das "
+"Symbol erscheint erst, wenn der Locktopf schon einmal Kontakt zur Hivora "
+"Cloud hatte."
 msgstr ""
-"With **Rotate secret** you generate a new device secret. The previous "
-"secret becomes **invalid immediately**; the new secret is shown only "
-"once, as when creating it. Use this if the old secret might have been "
-"compromised."
+"**Arrow out of a box**: **Open on local network**. Opens the bait station's "
+"page when your computer is on the same Wi-Fi as the bait station. The icon "
+"only appears once the bait station has been in contact with Hivora Cloud."
 
-#: ../../source/cloud_locktoepfe.rst:112
-msgid "Hotspot-Zugangsdaten"
-msgstr "Hotspot credentials"
+#: ../../cloud/locktoepfe.md:58
+msgid "**Stift**: öffnet **Locktopf anpassen**."
+msgstr "**Pencil**: opens **Edit bait station**."
 
-#: ../../source/cloud_locktoepfe.rst:114
+#: ../../cloud/locktoepfe.md:59
+#, python-brace-format
 msgid ""
-"Für den Fall, dass der Locktopf nicht mehr über das WLAN erreichbar ist, "
-"zeigt die Verwaltung die **Hotspot-Zugangsdaten** an. Damit kannst du "
-"dich direkt mit dem geräteeigenen Hotspot verbinden. Damit sich der "
-"Hotspot einschaltet, trenne den Locktopf kurz vom Strom und stecke ihn "
-"wieder ein."
+"**Chip**: **Software installieren**. Überträgt die Software über ein USB-"
+"Kabel aus dem Browser auf den Locktopf, wie unter {doc}`/sense/software` "
+"beschrieben."
 msgstr ""
-"In case the bait station is no longer reachable over Wi-Fi, the "
-"management view shows the **hotspot credentials**. With them you can "
-"connect directly to the device's own hotspot. To switch the hotspot on, "
-"briefly disconnect the bait station from power and plug it back in."
+"**Chip**: **Install software**. Transfers the software from the browser to "
+"the bait station over a USB cable, as described in {doc}`/sense/software`."
 
-#: ../../source/cloud_locktoepfe.rst:120
-msgid "Locktopf entfernen"
-msgstr "Removing a bait station"
+#: ../../cloud/locktoepfe.md:61
+msgid "**Papierkorb**: **Locktopf entfernen**."
+msgstr "**Bin**: **Remove bait station**."
 
-#: ../../source/cloud_locktoepfe.rst:122
+#: ../../cloud/locktoepfe.md:63
 msgid ""
-"Mit **Locktopf entfernen** löst du das Gerät aus deiner Verwaltung. "
-"Danach kann es keine neuen Erkennungen mehr übermitteln."
+"Ist für einen Locktopf eine neuere Software verfügbar, zeigt die Liste den "
+"Hinweis **Update verfügbar** mit der Versionsnummer."
 msgstr ""
-"With **Remove bait station** you detach the device from your management. "
-"Afterwards it can no longer submit new detections."
+"If newer software is available for a bait station, the list shows the note "
+"**Update available** with the version number."
 
-#: ../../source/cloud_locktoepfe.rst:127
+#: ../../cloud/locktoepfe.md:66
+msgid "Einen Locktopf zur Hivora Cloud hinzufügen"
+msgstr "Add a bait station to Hivora Cloud"
+
+#: ../../cloud/locktoepfe.md:68
+msgid "Klicken Sie unter **Meine Locktöpfe** auf **Locktopf hinzufügen**."
+msgstr "Under **My Bait Stations**, click **Add bait station**."
+
+#: ../../cloud/locktoepfe.md:69
+msgid "Wählen Sie, wie Sie starten:"
+msgstr "Choose how to start:"
+
+#: ../../cloud/locktoepfe.md:70
+#, python-brace-format
 msgid ""
-"Bereits gemeldete **öffentliche** Sichtungen dieses Locktopfs bleiben für"
-" das allgemeine Lagebild erhalten, auch wenn der Locktopf entfernt wird."
+"**Neuen Locktopf einrichten**, wenn Sie das ESP32-S3-Kameramodul selbst "
+"gekauft haben und es noch keine Hivora-Software hat. Sie vergeben Name und "
+"Standort, installieren die Software und richten die Verbindung ein. Den "
+"ganzen Ablauf beschreibt {doc}`/sense/software`."
 msgstr ""
-"Any **public** sightings already reported by this bait station remain in "
-"the general situational picture, even if the bait station is removed."
+"**Set up a new bait station** if you bought the ESP32-S3 camera module "
+"yourself and it has no Hivora software yet. You set the name and location, "
+"install the software and set up the connection. {doc}`/sense/software` "
+"describes the whole process."
 
+#: ../../cloud/locktoepfe.md:74
+msgid ""
+"**Vorbereiteter Locktopf mit QR-Code**, wenn das Kameramodul schon "
+"vorbereitet ist, zum Beispiel aus einem Workshop. Wie es weitergeht, steht "
+"im nächsten Abschnitt."
+msgstr ""
+"**Pre-provisioned bait station with QR code** if the camera module is "
+"already prepared, for example from a workshop. The next section describes "
+"how to continue."
+
+#: ../../cloud/locktoepfe.md:77
+msgid "Klicken Sie auf **Weiter**."
+msgstr "Click **Next**."
+
+#: ../../cloud/locktoepfe.md:79
+msgid ""
+"Dialog „Locktopf hinzufügen“ der Hivora Cloud mit den zwei Möglichkeiten "
+"„Neuen Locktopf einrichten“ und „Vorbereiteter Locktopf mit QR-Code“ sowie "
+"den Schaltflächen Abbrechen und Weiter."
+msgstr ""
+"Hivora Cloud “Add bait station” dialog with the two options “Set up a new "
+"bait station” and “Pre-provisioned bait station with QR code” and the Cancel"
+" and Next buttons."
+
+#: ../../cloud/locktoepfe.md:84
+msgid "Einen vorbereiteten Locktopf in der Hivora Cloud übernehmen"
+msgstr "Claim a pre-provisioned bait station in Hivora Cloud"
+
+#: ../../cloud/locktoepfe.md:86
+msgid ""
+"Vorbereitete Hivora Sense Locktöpfe, etwa aus einem Workshop, tragen einen "
+"Aufkleber mit QR-Code, **Geräte-ID** und **PIN**."
+msgstr ""
+"Pre-provisioned Hivora Sense bait stations, for example from a workshop, "
+"carry a sticker with a QR code, **Device ID** and **PIN**."
+
+#: ../../cloud/locktoepfe.md:89
+msgid ""
+"Wählen Sie im Dialog **Locktopf hinzufügen** die Möglichkeit **Vorbereiteter"
+" Locktopf mit QR-Code** und klicken Sie auf **Weiter**."
+msgstr ""
+"In the **Add bait station** dialog, choose **Pre-provisioned bait station "
+"with QR code** and click **Next**."
+
+#: ../../cloud/locktoepfe.md:91
+msgid ""
+"Klicken Sie auf **QR-Code scannen** und halten Sie den QR-Code des "
+"Aufklebers vor die Kamera. Alternativ tippen Sie **Geräte-ID (SSID)** und "
+"**PIN** vom Aufkleber ab."
+msgstr ""
+"Click **Scan QR code** and hold the QR code on the sticker in front of the "
+"camera. Alternatively, type the **Device ID (SSID)** and **PIN** from the "
+"sticker."
+
+#: ../../cloud/locktoepfe.md:94
+msgid "Klicken Sie auf **Locktopf übernehmen**."
+msgstr "Click **Claim bait station**."
+
+#: ../../cloud/locktoepfe.md:95
+msgid ""
+"Im zweiten Schritt vergeben Sie einen Namen und legen fest, ob der Locktopf "
+"**Zum öffentlichen Lagebild beitragen** soll."
+msgstr ""
+"In the second step you give the bait station a name and decide whether it "
+"should **Contribute to public map**."
+
+#: ../../cloud/locktoepfe.md:98
+msgid ""
+"Schritt 1 von 2 „Locktopf übernehmen“ in der Hivora Cloud mit dem Hinweis "
+"zum Aufkleber, der Schaltfläche „QR-Code scannen“ und den Feldern Geräte-ID "
+"(SSID) und PIN."
+msgstr ""
+"Step 1 of 2 “Claim bait station” in Hivora Cloud with the sticker hint, the "
+"“Scan QR code” button and the Device ID (SSID) and PIN fields."
+
+#: ../../cloud/locktoepfe.md:103
+msgid ""
+"Den Standort eines vorbereiteten Locktopfs legen Sie nicht in der Hivora "
+"Cloud fest, sondern am Locktopf selbst: Verbinden Sie sich mit seiner Seite "
+"und tragen Sie ihn dort ein."
+msgstr ""
+"You do not set the location of a pre-provisioned bait station in Hivora "
+"Cloud but on the bait station itself: connect to its page and enter it "
+"there."
+
+#: ../../cloud/locktoepfe.md:107
+msgid "Einen Locktopf in der Hivora Cloud anpassen"
+msgstr "Edit a bait station in Hivora Cloud"
+
+#: ../../cloud/locktoepfe.md:109
+msgid ""
+"Klicken Sie in der Liste **Meine Locktöpfe** auf das Stift-Symbol des "
+"Locktopfs. Der Dialog **Locktopf anpassen** hat drei Reiter."
+msgstr ""
+"In the **My Bait Stations** list, click the pencil icon of the bait station."
+" The **Edit bait station** dialog has three tabs."
+
+#: ../../cloud/locktoepfe.md:112
+msgid "Im Reiter **Einstellungen**:"
+msgstr "In the **Settings** tab:"
+
+#: ../../cloud/locktoepfe.md:114
+msgid "Ändern Sie den **Name**n des Locktopfs."
+msgstr "Change the **Name** of the bait station."
+
+#: ../../cloud/locktoepfe.md:115
+msgid ""
+"Unter **Locktopf-ID** kopieren Sie die Geräte-ID. Das Schlüssel-Symbol "
+"daneben ist **Secret rotieren**: Die Hivora Cloud erzeugt ein neues Geräte-"
+"Secret, das bisherige wird sofort ungültig, und das neue wird nur einmal "
+"angezeigt."
+msgstr ""
+"Under **Bait Station ID** you copy the device ID. The key icon next to it is"
+" **Rotate secret**: Hivora Cloud creates a new device secret, the old one "
+"becomes invalid immediately, and the new one is shown only once."
+
+#: ../../cloud/locktoepfe.md:118
+msgid ""
+"Darunter sehen Sie **Status**, **Letzter Kontakt**, **Erstellt**, "
+"**Installierte Software** und **Kamera-Revision**."
+msgstr ""
+"Below you see **Status**, **Last contact**, **Created**, **Installed "
+"software** and **Camera revision**."
+
+#: ../../cloud/locktoepfe.md:120
+msgid ""
+"Mit dem Schalter **Zum öffentlichen Lagebild beitragen** erlauben Sie "
+"anonymisierte Beiträge zur Karte, ohne Bilder und ohne genaue Standorte."
+msgstr ""
+"The **Contribute to public map** switch allows anonymised contributions to "
+"the map, without images and without exact locations."
+
+#: ../../cloud/locktoepfe.md:123
+msgid "Übernehmen Sie Änderungen mit **Speichern**."
+msgstr "Apply your changes with **Save**."
+
+#: ../../cloud/locktoepfe.md:125
+msgid ""
+"Dialog „Locktopf anpassen“ der Hivora Cloud im Reiter Einstellungen mit "
+"Name, Locktopf-ID, Status, Letzter Kontakt, Erstellt, Installierte Software,"
+" Kamera-Revision und dem Schalter „Zum öffentlichen Lagebild beitragen“."
+msgstr ""
+"Hivora Cloud “Edit bait station” dialog on the Settings tab with Name, Bait "
+"Station ID, Status, Last contact, Created, Installed software, Camera "
+"revision and the “Contribute to public map” switch."
+
+#: ../../cloud/locktoepfe.md:130
+msgid "Einen Locktopf ohne WLAN mit der HornetLog App koppeln"
+msgstr "Pair a bait station without Wi-Fi with the HornetLog app"
+
+#: ../../cloud/locktoepfe.md:132
+msgid ""
+"Ein Hivora Sense Locktopf kann ohne WLAN arbeiten. Seine Aufnahmen holen Sie"
+" dann mit der HornetLog App vor Ort ab und synchronisieren sie in die Hivora"
+" Cloud."
+msgstr ""
+"A Hivora Sense bait station can work without Wi-Fi. You then collect its "
+"captures on site with the HornetLog app, which syncs them to Hivora Cloud."
+
+#: ../../cloud/locktoepfe.md:135
+msgid ""
+"Öffnen Sie in der Liste **Meine Locktöpfe** mit dem Stift-Symbol den Dialog "
+"**Locktopf anpassen** und wählen Sie den Reiter **Offline-Betrieb**."
+msgstr ""
+"In the **My Bait Stations** list, open the **Edit bait station** dialog with"
+" the pencil icon and choose the **Offline mode** tab."
+
+#: ../../cloud/locktoepfe.md:137
+msgid ""
+"Öffnen Sie in der HornetLog App **Mehr** und dann **Meine Hivora Sense "
+"Locktöpfe** und tippen Sie auf **+**."
+msgstr ""
+"In the HornetLog app, open **More**, then **My Hivora Sense Bait Stations**,"
+" and tap **+**."
+
+#: ../../cloud/locktoepfe.md:139
+msgid ""
+"Scannen Sie mit der App den QR-Code im Reiter **Offline-Betrieb**. "
+"Alternativ geben Sie **Geräte-ID** und **PIN** von dieser Seite in der App "
+"ein."
+msgstr ""
+"Scan the QR code in the **Offline mode** tab with the app. Alternatively, "
+"enter the **Device ID** and **PIN** shown there in the app."
+
+#: ../../cloud/locktoepfe.md:142
+msgid ""
+"Reiter Offline-Betrieb im Dialog „Locktopf anpassen“ der Hivora Cloud mit "
+"dem QR-Code zum Koppeln mit der HornetLog App sowie Geräte-ID und PIN zur "
+"manuellen Eingabe."
+msgstr ""
+"Offline mode tab in the Hivora Cloud “Edit bait station” dialog with the QR "
+"code for pairing with the HornetLog app and the device ID and PIN for manual"
+" entry."
+
+#: ../../cloud/locktoepfe.md:147
+msgid "Einen Locktopf mit dem WLAN verbinden"
+msgstr "Connect a bait station to Wi-Fi"
+
+#: ../../cloud/locktoepfe.md:149
+msgid ""
+"Der Reiter **WLAN-Betrieb** im Dialog **Locktopf anpassen** führt Schritt "
+"für Schritt durch die WLAN-Verbindung eines Hivora Sense Locktopfs. Hatte "
+"der Locktopf schon Kontakt zur Hivora Cloud, öffnen Sie die Schritte mit "
+"**WLAN neu einrichten**."
+msgstr ""
+"The **Wi-Fi mode** tab in the **Edit bait station** dialog guides you step "
+"by step through connecting a Hivora Sense bait station to Wi-Fi. If the bait"
+" station has already been in contact with Hivora Cloud, open the steps with "
+"**Set up Wi-Fi again**."
+
+#: ../../cloud/locktoepfe.md:154
+msgid ""
+"Trennen Sie den Locktopf kurz vom Strom und stecken Sie ihn wieder ein."
+msgstr "Briefly unplug the bait station from power and plug it back in."
+
+#: ../../cloud/locktoepfe.md:155
+msgid ""
+"Der Locktopf öffnet ein eigenes WLAN (Hotspot). Verbinden Sie Ihr Smartphone"
+" oder Ihren Laptop damit. **Netzwerkname (SSID)** und **Passwort** stehen im"
+" Reiter und lassen sich kopieren."
+msgstr ""
+"The bait station opens its own Wi-Fi (hotspot). Connect your phone or laptop"
+" to it. **Network name (SSID)** and **Password** are shown in the tab and "
+"can be copied."
+
+#: ../../cloud/locktoepfe.md:158
+msgid "Rufen Sie im Browser die Adresse auf, die der Reiter anzeigt."
+msgstr "Open the address shown in the tab in your browser."
+
+#: ../../cloud/locktoepfe.md:159
+msgid ""
+"Wechseln Sie auf der Seite des Locktopfs zum Reiter „Netzwerk“ und verbinden"
+" Sie den Locktopf mit Ihrem WLAN."
+msgstr ""
+"On the bait station page, switch to the “Network” tab and connect the bait "
+"station to your Wi-Fi."
+
+#: ../../cloud/locktoepfe.md:161
+msgid ""
+"Nach dem nächsten Neustart meldet sich der Locktopf automatisch bei der "
+"Hivora Cloud."
+msgstr ""
+"After the next restart, the bait station registers with Hivora Cloud "
+"automatically."
+
+#: ../../cloud/locktoepfe.md:164
+#, python-brace-format
+msgid ""
+"Hatte der Locktopf schon Kontakt zur Hivora Cloud, zeigt der Reiter außerdem"
+" die Adresse, unter der Sie den Locktopf in Ihrem WLAN erreichen, und die "
+"**Hotspot-Zugangsdaten** für den Fall, dass der Locktopf nicht mehr im WLAN "
+"erreichbar ist. Nach dem Einstecken ist der Hotspot etwa 5 Minuten lang "
+"verfügbar; verbinden Sie sich in dieser Zeit nicht, geht der Locktopf wieder"
+" in den Ruhezustand. Mehr zum Betrieb im WLAN steht unter "
+"{doc}`/sense/software`."
+msgstr ""
+"If the bait station has already been in contact with Hivora Cloud, the tab "
+"also shows the address at which you reach the bait station on your Wi-Fi, "
+"and the **Hotspot credentials** in case the bait station is no longer "
+"reachable on Wi-Fi. After plugging in, the hotspot is available for about 5 "
+"minutes; if you do not connect within that time, the bait station goes back "
+"to standby. More on running on Wi-Fi is in {doc}`/sense/software`."
+
+#: ../../cloud/locktoepfe.md:171
+msgid "Einen Locktopf aus der Hivora Cloud entfernen"
+msgstr "Remove a bait station from Hivora Cloud"
+
+#: ../../cloud/locktoepfe.md:173
+msgid ""
+"Klicken Sie in der Liste **Meine Locktöpfe** auf das Papierkorb-Symbol des "
+"Locktopfs."
+msgstr ""
+"In the **My Bait Stations** list, click the bin icon of the bait station."
+
+#: ../../cloud/locktoepfe.md:175
+msgid "Bestätigen Sie die Frage **Locktopf entfernen?** mit **Entfernen**."
+msgstr "Confirm the question **Remove bait station?** with **Remove**."
+
+#: ../../cloud/locktoepfe.md:177
+msgid ""
+"Der Locktopf wird aus Ihrer Verwaltung entfernt und kann keine neuen "
+"Erkennungen mehr übermitteln. Öffentliche Sichtungen, die er schon gemeldet "
+"hat, bleiben für das allgemeine Lagebild erhalten."
+msgstr ""
+"The bait station is removed from your management and can no longer submit "
+"new detections. Public sightings it has already reported remain available "
+"for the general overview."
+
+#: ../../cloud/locktoepfe.md:181
+msgid "Die Locktopf-Statistik in der Hivora Cloud"
+msgstr "Station statistics in Hivora Cloud"
+
+#: ../../cloud/locktoepfe.md:183
+msgid ""
+"Unter **Locktopf-Statistik** im Menü links sehen Sie Kennzahlen zu Ihren "
+"Hivora Sense Locktöpfen. Oben rechts wählen Sie den Zeitraum, zum Beispiel "
+"**Letzte 30 Tage**."
+msgstr ""
+"Under **Station Statistics** in the menu on the left you see figures for "
+"your Hivora Sense bait stations. At the top right you choose the period, for"
+" example **Last 30 days**."
+
+#: ../../cloud/locktoepfe.md:187
+msgid ""
+"Die Kacheln zeigen die Zahl Ihrer aktiven **Locktöpfe** sowie **Erkennungen "
+"heute**, **Erkennungen im Zeitraum** und **Erkennungen gesamt**."
+msgstr ""
+"The tiles show the number of your active **Bait stations** as well as "
+"**Detections today**, **Detections in period** and **Detections total**."
+
+#: ../../cloud/locktoepfe.md:190
+msgid ""
+"**Top Locktöpfe nach Erkennungen** listet Ihre Locktöpfe nach der Zahl der "
+"Erkennungen, jeweils mit der Zahl der App-Meldungen im Umkreis von 1 km in "
+"den letzten 7 Tagen."
+msgstr ""
+"**Top bait stations by detections** lists your bait stations by number of "
+"detections, each with the number of app reports within 1 km in the last 7 "
+"days."
+
+#: ../../cloud/locktoepfe.md:193
+msgid "**Erkennungen pro Tag** zeigt den Verlauf im gewählten Zeitraum."
+msgstr "**Detections per day** shows the trend over the selected period."
+
+#: ../../cloud/locktoepfe.md:195
+msgid ""
+"Die Statistik zählt Rohmeldungen: Mehrfacherkennungen desselben Tiers und "
+"Bilder, die später aussortiert werden, sind enthalten."
+msgstr ""
+"The statistics count raw reports: repeat detections of the same animal and "
+"images sorted out later are included."
+
+#: ../../cloud/locktoepfe.md:198
+msgid ""
+"Seite Locktopf-Statistik der Hivora Cloud mit den Kacheln Locktöpfe, "
+"Erkennungen heute, Erkennungen im Zeitraum und Erkennungen gesamt, der Liste"
+" Top Locktöpfe nach Erkennungen und dem Diagramm Erkennungen pro Tag."
+msgstr ""
+"Station Statistics page in Hivora Cloud with the tiles Bait stations, "
+"Detections today, Detections in period and Detections total, the list Top "
+"bait stations by detections and the Detections per day chart."

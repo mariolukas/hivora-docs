@@ -3,178 +3,281 @@
 # This file is distributed under the same license as the Hivora package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
 #
-#, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version:  Hivora\n"
+"Project-Id-Version: Hivora\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-07-09 17:29+0200\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"POT-Creation-Date: 2026-12-10 15:20+0100\n"
+"PO-Revision-Date: 2026-12-10 15:00+0100\n"
+"Last-Translator: Hivora Team\n"
+"Language-Team: en\n"
 "Language: en\n"
-"Language-Team: en <LL@li.org>\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.18.0\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Generated-By: Babel 2.19.0\n"
 
-#: ../../source/cloud_sichtungen.rst:2
-msgid "Sichtungen und Statistik"
-msgstr "Sightings and statistics"
-
-#: ../../source/cloud_sichtungen.rst:4
+#: ../../cloud/sichtungen.md:1
 msgid ""
-"Sobald deine Locktöpfe Aktivität erkennen, laufen die Erkennungen in "
-"Hivora Cloud zusammen. Zwei Bereiche machen sie nutzbar: die Liste "
-"**Locktopf-Sichtungen** und das Dashboard **Locktopf-Statistik**."
+"Wie sehe ich in der Hivora Cloud die Sichtungen meiner Locktöpfe und die "
+"Einzelsichtungen meines Vereins an?"
 msgstr ""
-"As soon as your bait stations detect activity, the detections come "
-"together in Hivora Cloud. Two areas make them usable: the **Station "
-"Sightings** list and the **Station Statistics** dashboard."
+"How do I view the sightings of my bait stations and the individual sightings"
+" of my association in Hivora Cloud?"
 
-#: ../../source/cloud_sichtungen.rst:9
-msgid "Locktopf-Sichtungen"
-msgstr "Trap sightings"
+#: ../../cloud/sichtungen.md:9
+msgid "Sichtungen in der Hivora Cloud ansehen"
+msgstr "View sightings in Hivora Cloud"
 
-#: ../../source/cloud_sichtungen.rst:11
+#: ../../cloud/sichtungen.md:11
 msgid ""
-"Unter **Locktopf-Sichtungen** findest du eine chronologische Übersicht "
-"aller Sichtungen, die deine Locktöpfe erkannt haben. Zu jeder Sichtung "
-"werden unter anderem angezeigt:"
+"Erkennt ein Hivora Sense Locktopf eine Asiatische Hornisse, landet die "
+"Sichtung in der Hivora Cloud. Ihre eigenen Locktöpfe sehen Sie unter "
+"**Locktopf-Sichtungen**. Als Mitglied eines Vereins sehen Sie außerdem unter"
+" **Einzelsichtungen** alle Sichtungen im Gebiet des Vereins."
 msgstr ""
-"Under **Station Sightings** you find a chronological overview of all "
-"sightings your bait stations have detected. For each sighting, the "
-"following are shown, among others:"
+"When a Hivora Sense bait station detects an Asian hornet, the sighting ends "
+"up in Hivora Cloud. You find the sightings of your own bait stations under "
+"**Station Sightings**. As a member of an association you also see all "
+"sightings in the association's area under **Individual sightings**."
 
-#: ../../source/cloud_sichtungen.rst:19
-msgid "Feld"
-msgstr "Field"
+#: ../../cloud/sichtungen.md:16
+msgid "Die Sichtungen Ihrer Locktöpfe in der Hivora Cloud"
+msgstr "The sightings of your bait stations in Hivora Cloud"
 
-#: ../../source/cloud_sichtungen.rst:20
+#: ../../cloud/sichtungen.md:18
+msgid ""
+"Öffnen Sie im Menü links **Locktopf-Sichtungen**. Die Seite **Meine "
+"Locktopf-Sichtungen** listet die Sichtungen Ihrer Hivora Sense Locktöpfe, "
+"die neueste zuerst. Zu jeder Sichtung zeigt die Liste:"
+msgstr ""
+"In the menu on the left, open **Station Sightings**. The **My Station "
+"Sightings** page lists the sightings of your Hivora Sense bait stations, "
+"newest first. For each sighting the list shows:"
+
+#: ../../cloud/sichtungen.md:26
+msgid "Spalte"
+msgstr "Column"
+
+#: ../../cloud/sichtungen.md:27
 msgid "Bedeutung"
 msgstr "Meaning"
 
-#: ../../source/cloud_sichtungen.rst:21
+#: ../../cloud/sichtungen.md:28
 msgid "**Gemeldet am**"
-msgstr "**Reported at**"
+msgstr "**Reported At**"
 
-#: ../../source/cloud_sichtungen.rst:22
-msgid "Zeitpunkt der Erkennung."
-msgstr "Time of the detection."
+#: ../../cloud/sichtungen.md:29
+msgid "Datum und Uhrzeit der Sichtung."
+msgstr "Date and time of the sighting."
 
-#: ../../source/cloud_sichtungen.rst:23
+#: ../../cloud/sichtungen.md:30
+msgid "**Konfidenz**"
+msgstr "**Confidence**"
+
+#: ../../cloud/sichtungen.md:31
+msgid ""
+"Wie sicher die Erkennung ist, soweit ein Wert vorliegt; sonst steht dort ein"
+" Strich."
+msgstr ""
+"How certain the detection is, where a value is available; otherwise a dash "
+"is shown."
+
+#: ../../cloud/sichtungen.md:33
 msgid "**Koordinaten**"
 msgstr "**Coordinates**"
 
-#: ../../source/cloud_sichtungen.rst:24
-msgid "Fundort der Sichtung."
-msgstr "Location of the sighting."
+#: ../../cloud/sichtungen.md:34
+msgid "Breitengrad und Längengrad des Fundorts."
+msgstr "Latitude and longitude of the location."
 
-#: ../../source/cloud_sichtungen.rst:25
-msgid "**Typ**"
-msgstr "**Type**"
-
-#: ../../source/cloud_sichtungen.rst:26
-msgid "Art der Meldung."
-msgstr "Kind of report."
-
-#: ../../source/cloud_sichtungen.rst:27
-msgid "**Status**"
-msgstr "**Status**"
-
-#: ../../source/cloud_sichtungen.rst:28
-msgid "**Verifiziert** oder **Nicht verifiziert**."
-msgstr "**Verified** or **Unverified**."
-
-#: ../../source/cloud_sichtungen.rst:29
+#: ../../cloud/sichtungen.md:35
 msgid "**Locktopf**"
-msgstr "**Bait station**"
+msgstr "**Bait Station**"
 
-#: ../../source/cloud_sichtungen.rst:30
-msgid "Gerät, das die Sichtung gemeldet hat."
-msgstr "Device that reported the sighting."
+#: ../../cloud/sichtungen.md:36
+msgid "Name und Geräte-ID des Locktopfs, der die Sichtung gemeldet hat."
+msgstr "Name and device ID of the bait station that reported the sighting."
 
-#: ../../source/cloud_sichtungen.rst:32
+#: ../../cloud/sichtungen.md:39
 msgid ""
-"Über **Bild anzeigen** öffnest du das zugehörige **Sichtungsbild**. Die "
-"Liste lässt sich nach **Locktopf** filtern und aktualisieren; eine "
-"einzelne Sichtung kann bei Bedarf gelöscht werden."
+"Mit einem Klick auf die Spaltenköpfe **Gemeldet am** und **Konfidenz** "
+"ändern Sie die Sortierung."
 msgstr ""
-"Via **View image** you open the associated **sighting image**. The list "
-"can be filtered by **bait station** and refreshed; an individual sighting"
-" can be deleted if needed."
+"Click the column headers **Reported At** and **Confidence** to change the "
+"sort order."
 
-#: ../../source/cloud_sichtungen.rst:38
+#: ../../cloud/sichtungen.md:42
 msgid ""
-"Im Plan **Community Free** wird jeweils die letzte Sichtung angezeigt. "
-"Die **vollständige Historie** aller Sichtungen ist Teil von **Community "
-"Pro** (*Unterstützer*). Siehe :doc:`cloud_account`."
+"Seite Meine Locktopf-Sichtungen in der Hivora Cloud mit einer Liste von "
+"Demo-Sichtungen, den Spalten Gemeldet am, Konfidenz, Koordinaten und "
+"Locktopf; das Symbol „Bild ansehen“ in der ersten Zeile ist hervorgehoben."
 msgstr ""
-"In the **Community Free** plan, only the most recent sighting is shown. "
-"The **complete history** of all sightings is part of **Community Pro** "
-"(*Supporter*). See :doc:`cloud_account`."
+"My Station Sightings page in Hivora Cloud with a list of demo sightings and "
+"the Reported At, Confidence, Coordinates and Bait Station columns; the “View"
+" image” icon in the first row is highlighted."
 
-#: ../../source/cloud_sichtungen.rst:43
-msgid "Locktopf-Statistik"
-msgstr "Trap statistics"
+#: ../../cloud/sichtungen.md:47
+msgid "Die Symbole rechts in jeder Zeile:"
+msgstr "The icons on the right of each row:"
 
-#: ../../source/cloud_sichtungen.rst:45
+#: ../../cloud/sichtungen.md:49
+msgid "**Auge**: **Bild ansehen** öffnet das Sichtungsbild."
+msgstr "**Eye**: **View image** opens the sighting image."
+
+#: ../../cloud/sichtungen.md:50
 msgid ""
-"Das Dashboard **Locktopf-Statistik** gibt einen Überblick über deine "
-"Locktopf-Aktivität. Es zeigt unter anderem folgende Kennzahlen:"
-msgstr ""
-"The **Station Statistics** dashboard gives an overview of your bait "
-"station activity. It shows, among others, the following key figures:"
+"**Karte**: **Auf Karte ansehen** zeigt den Sichtungsort auf einer Karte."
+msgstr "**Map**: **View on map** shows the sighting location on a map."
 
-#: ../../source/cloud_sichtungen.rst:48
-msgid "**Aktive Locktöpfe** in deinem Konto,"
-msgstr "**Active bait stations** in your account,"
-
-#: ../../source/cloud_sichtungen.rst:49
-msgid "**Sichtungen heute** (seit 00:00 Uhr),"
-msgstr "**Sightings today** (since 00:00),"
-
-#: ../../source/cloud_sichtungen.rst:50
-msgid "**Sichtungen der letzten 7 Tage**,"
-msgstr "**Sightings in the last 7 days**,"
-
-#: ../../source/cloud_sichtungen.rst:51
-msgid "**Sichtungen gesamt** (alle bisher erfassten),"
-msgstr "**Total sightings** (all recorded so far),"
-
-#: ../../source/cloud_sichtungen.rst:52
-msgid "die **Top-Locktöpfe nach Sichtungen** sowie die Aktivität über die Zeit."
-msgstr "the **top traps by sightings** as well as activity over time."
-
-#: ../../source/cloud_sichtungen.rst:54
+#: ../../cloud/sichtungen.md:51
 msgid ""
-"Die Auswertung lässt sich nach Zeitraum und Gebiet eingrenzen, sodass du "
-"Entwicklungen in deiner Region erkennst, ohne Listen von Hand "
-"auszuwerten."
+"**Papierkorb**: **Sichtung löschen**. Die Hivora Cloud fragt vorher nach; "
+"gelöschte Sichtungen lassen sich nicht wiederherstellen."
 msgstr ""
-"The analysis can be narrowed down by time period and area, so you "
-"recognise trends in your region without evaluating lists by hand."
+"**Bin**: **Delete sighting**. Hivora Cloud asks for confirmation first; "
+"deleted sightings cannot be restored."
 
-#: ../../source/cloud_sichtungen.rst:59
+#: ../../cloud/sichtungen.md:54
+#, python-brace-format
 msgid ""
-"Das ausführliche Dashboard mit Tages-/Wochen-Kennzahlen, Charts und Top-"
-"Locktöpfen ist im Plan **Community Pro** (*Unterstützer*) verfügbar."
+"Als **Beobachter** sehen Sie von jedem Locktopf nur die letzte Sichtung des "
+"Tages. Als **Unterstützer** sehen Sie alle Sichtungen. Wie Sie Ihren Plan "
+"wechseln, steht unter {doc}`/cloud/konto`."
 msgstr ""
-"The detailed dashboard with daily/weekly key figures, charts and top "
-"traps is available in the **Community Pro** (*Supporter*) plan."
+"On the **Observer** plan you see only the latest sighting of the day from "
+"each bait station. As a **Supporter** you see every sighting. How to change "
+"your plan is described in {doc}`/cloud/konto`."
 
-#: ../../source/cloud_sichtungen.rst:63
-msgid "Bekanntmachungen"
-msgstr "Announcements"
+#: ../../cloud/sichtungen.md:58
+msgid "Sichtungen in der Hivora Cloud filtern"
+msgstr "Filter sightings in Hivora Cloud"
 
-#: ../../source/cloud_sichtungen.rst:65
+#: ../../cloud/sichtungen.md:60
 msgid ""
-"Unter **Bekanntmachungen** bzw. **Mitteilungen** findest du globale und "
-"standortbezogene Neuigkeiten – etwa Hinweise zu neuen Funktionen oder "
-"regionale Informationen. Wichtige Meldungen können angeheftet sein."
+"Klappen Sie auf der Seite **Meine Locktopf-Sichtungen** den Bereich "
+"**Filter** auf. Dort grenzen Sie die Liste ein:"
 msgstr ""
-"Under **Announcements** or **Notices** you find global and location-based"
-" news – for example notes on new features or regional information. "
-"Important messages can be pinned."
+"On the **My Station Sightings** page, expand the **Filters** section. There "
+"you narrow down the list:"
 
+#: ../../cloud/sichtungen.md:63
+msgid "**Von** und **Bis**: nur Sichtungen in diesem Zeitraum."
+msgstr "**From date** and **To date**: only sightings in this period."
+
+#: ../../cloud/sichtungen.md:64
+msgid ""
+"**Locktopf**: nur die Sichtungen eines Locktopfs. Voreingestellt ist **Alle "
+"Locktöpfe**."
+msgstr ""
+"**Bait Station**: only the sightings of one bait station. The default is "
+"**All bait stations**."
+
+#: ../../cloud/sichtungen.md:67
+msgid ""
+"Mit **Filter löschen** setzen Sie die Auswahl zurück, mit **Aktualisieren** "
+"laden Sie die Liste neu. Aus der Liste **Meine Locktöpfe** kommen Sie über "
+"das Augen-Symbol eines Locktopfs direkt zu dessen Sichtungen."
+msgstr ""
+"**Clear filters** resets the selection, **Refresh** reloads the list. From "
+"the **My Bait Stations** list, the eye icon of a bait station takes you "
+"straight to its sightings."
+
+#: ../../cloud/sichtungen.md:71
+msgid "Ein Sichtungsbild in der Hivora Cloud ansehen"
+msgstr "View a sighting image in Hivora Cloud"
+
+#: ../../cloud/sichtungen.md:73
+msgid "Klicken Sie in der Liste auf das Augen-Symbol **Bild ansehen**."
+msgstr "In the list, click the eye icon **View image**."
+
+#: ../../cloud/sichtungen.md:74
+msgid ""
+"Der Dialog zeigt das Bild mit der Nummer und dem Zeitpunkt der Sichtung. Ein"
+" Rahmen markiert, wo im Bild die Asiatische Hornisse erkannt wurde."
+msgstr ""
+"The dialog shows the image with the number and time of the sighting. A frame"
+" marks where in the image the Asian hornet was detected."
+
+#: ../../cloud/sichtungen.md:76
+msgid ""
+"Mit den Pfeilen oben rechts blättern Sie zur vorherigen und nächsten "
+"Sichtung. Mit Plus und Minus zoomen Sie in das Bild."
+msgstr ""
+"Use the arrows at the top right to go to the previous and next sighting. Use"
+" plus and minus to zoom into the image."
+
+#: ../../cloud/sichtungen.md:78
+msgid "Schließen Sie den Dialog mit dem Kreuz oben rechts."
+msgstr "Close the dialog with the cross at the top right."
+
+#: ../../cloud/sichtungen.md:80
+msgid ""
+"Dialog mit einem Sichtungsbild in der Hivora Cloud: ein Demo-Beispielbild "
+"mit dem Rahmen und der Beschriftung „Erkennung Asiatische Hornisse“, rechts "
+"die Schaltflächen zum Blättern und Zoomen."
+msgstr ""
+"Hivora Cloud dialog with a sighting image: a demo sample image with the "
+"frame and the label “Detection Asian hornet”, on the right the buttons for "
+"browsing and zooming."
+
+#: ../../cloud/sichtungen.md:85
+msgid "Einzelsichtungen eines Vereins in der Hivora Cloud"
+msgstr "Individual sightings of an association in Hivora Cloud"
+
+#: ../../cloud/sichtungen.md:87
+msgid ""
+"Als Mitglied eines Vereins öffnen Sie im Menü links **Einzelsichtungen**. "
+"Die Seite **Sichtungen** zeigt alle gemeldeten Sichtungen im Gebiet des "
+"Vereins, also nicht nur die von Locktöpfen, sondern zum Beispiel auch "
+"Meldungen aus der HornetLog App und aus Meldeformularen."
+msgstr ""
+"As a member of an association, open **Individual sightings** in the menu on "
+"the left. The **Sightings** page shows all reported sightings in the "
+"association's area, not only those from bait stations but also, for example,"
+" reports from the HornetLog app and from report forms."
+
+#: ../../cloud/sichtungen.md:92
+msgid ""
+"Oben rechts wählen Sie den Zeitraum, zum Beispiel **Letzte 30 Tage**. "
+"**Exportieren** lädt die angezeigte Liste als CSV-Datei herunter."
+msgstr ""
+"At the top right you choose the period, for example **Last 30 days**. "
+"**Export** downloads the list shown as a CSV file."
+
+#: ../../cloud/sichtungen.md:94
+msgid ""
+"Unter **Filter** grenzen Sie nach Gebiet, **Quelle**, **Art**, Zeitraum, "
+"**Status** und **Moderation** ein."
+msgstr ""
+"Under **Filters** you narrow down by area, **Source**, **Species**, period, "
+"**Status** and **Moderation**."
+
+#: ../../cloud/sichtungen.md:96
+msgid ""
+"Die Liste zeigt je Sichtung die laufende Nummer, **Gemeldet am**, "
+"**Konfidenz**, **Koordinaten**, den **Status** mit Quelle und Art sowie den "
+"Stand der **Moderation**."
+msgstr ""
+"For each sighting the list shows the running number, **Reported At**, "
+"**Confidence**, **Coordinates**, the **Status** with source and species, and"
+" the state of **Moderation**."
+
+#: ../../cloud/sichtungen.md:100
+msgid ""
+"Welche Aktionen Sie bei einer Sichtung ausführen können, etwa moderieren "
+"oder löschen, hängt von Ihrer Rolle im Verein ab."
+msgstr ""
+"Which actions you can take on a sighting, such as moderating or deleting it,"
+" depends on your role in the association."
+
+#: ../../cloud/sichtungen.md:103
+msgid ""
+"Seite Sichtungen (Einzelsichtungen) eines Vereins in der Hivora Cloud mit "
+"Zeitraum, Aktualisieren, Exportieren, Filter und der Liste mit Nummer, "
+"Gemeldet am, Konfidenz, Koordinaten, Status und Moderation."
+msgstr ""
+"Sightings page (individual sightings) of an association in Hivora Cloud with"
+" period, Refresh, Export, Filters and the list with number, Reported At, "
+"Confidence, Coordinates, Status and Moderation."

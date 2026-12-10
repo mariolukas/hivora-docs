@@ -3,205 +3,406 @@
 # This file is distributed under the same license as the Hivora package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
 #
-#, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version:  Hivora\n"
+"Project-Id-Version: Hivora\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-07-09 17:29+0200\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"POT-Creation-Date: 2026-12-10 14:59+0100\n"
+"PO-Revision-Date: 2026-12-10 15:00+0100\n"
+"Last-Translator: Hivora Team\n"
+"Language-Team: en\n"
 "Language: en\n"
-"Language-Team: en <LL@li.org>\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.18.0\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Generated-By: Babel 2.19.0\n"
 
-#: ../../source/cloud_account.rst:2
-msgid "Konto und Pläne"
-msgstr "Account and plans"
-
-#: ../../source/cloud_account.rst:4
+#: ../../cloud/konto.md:1
 msgid ""
-"Um Hivora Cloud zu nutzen, brauchst du ein Konto auf `hivora.eu "
-"<https://hivora.eu/>`_. Ein Konto ist kostenlos und genügt bereits, um "
-"Locktöpfe zu verwalten und Sichtungen einzusehen."
+"Wie lege ich ein Konto in der Hivora Cloud an, melde mich an und passe meine"
+" Kontoeinstellungen an?"
 msgstr ""
-"To use Hivora Cloud you need an account at `hivora.eu "
-"<https://hivora.eu/>`_. An account is free and is already enough to "
-"manage bait stations and view sightings."
+"How do I create a Hivora Cloud account, sign in and change my account "
+"settings?"
 
-#: ../../source/cloud_account.rst:9
-msgid "Registrieren"
-msgstr "Registering"
+#: ../../cloud/konto.md:9
+msgid "Konto anlegen und anmelden"
+msgstr "Create an account and sign in"
 
-#: ../../source/cloud_account.rst:11
+#: ../../cloud/konto.md:11
 msgid ""
-"Öffne `hivora.eu "
-"<https://hivora.eu/?pk_campaign=doku&pk_source=docs&pk_medium=web>`_ und "
-"wähle **Registrieren**."
+"Für die Hivora Cloud auf [hivora.eu](https://hivora.eu/) brauchen Sie ein "
+"Konto. Diese Seite beschreibt die Registrierung, die Anmeldung, die Wahl der"
+" Nutzungsart bei der ersten Anmeldung und die Kontoeinstellungen."
 msgstr ""
-"Open `hivora.eu "
-"<https://hivora.eu/?pk_campaign=doku&pk_source=docs&pk_medium=web>`_ and "
-"choose **Register**."
+"You need an account to use Hivora Cloud at [hivora.eu](https://hivora.eu/). "
+"This page describes signing up, signing in, choosing how you use Hivora at "
+"your first sign-in, and the account settings."
 
-#: ../../source/cloud_account.rst:13
-msgid "Gib deine E-Mail-Adresse und ein Passwort an."
-msgstr "Enter your email address and a password."
+#: ../../cloud/konto.md:15
+msgid "Konto in der Hivora Cloud registrieren"
+msgstr "Sign up for Hivora Cloud"
 
-#: ../../source/cloud_account.rst:14
+#: ../../cloud/konto.md:17
 msgid ""
-"Du erhältst eine E-Mail mit einem Bestätigungslink. Erst nach der "
-"Bestätigung ist das Konto aktiv."
+"Öffnen Sie [hivora.eu](https://hivora.eu/) und wählen Sie auf der "
+"Anmeldeseite unter **Noch kein Konto?** den Link **Registrieren**."
 msgstr ""
-"You will receive an email with a confirmation link. The account only "
-"becomes active after confirmation."
+"Open [hivora.eu](https://hivora.eu/) and, on the sign-in page under **Don't "
+"have an account?**, choose the link **Sign up**."
 
-#: ../../source/cloud_account.rst:19
+#: ../../cloud/konto.md:19
+msgid "Tragen Sie **Vorname**, **Nachname** und Ihre **E-Mail**-Adresse ein."
+msgstr "Enter your **First name**, **Last name** and your **Email** address."
+
+#: ../../cloud/konto.md:20
 msgid ""
-"Kommt die Bestätigungs-E-Mail nicht an, prüfe den Spam-Ordner und ob die "
-"E-Mail-Adresse korrekt eingegeben wurde. Der Bestätigungslink kann bei "
-"Bedarf erneut angefordert werden."
+"Wählen Sie ein **Passwort** und geben Sie es unter **Passwort wiederholen** "
+"ein zweites Mal ein. Das Passwort muss mindestens 12 und höchstens 128 "
+"Zeichen lang sein und mindestens eine Zahl und ein Sonderzeichen enthalten. "
+"Unter dem Feld werden die erfüllten Regeln grün angezeigt."
 msgstr ""
-"If the confirmation email does not arrive, check your spam folder and "
-"whether the email address was entered correctly. The confirmation link "
-"can be requested again if needed."
+"Choose a **Password** and enter it a second time under **Repeat password**. "
+"The password must be at least 12 and at most 128 characters long and contain"
+" at least one number and one special character. The rules that are met turn "
+"green below the field."
 
-#: ../../source/cloud_account.rst:24
-msgid "Anmelden"
-msgstr "Signing in"
-
-#: ../../source/cloud_account.rst:26
+#: ../../cloud/konto.md:24
 msgid ""
-"Nach der Bestätigung meldest du dich mit E-Mail und Passwort an. Optional"
-" lässt sich die Anmeldung mit einem **Einmalcode (OTP)** absichern: Ist "
-"diese Option in den Kontoeinstellungen aktiviert, wird bei jeder "
-"Anmeldung zusätzlich ein per E-Mail zugesandter Code abgefragt."
+"Wählen Sie unter **Ich bin** aus, zu welcher Gruppe Sie gehören, zum "
+"Beispiel **Imker/in** oder **Hobby / Privatperson**."
 msgstr ""
-"After confirmation you sign in with your email and password. Optionally, "
-"sign-in can be secured with a **one-time code (OTP)**: if this option is "
-"enabled in your account settings, every sign-in additionally requires a "
-"code sent by email."
+"Under **I am a**, choose the group you belong to, for example **Beekeeper** "
+"or **Hobby / Private Person**."
 
-#: ../../source/cloud_account.rst:32
-msgid "Wie möchtest du Hivora nutzen?"
-msgstr "How would you like to use Hivora?"
-
-#: ../../source/cloud_account.rst:34
+#: ../../cloud/konto.md:26
 msgid ""
-"Beim ersten Login – oder später über die Plan-Verwaltung – wählst du, wie"
-" du Hivora nutzen möchtest. Für Privatpersonen sind die beiden Community-"
-"Pläne relevant:"
+"Bestätigen Sie, dass Sie die Datenschutzerklärung gelesen haben und "
+"akzeptieren. Den Hivora-Newsletter können Sie zusätzlich abonnieren; das ist"
+" freiwillig."
 msgstr ""
-"On first login – or later via plan management – you choose how you want "
-"to use Hivora. For private individuals, the two community plans are "
-"relevant:"
+"Confirm that you have read and accept the privacy policy. You can also "
+"subscribe to the Hivora newsletter; this is optional."
 
-#: ../../source/cloud_account.rst:42
-msgid "Plan"
-msgstr "Plan"
+#: ../../cloud/konto.md:29
+msgid "Klicken Sie auf **Konto erstellen**."
+msgstr "Click **Create Account**."
 
-#: ../../source/cloud_account.rst:43
-msgid "Für wen und was enthalten"
-msgstr "Who it is for and what is included"
-
-#: ../../source/cloud_account.rst:44
-msgid "**Community Free** (*Beobachter*)"
-msgstr "**Community Free** (*Observer*)"
-
-#: ../../source/cloud_account.rst:45
+#: ../../cloud/konto.md:31
 msgid ""
-"Der kostenlose Einstieg: Locktöpfe verbinden, letzte Sichtungen einsehen "
-"und zum öffentlichen Lagebild beitragen."
+"Registrierungsformular der Hivora Cloud mit Vorname, Nachname, E-Mail, "
+"Passwort, Passwort wiederholen, Auswahl „Ich bin“ und Zustimmung zur "
+"Datenschutzerklärung; die Schaltfläche „Konto erstellen“ ist hervorgehoben."
 msgstr ""
-"The free entry point: connect bait stations, view recent sightings and "
-"contribute to the public situational picture."
+"Hivora Cloud sign-up form with First name, Last name, Email, Password, "
+"Repeat password, the “I am a” selection and consent to the privacy policy; "
+"the “Create Account” button is highlighted."
 
-#: ../../source/cloud_account.rst:47
-msgid "**Community Pro** (*Unterstützer*)"
-msgstr "**Community Pro** (*Supporter*)"
-
-#: ../../source/cloud_account.rst:48
+#: ../../cloud/konto.md:36
 msgid ""
-"Erweiterte Funktionen wie die vollständige Locktopf-Verwaltung, die "
-"ausführliche **Locktopf-Statistik** (Tages-/Wochen-Kennzahlen, Charts, "
-"Top-Locktöpfe) und die komplette **Sichtungs-Historie** statt nur der "
-"letzten Einträge."
+"Die Hivora Cloud zeigt danach **Registrierung fast abgeschlossen** und "
+"schickt eine Verifizierungs-E-Mail an Ihre Adresse. Klicken Sie auf den Link"
+" in dieser E-Mail, um das Konto zu bestätigen. Erst danach können Sie sich "
+"anmelden. Ist keine E-Mail angekommen, sehen Sie auch im Spam-Ordner nach. "
+"Wenn Sie sich mit dem noch nicht bestätigten Konto anmelden wollen, schickt "
+"die Hivora Cloud die Verifizierungs-E-Mail erneut."
 msgstr ""
-"Advanced features such as full bait station management, the detailed "
-"**trap statistics** (daily/weekly key figures, charts, top traps) and the"
-" complete **sighting history** instead of only the latest entries."
+"Hivora Cloud then shows **Registration almost complete** and sends a "
+"verification email to your address. Click the link in this email to confirm "
+"your account. Only then can you sign in. If no email has arrived, also check"
+" your spam folder. If you try to sign in with the account before it is "
+"confirmed, Hivora Cloud sends the verification email again."
 
-#: ../../source/cloud_account.rst:53
+#: ../../cloud/konto.md:43
+msgid "In der Hivora Cloud anmelden"
+msgstr "Sign in to Hivora Cloud"
+
+#: ../../cloud/konto.md:45
 msgid ""
-"Darüber hinaus gibt es Pläne für **Organisationen** (Vereine, Kommunen) "
-"und **Betreiber**; diese richten sich an Teams und sind nicht Teil dieser"
-" Endnutzer-Anleitung."
-msgstr ""
-"Beyond that, there are plans for **organisations** (associations, "
-"municipalities) and **operators**; these are aimed at teams and are not "
-"part of this end-user guide."
+"Öffnen Sie [hivora.eu](https://hivora.eu/) und gehen Sie zur Anmeldung."
+msgstr "Open [hivora.eu](https://hivora.eu/) and go to the sign-in page."
 
-#: ../../source/cloud_account.rst:57
+#: ../../cloud/konto.md:46
+msgid "Geben Sie Ihre **E-Mail**-Adresse und Ihr **Passwort** ein."
+msgstr "Enter your **Email** address and your **Password**."
+
+#: ../../cloud/konto.md:47
+msgid "Klicken Sie auf **Anmelden**."
+msgstr "Click **Sign In**."
+
+#: ../../cloud/konto.md:49
 msgid ""
-"Deinen aktuellen Plan und die enthaltenen Funktionen findest du jederzeit"
-" unter **Mein Plan**. Von dort aus lässt sich auch auf **Community Pro** "
-"upgraden."
+"Anmeldeseite der Hivora Cloud „Willkommen zurück“ mit den Feldern E-Mail und"
+" Passwort; die Schaltfläche „Anmelden“ ist hervorgehoben, darunter „Mit "
+"Passkey anmelden“ und der Link „Registrieren“."
 msgstr ""
-"You can find your current plan and its included features at any time "
-"under **My Plan**. From there you can also upgrade to **Community Pro**."
+"Hivora Cloud sign-in page “Welcome back” with the Email and Password fields;"
+" the “Sign In” button is highlighted, below it “Sign in with passkey” and "
+"the “Sign up” link."
 
-#: ../../source/cloud_account.rst:61
-msgid "Kontoeinstellungen"
-msgstr "Account settings"
-
-#: ../../source/cloud_account.rst:63
-msgid "Unter **Kontoeinstellungen** passt du dein Konto an:"
-msgstr "Under **Account settings** you adjust your account:"
-
-#: ../../source/cloud_account.rst:65
+#: ../../cloud/konto.md:54
 msgid ""
-"**Profil:** Vorname, Nachname und optional eine Telefonnummer. Diese "
-"Angaben werden in Listen und Zuweisungen angezeigt, sobald sie gepflegt "
-"sind."
+"Haben Sie den Einmalcode (OTP) für Ihr Konto eingeschaltet, schickt die "
+"Hivora Cloud nach dem Passwort einen Code per E-Mail. Tragen Sie ihn unter "
+"**Verifizierungscode** ein und klicken Sie auf **Verifizieren und "
+"anmelden**. Wenn Sie das Kästchen zum Merken des Geräts anhaken, fragt die "
+"Hivora Cloud auf diesem Gerät 30 Tage lang keinen Code mehr ab."
 msgstr ""
-"**Profile:** first name, last name and optionally a phone number. This "
-"information is shown in lists and assignments once it is filled in."
+"If you have turned on the one-time code (OTP) for your account, Hivora Cloud"
+" emails you a code after the password. Enter it under **Verification code** "
+"and click **Verify and sign in**. If you tick the box to remember the "
+"device, Hivora Cloud does not ask for a code on this device for 30 days."
 
-#: ../../source/cloud_account.rst:67
+#: ../../cloud/konto.md:60
+msgid "Passwort für die Hivora Cloud vergessen"
+msgstr "Forgot your Hivora Cloud password"
+
+#: ../../cloud/konto.md:62
 msgid ""
-"**Bevorzugte Sprache:** die Oberflächensprache deines Kontos (u. a. "
-"Deutsch, Englisch, Französisch, Spanisch, Italienisch)."
+"Klicken Sie auf der Anmeldeseite neben dem Passwortfeld auf **Passwort "
+"vergessen**."
 msgstr ""
-"**Preferred language:** the interface language of your account (including"
-" German, English, French, Spanish, Italian)."
+"On the sign-in page, click **Forgot Password** next to the password field."
 
-#: ../../source/cloud_account.rst:69
+#: ../../cloud/konto.md:64
 msgid ""
-"**Bevorzugtes Gebiet:** ein Verwaltungsgebiet, das als Standardfilter für"
-" Statistiken, Sichtungen und Karten verwendet wird."
-msgstr ""
-"**Preferred area:** an administrative area used as the default filter for"
-" statistics, sightings and maps."
+"Geben Sie Ihre E-Mail-Adresse ein und klicken Sie auf **Link zum "
+"Zurücksetzen senden**."
+msgstr "Enter your email address and click **Send Reset Link**."
 
-#: ../../source/cloud_account.rst:71
+#: ../../cloud/konto.md:66
 msgid ""
-"**Einmalcode (OTP) erzwingen:** verlangt bei jeder Anmeldung einen "
-"zusätzlichen E-Mail-Verifizierungscode."
-msgstr ""
-"**Enforce one-time code (OTP):** requires an additional email "
-"verification code on every sign-in."
+"Öffnen Sie den Link in der E-Mail und legen Sie ein neues Passwort fest."
+msgstr "Open the link in the email and set a new password."
 
-#: ../../source/cloud_account.rst:76
+#: ../../cloud/konto.md:68
+msgid "Nutzungsart bei der ersten Anmeldung wählen"
+msgstr "Choose how you use Hivora at your first sign-in"
+
+#: ../../cloud/konto.md:70
 msgid ""
-"Wenn du deine Locktöpfe hauptsächlich in einer bestimmten Region "
-"betreibst, spart ein passend gesetztes **bevorzugtes Gebiet** viel "
-"Filterarbeit: Karten und Statistiken zeigen dann standardmäßig genau "
-"diesen Bereich."
+"Bei der ersten Anmeldung mit einem neuen Konto fragt die Hivora Cloud **Wie "
+"möchtest du Hivora nutzen?** und zeigt vier Möglichkeiten:"
 msgstr ""
-"If you operate your traps mainly in a particular region, setting a "
-"suitable **preferred area** saves a lot of filtering work: maps and "
-"statistics then show exactly this area by default."
+"The first time you sign in with a new account, Hivora Cloud asks **How will "
+"you use Hivora?** and offers four options:"
 
+#: ../../cloud/konto.md:77
+msgid "Nutzungsart"
+msgstr "Option"
+
+#: ../../cloud/konto.md:78
+msgid "Für wen"
+msgstr "For whom"
+
+#: ../../cloud/konto.md:79
+msgid "**Beobachter**"
+msgstr "**Observer**"
+
+#: ../../cloud/konto.md:80
+msgid ""
+"Kostenloser Einstieg: öffentliche Sichtungskarte, HornetLog App, beliebig "
+"viele Locktöpfe einrichten; je Locktopf wird die letzte Aufnahme angezeigt."
+msgstr ""
+"Free start: public sightings map, HornetLog app, set up as many bait "
+"stations as you like; the latest capture is shown for each bait station."
+
+#: ../../cloud/konto.md:82
+msgid "**Unterstützer**"
+msgstr "**Supporter**"
+
+#: ../../cloud/konto.md:83
+msgid ""
+"Für aktive Beobachterinnen, Beobachter und Imkereien mit Hivora Sense "
+"Locktöpfen: alle Aufnahmen der Saison, erweitertes Dashboard und Statistik "
+"je Locktopf."
+msgstr ""
+"For active observers and beekeepers with Hivora Sense bait stations: every "
+"capture of the season, an advanced dashboard and statistics per bait "
+"station."
+
+#: ../../cloud/konto.md:86
+msgid "**Vereine**"
+msgstr "**Associations**"
+
+#: ../../cloud/konto.md:87
+#, python-brace-format
+msgid ""
+"Für Imkervereine, Ortsgruppen und Initiativen, die gemeinsam mit ihren "
+"Mitgliedern arbeiten. Siehe {doc}`/cloud/verein`."
+msgstr ""
+"For beekeeping associations, local chapters and initiatives that work "
+"together with their members. See {doc}`/cloud/verein`."
+
+#: ../../cloud/konto.md:89
+msgid "**Große Organisationen**"
+msgstr "**Large organisations**"
+
+#: ../../cloud/konto.md:90
+msgid ""
+"Für größere Organisationen mit eigenen Abläufen; die Einrichtung beginnt mit"
+" einem Onboarding."
+msgstr ""
+"For larger organisations with their own processes; setup starts with an "
+"onboarding."
+
+#: ../../cloud/konto.md:94
+msgid ""
+"Die aktuellen Preise und Aktionen stehen auf den Karten selbst. Klicken Sie "
+"unter der passenden Karte auf die Schaltfläche, zum Beispiel **Mit "
+"Beobachter fortfahren**. Laut Hinweis auf der Seite können Sie später "
+"wechseln."
+msgstr ""
+"Current prices and offers are shown on the cards themselves. Click the "
+"button below the card that fits you, for example **Continue with Observer**."
+" According to the note on the page, you can switch later."
+
+#: ../../cloud/konto.md:99
+msgid ""
+"Auswahl der Nutzungsart in der Hivora Cloud mit den vier Karten Beobachter, "
+"Unterstützer, Vereine und Große Organisationen, jeweils mit Leistungen und "
+"einer Schaltfläche zum Fortfahren."
+msgstr ""
+"Hivora Cloud selection of how to use Hivora with the four cards Observer, "
+"Supporter, Associations and Large organisations, each listing its features "
+"and a button to continue."
+
+#: ../../cloud/konto.md:104
+msgid ""
+"Ihren aktuellen persönlichen Plan sehen Sie später jederzeit im Benutzermenü"
+" oben rechts unter **Pläne & Lizenzen**. Dort steht unter **Mein "
+"persönlicher Plan** zum Beispiel **Beobachter** mit der Schaltfläche "
+"**Unterstützer werden**, und unter **Meine Organisationen** die Vereine, in "
+"denen Sie Mitglied sind."
+msgstr ""
+"You can see your current personal plan at any time in the user menu at the "
+"top right under **Plans & Licenses**. Under **My Personal Plan** it shows, "
+"for example, **Observer** with the button **Become a Supporter**, and under "
+"**My Workspaces** the associations you are a member of."
+
+#: ../../cloud/konto.md:110
+msgid "Kontoeinstellungen der Hivora Cloud öffnen"
+msgstr "Open the Hivora Cloud account settings"
+
+#: ../../cloud/konto.md:112
+msgid ""
+"Klicken Sie oben rechts auf Ihre E-Mail-Adresse und wählen Sie "
+"**Kontoeinstellungen**. Die Einstellungen haben vier Reiter: **Profil**, "
+"**Sicherheit**, **Präferenzen** und **Benachrichtigungen**."
+msgstr ""
+"Click your email address at the top right and choose **Account Settings**. "
+"The settings have four tabs: **Profile**, **Security**, **Preferences** and "
+"**Notifications**."
+
+#: ../../cloud/konto.md:116
+msgid ""
+"Unter **Profil** pflegen Sie **Vorname**, **Nachname** und optional eine "
+"**Telefonnummer** im internationalen Format (zum Beispiel +4930123456). Name"
+" und Telefonnummer sehen die Organisationen, in denen Sie Mitglied sind. Die"
+" E-Mail-Adresse lässt sich hier nicht ändern. Unter **Bevorzugtes Gebiet** "
+"können Sie ein Verwaltungsgebiet suchen und auswählen, das die Hivora Cloud "
+"als Standardfilter für Statistiken, Sichtungen und Karten verwendet. "
+"Speichern Sie Ihre Änderungen mit **Speichern**."
+msgstr ""
+"Under **Profile** you maintain your **First name**, **Last name** and "
+"optionally a **Phone number** in international format (for example "
+"+4930123456). The organisations you are a member of can see your name and "
+"phone number. The email address cannot be changed here. Under **Preferred "
+"Area** you can search for and select an administrative area that Hivora "
+"Cloud uses as the default filter for statistics, sightings and maps. Save "
+"your changes with **Save**."
+
+#: ../../cloud/konto.md:124
+msgid ""
+"Kontoeinstellungen der Hivora Cloud, Reiter Profil, mit den Feldern Vorname,"
+" Nachname, E-Mail, Telefonnummer und dem Abschnitt Bevorzugtes Gebiet."
+msgstr ""
+"Hivora Cloud account settings, Profile tab, with the fields First name, Last"
+" name, Email, Phone number and the Preferred Area section."
+
+#: ../../cloud/konto.md:129
+msgid "Passwort und Einmalcode (OTP) in der Hivora Cloud einstellen"
+msgstr "Set the password and one-time code (OTP) in Hivora Cloud"
+
+#: ../../cloud/konto.md:131
+msgid ""
+"Im Reiter **Sicherheit** der Kontoeinstellungen ändern Sie Ihr Passwort: "
+"Geben Sie das **Aktuelle Passwort** ein, dann zweimal das neue Passwort, und"
+" klicken Sie auf **Speichern**."
+msgstr ""
+"In the **Security** tab of the account settings you change your password: "
+"enter the **Current password**, then the new password twice, and click "
+"**Save**."
+
+#: ../../cloud/konto.md:135
+msgid ""
+"Im Abschnitt **OTP** desselben Reiters schalten Sie den Einmalcode ein. Ist "
+"der Schalter an, verlangt jede Anmeldung zusätzlich einen Code, den die "
+"Hivora Cloud per E-Mail schickt. Zum Ausschalten schickt die Hivora Cloud "
+"ebenfalls einen Code per E-Mail, den Sie zur Bestätigung eingeben. Darunter "
+"listet die Hivora Cloud die Geräte, die Sie bei der Anmeldung für 30 Tage "
+"gemerkt haben."
+msgstr ""
+"In the **OTP** section of the same tab you turn on the one-time code. When "
+"the switch is on, every sign-in also requires a code that Hivora Cloud sends"
+" by email. To turn it off, Hivora Cloud also emails you a code that you "
+"enter to confirm. Below, Hivora Cloud lists the devices you chose to "
+"remember for 30 days when signing in."
+
+#: ../../cloud/konto.md:141
+msgid ""
+"Abschnitt OTP in den Kontoeinstellungen der Hivora Cloud mit dem "
+"hervorgehobenen Schalter für den Einmalcode bei der Anmeldung und der leeren"
+" Liste der gemerkten Geräte."
+msgstr ""
+"OTP section of the Hivora Cloud account settings with the highlighted switch"
+" for the one-time sign-in code and the empty list of remembered devices."
+
+#: ../../cloud/konto.md:146
+msgid ""
+"Solange der Einmalcode ausgeschaltet ist, zeigt die Hivora Cloud oben auf "
+"jeder Seite einen gelben Hinweis, dass Ihr Konto noch nicht durch Zwei-"
+"Faktor-Authentifizierung geschützt ist. Der Link **Jetzt aktivieren** führt "
+"direkt zu diesem Abschnitt."
+msgstr ""
+"As long as the one-time code is turned off, Hivora Cloud shows a yellow "
+"notice at the top of every page saying that your account is not yet "
+"protected by two-factor authentication. The link **Enable now** takes you "
+"straight to this section."
+
+#: ../../cloud/konto.md:151
+msgid "Sprache der Hivora Cloud ändern"
+msgstr "Change the Hivora Cloud language"
+
+#: ../../cloud/konto.md:153
+msgid ""
+"Im Reiter **Präferenzen** der Kontoeinstellungen wählen Sie unter "
+"**Bevorzugte Sprache** die Sprache der Oberfläche: Deutsch, Englisch, "
+"Französisch, Spanisch oder Italienisch. Die Hivora Cloud speichert die "
+"Auswahl sofort und stellt die Oberfläche gleich um. Die Sprache gehört zu "
+"Ihrem Konto und gilt bei jeder Anmeldung."
+msgstr ""
+"In the **Preferences** tab of the account settings, choose the interface "
+"language under **Preferred Language**: German, English, French, Spanish or "
+"Italian. Hivora Cloud saves the choice immediately and switches the "
+"interface right away. The language belongs to your account and applies every"
+" time you sign in."
+
+#: ../../cloud/konto.md:159
+msgid ""
+"Reiter Präferenzen der Kontoeinstellungen der Hivora Cloud mit der Auswahl "
+"der bevorzugten Sprache und dem Abschnitt Newsletter."
+msgstr ""
+"Preferences tab of the Hivora Cloud account settings with the preferred "
+"language selection and the Newsletter section."
+
+#: ../../cloud/konto.md:164
+msgid ""
+"Im selben Reiter können Sie den Hivora-Newsletter mit **Abonnieren** "
+"bestellen. Abbestellen können Sie ihn über den Link am Ende jeder "
+"Newsletter-E-Mail."
+msgstr ""
+"In the same tab you can sign up for the Hivora newsletter with "
+"**Subscribe**. To unsubscribe, use the link at the end of any newsletter "
+"email."

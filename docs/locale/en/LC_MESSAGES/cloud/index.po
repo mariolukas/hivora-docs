@@ -3,15 +3,14 @@
 # This file is distributed under the same license as the Hivora package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
 #
-#, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: Hivora\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-10 13:30+0100\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: en <LL@li.org>\n"
+"POT-Creation-Date: 2026-12-10 14:59+0100\n"
+"PO-Revision-Date: 2026-12-10 15:00+0100\n"
+"Last-Translator: Hivora Team\n"
+"Language-Team: en\n"
 "Language: en\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
@@ -23,22 +22,162 @@ msgstr ""
 msgid "Was ist die Hivora Cloud und welche Anleitungen gibt es dazu?"
 msgstr "What is Hivora Cloud and which guides are available for it?"
 
-#: ../../cloud/index.md:8
+#: ../../cloud/index.md:9
 msgid "Hivora Cloud"
 msgstr "Hivora Cloud"
 
-#: ../../cloud/index.md:10
+#: ../../cloud/index.md:11
 msgid ""
 "Die Hivora Cloud auf [hivora.eu](https://hivora.eu/) ist die Web-Plattform "
-"von Hivora. Sie führt Sichtungen aus der HornetLog App und Erkennungen der "
-"Hivora Sense Locktöpfe zu einem gemeinsamen Lagebild zusammen und "
-"unterstützt die Arbeit im Team. Die Anleitungen zur Hivora Cloud – Konto "
-"anlegen, Locktöpfe verwalten, Sichtungen bearbeiten – werden derzeit "
-"überarbeitet und erscheinen hier in Kürze."
+"von Hivora. Sie führt die Erkennungen der Hivora Sense Locktöpfe und die "
+"Sichtungen aus der HornetLog App zu einem gemeinsamen Lagebild zur "
+"Asiatischen Hornisse (*Vespa velutina*) zusammen. Vereine arbeiten in der "
+"Hivora Cloud gemeinsam an Sichtungen und Nestmeldungen ihrer Region."
 msgstr ""
 "Hivora Cloud at [hivora.eu](https://hivora.eu/) is the Hivora web platform. "
-"It brings sightings from the HornetLog app and detections from Hivora Sense "
-"bait stations together into one shared situational picture and supports "
-"working as a team. The Hivora Cloud guides – creating an account, managing "
-"bait stations, handling sightings – are currently being revised and will "
-"appear here soon."
+"It combines the detections of Hivora Sense bait stations and the sightings "
+"from the HornetLog app into a shared picture of the Asian hornet (*Vespa "
+"velutina*) situation. Associations use Hivora Cloud to work together on the "
+"sightings and nest reports of their region."
+
+#: ../../cloud/index.md:17
+msgid "Wofür die Hivora Cloud da ist"
+msgstr "What Hivora Cloud is for"
+
+#: ../../cloud/index.md:19
+msgid ""
+"In der Hivora Cloud können Sie, je nach gewählter Nutzungsart und Rolle:"
+msgstr ""
+"Depending on how you use Hivora and on your role, Hivora Cloud lets you:"
+
+#: ../../cloud/index.md:21
+msgid "Ihre Hivora Sense Locktöpfe anlegen, übernehmen und verwalten,"
+msgstr "add, claim and manage your Hivora Sense bait stations,"
+
+#: ../../cloud/index.md:22
+msgid ""
+"die Sichtungen Ihrer Locktöpfe mit Bild, Zeitpunkt und Koordinaten ansehen,"
+msgstr ""
+"view the sightings of your bait stations with image, time and coordinates,"
+
+#: ../../cloud/index.md:23
+msgid "Kennzahlen und Verläufe zu Ihren Locktöpfen auswerten,"
+msgstr "analyse figures and trends for your bait stations,"
+
+#: ../../cloud/index.md:24
+msgid ""
+"als Mitglied eines Vereins das Dashboard, die Einzelsichtungen und die "
+"Nestmeldungen Ihrer Region sehen,"
+msgstr ""
+"as a member of an association, see the dashboard, the individual sightings "
+"and the nest reports of your region,"
+
+#: ../../cloud/index.md:26
+msgid "als Verwalterin oder Verwalter eines Vereins Mitglieder hinzufügen."
+msgstr "as the manager of an association, add members."
+
+#: ../../cloud/index.md:28
+msgid "So hängen Hivora Sense, HornetLog App und Hivora Cloud zusammen"
+msgstr "How Hivora Sense, the HornetLog app and Hivora Cloud fit together"
+
+#: ../../cloud/index.md:34
+msgid "Baustein"
+msgstr "Component"
+
+#: ../../cloud/index.md:35
+msgid "Aufgabe"
+msgstr "Purpose"
+
+#: ../../cloud/index.md:36
+msgid "**Hivora Sense**"
+msgstr "**Hivora Sense**"
+
+#: ../../cloud/index.md:37
+#, python-brace-format
+msgid ""
+"Der digitale Beobachtungs-Locktopf erkennt Asiatische Hornissen vor Ort. "
+"Siehe {doc}`/sense/einfuehrung`."
+msgstr ""
+"The digital observation bait station detects Asian hornets on site. See "
+"{doc}`/sense/einfuehrung`."
+
+#: ../../cloud/index.md:39
+msgid "**HornetLog App**"
+msgstr "**HornetLog App**"
+
+#: ../../cloud/index.md:40
+#, python-brace-format
+msgid ""
+"Die App für iPhone und Android meldet Sichtungen und holt im Feld die "
+"Aufnahmen von Locktöpfen ab, die ohne WLAN arbeiten. Siehe "
+"{doc}`/app/index`."
+msgstr ""
+"The app for iPhone and Android reports sightings and, in the field, collects"
+" the captures of bait stations that run without Wi-Fi. See "
+"{doc}`/app/index`."
+
+#: ../../cloud/index.md:42
+msgid "**Hivora Cloud**"
+msgstr "**Hivora Cloud**"
+
+#: ../../cloud/index.md:43
+msgid ""
+"Die Web-Plattform zeigt Erkennungen und Sichtungen, verwaltet Locktöpfe und "
+"Vereine."
+msgstr ""
+"The web platform shows detections and sightings and manages bait stations "
+"and associations."
+
+#: ../../cloud/index.md:47
+msgid "Anleitungen zur Hivora Cloud"
+msgstr "Hivora Cloud guides"
+
+#: ../../cloud/index.md:49
+#, python-brace-format
+msgid ""
+"{doc}`/cloud/konto`: Konto anlegen, anmelden, Nutzungsart wählen und das "
+"Konto einstellen."
+msgstr ""
+"{doc}`/cloud/konto`: create an account, sign in, choose how you use Hivora "
+"and set up your account."
+
+#: ../../cloud/index.md:51
+#, python-brace-format
+msgid ""
+"{doc}`/cloud/ueberblick`: Aufbau der Oberfläche, Dashboard und Benutzermenü."
+msgstr ""
+"{doc}`/cloud/ueberblick`: layout of the interface, dashboard and user menu."
+
+#: ../../cloud/index.md:52
+#, python-brace-format
+msgid ""
+"{doc}`/cloud/locktoepfe`: Hivora Sense Locktöpfe hinzufügen, übernehmen, "
+"anpassen und entfernen, Locktopf-Statistik."
+msgstr ""
+"{doc}`/cloud/locktoepfe`: add, claim, edit and remove Hivora Sense bait "
+"stations, station statistics."
+
+#: ../../cloud/index.md:54
+#, python-brace-format
+msgid ""
+"{doc}`/cloud/sichtungen`: Sichtungen Ihrer Locktöpfe ansehen und filtern, "
+"Einzelsichtungen im Verein."
+msgstr ""
+"{doc}`/cloud/sichtungen`: view and filter the sightings of your bait "
+"stations, individual sightings in an association."
+
+#: ../../cloud/index.md:56
+#, python-brace-format
+msgid ""
+"{doc}`/cloud/verein`: Einen Verein anlegen, Mitglieder hinzufügen, Rollen."
+msgstr "{doc}`/cloud/verein`: create an association, add members, roles."
+
+#: ../../cloud/index.md:58
+#, python-brace-format
+msgid ""
+"Wie ein neu aufgebauter Hivora Sense Locktopf seine Software erhält und zum "
+"ersten Mal mit der Hivora Cloud verbunden wird, beschreibt "
+"{doc}`/sense/software`."
+msgstr ""
+"How a newly built Hivora Sense bait station gets its software and connects "
+"to Hivora Cloud for the first time is described in {doc}`/sense/software`."

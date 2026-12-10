@@ -1,71 +1,106 @@
 ---
 produkt: cloud
 thema: Sichtungen
-zusammenfassung: "Wie sehe ich Sichtungen und Statistiken meiner Locktöpfe in der Hivora Cloud?"
-stand: "2026-07-13"
+gilt_fuer: "Hivora Cloud 1.80.1"
+zusammenfassung: "Wie sehe ich in der Hivora Cloud die Sichtungen meiner Locktöpfe und die Einzelsichtungen meines Vereins an?"
+stand: "2026-12-10"
 ---
 
-# Sichtungen und Statistik
+# Sichtungen in der Hivora Cloud ansehen
 
-Sobald deine Locktöpfe Aktivität erkennen, laufen die Erkennungen in Hivora
-Cloud zusammen. Zwei Bereiche machen sie nutzbar: die Liste **Locktopf-Sichtungen**
-und das Dashboard **Locktopf-Statistik**.
+Erkennt ein Hivora Sense Locktopf eine Asiatische Hornisse, landet die Sichtung in
+der Hivora Cloud. Ihre eigenen Locktöpfe sehen Sie unter
+**Locktopf-Sichtungen**. Als Mitglied eines Vereins sehen Sie außerdem unter
+**Einzelsichtungen** alle Sichtungen im Gebiet des Vereins.
 
-## Locktopf-Sichtungen
+## Die Sichtungen Ihrer Locktöpfe in der Hivora Cloud
 
-Unter **Locktopf-Sichtungen** findest du eine chronologische Übersicht aller
-Sichtungen, die deine Locktöpfe erkannt haben. Zu jeder Sichtung werden unter
-anderem angezeigt:
+Öffnen Sie im Menü links **Locktopf-Sichtungen**. Die Seite
+**Meine Locktopf-Sichtungen** listet die Sichtungen Ihrer Hivora Sense
+Locktöpfe, die neueste zuerst. Zu jeder Sichtung zeigt die Liste:
 
 :::{list-table}
 :header-rows: 1
-:widths: 25 75
+:widths: 30 70
 
-- - Feld
+- - Spalte
   - Bedeutung
 - - **Gemeldet am**
-  - Zeitpunkt der Erkennung.
+  - Datum und Uhrzeit der Sichtung.
+- - **Konfidenz**
+  - Wie sicher die Erkennung ist, soweit ein Wert vorliegt; sonst steht dort
+    ein Strich.
 - - **Koordinaten**
-  - Fundort der Sichtung.
-- - **Typ**
-  - Art der Meldung.
-- - **Status**
-  - **Verifiziert** oder **Nicht verifiziert**.
+  - Breitengrad und Längengrad des Fundorts.
 - - **Locktopf**
-  - Gerät, das die Sichtung gemeldet hat.
+  - Name und Geräte-ID des Locktopfs, der die Sichtung gemeldet hat.
 :::
 
-Über **Bild anzeigen** öffnest du das zugehörige **Sichtungsbild**. Die Liste
-lässt sich nach **Locktopf** filtern und aktualisieren; eine einzelne Sichtung
-kann bei Bedarf gelöscht werden.
+Mit einem Klick auf die Spaltenköpfe **Gemeldet am** und **Konfidenz** ändern Sie
+die Sortierung.
 
-:::{note}
-Im Plan **Community Free** wird jeweils die letzte Sichtung angezeigt. Die
-**vollständige Historie** aller Sichtungen ist Teil von **Community Pro**
-(*Unterstützer*). Siehe {doc}`/cloud/konto`.
-:::
+```{image} /_assets/cloud/sichtungen-liste.webp
+:alt: Seite Meine Locktopf-Sichtungen in der Hivora Cloud mit einer Liste von Demo-Sichtungen, den Spalten Gemeldet am, Konfidenz, Koordinaten und Locktopf; das Symbol „Bild ansehen“ in der ersten Zeile ist hervorgehoben.
+:width: 100%
+```
 
-## Locktopf-Statistik
+Die Symbole rechts in jeder Zeile:
 
-Das Dashboard **Locktopf-Statistik** gibt einen Überblick über deine
-Locktopf-Aktivität. Es zeigt unter anderem folgende Kennzahlen:
+- **Auge**: **Bild ansehen** öffnet das Sichtungsbild.
+- **Karte**: **Auf Karte ansehen** zeigt den Sichtungsort auf einer Karte.
+- **Papierkorb**: **Sichtung löschen**. Die Hivora Cloud fragt vorher nach;
+  gelöschte Sichtungen lassen sich nicht wiederherstellen.
 
-- **Aktive Locktöpfe** in deinem Konto,
-- **Sichtungen heute** (seit 00:00 Uhr),
-- **Sichtungen der letzten 7 Tage**,
-- **Sichtungen gesamt** (alle bisher erfassten),
-- die **Top-Locktöpfe nach Sichtungen** sowie die Aktivität über die Zeit.
+Als **Beobachter** sehen Sie von jedem Locktopf nur die letzte Sichtung des
+Tages. Als **Unterstützer** sehen Sie alle Sichtungen. Wie Sie Ihren Plan
+wechseln, steht unter {doc}`/cloud/konto`.
 
-Die Auswertung lässt sich nach Zeitraum und Gebiet eingrenzen, sodass du
-Entwicklungen in deiner Region erkennst, ohne Listen von Hand auszuwerten.
+## Sichtungen in der Hivora Cloud filtern
 
-:::{note}
-Das ausführliche Dashboard mit Tages-/Wochen-Kennzahlen, Charts und
-Top-Locktöpfen ist im Plan **Community Pro** (*Unterstützer*) verfügbar.
-:::
+Klappen Sie auf der Seite **Meine Locktopf-Sichtungen** den Bereich **Filter**
+auf. Dort grenzen Sie die Liste ein:
 
-## Bekanntmachungen
+- **Von** und **Bis**: nur Sichtungen in diesem Zeitraum.
+- **Locktopf**: nur die Sichtungen eines Locktopfs. Voreingestellt ist
+  **Alle Locktöpfe**.
 
-Unter **Bekanntmachungen** bzw. **Mitteilungen** findest du globale und
-standortbezogene Neuigkeiten – etwa Hinweise zu neuen Funktionen oder regionale
-Informationen. Wichtige Meldungen können angeheftet sein.
+Mit **Filter löschen** setzen Sie die Auswahl zurück, mit **Aktualisieren**
+laden Sie die Liste neu. Aus der Liste **Meine Locktöpfe** kommen Sie über das
+Augen-Symbol eines Locktopfs direkt zu dessen Sichtungen.
+
+## Ein Sichtungsbild in der Hivora Cloud ansehen
+
+1. Klicken Sie in der Liste auf das Augen-Symbol **Bild ansehen**.
+2. Der Dialog zeigt das Bild mit der Nummer und dem Zeitpunkt der Sichtung. Ein
+   Rahmen markiert, wo im Bild die Asiatische Hornisse erkannt wurde.
+3. Mit den Pfeilen oben rechts blättern Sie zur vorherigen und nächsten
+   Sichtung. Mit Plus und Minus zoomen Sie in das Bild.
+4. Schließen Sie den Dialog mit dem Kreuz oben rechts.
+
+```{image} /_assets/cloud/sichtungen-bild.webp
+:alt: Dialog mit einem Sichtungsbild in der Hivora Cloud: ein Demo-Beispielbild mit dem Rahmen und der Beschriftung „Erkennung Asiatische Hornisse“, rechts die Schaltflächen zum Blättern und Zoomen.
+:width: 80%
+```
+
+## Einzelsichtungen eines Vereins in der Hivora Cloud
+
+Als Mitglied eines Vereins öffnen Sie im Menü links **Einzelsichtungen**. Die
+Seite **Sichtungen** zeigt alle gemeldeten Sichtungen im Gebiet des Vereins,
+also nicht nur die von Locktöpfen, sondern zum Beispiel auch Meldungen aus der
+HornetLog App und aus Meldeformularen.
+
+- Oben rechts wählen Sie den Zeitraum, zum Beispiel **Letzte 30 Tage**.
+  **Exportieren** lädt die angezeigte Liste als CSV-Datei herunter.
+- Unter **Filter** grenzen Sie nach Gebiet, **Quelle**, **Art**, Zeitraum,
+  **Status** und **Moderation** ein.
+- Die Liste zeigt je Sichtung die laufende Nummer, **Gemeldet am**,
+  **Konfidenz**, **Koordinaten**, den **Status** mit Quelle und Art sowie den
+  Stand der **Moderation**.
+
+Welche Aktionen Sie bei einer Sichtung ausführen können, etwa moderieren oder
+löschen, hängt von Ihrer Rolle im Verein ab.
+
+```{image} /_assets/cloud/sichtungen-einzelsichtungen.webp
+:alt: Seite Sichtungen (Einzelsichtungen) eines Vereins in der Hivora Cloud mit Zeitraum, Aktualisieren, Exportieren, Filter und der Liste mit Nummer, Gemeldet am, Konfidenz, Koordinaten, Status und Moderation.
+:width: 100%
+```

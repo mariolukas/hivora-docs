@@ -31,19 +31,15 @@ myst_heading_anchors = 3
 
 source_suffix = {".md": "markdown"}
 
-# Drafts are kept in the repo but not built yet: the cloud pages go live in
-# a later step, the app page waits for the HornetLog documentation, the
-# configuration page and glossary are still placeholders.
+# Drafts are kept in the repo but not built yet: the app page waits for the
+# HornetLog documentation, the configuration page and glossary are still
+# placeholders.
 exclude_patterns = [
     "_build",
     "_assets",
     "locale",
     "sense/konfiguration.md",
     "hilfe/glossar.md",
-    "cloud/einfuehrung.md",
-    "cloud/konto.md",
-    "cloud/locktoepfe.md",
-    "cloud/sichtungen.md",
     "app/hornetlog.md",
 ]
 

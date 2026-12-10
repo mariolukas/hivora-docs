@@ -1,0 +1,279 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Hivora Team
+# This file is distributed under the same license as the Hivora package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Hivora\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-10 14:59+0100\n"
+"PO-Revision-Date: 2026-12-10 15:00+0100\n"
+"Last-Translator: Hivora Team\n"
+"Language-Team: en\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../cloud/ueberblick.md:1
+msgid ""
+"Wie ist die Oberfläche der Hivora Cloud aufgebaut und was zeigt das "
+"Dashboard?"
+msgstr ""
+"How is the Hivora Cloud interface laid out and what does the dashboard show?"
+
+#: ../../cloud/ueberblick.md:9
+msgid "Überblick über die Hivora Cloud"
+msgstr "Overview of Hivora Cloud"
+
+#: ../../cloud/ueberblick.md:11
+#, python-brace-format
+msgid ""
+"Nach der Anmeldung zeigt die Hivora Cloud links ein Menü, oben eine "
+"Kopfzeile und in der Mitte die gewählte Seite. Diese Seite erklärt die "
+"Bereiche und das Dashboard. Wie Sie ein Konto anlegen und sich anmelden, "
+"steht unter {doc}`/cloud/konto`."
+msgstr ""
+"After you sign in, Hivora Cloud shows a menu on the left, a header bar at "
+"the top and the selected page in the middle. This page explains these areas "
+"and the dashboard. How to create an account and sign in is described in "
+"{doc}`/cloud/konto`."
+
+#: ../../cloud/ueberblick.md:16
+msgid ""
+"Hivora Cloud nach der Anmeldung als Vereinsmitglied: links das Menü mit "
+"Dashboard, Karte, Einzelsichtungen, Nestmeldungen, Meine Locktöpfe, "
+"Locktopf-Sichtungen, Locktopf-Statistik und Bekanntmachungen, oben die "
+"Kopfzeile mit „Organisation wechseln“, Sprache, Darstellung und "
+"Benutzermenü, in der Mitte das Dashboard mit Kennzahlen und dem Diagramm "
+"Sichtungsaktivität."
+msgstr ""
+"Hivora Cloud after signing in as an association member: on the left the menu"
+" with Dashboard, Map, Individual sightings, Nest reports, My Bait Stations, "
+"Station Sightings, Station Statistics and Announcements, at the top the "
+"header bar with “Switch workspace”, language, appearance and user menu, in "
+"the middle the dashboard with key figures and the Sighting activity chart."
+
+#: ../../cloud/ueberblick.md:21
+msgid "Das Menü der Hivora Cloud"
+msgstr "The Hivora Cloud menu"
+
+#: ../../cloud/ueberblick.md:23
+msgid ""
+"Welche Einträge das Menü links zeigt, hängt von Ihrer Nutzungsart und Ihrer "
+"Rolle ab. Unter **Arbeitsbereich** finden Sie:"
+msgstr ""
+"Which entries the menu on the left shows depends on how you use Hivora and "
+"on your role. Under **Workspace** you find:"
+
+#: ../../cloud/ueberblick.md:30
+msgid "Eintrag"
+msgstr "Entry"
+
+#: ../../cloud/ueberblick.md:31
+msgid "Inhalt"
+msgstr "Content"
+
+#: ../../cloud/ueberblick.md:32
+msgid "**Dashboard**"
+msgstr "**Dashboard**"
+
+#: ../../cloud/ueberblick.md:33
+msgid ""
+"Kennzahlen und Diagramme zu Sichtungen und Nestern im Gebiet Ihres Vereins. "
+"Nur für Mitglieder eines Vereins."
+msgstr ""
+"Key figures and charts on sightings and nests in your association's area. "
+"Only for members of an association."
+
+#: ../../cloud/ueberblick.md:35
+msgid "**Karte**"
+msgstr "**Map**"
+
+#: ../../cloud/ueberblick.md:36
+msgid "Sichtungen auf einer Karte."
+msgstr "Sightings on a map."
+
+#: ../../cloud/ueberblick.md:37
+msgid "**Einzelsichtungen**"
+msgstr "**Individual sightings**"
+
+#: ../../cloud/ueberblick.md:38
+#, python-brace-format
+msgid ""
+"Liste der Sichtungen im Gebiet Ihres Vereins. Siehe "
+"{doc}`/cloud/sichtungen`. Nur für Mitglieder eines Vereins."
+msgstr ""
+"List of the sightings in your association's area. See "
+"{doc}`/cloud/sichtungen`. Only for members of an association."
+
+#: ../../cloud/ueberblick.md:40
+msgid "**Nestmeldungen**"
+msgstr "**Nest reports**"
+
+#: ../../cloud/ueberblick.md:41
+msgid ""
+"Gemeldete Nester im Gebiet Ihres Vereins. Nur für Mitglieder eines Vereins."
+msgstr ""
+"Reported nests in your association's area. Only for members of an "
+"association."
+
+#: ../../cloud/ueberblick.md:42
+msgid "**Meine Locktöpfe**"
+msgstr "**My Bait Stations**"
+
+#: ../../cloud/ueberblick.md:43
+#, python-brace-format
+msgid "Ihre Hivora Sense Locktöpfe. Siehe {doc}`/cloud/locktoepfe`."
+msgstr "Your Hivora Sense bait stations. See {doc}`/cloud/locktoepfe`."
+
+#: ../../cloud/ueberblick.md:44
+msgid "**Locktopf-Sichtungen**"
+msgstr "**Station Sightings**"
+
+#: ../../cloud/ueberblick.md:45
+#, python-brace-format
+msgid ""
+"Die Sichtungen Ihrer eigenen Locktöpfe. Siehe {doc}`/cloud/sichtungen`."
+msgstr ""
+"The sightings of your own bait stations. See {doc}`/cloud/sichtungen`."
+
+#: ../../cloud/ueberblick.md:46
+msgid "**Locktopf-Statistik**"
+msgstr "**Station Statistics**"
+
+#: ../../cloud/ueberblick.md:47
+#, python-brace-format
+msgid "Kennzahlen zu Ihren Locktöpfen. Siehe {doc}`/cloud/locktoepfe`."
+msgstr "Key figures for your bait stations. See {doc}`/cloud/locktoepfe`."
+
+#: ../../cloud/ueberblick.md:48
+msgid "**Bekanntmachungen**"
+msgstr "**Announcements**"
+
+#: ../../cloud/ueberblick.md:49
+msgid "Neuigkeiten und Hinweise, allgemein und für Ihren Standort."
+msgstr "News and notices, general and for your location."
+
+#: ../../cloud/ueberblick.md:52
+#, python-brace-format
+msgid ""
+"Wer einen Verein verwaltet, sieht zusätzlich den Bereich **Verwaltung**, zum"
+" Beispiel mit **Mitglieder**. Siehe {doc}`/cloud/verein`."
+msgstr ""
+"If you manage an association, you also see the **Management** section, for "
+"example with **Members**. See {doc}`/cloud/verein`."
+
+#: ../../cloud/ueberblick.md:55
+msgid ""
+"Mit dem Pfeil unten im Menü klappen Sie das Menü ein und wieder aus. "
+"Darunter steht die Version der Hivora Cloud."
+msgstr ""
+"The arrow at the bottom of the menu collapses and expands the menu. Below it"
+" is the Hivora Cloud version."
+
+#: ../../cloud/ueberblick.md:58
+msgid "Die Kopfzeile der Hivora Cloud"
+msgstr "The Hivora Cloud header bar"
+
+#: ../../cloud/ueberblick.md:60
+msgid "In der Kopfzeile oben finden Sie von links nach rechts:"
+msgstr "In the header bar at the top you find, from left to right:"
+
+#: ../../cloud/ueberblick.md:62
+msgid ""
+"**Organisation wechseln**: Sind Sie Mitglied in einem oder mehreren "
+"Vereinen, wählen Sie hier, in welchem Verein Sie gerade arbeiten. Dashboard,"
+" Einzelsichtungen und Nestmeldungen zeigen dann die Daten dieses Vereins."
+msgstr ""
+"**Switch workspace**: if you are a member of one or more associations, "
+"choose here which association you are currently working in. Dashboard, "
+"individual sightings and nest reports then show that association's data."
+
+#: ../../cloud/ueberblick.md:65
+#, python-brace-format
+msgid ""
+"**Weltkugel**: stellt die Sprache der Oberfläche um. Bei der nächsten "
+"Anmeldung gilt wieder die bevorzugte Sprache aus den Kontoeinstellungen; wie"
+" Sie diese dauerhaft ändern, steht unter {doc}`/cloud/konto`."
+msgstr ""
+"**Globe**: switches the interface language. At your next sign-in, the "
+"preferred language from the account settings applies again; how to change it"
+" permanently is described in {doc}`/cloud/konto`."
+
+#: ../../cloud/ueberblick.md:68
+msgid "**Sonne**: wählt die Darstellung **Hell**, **Dunkel** oder **System**."
+msgstr "**Sun**: chooses the appearance **Light**, **Dark** or **System**."
+
+#: ../../cloud/ueberblick.md:69
+msgid "**Ihre E-Mail-Adresse**: öffnet das Benutzermenü."
+msgstr "**Your email address**: opens the user menu."
+
+#: ../../cloud/ueberblick.md:71
+msgid "Das Benutzermenü der Hivora Cloud"
+msgstr "The Hivora Cloud user menu"
+
+#: ../../cloud/ueberblick.md:73
+msgid ""
+"Ein Klick auf Ihre E-Mail-Adresse oben rechts öffnet das Benutzermenü mit "
+"**Kontoeinstellungen**, **Pläne & Lizenzen** und **Abmelden**."
+msgstr ""
+"Clicking your email address at the top right opens the user menu with "
+"**Account Settings**, **Plans & Licenses** and **Log out**."
+
+#: ../../cloud/ueberblick.md:76
+msgid ""
+"Geöffnetes Benutzermenü oben rechts in der Hivora Cloud mit den Einträgen "
+"Kontoeinstellungen (hervorgehoben), Pläne & Lizenzen und Abmelden."
+msgstr ""
+"Open user menu at the top right of Hivora Cloud with the entries Account "
+"Settings (highlighted), Plans & Licenses and Log out."
+
+#: ../../cloud/ueberblick.md:81
+msgid "Das Dashboard der Hivora Cloud"
+msgstr "The Hivora Cloud dashboard"
+
+#: ../../cloud/ueberblick.md:83
+msgid ""
+"Das **Dashboard** sehen Mitglieder eines Vereins. Es fasst Sichtungen und "
+"Nester im Gebiet des Vereins zusammen:"
+msgstr ""
+"Members of an association see the **Dashboard**. It summarises sightings and"
+" nests in the association's area:"
+
+#: ../../cloud/ueberblick.md:86
+msgid ""
+"Oben rechts wählen Sie den Zeitraum, zum Beispiel **Letzte 30 Tage**. Mit "
+"**PDF-Export** speichern Sie das Dashboard als PDF."
+msgstr ""
+"At the top right you choose the period, for example **Last 30 days**. "
+"**Export PDF** saves the dashboard as a PDF."
+
+#: ../../cloud/ueberblick.md:88
+msgid ""
+"Unter **Filter** grenzen Sie die Auswertung ein, zum Beispiel nach Quelle "
+"(App, Meldeformular, Hivora Sense), nach Art und nach Beobachtungsgebiet."
+msgstr ""
+"Under **Filters** you narrow down the analysis, for example by source (App, "
+"Report form, Hivora Sense), by species and by observation area."
+
+#: ../../cloud/ueberblick.md:90
+msgid ""
+"Die Kacheln zeigen Kennzahlen wie **Sichtungen gesamt**, **Neu im "
+"Zeitraum**, **Nester gemeldet** und **Nester entfernt**. Ein kleiner Hinweis"
+" unter jeder Zahl sagt, ob sie vom gewählten Zeitraum abhängt."
+msgstr ""
+"The tiles show key figures such as **Total Sightings**, **New in period**, "
+"**Nests reported** and **Nests removed**. A small note below each number "
+"says whether it depends on the selected period."
+
+#: ../../cloud/ueberblick.md:93
+msgid ""
+"Das Diagramm **Sichtungsaktivität** zeigt die Sichtungen pro Tag im "
+"gewählten Zeitraum. Weiter unten folgen weitere Auswertungen."
+msgstr ""
+"The **Sighting activity** chart shows the sightings per day in the selected "
+"period. Further analyses follow below."

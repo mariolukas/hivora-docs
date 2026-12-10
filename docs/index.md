@@ -24,9 +24,9 @@ Beobachtung und Eindämmung der invasiven **Asiatischen Hornisse**
   die Meldungen, Erkennungen und die Arbeit im Team zu einem gemeinsamen
   Lagebild zusammenführt.
 
-Diese Dokumentation beschreibt derzeit vor allem **Hivora Sense** – den Aufbau
-und die Inbetriebnahme der Hardware. Die Kapitel zur **HornetLog App**, zur
-**Hivora Cloud** und zu **Hivora Select** folgen nach und nach.
+Diese Dokumentation beschreibt **Hivora Sense** – den Aufbau und die
+Inbetriebnahme der Hardware – und die Nutzung der **Hivora Cloud**. Die Kapitel
+zur **HornetLog App** und zu **Hivora Select** folgen nach und nach.
 
 ```{toctree}
 :caption: Hivora

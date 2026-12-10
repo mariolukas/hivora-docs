@@ -1,0 +1,251 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Hivora Team
+# This file is distributed under the same license as the Hivora package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Hivora\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-10 14:59+0100\n"
+"PO-Revision-Date: 2026-12-10 15:00+0100\n"
+"Last-Translator: Hivora Team\n"
+"Language-Team: en\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../cloud/verein.md:1
+msgid ""
+"Wie lege ich einen Verein in der Hivora Cloud an und füge Mitglieder hinzu?"
+msgstr "How do I create an association in Hivora Cloud and add members?"
+
+#: ../../cloud/verein.md:9
+msgid "Verein in der Hivora Cloud"
+msgstr "Associations in Hivora Cloud"
+
+#: ../../cloud/verein.md:11
+msgid ""
+"Imkervereine, Ortsgruppen und Initiativen arbeiten in der Hivora Cloud als "
+"Organisation zusammen. Die Mitglieder eines Vereins sehen das Dashboard, die"
+" Einzelsichtungen und die Nestmeldungen im Gebiet des Vereins. Wer den "
+"Verein verwaltet, fügt Mitglieder hinzu und vergibt Rollen."
+msgstr ""
+"Beekeeping associations, local chapters and initiatives work together in "
+"Hivora Cloud as an organisation. The members of an association see the "
+"dashboard, the individual sightings and the nest reports in the "
+"association's area. Whoever manages the association adds members and assigns"
+" roles."
+
+#: ../../cloud/verein.md:16
+msgid "Einen Verein in der Hivora Cloud anlegen"
+msgstr "Create an association in Hivora Cloud"
+
+#: ../../cloud/verein.md:18
+#, python-brace-format
+msgid ""
+"Wählen Sie bei der ersten Anmeldung unter **Wie möchtest du Hivora nutzen?**"
+" die Karte **Vereine** und klicken Sie auf **Mit Registrierung fortfahren**."
+" Wie Sie dorthin kommen, steht unter {doc}`/cloud/konto`."
+msgstr ""
+"At your first sign-in, under **How will you use Hivora?**, choose the "
+"**Associations** card and click **Continue with registration**. How to get "
+"there is described in {doc}`/cloud/konto`."
+
+#: ../../cloud/verein.md:22
+msgid ""
+"Tragen Sie auf der Seite **Imkerverein-Organisation einrichten** den "
+"**Vereins- / Organisationsname**n ein."
+msgstr ""
+"On the page **Set up your Beekeeping Association organization**, enter the "
+"**Association / Organization name**."
+
+#: ../../cloud/verein.md:24
+msgid ""
+"Wählen Sie das **Land** und suchen Sie unter **Region (Bundesland / NUTS)** "
+"das Gebiet Ihres Vereins."
+msgstr ""
+"Choose the **Country** and search for your association's area under **Region"
+" (state / NUTS)**."
+
+#: ../../cloud/verein.md:26
+msgid ""
+"Wählen Sie die **Vereinsgröße**. Sie dient nur zur Einstufung des "
+"Vereinsplans und begrenzt nicht, wie viele Personen die Hivora Cloud nutzen."
+msgstr ""
+"Choose the **Association size**. It is only used to classify the association"
+" plan and does not limit how many people can use Hivora Cloud."
+
+#: ../../cloud/verein.md:28
+msgid "Klicken Sie auf **Verein anlegen**."
+msgstr "Click **Create association**."
+
+#: ../../cloud/verein.md:30
+msgid ""
+"Wer den Verein anlegt, verwaltet ihn danach mit der Rolle **Operations-"
+"Admin**."
+msgstr ""
+"Whoever creates the association then manages it with the role **Operations "
+"Admin**."
+
+#: ../../cloud/verein.md:32
+msgid "Mitglieder eines Vereins in der Hivora Cloud ansehen"
+msgstr "View the members of an association in Hivora Cloud"
+
+#: ../../cloud/verein.md:34
+msgid ""
+"Öffnen Sie im Menü links unter **Verwaltung** den Eintrag **Mitglieder**. "
+"Die Seite **Organisationsmitglieder** zeigt unter **Mitglieder & "
+"Einladungen** alle Mitglieder und offenen Einladungen Ihres Vereins mit "
+"**Benutzer**, **Status**, **Rolle**, **Telefon** und **Regionen**. Den "
+"Bereich **Verwaltung** sehen nur Personen, die den Verein verwalten."
+msgstr ""
+"In the menu on the left, under **Management**, open **Members**. The "
+"**Organization Members** page shows, under **Members & invitations**, all "
+"members and open invitations of your association with **User**, **Status**, "
+"**Role**, **Phone** and **Regions**. Only people who manage the association "
+"see the **Management** section."
+
+#: ../../cloud/verein.md:40
+msgid ""
+"Seite Organisationsmitglieder eines Demo-Vereins in der Hivora Cloud mit "
+"zwei Mitgliedern, ihren Rollen Operations-Admin und Operations-Mitglied und "
+"der Region; die Schaltfläche „Benutzer hinzufügen“ ist hervorgehoben."
+msgstr ""
+"Organization Members page of a demo association in Hivora Cloud with two "
+"members, their roles Operations Admin and Operations Member and the region; "
+"the “Add User” button is highlighted."
+
+#: ../../cloud/verein.md:45
+msgid ""
+"Rechts in jeder Zeile öffnet der Stift **Mitgliedschaft bearbeiten**, um "
+"Rolle und Status zu ändern. Mit dem Papierkorb widerrufen Sie eine "
+"Mitgliedschaft. Bei offenen Einladungen können Sie die Einladung erneut "
+"senden oder den Einladungslink kopieren."
+msgstr ""
+"On the right of each row, the pencil opens **Edit Membership** to change "
+"role and status. The bin revokes a membership. For open invitations you can "
+"resend the invitation or copy the invitation link."
+
+#: ../../cloud/verein.md:50
+msgid "Ein Mitglied zum Verein in der Hivora Cloud hinzufügen"
+msgstr "Add a member to an association in Hivora Cloud"
+
+#: ../../cloud/verein.md:52
+msgid ""
+"Klicken Sie auf der Seite **Organisationsmitglieder** auf **Benutzer "
+"hinzufügen**."
+msgstr "On the **Organization Members** page, click **Add User**."
+
+#: ../../cloud/verein.md:54
+msgid "Tragen Sie die **E-Mail-Adresse** der Person ein."
+msgstr "Enter the person's **Email Address**."
+
+#: ../../cloud/verein.md:55
+msgid ""
+"Optional tragen Sie eine **Telefonnummer** im internationalen Format ein, "
+"zum Beispiel +4930123456. Sie wird nur übernommen, wenn die Person noch "
+"keine Nummer hinterlegt hat."
+msgstr ""
+"Optionally enter a **Phone number** in international format, for example "
+"+4930123456. It is only applied if the person has no number on file yet."
+
+#: ../../cloud/verein.md:58
+msgid "Wählen Sie die **Rolle**, zum Beispiel **Operations-Mitglied**."
+msgstr "Choose the **Role**, for example **Operations Member**."
+
+#: ../../cloud/verein.md:59
+msgid "Klicken Sie auf **Benutzer hinzufügen**."
+msgstr "Click **Add User**."
+
+#: ../../cloud/verein.md:61
+msgid ""
+"Dialog „Benutzer hinzufügen“ der Hivora Cloud mit einer Beispiel-E-Mail-"
+"Adresse, leerer Telefonnummer und der Rolle Operations-Mitglied; die "
+"Schaltfläche „Benutzer hinzufügen“ ist hervorgehoben."
+msgstr ""
+"Hivora Cloud “Add User” dialog with a sample email address, an empty phone "
+"number and the role Operations Member; the “Add User” button is highlighted."
+
+#: ../../cloud/verein.md:66
+msgid ""
+"Hat die Person schon ein Konto in der Hivora Cloud, wird sie dem Verein "
+"direkt zugewiesen. Neue Personen erhalten automatisch eine Einladungs-E-Mail"
+" und erscheinen in der Liste mit **Einladung ausstehend**."
+msgstr ""
+"If the person already has a Hivora Cloud account, they are assigned to the "
+"association directly. New people automatically receive an invitation email "
+"and appear in the list with **Invitation pending**."
+
+#: ../../cloud/verein.md:70
+msgid "Eine Einladung zu einem Verein in der Hivora Cloud annehmen"
+msgstr "Accept an invitation to an association in Hivora Cloud"
+
+#: ../../cloud/verein.md:72
+msgid "Öffnen Sie den Link in der Einladungs-E-Mail."
+msgstr "Open the link in the invitation email."
+
+#: ../../cloud/verein.md:73
+msgid ""
+"Die Seite **Einladung annehmen** übernimmt Ihre E-Mail-Adresse aus der "
+"Einladung. Legen Sie ein Passwort fest und ergänzen Sie Ihren Namen."
+msgstr ""
+"The **Accept invitation** page takes your email address from the invitation."
+" Set a password and add your name."
+
+#: ../../cloud/verein.md:75
+msgid ""
+"Klicken Sie auf **Einladung annehmen** und melden Sie sich anschließend an."
+msgstr "Click **Accept invitation** and then sign in."
+
+#: ../../cloud/verein.md:77
+msgid "Rollen in einem Verein der Hivora Cloud"
+msgstr "Roles in a Hivora Cloud association"
+
+#: ../../cloud/verein.md:83
+msgid "Rolle"
+msgstr "Role"
+
+#: ../../cloud/verein.md:84
+msgid "Was sie im Verein sieht und tut"
+msgstr "What it sees and does in the association"
+
+#: ../../cloud/verein.md:85
+msgid "**Operations-Admin**"
+msgstr "**Operations Admin**"
+
+#: ../../cloud/verein.md:86
+msgid ""
+"Verwaltet den Verein. Sieht zusätzlich den Bereich **Verwaltung** mit "
+"**Mitglieder**, **Regionen**, **Stammdaten**, **Meldeformulare**, "
+"**Datenschutz** und **Aktivitäten**."
+msgstr ""
+"Manages the association. Also sees the **Management** section with "
+"**Members**, **Regions**, **Master data**, **Report forms**, **Privacy** and"
+" **Activity**."
+
+#: ../../cloud/verein.md:89
+msgid "**Operations-Mitglied**"
+msgstr "**Operations Member**"
+
+#: ../../cloud/verein.md:90
+msgid ""
+"Arbeitet im Verein mit: **Dashboard**, **Karte**, **Einzelsichtungen** und "
+"**Nestmeldungen**. Den Bereich **Verwaltung** sieht diese Rolle nicht."
+msgstr ""
+"Works in the association: **Dashboard**, **Map**, **Individual sightings** "
+"and **Nest reports**. This role does not see the **Management** section."
+
+#: ../../cloud/verein.md:94
+#, python-brace-format
+msgid ""
+"Sind Sie Mitglied in mehreren Vereinen, wechseln Sie oben in der Kopfzeile "
+"über **Organisation wechseln** zwischen ihnen. Mehr zur Oberfläche steht "
+"unter {doc}`/cloud/ueberblick`."
+msgstr ""
+"If you are a member of several associations, switch between them with "
+"**Switch workspace** in the header bar at the top. More about the interface "
+"is in {doc}`/cloud/ueberblick`."
