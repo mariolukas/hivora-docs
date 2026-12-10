@@ -1,0 +1,162 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Hivora Team
+# This file is distributed under the same license as the Hivora package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Hivora\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-10 16:42+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: en <LL@li.org>\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../hilfe/faq.md:1
+msgid "Was sind häufige Fragen zum Aufbau und Betrieb von Hivora Sense?"
+msgstr ""
+"What are frequently asked questions about building and running Hivora Sense?"
+
+#: ../../hilfe/faq.md:9
+msgid "Häufige Fragen zu Hivora Sense"
+msgstr "Frequently asked questions about Hivora Sense"
+
+#: ../../hilfe/faq.md:11
+#, python-brace-format
+msgid ""
+"Hier finden Sie kurze Antworten auf häufige Fragen zu Hivora Sense. "
+"Ausführliche Hilfe bei Problemen steht unter {doc}`/sense/fehlersuche`."
+msgstr ""
+"Here you find short answers to frequently asked questions about Hivora "
+"Sense. Detailed help with problems is available under "
+"{doc}`/sense/fehlersuche`."
+
+#: ../../hilfe/faq.md:14
+msgid "Fängt Hivora Sense Hornissen?"
+msgstr "Does Hivora Sense catch hornets?"
+
+#: ../../hilfe/faq.md:16
+#, python-brace-format
+msgid ""
+"Nein. Hivora Sense ist ein Beobachtungsgerät. Die Hornissen nehmen am Docht "
+"Lockstoff auf, die Kamera erkennt sie und speichert ein Foto. Danach fliegen"
+" die Tiere wieder ab. Mehr dazu unter {doc}`/sense/einfuehrung`."
+msgstr ""
+"No. Hivora Sense is an observation device. The hornets take up bait at the "
+"wick, the camera detects them and saves a photo. The insects then fly off "
+"again. More on this under {doc}`/sense/einfuehrung`."
+
+#: ../../hilfe/faq.md:20
+msgid "Muss ich für Hivora Sense löten?"
+msgstr "Do I need to solder for Hivora Sense?"
+
+#: ../../hilfe/faq.md:22
+#, python-brace-format
+msgid ""
+"Nein. Die Kamera-Elektronik des Seeed Studio XIAO ESP32-S3 Sense wird nur "
+"zusammengesteckt (siehe {doc}`/sense/kamera-vorbereiten`), alle anderen "
+"Teile werden gesteckt, gedreht oder mit einem Kabelbinder fixiert (siehe "
+"{doc}`/sense/montage`)."
+msgstr ""
+"No. The camera electronics of the Seeed Studio XIAO ESP32-S3 Sense are only "
+"plugged together (see {doc}`/sense/kamera-vorbereiten`); all other parts are"
+" plugged, screwed or fixed with a cable tie (see {doc}`/sense/montage`)."
+
+#: ../../hilfe/faq.md:27
+msgid "Brauche ich einen eigenen 3D-Drucker für Hivora Sense?"
+msgstr "Do I need my own 3D printer for Hivora Sense?"
+
+#: ../../hilfe/faq.md:29
+#, python-brace-format
+msgid ""
+"Nein. Viele Vereine und Maker Spaces haben 3D-Drucker. Solche Orte finden "
+"Sie auf der Karte unter <https://maker-faire.de/makerspaces/>. Welche Teile "
+"gedruckt werden, steht unter {doc}`/sense/material`."
+msgstr ""
+"No. Many clubs and maker spaces have 3D printers. You can find such places "
+"on the map at <https://maker-faire.de/makerspaces/>. Which parts are printed"
+" is listed under {doc}`/sense/material`."
+
+#: ../../hilfe/faq.md:33
+msgid "Welchen Lockstoff verwende ich für Hivora Sense?"
+msgstr "Which bait do I use for Hivora Sense?"
+
+#: ../../hilfe/faq.md:35
+#, python-brace-format
+msgid ""
+"Den Lockstoff mischen Sie selbst aus hochprozentigem Schwarzbier, lieblichem"
+" Weißwein und Himbeersirup zu gleichen Teilen. Die Anleitung steht unter "
+"{doc}`/sense/lockstoff`."
+msgstr ""
+"You mix the bait yourself from strong dark beer, sweet white wine and "
+"raspberry syrup in equal parts. The instructions are under "
+"{doc}`/sense/lockstoff`."
+
+#: ../../hilfe/faq.md:39
+msgid "Was bedeutet die blinkende LED an Hivora Sense?"
+msgstr "What does the blinking LED on Hivora Sense mean?"
+
+#: ../../hilfe/faq.md:41
+#, python-brace-format
+msgid ""
+"Die kleine LED auf dem Kameramodul zeigt den Zustand von Hivora Sense an. "
+"Langsames Blinken heißt zum Beispiel, dass Hivora Sense sein eigenes WLAN "
+"geöffnet hat. Alle Blinkmuster erklärt der Abschnitt {ref}`status-led`."
+msgstr ""
+"The small LED on the camera module shows the state of Hivora Sense. Slow "
+"blinking, for example, means that Hivora Sense has opened its own Wi-Fi "
+"network. The section {ref}`status-led` explains all blink patterns."
+
+#: ../../hilfe/faq.md:45
+msgid "Warum ist Hivora Sense nachts nicht erreichbar?"
+msgstr "Why can't I reach Hivora Sense at night?"
+
+#: ../../hilfe/faq.md:47
+#, python-brace-format
+msgid ""
+"Wird es dunkel, geht Hivora Sense in den Nachtmodus und ruht bis zum Morgen."
+" In der Cloud erscheint der Locktopf dann als „offline“. Das ist normal und "
+"kein Fehler. Details stehen unter {doc}`/sense/fehlersuche`."
+msgstr ""
+"When it gets dark, Hivora Sense switches to night mode and rests until the "
+"morning. The bait station then shows as “offline” in the Cloud. This is "
+"normal and not an error. Details are under {doc}`/sense/fehlersuche`."
+
+#: ../../hilfe/faq.md:51
+msgid "Funktioniert Hivora Sense ohne WLAN?"
+msgstr "Does Hivora Sense work without Wi-Fi?"
+
+#: ../../hilfe/faq.md:53
+#, python-brace-format
+msgid ""
+"Ja. Ohne WLAN speichert Hivora Sense die Bilder auf der SD-Karte. Sie holen "
+"sie mit der HornetLog App per Bluetooth ab oder über die Galerie im eigenen "
+"WLAN des Locktopfs. Die Einrichtung beschreibt {doc}`/sense/software`."
+msgstr ""
+"Yes. Without Wi-Fi, Hivora Sense stores the images on the SD card. You "
+"collect them with the HornetLog app via Bluetooth or through the gallery in "
+"the bait station's own Wi-Fi network. {doc}`/sense/software` describes the "
+"setup."
+
+#: ../../hilfe/faq.md:57
+msgid "Wie lange läuft Hivora Sense mit einer Powerbank?"
+msgstr "How long does Hivora Sense run on a power bank?"
+
+#: ../../hilfe/faq.md:59
+#, python-brace-format
+msgid ""
+"Mit einer Powerbank mit 20.000 mAh läuft Hivora Sense erfahrungsgemäß bis zu"
+" fünf Tage. Wählen Sie in den Einstellungen den Ruhezustand „Peripherie "
+"aus“, damit sich die Powerbank nicht abschaltet. Mehr dazu unter "
+"{doc}`/sense/fehlersuche`."
+msgstr ""
+"With a 20,000 mAh power bank, Hivora Sense runs for up to five days in our "
+"experience. In the settings, choose the idle state “Peripherals off” so that"
+" the power bank does not switch off. More on this under "
+"{doc}`/sense/fehlersuche`."
