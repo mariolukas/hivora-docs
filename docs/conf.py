@@ -1,5 +1,6 @@
 """Sphinx configuration for the Hivora handbook (docs.hivora.eu)."""
 
+import os
 import sys
 from datetime import datetime
 from pathlib import Path
@@ -17,6 +18,7 @@ extensions = [
     "sphinxcontrib.youtube",
     "hivora_assets",
     "hivora_meta",
+    "hivora_rag",
 ]
 
 # Section labels are prefixed with the page ("sense/montage:Title") so equal
@@ -70,3 +72,19 @@ html_theme_options = {
     "color_mode": "auto",
     "show_ai_links": False,
 }
+
+# -- Canonical URL ------------------------------------------------------------
+# Base for absolute links (also used by the RAG export). Read the Docs sets
+# READTHEDOCS_CANONICAL_URL per project and language; elsewhere it is derived
+# from the build language, which may be overridden with ``-D language=<code>``
+# and is therefore only known in ``config-inited``.
+html_baseurl = os.environ.get("READTHEDOCS_CANONICAL_URL", "")
+
+
+def _default_baseurl(app, config):
+    if not config.html_baseurl:
+        config.html_baseurl = f"https://docs.hivora.eu/{config.language}/latest/"
+
+
+def setup(app):
+    app.connect("config-inited", _default_baseurl)

@@ -14,13 +14,18 @@ SPHINXAUTOBUILD ?= sphinx-autobuild
 LIVEHOST      ?= 127.0.0.1
 LIVEPORT      ?= 8100
 
-.PHONY: help Makefile html gettext html-all update-po live clean
+.PHONY: help Makefile html rag gettext html-all update-po live clean
 
 help:
 	@$(SPHINXBUILD) -M help "$(SOURCEDIR)" "$(BUILDDIR)" $(SPHINXOPTS)
 
 html:
 	@$(SPHINXBUILD) -a -b html "$(SOURCEDIR)" "$(BUILDDIR)/html" $(SPHINXOPTS)
+
+# Build the HTML (which also writes the RAG export) and show a short summary.
+rag: html
+	@wc -l < "$(BUILDDIR)/html/_rag/chunks.jsonl" | xargs echo "chunks:"
+	@head -n 1 "$(BUILDDIR)/html/_rag/chunks.jsonl"
 
 gettext:
 	@$(SPHINXBUILD) -b gettext "$(SOURCEDIR)" "$(BUILDDIR)/gettext" $(SPHINXOPTS)

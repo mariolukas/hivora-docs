@@ -5,6 +5,7 @@ logged as Sphinx warnings once all sources are read.
 """
 
 import datetime
+import re
 
 from docutils import nodes
 from sphinx.application import Sphinx
@@ -41,6 +42,26 @@ def check_metadata(docname: str, meta: dict) -> list[str]:
     return problems
 
 
+_INLINE_MARKUP = [
+    (re.compile(r"!?\[([^\]]*)\]\([^)]*\)"), r"\1"),  # links and images
+    (re.compile(r"(\*\*|__)(.+?)\1"), r"\2"),  # strong
+    (re.compile(r"(?<![\w*])([*_])(?=\S)(.+?)(?<=\S)\1(?![\w*])"), r"\2"),  # emphasis
+    (re.compile(r"`+([^`]+)`+"), r"\1"),  # inline code
+]
+
+
+def plain_text(text: str) -> str:
+    """Strip inline MyST markup so ``zusammenfassung`` is plain text.
+
+    The summary is documented as plain text. This makes the metadata the same
+    in every language: with ``language = "de"`` docutils parses the field
+    (markup already gone), otherwise the raw frontmatter string remains.
+    """
+    for pattern, replacement in _INLINE_MARKUP:
+        text = pattern.sub(replacement, text)
+    return " ".join(text.split())
+
+
 def _take_abstract(app: Sphinx, doctree: nodes.document) -> None:
     """Keep ``zusammenfassung`` in the metadata and out of the page.
 
@@ -52,8 +73,13 @@ def _take_abstract(app: Sphinx, doctree: nodes.document) -> None:
     for node in list(doctree.children):
         if isinstance(node, nodes.topic) and "abstract" in node["classes"]:
             paragraphs = [c.astext() for c in node.children if isinstance(c, nodes.paragraph)]
-            app.env.metadata[app.env.docname]["zusammenfassung"] = " ".join(paragraphs)
+            app.env.metadata.setdefault(app.env.docname, {})["zusammenfassung"] = " ".join(
+                paragraphs
+            )
             doctree.remove(node)
+    meta = app.env.metadata.get(app.env.docname)
+    if meta and isinstance(meta.get("zusammenfassung"), str):
+        meta["zusammenfassung"] = plain_text(meta["zusammenfassung"])
 
 
 def _check_all(app: Sphinx, env) -> list[str]:
