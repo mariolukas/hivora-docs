@@ -14,7 +14,7 @@ stand: "2026-11-09"
 
 Willkommen zur Dokumentation von **Hivora** – dem offenen System zur
 Beobachtung und Eindämmung der invasiven **Asiatischen Hornisse**
-(*Vespa velutina*). Hivora besteht aus drei Bausteinen, die ineinandergreifen:
+(*Vespa velutina*). Hivora besteht aus vier Bausteinen, die ineinandergreifen:
 
 - **Hivora Sense** – der digitale Beobachtungs-Locktopf mit lokaler Edge-KI,
   der Aktivität am Locktopf rund um die Uhr erkennt.
@@ -23,6 +23,7 @@ Beobachtung und Eindämmung der invasiven **Asiatischen Hornisse**
 - **Hivora Cloud** – die Web-Plattform auf [hivora.eu](https://hivora.eu/),
   die Meldungen, Erkennungen und die Arbeit im Team zu einem gemeinsamen
   Lagebild zusammenführt.
+- **Hivora Select** – die Anleitungen dazu folgen.
 
 Diese Dokumentation beschreibt **Hivora Sense** – den Aufbau und die
 Inbetriebnahme der Hardware – und die Nutzung der **Hivora Cloud**. Die Kapitel
@@ -50,11 +51,23 @@ sense/fehlersuche
 ```
 
 ```{toctree}
-:caption: Weitere Produkte
+:caption: HornetLog App
+:maxdepth: 1
+
+app/index
+```
+
+```{toctree}
+:caption: Hivora Cloud
 :maxdepth: 1
 
 cloud/index
-app/index
+```
+
+```{toctree}
+:caption: Hivora Select
+:maxdepth: 1
+
 select/index
 ```
 

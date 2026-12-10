@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Hivora Sense\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-10 13:30+0100\n"
+"POT-Creation-Date: 2026-12-10 17:02+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: en <LL@li.org>\n"
@@ -22,17 +22,17 @@ msgstr ""
 
 #: ../../sense/software.md:1
 msgid ""
-"Wie installiere ich die Firmware und koppele den Locktopf mit der HornetLog "
-"App?"
+"Wie installiere ich die Firmware und koppele den Locktopf mit der "
+"HornetLog App?"
 msgstr ""
-"How do I install the firmware and pair the bait station with the HornetLog "
-"app?"
+"How do I install the firmware and pair the bait station with the HornetLog"
+" app?"
 
-#: ../../sense/software.md:8
+#: ../../sense/software.md:9
 msgid "Installation Software"
 msgstr "Software Installation"
 
-#: ../../sense/software.md:10
+#: ../../sense/software.md:11
 msgid ""
 "Die Firmware-Bereitstellung erfolgt über einen browserbasierten Cloud-"
 "Installer mit **WebSerial** auf [hivora.eu](https://hivora.eu/)."
@@ -40,11 +40,11 @@ msgstr ""
 "The firmware is deployed via a browser-based cloud installer using "
 "**WebSerial** at [hivora.eu](https://hivora.eu/)."
 
-#: ../../sense/software.md:13
+#: ../../sense/software.md:14
 msgid "Voraussetzungen"
 msgstr "Requirements"
 
-#: ../../sense/software.md:15
+#: ../../sense/software.md:16
 #, python-brace-format
 msgid ""
 "fertig aufgebauter Hivora Sense Locktopf-Aufsatz (siehe "
@@ -53,131 +53,129 @@ msgstr ""
 "a fully assembled Hivora Sense bait station attachment (see "
 "{doc}`/sense/montage`)"
 
-#: ../../sense/software.md:16
+#: ../../sense/software.md:17
 msgid "Laptop oder anderer Computer mit Internetanschluss"
 msgstr "a laptop or other computer with an internet connection"
 
-#: ../../sense/software.md:17
+#: ../../sense/software.md:18
 msgid "USB-Datenkabel zwischen Rechner und Kameramodul"
 msgstr "a USB data cable between the computer and the camera module"
 
-#: ../../sense/software.md:18
+#: ../../sense/software.md:19
 msgid ""
-"mindestens ein kostenloser Account bei "
-"[hivora.eu](https://hivora.eu/?pk_campaign=aufbauanleitung_de&pk_source=discourse&pk_medium=forum)"
-msgstr ""
-"at least a free account at "
-"[hivora.eu](https://hivora.eu/?pk_campaign=aufbauanleitung_de&pk_source=discourse&pk_medium=forum)"
+"mindestens ein kostenloser Account bei [hivora.eu](https://hivora.eu/)"
+msgstr "at least a free account at [hivora.eu](https://hivora.eu/)"
 
-#: ../../sense/software.md:21
+#: ../../sense/software.md:22
 msgid ""
 "Es wird empfohlen, [Google "
 "Chrome](https://www.google.com/intl/de_de/chrome/) zu verwenden. Andere "
-"Chromium-basierte Browser funktionieren ebenfalls. Unter „Browser-Prüfung“ "
-"muss der Hinweis „Browser ist geeignet“ erscheinen."
+"Chromium-basierte Browser funktionieren ebenfalls. Unter „Browser-Prüfung“"
+" muss der Hinweis „Browser ist geeignet“ erscheinen."
 msgstr ""
 "It is recommended to use [Google "
 "Chrome](https://www.google.com/intl/de_de/chrome/). Other Chromium-based "
 "browsers work as well. Under “Browser check”, the message “Browser is "
 "suitable” must appear."
 
-#: ../../sense/software.md:26
+#: ../../sense/software.md:27
 msgid "Locktopf in hivora.eu anlegen"
 msgstr "Create a bait station in hivora.eu"
 
-#: ../../sense/software.md:28
+#: ../../sense/software.md:29
 msgid ""
-"Nach erfolgreicher Registrierung findet man auf der linken Seite im Menü den"
-" Punkt „Meine Locktöpfe“. Dort klickt man zunächst rechts auf die "
+"Nach erfolgreicher Registrierung findet man auf der linken Seite im Menü "
+"den Punkt „Meine Locktöpfe“. Dort klickt man zunächst rechts auf die "
 "Schaltfläche „Locktopf hinzufügen“."
 msgstr ""
-"After successful registration, you will find the item “My bait stations” in "
-"the menu on the left. There, first click the “Add bait station” button on "
-"the right."
+"After successful registration, you will find the item “My bait stations” "
+"in the menu on the left. There, first click the “Add bait station” button "
+"on the right."
 
-#: ../../sense/software.md:32
+#: ../../sense/software.md:33
 msgid "Locktopf hinzufügen"
 msgstr "Add bait station"
 
-#: ../../sense/software.md:37
+#: ../../sense/software.md:38
 msgid "Es erscheint der Assistent zum Anlegen eines neuen Locktopfes."
 msgstr "The wizard for creating a new bait station appears."
 
-#: ../../sense/software.md:39
+#: ../../sense/software.md:40
 msgid "Assistent zum Anlegen eines neuen Locktopfes"
 msgstr "Wizard for creating a new bait station"
 
-#: ../../sense/software.md:44
+#: ../../sense/software.md:45
 msgid ""
-"Zunächst wählt man einen Namen. Dieser dient später nur zur Wiedererkennung "
-"des Locktopfes in der Übersichtsliste. In der Karte wählt man den Standort "
-"des Locktopfes."
+"Zunächst wählt man einen Namen. Dieser dient später nur zur "
+"Wiedererkennung des Locktopfes in der Übersichtsliste. In der Karte wählt "
+"man den Standort des Locktopfes."
 msgstr ""
-"First, choose a name. This is later used only to identify the bait station "
-"in the overview list. On the map, select the location of the bait station."
+"First, choose a name. This is later used only to identify the bait station"
+" in the overview list. On the map, select the location of the bait "
+"station."
 
-#: ../../sense/software.md:49
+#: ../../sense/software.md:50
 msgid ""
 "Der Standort ist wichtig, wenn man später zu den öffentlichen "
-"Sichtungsmeldungen beitragen möchte und wenn man in Kombination die [hornet-"
-"log.app](https://hornet-log.app) Mobile App nutzen möchte, um Alarmierungen "
-"seines eigenen Locktopfes zu erhalten. Die Position des Locktopfs wird bei "
-"Verwendung der App jedes Mal bei einer Synchronisation mit der App "
-"aktualisiert und an den aktuellen Standort angepasst."
+"Sichtungsmeldungen beitragen möchte und wenn man in Kombination die "
+"[hornet-log.app](https://hornet-log.app) Mobile App nutzen möchte, um "
+"Alarmierungen seines eigenen Locktopfes zu erhalten. Die Position des "
+"Locktopfs wird bei Verwendung der App jedes Mal bei einer Synchronisation "
+"mit der App aktualisiert und an den aktuellen Standort angepasst."
 msgstr ""
 "The location is important if you later want to contribute to the public "
 "sighting reports and if you also want to use the [hornet-"
-"log.app](https://hornet-log.app) mobile app to receive alerts for your own "
-"bait station. When you use the app, the position of the bait station is "
-"updated and adjusted to the current location every time you synchronize with"
-" the app."
+"log.app](https://hornet-log.app) mobile app to receive alerts for your own"
+" bait station. When you use the app, the position of the bait station is "
+"updated and adjusted to the current location every time you synchronize "
+"with the app."
 
-#: ../../sense/software.md:57
+#: ../../sense/software.md:58
 msgid ""
 "Unten schaltet man noch ein, dass man zum öffentlichen Lagebild beitragen "
 "möchte (optional, aber sehr hilfreich für die Community). Den Schritt "
 "schließt man ab, indem man mittels der Schaltfläche „Installieren“ die "
 "Software auf das Gerät überträgt."
 msgstr ""
-"At the bottom, you can also enable that you want to contribute to the public"
-" situational picture (optional, but very helpful for the community). You "
-"complete this step by transferring the software to the device using the "
-"“Install” button."
+"At the bottom, you can also enable that you want to contribute to the "
+"public situational picture (optional, but very helpful for the community)."
+" You complete this step by transferring the software to the device using "
+"the “Install” button."
 
-#: ../../sense/software.md:62
+#: ../../sense/software.md:63
 msgid "Software auf das Gerät übertragen"
 msgstr "Transferring the software to the device"
 
-#: ../../sense/software.md:67 ../../sense/software.md:73
+#: ../../sense/software.md:68 ../../sense/software.md:74
 msgid "Firmware installieren"
 msgstr "Install firmware"
 
-#: ../../sense/software.md:69
+#: ../../sense/software.md:70
 msgid ""
-"In Schritt 2 wird die Software (Firmware) auf den Seeed XIAO ESP32-S3 Sense "
-"(Kameramodul) installiert. Hierzu klickt man einfach auf die Schaltfläche "
-"„Installieren“."
+"In Schritt 2 wird die Software (Firmware) auf den Seeed XIAO ESP32-S3 "
+"Sense (Kameramodul) installiert. Hierzu klickt man einfach auf die "
+"Schaltfläche „Installieren“."
 msgstr ""
-"In step 2, the software (firmware) is installed on the Seeed XIAO ESP32-S3 "
-"Sense (camera module). To do this, simply click the “Install” button."
+"In step 2, the software (firmware) is installed on the Seeed XIAO ESP32-S3"
+" Sense (camera module). To do this, simply click the “Install” button."
 
-#: ../../sense/software.md:78
+#: ../../sense/software.md:79
 msgid ""
-"Es öffnet sich ein weiterer Dialog, welcher unter „Software-Details“ die zu "
-"installierende Version anzeigt. Unter „Browser-Prüfung“ wird angezeigt, ob "
-"der verwendete Browser die USB-Anbindung unterstützt. Erscheint dort "
+"Es öffnet sich ein weiterer Dialog, welcher unter „Software-Details“ die "
+"zu installierende Version anzeigt. Unter „Browser-Prüfung“ wird angezeigt,"
+" ob der verwendete Browser die USB-Anbindung unterstützt. Erscheint dort "
 "„Browser ist geeignet“, kann man fortfahren, indem man auf „Installation "
 "starten“ klickt."
 msgstr ""
 "Another dialog opens, showing the version to be installed under “Software "
-"details”. “Browser check” shows whether the browser you are using supports "
-"the USB connection. If it says “Browser is supported”, continue by clicking "
-"“Start installation”."
+"details”. “Browser check” shows whether the browser you are using supports"
+" the USB connection. If it says “Browser is supported”, continue by "
+"clicking “Start installation”."
 
-#: ../../sense/software.md:84
+#: ../../sense/software.md:85
 msgid ""
-"Mit der Option „Locktopf-Einstellungen auf Werkszustand zurücksetzen“ wird "
-"der Locktopf in den Werkszustand versetzt: Die WLAN-Zugangsdaten werden "
+"Mit der Option „Locktopf-Einstellungen auf Werkszustand zurücksetzen“ wird"
+" der Locktopf in den Werkszustand versetzt: Die WLAN-Zugangsdaten werden "
 "gelöscht und ein neuer Geräteschlüssel sowie ein neues Hotspot-Passwort "
 "erzeugt. Das ist hilfreich, wenn der Locktopf hängen geblieben ist, sein "
 "eigenes WLAN nicht mehr erscheint oder er an einem neuen Ort eingerichtet "
@@ -185,38 +183,39 @@ msgid ""
 "nicht mehr. Daten auf der SD-Karte bleiben unberührt."
 msgstr ""
 "The option “Reset bait station settings to factory defaults” returns the "
-"bait station to its factory state: the Wi-Fi credentials are cleared and a "
-"new device key and hotspot password are generated. This is useful if the "
-"bait station has hung, its own Wi-Fi no longer appears or it is being set up"
-" at a new location. The PIN printed on the device sticker no longer works "
-"afterwards. Data on the SD card is not affected."
+"bait station to its factory state: the Wi-Fi credentials are cleared and a"
+" new device key and hotspot password are generated. This is useful if the "
+"bait station has hung, its own Wi-Fi no longer appears or it is being set "
+"up at a new location. The PIN printed on the device sticker no longer "
+"works afterwards. Data on the SD card is not affected."
 
-#: ../../sense/software.md:93
+#: ../../sense/software.md:94
 msgid "Umgebungsprüfung"
 msgstr "Environment check"
 
-#: ../../sense/software.md:98
+#: ../../sense/software.md:99
 msgid ""
 "Es öffnet sich ein Browserfenster, das anzeigt, dass die Webseite Zugriff "
 "auf den USB-Anschluss anfordert. Wählen Sie in dem angezeigten Kasten die "
 "USB-Verbindung des Controllers aus. In der Regel ist dies, wie im Bild zu "
 "sehen, ein Eintrag wie „usbmodem3101“."
 msgstr ""
-"A browser window opens indicating that the website is requesting access to "
-"the USB port. In the box shown, select the USB connection of the controller."
-" As a rule, this is an entry like “usbmodem3101”, as shown in the image."
+"A browser window opens indicating that the website is requesting access to"
+" the USB port. In the box shown, select the USB connection of the "
+"controller. As a rule, this is an entry like “usbmodem3101”, as shown in "
+"the image."
 
-#: ../../sense/software.md:104
+#: ../../sense/software.md:105
 msgid ""
-"Wenn hier mehrere Geräte aufgelistet werden, sollten alle anderen USB-Geräte"
-" vom Computer getrennt werden. Danach sollte nur noch das Kameramodul übrig "
-"bleiben."
+"Wenn hier mehrere Geräte aufgelistet werden, sollten alle anderen USB-"
+"Geräte vom Computer getrennt werden. Danach sollte nur noch das "
+"Kameramodul übrig bleiben."
 msgstr ""
 "If several devices are listed here, all other USB devices should be "
 "disconnected from the computer. After that, only the camera module should "
 "remain."
 
-#: ../../sense/software.md:109
+#: ../../sense/software.md:110
 msgid ""
 "Anschließend klicken Sie auf „Verbinden“. Die Übertragung der Software "
 "beginnt, und die Software wird auf dem Kameramodul installiert. Dieser "
@@ -225,30 +224,30 @@ msgstr ""
 "Then click “Connect”. The software transfer begins, and the software is "
 "installed on the camera module. This process may take a moment."
 
-#: ../../sense/software.md:113
+#: ../../sense/software.md:114
 msgid "USB-Verbindung des Controllers auswählen"
 msgstr "Selecting the USB connection of the controller"
 
-#: ../../sense/software.md:118
+#: ../../sense/software.md:119
 msgid ""
 "Nach der Installation kann das Fenster über die Schaltfläche „Schließen“ "
 "geschlossen werden."
 msgstr ""
 "After installation, the window can be closed using the “Close” button."
 
-#: ../../sense/software.md:121
+#: ../../sense/software.md:122
 msgid ""
-"Anschließend muss das Kameramodul einmal vom Strom getrennt werden. Ziehen "
-"Sie dazu den USB-C-Stecker aus dem Computer. Nach ein paar Sekunden kann der"
-" Stecker wieder eingesteckt werden. Das Kameramodul startet nun neu und lädt"
-" die eben übertragene Software."
+"Anschließend muss das Kameramodul einmal vom Strom getrennt werden. Ziehen"
+" Sie dazu den USB-C-Stecker aus dem Computer. Nach ein paar Sekunden kann "
+"der Stecker wieder eingesteckt werden. Das Kameramodul startet nun neu und"
+" lädt die eben übertragene Software."
 msgstr ""
-"The camera module then has to be disconnected from power once. To do this, "
-"unplug the USB-C connector from the computer. After a few seconds, the "
-"connector can be plugged in again. The camera module now restarts and loads "
-"the software you just transferred."
+"The camera module then has to be disconnected from power once. To do this,"
+" unplug the USB-C connector from the computer. After a few seconds, the "
+"connector can be plugged in again. The camera module now restarts and "
+"loads the software you just transferred."
 
-#: ../../sense/software.md:127
+#: ../../sense/software.md:128
 #, python-brace-format
 msgid ""
 "Nach dem Neustart blinkt die kleine LED auf dem Kameramodul langsam – das "
@@ -256,54 +255,54 @@ msgid ""
 "Blinkmuster bedeuten, steht unter {ref}`status-led`."
 msgstr ""
 "After the restart, the small LED on the camera module blinks slowly – the "
-"device has opened its own Wi-Fi network and is ready. What the other blink "
-"patterns mean is described under {ref}`status-led`."
+"device has opened its own Wi-Fi network and is ready. What the other blink"
+" patterns mean is described under {ref}`status-led`."
 
-#: ../../sense/software.md:132 ../../sense/software.md:143
+#: ../../sense/software.md:133 ../../sense/software.md:144
 msgid "Betriebsmodus wählen"
 msgstr "Select operating mode"
 
-#: ../../sense/software.md:134
+#: ../../sense/software.md:135
 msgid ""
 "In Schritt 3 wird festgelegt, wie der Locktopf betrieben werden soll: "
 "entweder im Offline-Betrieb, also an einem Standort ohne aktive "
 "Internetverbindung, oder im lokalen WLAN, zum Beispiel zu Hause im Garten."
 msgstr ""
 "In step 3, you define how the bait station should be operated: either in "
-"offline operation, i.e. at a location without an active internet connection,"
-" or on the local Wi-Fi, for example at home in the garden."
+"offline operation, i.e. at a location without an active internet "
+"connection, or on the local Wi-Fi, for example at home in the garden."
 
-#: ../../sense/software.md:139
+#: ../../sense/software.md:140
 msgid ""
 "Für den Offline-Betrieb kann die App [hornet-log.app](https://hornet-"
 "log.app) verwendet werden. Diese ermöglicht die Synchronisation des "
 "Locktopfs."
 msgstr ""
-"For offline operation, the [hornet-log.app](https://hornet-log.app) app can "
-"be used. It enables synchronization of the bait station."
+"For offline operation, the [hornet-log.app](https://hornet-log.app) app "
+"can be used. It enables synchronization of the bait station."
 
-#: ../../sense/software.md:148
+#: ../../sense/software.md:149
 msgid "Man wählt also „Offline mit der App“ und klickt weiter."
 msgstr "So you select “Offline with the app” and click Next."
 
-#: ../../sense/software.md:150
+#: ../../sense/software.md:151
 msgid "Offline mit der App"
 msgstr "Offline with the app"
 
-#: ../../sense/software.md:155
+#: ../../sense/software.md:156
 msgid ""
 "Dieser Schritt wird zunächst offen gelassen. Bevor die Einrichtung "
 "abgeschlossen werden kann, muss zunächst mit der Installation der App "
 "fortgefahren werden."
 msgstr ""
-"This step is left open for now. Before the setup can be finished, you first "
-"have to continue with the installation of the app."
+"This step is left open for now. Before the setup can be finished, you "
+"first have to continue with the installation of the app."
 
-#: ../../sense/software.md:158
+#: ../../sense/software.md:159
 msgid "Offline mit der HornetLog App"
 msgstr "Offline with the HornetLog app"
 
-#: ../../sense/software.md:161
+#: ../../sense/software.md:162
 msgid ""
 "Für die folgenden Schritte ist die HornetLog App in Version 1.3.0 "
 "erforderlich. Ältere Versionen unterstützen Locktöpfe noch nicht. Bei "
@@ -313,264 +312,272 @@ msgstr ""
 "Older versions do not yet support bait stations. For installations from "
 "26.06.2026 onwards, version 1.3.0 is already installed."
 
-#: ../../sense/software.md:166
+#: ../../sense/software.md:167
 msgid ""
-"Installieren Sie nun die App auf Ihrem Smartphone. Sie finden die App unter "
-"dem Namen „HornetLog“ im Apple App Store und bei Google Play. Am schnellsten"
-" geht es, indem Sie den passenden QR-Code mit der Kamera Ihres Smartphones "
-"scannen:"
+"Installieren Sie nun die App auf Ihrem Smartphone. Sie finden die App "
+"unter dem Namen „HornetLog“ im Apple App Store und bei Google Play. Am "
+"schnellsten geht es, indem Sie den passenden QR-Code mit der Kamera Ihres "
+"Smartphones scannen:"
 msgstr ""
-"Now install the app on your smartphone. You will find the app under the name"
-" “HornetLog” in the Apple App Store and on Google Play. The quickest way is "
-"to scan the appropriate QR code with your smartphone's camera:"
+"Now install the app on your smartphone. You will find the app under the "
+"name “HornetLog” in the Apple App Store and on Google Play. The quickest "
+"way is to scan the appropriate QR code with your smartphone's camera:"
 
-#: ../../sense/software.md:197
+#: ../../sense/software.md:198
 msgid ""
-"Nachdem die App installiert und geöffnet wurde, wechseln Sie in der unteren "
-"Navigationsleiste in den Bereich „Mehr“."
+"Nachdem die App installiert und geöffnet wurde, wechseln Sie in der "
+"unteren Navigationsleiste in den Bereich „Mehr“."
 msgstr ""
-"After the app has been installed and opened, switch to the “More” section in"
-" the bottom navigation bar."
+"After the app has been installed and opened, switch to the “More” section "
+"in the bottom navigation bar."
 
-#: ../../sense/software.md:200
+#: ../../sense/software.md:201
 msgid "Bereich „Mehr“ in der App"
 msgstr "The “More” section in the app"
 
-#: ../../sense/software.md:205
+#: ../../sense/software.md:206
 msgid ""
-"Dort finden Sie den Punkt „Meine Hivora Sense Locktöpfe“. Wählen Sie diesen "
-"Punkt aus. Die App wechselt nun zur Übersichtsseite der Locktöpfe."
+"Dort finden Sie den Punkt „Meine Hivora Sense Locktöpfe“. Wählen Sie "
+"diesen Punkt aus. Die App wechselt nun zur Übersichtsseite der Locktöpfe."
 msgstr ""
 "There you will find the item “My Hivora Sense bait stations”. Select this "
 "item. The app now switches to the overview page of the bait stations."
 
-#: ../../sense/software.md:208
+#: ../../sense/software.md:209
 msgid ""
-"Über das „+“-Icon unten rechts kann ein neuer Locktopf hinzugefügt werden. "
-"Nach dem Tippen auf „+“ erscheint eine Seite, auf der entweder der QR-Code "
-"gescannt oder die Geräte-ID und PIN direkt eingegeben werden können."
+"Über das „+“-Icon unten rechts kann ein neuer Locktopf hinzugefügt werden."
+" Nach dem Tippen auf „+“ erscheint eine Seite, auf der entweder der QR-"
+"Code gescannt oder die Geräte-ID und PIN direkt eingegeben werden können."
 msgstr ""
 "A new bait station can be added using the “+” icon at the bottom right. "
-"After tapping “+”, a page appears where you can either scan the QR code or "
-"enter the device ID and PIN directly."
+"After tapping “+”, a page appears where you can either scan the QR code or"
+" enter the device ID and PIN directly."
 
-#: ../../sense/software.md:212
+#: ../../sense/software.md:213
 msgid "Locktopf per QR-Code oder Geräte-ID hinzufügen"
 msgstr "Adding a bait station via QR code or device ID"
 
-#: ../../sense/software.md:217
+#: ../../sense/software.md:218
 msgid ""
-"Besonders unkompliziert und ohne Tippfehler geht es über den QR-Code weiter."
-" Tippen Sie dazu auf „QR-Code scannen“. Anschließend wird die Kamera des "
-"Smartphones geöffnet."
+"Besonders unkompliziert und ohne Tippfehler geht es über den QR-Code "
+"weiter. Tippen Sie dazu auf „QR-Code scannen“. Anschließend wird die "
+"Kamera des Smartphones geöffnet."
 msgstr ""
-"Continuing via the QR code is particularly straightforward and avoids typing"
-" errors. To do this, tap “Scan QR code”. The smartphone's camera then opens."
+"Continuing via the QR code is particularly straightforward and avoids "
+"typing errors. To do this, tap “Scan QR code”. The smartphone's camera "
+"then opens."
 
-#: ../../sense/software.md:221
+#: ../../sense/software.md:222
 msgid ""
-"Nun muss im noch geöffneten Dialog im hivora.eu-Account der QR-Code mit der "
-"App gescannt werden. Anschließend erscheint der Locktopf automatisch in der "
-"Liste der Locktöpfe in der App."
+"Nun muss im noch geöffneten Dialog im hivora.eu-Account der QR-Code mit "
+"der App gescannt werden. Anschließend erscheint der Locktopf automatisch "
+"in der Liste der Locktöpfe in der App."
 msgstr ""
 "Now, in the dialog still open in your hivora.eu account, scan the QR code "
 "with the app. The bait station then automatically appears in the list of "
 "bait stations in the app."
 
-#: ../../sense/software.md:225
+#: ../../sense/software.md:226
 msgid ""
-"Sollten Sie bereits voreilig auf „Einrichtung abschließen“ geklickt haben, "
-"können Sie den Dialog mit dem QR-Code jederzeit über das Stift-Symbol wieder"
-" öffnen."
+"Sollten Sie bereits voreilig auf „Einrichtung abschließen“ geklickt haben,"
+" können Sie den Dialog mit dem QR-Code jederzeit über das Stift-Symbol "
+"wieder öffnen."
 msgstr ""
-"If you have already prematurely clicked “Finish setup”, you can reopen the "
-"dialog with the QR code at any time via the pencil icon."
+"If you have already prematurely clicked “Finish setup”, you can reopen the"
+" dialog with the QR code at any time via the pencil icon."
 
-#: ../../sense/software.md:228
+#: ../../sense/software.md:229
 msgid "Dialog über das Stift-Symbol erneut öffnen"
 msgstr "Reopening the dialog via the pencil icon"
 
-#: ../../sense/software.md:233
-msgid "Ab jetzt kann man den Locktopf jederzeit über die App synchronisieren."
+#: ../../sense/software.md:234
+msgid ""
+"Ab jetzt kann man den Locktopf jederzeit über die App synchronisieren."
 msgstr ""
 "From now on, you can synchronize the bait station via the app at any time."
 
-#: ../../sense/software.md:235
+#: ../../sense/software.md:236
 msgid "Locktopf synchronisieren"
 msgstr "Synchronize bait station"
 
-#: ../../sense/software.md:240
+#: ../../sense/software.md:241
 msgid ""
 "Zum Synchronisieren tippen Sie auf die Schaltfläche „Sync“. Dabei werden "
 "folgende Daten synchronisiert:"
 msgstr ""
-"To synchronize, tap the “Sync” button. The following data is synchronized in"
-" the process:"
+"To synchronize, tap the “Sync” button. The following data is synchronized "
+"in the process:"
 
-#: ../../sense/software.md:243
+#: ../../sense/software.md:244
 msgid "alle Bilder von der SD-Karte des Locktopfs in die App"
 msgstr "all images from the bait station's SD card into the app"
 
-#: ../../sense/software.md:244
+#: ../../sense/software.md:245
 msgid "die Uhrzeit des Smartphones zum Locktopf"
 msgstr "the smartphone's time to the bait station"
 
-#: ../../sense/software.md:245
+#: ../../sense/software.md:246
 msgid "der Standort des Smartphones zum Locktopf"
 msgstr "the smartphone's location to the bait station"
 
-#: ../../sense/software.md:247
+#: ../../sense/software.md:248
 msgid ""
-"Falls auf dem Smartphone eine Internetverbindung besteht, werden die Bilder "
-"anschließend in die Cloud synchronisiert. Dort können später jederzeit die "
-"eigenen Statistiken angesehen werden."
+"Falls auf dem Smartphone eine Internetverbindung besteht, werden die "
+"Bilder anschließend in die Cloud synchronisiert. Dort können später "
+"jederzeit die eigenen Statistiken angesehen werden."
 msgstr ""
 "If there is an internet connection on the smartphone, the images are then "
 "synchronized to the cloud. There, you can view your own statistics at any "
 "time later on."
 
-#: ../../sense/software.md:252
+#: ../../sense/software.md:253
 msgid ""
-"Die Verbindung zum Locktopf wird über Bluetooth hergestellt. Sie müssen sich"
-" daher in unmittelbarer Nähe zum Locktopf befinden. Ein blaues Banner in der"
-" Locktopf-Kachel zeigt an, welcher Locktopf aktuell in Reichweite ist."
+"Die Verbindung zum Locktopf wird über Bluetooth hergestellt. Sie müssen "
+"sich daher in unmittelbarer Nähe zum Locktopf befinden. Ein blaues Banner "
+"in der Locktopf-Kachel zeigt an, welcher Locktopf aktuell in Reichweite "
+"ist."
 msgstr ""
 "The connection to the bait station is established via Bluetooth. You "
-"therefore need to be in the immediate vicinity of the bait station. A blue "
-"banner in the bait station tile indicates which bait station is currently in"
-" range."
+"therefore need to be in the immediate vicinity of the bait station. A blue"
+" banner in the bait station tile indicates which bait station is currently"
+" in range."
 
-#: ../../sense/software.md:257
+#: ../../sense/software.md:258
 msgid "Fortgeschritten: Offline ohne App bzw. mit aktiver WLAN-Anbindung"
-msgstr "Advanced: offline without the app or with an active Wi-Fi connection"
+msgstr ""
+"Advanced: offline without the app or with an active Wi-Fi connection"
 
-#: ../../sense/software.md:259
+#: ../../sense/software.md:260
 msgid ""
-"Das Kameramodul öffnet bei jedem Start automatisch ein eigenes kleines WLAN."
-" Das gilt zum Beispiel, wenn der Strom getrennt und anschließend wieder "
-"verbunden wird. Dieses WLAN trägt den Namen des Locktopfs."
+"Das Kameramodul öffnet bei jedem Start automatisch ein eigenes kleines "
+"WLAN. Das gilt zum Beispiel, wenn der Strom getrennt und anschließend "
+"wieder verbunden wird. Dieses WLAN trägt den Namen des Locktopfs."
 msgstr ""
 "Every time it starts, the camera module automatically opens its own small "
 "Wi-Fi. This applies, for example, when the power is disconnected and then "
 "reconnected. This Wi-Fi carries the name of the bait station."
 
-#: ../../sense/software.md:263
+#: ../../sense/software.md:264
 msgid ""
 "Um die erweiterten Einstellungen zu erreichen, folgen Sie einfach den "
 "Schritten im Abschnitt „Im lokalen WLAN“."
 msgstr ""
-"To reach the advanced settings, simply follow the steps in the section “On "
-"the local Wi-Fi”."
+"To reach the advanced settings, simply follow the steps in the section “On"
+" the local Wi-Fi”."
 
-#: ../../sense/software.md:266
+#: ../../sense/software.md:267
 msgid "Erweiterte Einstellungen im lokalen WLAN"
 msgstr "Advanced settings on the local Wi-Fi"
 
-#: ../../sense/software.md:271
+#: ../../sense/software.md:272
 msgid ""
 "Sollten Sie sich zuvor anders entschieden haben, können Sie die Anleitung "
-"zur Einrichtung jederzeit über das kleine Stift-Symbol erneut aufrufen. Dort"
-" findet man die Anweisungen unter „WLAN-Betrieb“."
+"zur Einrichtung jederzeit über das kleine Stift-Symbol erneut aufrufen. "
+"Dort findet man die Anweisungen unter „WLAN-Betrieb“."
 msgstr ""
-"If you decided differently earlier, you can call up the setup instructions "
-"again at any time via the small pencil icon. There you will find the "
+"If you decided differently earlier, you can call up the setup instructions"
+" again at any time via the small pencil icon. There you will find the "
 "instructions under “Wi-Fi mode”."
 
-#: ../../sense/software.md:275
+#: ../../sense/software.md:276
 msgid "Anweisungen unter WLAN-Betrieb"
 msgstr "Instructions under Wi-Fi mode"
 
-#: ../../sense/software.md:280
+#: ../../sense/software.md:281
 msgid "**Hivora Sense Web-Frontend des Kameramoduls**"
 msgstr "**Hivora Sense web front end of the camera module**"
 
-#: ../../sense/software.md:282
+#: ../../sense/software.md:283
 msgid ""
 "Die Weboberfläche startet automatisch in der Galerie. Diese ist zu Beginn "
 "noch leer."
 msgstr ""
-"The web interface starts automatically in the gallery. This is still empty "
-"at the beginning."
+"The web interface starts automatically in the gallery. This is still empty"
+" at the beginning."
 
-#: ../../sense/software.md:285
+#: ../../sense/software.md:286
 msgid ""
 "Für den Offline-Betrieb ist die Konfiguration an dieser Stelle "
 "abgeschlossen. Ab sofort steht der smarte Locktopf zur Verfügung."
 msgstr ""
-"For offline operation, the configuration is complete at this point. From now"
-" on, the smart bait station is available."
+"For offline operation, the configuration is complete at this point. From "
+"now on, the smart bait station is available."
 
-#: ../../sense/software.md:288
+#: ../../sense/software.md:289
 msgid ""
 "Wenn Sie die Sichtungen des Locktopfs im Betrieb ohne Internetverbindung "
 "kontrollieren möchten, müssen Sie sich in der Nähe des Locktopfs, zum "
-"Beispiel mit einem Smartphone, mit dem WLAN des Kameramoduls verbinden. Die "
-"Bilder können anschließend über den Download-Button heruntergeladen werden."
+"Beispiel mit einem Smartphone, mit dem WLAN des Kameramoduls verbinden. "
+"Die Bilder können anschließend über den Download-Button heruntergeladen "
+"werden."
 msgstr ""
-"If you want to check the bait station's sightings during operation without "
-"an internet connection, you need to connect to the camera module's Wi-Fi "
-"near the bait station, for example with a smartphone. The images can then be"
-" downloaded using the download button."
+"If you want to check the bait station's sightings during operation without"
+" an internet connection, you need to connect to the camera module's Wi-Fi "
+"near the bait station, for example with a smartphone. The images can then "
+"be downloaded using the download button."
 
-#: ../../sense/software.md:293
+#: ../../sense/software.md:294
 msgid "Galerie der Sichtungen auf dem Locktopf (SD-Karte)"
 msgstr "Gallery of sightings on the bait station (SD card)"
 
-#: ../../sense/software.md:298
+#: ../../sense/software.md:299
 msgid ""
 "Mehr Komfort bietet die Verbindung mit einem WLAN mit Internetzugang. In "
-"diesem Fall werden Sichtungen an die Online-Plattform hivora.eu übertragen "
-"und können dort detaillierter ausgewertet werden."
+"diesem Fall werden Sichtungen an die Online-Plattform hivora.eu übertragen"
+" und können dort detaillierter ausgewertet werden."
 msgstr ""
-"Connecting to a Wi-Fi with internet access offers more convenience. In this "
-"case, sightings are transferred to the online platform hivora.eu and can be "
-"analyzed there in more detail."
+"Connecting to a Wi-Fi with internet access offers more convenience. In "
+"this case, sightings are transferred to the online platform hivora.eu and "
+"can be analyzed there in more detail."
 
-#: ../../sense/software.md:302
+#: ../../sense/software.md:303
 msgid ""
 "Dadurch sind später auch Benachrichtigungen in der HornetLog App möglich. "
-"Voraussetzung dafür ist, dass öffentliche Sichtungen aktiviert wurden und in"
-" der App eine Alarmierungszone am Standort des Locktopfs eingerichtet wurde."
+"Voraussetzung dafür ist, dass öffentliche Sichtungen aktiviert wurden und "
+"in der App eine Alarmierungszone am Standort des Locktopfs eingerichtet "
+"wurde."
 msgstr ""
 "This also enables notifications in the HornetLog app later on. The "
 "prerequisite for this is that public sightings have been enabled and an "
 "alert zone has been set up in the app at the bait station's location."
 
-#: ../../sense/software.md:306
+#: ../../sense/software.md:307
 msgid "Locktopf mit einem WLAN verbinden"
 msgstr "Connecting the bait station to a Wi-Fi"
 
-#: ../../sense/software.md:311
+#: ../../sense/software.md:312
 msgid ""
-"Zum Verbinden mit dem heimischen WLAN wählen Sie aus der Liste einfach das "
-"gewünschte WLAN aus und geben das dazugehörige Passwort ein."
+"Zum Verbinden mit dem heimischen WLAN wählen Sie aus der Liste einfach das"
+" gewünschte WLAN aus und geben das dazugehörige Passwort ein."
 msgstr ""
-"To connect to your home Wi-Fi, simply select the desired Wi-Fi from the list"
-" and enter the corresponding password."
+"To connect to your home Wi-Fi, simply select the desired Wi-Fi from the "
+"list and enter the corresponding password."
 
-#: ../../sense/software.md:314
+#: ../../sense/software.md:315
 msgid ""
 "Nach dem Speichern wird das Hivora Sense Kameramodul neu gestartet. "
 "Anschließend sollte auch der verwendete Computer wieder mit dem regulären "
 "WLAN mit Internetzugang verbunden werden."
 msgstr ""
-"After saving, the Hivora Sense camera module restarts. The computer you are "
-"using should then also be reconnected to the regular Wi-Fi with internet "
-"access."
+"After saving, the Hivora Sense camera module restarts. The computer you "
+"are using should then also be reconnected to the regular Wi-Fi with "
+"internet access."
 
-#: ../../sense/software.md:318
-msgid "Sichtungen erscheinen fortan automatisch in der Liste der Sichtungen."
-msgstr "From now on, sightings automatically appear in the list of sightings."
+#: ../../sense/software.md:319
+msgid ""
+"Sichtungen erscheinen fortan automatisch in der Liste der Sichtungen."
+msgstr ""
+"From now on, sightings automatically appear in the list of sightings."
 
-#: ../../sense/software.md:320
+#: ../../sense/software.md:321
 msgid "Liste der Sichtungen an den Locktöpfen"
 msgstr "List of sightings at the bait stations"
 
-#: ../../sense/software.md:325
+#: ../../sense/software.md:326
 msgid "Sichtung am Locktopf"
 msgstr "Sighting at the bait station"
 
-#: ../../sense/software.md:330
+#: ../../sense/software.md:331
 msgid ""
 "Die Einrichtung ist nun vollständig abgeschlossen und der Locktopf ist "
 "vollumfänglich einsatzbereit."
@@ -578,72 +585,76 @@ msgstr ""
 "The setup is now fully complete and the bait station is ready for use in "
 "every respect."
 
-#: ../../sense/software.md:333
+#: ../../sense/software.md:334
 msgid "Update Software"
 msgstr "Software Update"
 
-#: ../../sense/software.md:335
+#: ../../sense/software.md:336
 msgid ""
 "Neue Firmware-Versionen enthalten neben Fehlerbehebungen immer auch das "
-"neueste KI-Erkennungsmodell. Es lohnt sich daher, den Locktopf regelmäßig zu"
-" aktualisieren. Die Versionshinweise werden im Forum unter [Hivora Sense "
-"Firmware Releases](https://hivora.discourse.group/t/hivora-sense-firmware-"
-"releases/28) veröffentlicht."
+"neueste KI-Erkennungsmodell. Es lohnt sich daher, den Locktopf regelmäßig "
+"zu aktualisieren. Die Versionshinweise werden im Forum unter [Hivora Sense"
+" Firmware Releases](https://hivora.discourse.group/t/hivora-sense-"
+"firmware-releases/28) veröffentlicht."
 msgstr ""
 "Besides bug fixes, new firmware versions always include the latest AI "
-"detection model, so it is worth updating the bait station regularly. Release"
-" notes are published in the forum under [Hivora Sense Firmware "
+"detection model, so it is worth updating the bait station regularly. "
+"Release notes are published in the forum under [Hivora Sense Firmware "
 "Releases](https://hivora.discourse.group/t/hivora-sense-firmware-"
 "releases/28)."
 
-#: ../../sense/software.md:341
+#: ../../sense/software.md:342
 msgid ""
 "Bei [hivora.eu](https://hivora.eu/) einloggen und in den Bereich „Meine "
 "Locktöpfe“ wechseln."
 msgstr ""
 "Log in at [hivora.eu](https://hivora.eu/) and go to “My bait stations”."
 
-#: ../../sense/software.md:343
+#: ../../sense/software.md:344
 msgid ""
-"In der Liste beim gewünschten Locktopf auf das Symbol zum Installieren der "
-"Firmware klicken."
+"In der Liste beim gewünschten Locktopf auf das Symbol zum Installieren der"
+" Firmware klicken."
 msgstr ""
 "In the list, click the firmware install icon next to the bait station you "
 "want to update."
 
-#: ../../sense/software.md:345
+#: ../../sense/software.md:346
 msgid ""
-"Den Locktopf per USB mit einem Desktop-Rechner verbinden (Chrome oder Edge)."
+"Den Locktopf per USB mit einem Desktop-Rechner verbinden (Chrome oder "
+"Edge)."
 msgstr ""
 "Connect the bait station to a desktop computer via USB (Chrome or Edge)."
 
-#: ../../sense/software.md:346
+#: ../../sense/software.md:347
 msgid ""
-"Auf „Installation starten“ klicken und im folgenden Dialog den Zugriff auf "
-"die USB-Schnittstelle mit „Verbinden“ bestätigen."
+"Auf „Installation starten“ klicken und im folgenden Dialog den Zugriff auf"
+" die USB-Schnittstelle mit „Verbinden“ bestätigen."
 msgstr ""
-"Click “Start installation” and confirm access to the USB port with “Connect”"
-" in the following dialog."
+"Click “Start installation” and confirm access to the USB port with "
+"“Connect” in the following dialog."
 
-#: ../../sense/software.md:348
-msgid "Den Fortschritt abwarten und die Installation mit „Schließen“ beenden."
-msgstr ""
-"Wait for the progress to complete and finish the installation with “Close”."
-
-#: ../../sense/software.md:351
+#: ../../sense/software.md:349
 msgid ""
-"Die Einstellungen des Locktopfs (z. B. WLAN-Zugangsdaten) bleiben bei einem "
-"Update erhalten. Die HornetLog App sollte gleichzeitig ebenfalls auf den "
-"neuesten Stand gebracht werden, da Firmware und App aufeinander abgestimmt "
-"sind."
+"Den Fortschritt abwarten und die Installation mit „Schließen“ beenden."
+msgstr ""
+"Wait for the progress to complete and finish the installation with "
+"“Close”."
+
+#: ../../sense/software.md:352
+msgid ""
+"Die Einstellungen des Locktopfs (z. B. WLAN-Zugangsdaten) bleiben bei "
+"einem Update erhalten. Die HornetLog App sollte gleichzeitig ebenfalls auf"
+" den neuesten Stand gebracht werden, da Firmware und App aufeinander "
+"abgestimmt sind."
 msgstr ""
 "The bait station's settings (e.g. Wi-Fi credentials) are kept during an "
-"update. Update the HornetLog app at the same time, as firmware and app are "
-"designed to work together."
+"update. Update the HornetLog app at the same time, as firmware and app are"
+" designed to work together."
 
-#: ../../sense/software.md:357
+#: ../../sense/software.md:358
 #, python-brace-format
 msgid ""
-"Ausführlichere Hinweise finden sich im Abschnitt {doc}`/sense/fehlersuche`."
+"Ausführlichere Hinweise finden sich im Abschnitt "
+"{doc}`/sense/fehlersuche`."
 msgstr ""
 "More detailed notes can be found in the section {doc}`/sense/fehlersuche`."

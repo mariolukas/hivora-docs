@@ -182,6 +182,7 @@ unten.
 :width: 70%
 ```
 
+(montage-becher-abdrehen)=
 ## Schritt 15: Becher abdrehen
 
 Halten Sie den Becherdeckel mit Deckelring und Ständer fest. Drehen Sie den
@@ -193,6 +194,7 @@ bleibt im Deckel.
 :width: 70%
 ```
 
+(montage-lockstoff-einfuellen)=
 ## Schritt 16: Lockstoff einfüllen
 
 Sie brauchen: den Lockstoff.
@@ -206,6 +208,7 @@ Standfuß.
 :width: 70%
 ```
 
+(montage-becher-eindrehen)=
 ## Schritt 17: Becher wieder eindrehen
 
 Drehen Sie den Becher im Uhrzeigersinn (von unten gesehen) wieder in den

@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Hivora Sense\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-10 14:59+0100\n"
+"POT-Creation-Date: 2026-12-10 17:02+0100\n"
 "PO-Revision-Date: 2026-12-10 15:00+0100\n"
 "Last-Translator: Hivora Team\n"
 "Language-Team: en\n"
@@ -24,19 +24,27 @@ msgstr ""
 msgid "Was ist Hivora und wo finde ich die passende Anleitung?"
 msgstr "What is Hivora and where do I find the right guide?"
 
-#: ../../index.md:31
+#: ../../index.md:32
 msgid "Hivora"
 msgstr "Hivora"
 
-#: ../../index.md:38
+#: ../../index.md:39
 msgid "Hivora Sense"
 msgstr "Hivora Sense"
 
-#: ../../index.md:49
-msgid "Weitere Produkte"
-msgstr "More products"
+#: ../../index.md:53
+msgid "HornetLog App"
+msgstr "HornetLog app"
 
-#: ../../index.md:58
+#: ../../index.md:60
+msgid "Hivora Cloud"
+msgstr "Hivora Cloud"
+
+#: ../../index.md:67
+msgid "Hivora Select"
+msgstr "Hivora Select"
+
+#: ../../index.md:74
 msgid "Hilfe"
 msgstr "Help"
 
@@ -52,24 +60,24 @@ msgstr "Hivora Overview"
 msgid ""
 "Willkommen zur Dokumentation von **Hivora** – dem offenen System zur "
 "Beobachtung und Eindämmung der invasiven **Asiatischen Hornisse** (*Vespa "
-"velutina*). Hivora besteht aus drei Bausteinen, die ineinandergreifen:"
+"velutina*). Hivora besteht aus vier Bausteinen, die ineinandergreifen:"
 msgstr ""
-"Welcome to the documentation of **Hivora** – the open system for observing "
-"and containing the invasive **Asian hornet** (*Vespa velutina*). Hivora "
-"consists of three interlocking building blocks:"
+"Welcome to the documentation of **Hivora** – the open system for observing"
+" and containing the invasive **Asian hornet** (*Vespa velutina*). Hivora "
+"consists of four interlocking building blocks:"
 
 #: ../../index.md:19
 msgid ""
-"**Hivora Sense** – der digitale Beobachtungs-Locktopf mit lokaler Edge-KI, "
-"der Aktivität am Locktopf rund um die Uhr erkennt."
+"**Hivora Sense** – der digitale Beobachtungs-Locktopf mit lokaler Edge-KI,"
+" der Aktivität am Locktopf rund um die Uhr erkennt."
 msgstr ""
-"**Hivora Sense** – the digital observation bait station with local edge AI "
-"that detects activity at the bait station around the clock."
+"**Hivora Sense** – the digital observation bait station with local edge AI"
+" that detects activity at the bait station around the clock."
 
 #: ../../index.md:21
 msgid ""
-"**HornetLog App** – die mobile App zum Melden von Sichtungen und zum Abholen"
-" der Aufnahmen der Locktöpfe im Feld."
+"**HornetLog App** – die mobile App zum Melden von Sichtungen und zum "
+"Abholen der Aufnahmen der Locktöpfe im Feld."
 msgstr ""
 "**HornetLog app** – the mobile app for reporting sightings and retrieving "
 "the bait stations' recordings in the field."
@@ -80,16 +88,21 @@ msgid ""
 "die Meldungen, Erkennungen und die Arbeit im Team zu einem gemeinsamen "
 "Lagebild zusammenführt."
 msgstr ""
-"**Hivora Cloud** – the web platform at [hivora.eu](https://hivora.eu/) that "
-"brings reports, detections and teamwork together into one shared situational"
-" picture."
+"**Hivora Cloud** – the web platform at [hivora.eu](https://hivora.eu/) "
+"that brings reports, detections and teamwork together into one shared "
+"situational picture."
 
-#: ../../index.md:27
+#: ../../index.md:26
+msgid "**Hivora Select** – die Anleitungen dazu folgen."
+msgstr "**Hivora Select** – the guides for it will follow."
+
+#: ../../index.md:28
 msgid ""
 "Diese Dokumentation beschreibt **Hivora Sense** – den Aufbau und die "
 "Inbetriebnahme der Hardware – und die Nutzung der **Hivora Cloud**. Die "
-"Kapitel zur **HornetLog App** und zu **Hivora Select** folgen nach und nach."
+"Kapitel zur **HornetLog App** und zu **Hivora Select** folgen nach und "
+"nach."
 msgstr ""
-"This documentation covers **Hivora Sense** – building and commissioning the "
-"hardware – and using **Hivora Cloud**. The chapters on the **HornetLog app**"
-" and **Hivora Select** will follow step by step."
+"This documentation covers **Hivora Sense** – building and commissioning "
+"the hardware – and using **Hivora Cloud**. The chapters on the **HornetLog"
+" app** and **Hivora Select** will follow step by step."

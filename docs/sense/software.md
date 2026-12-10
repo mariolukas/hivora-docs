@@ -16,7 +16,7 @@ mit **WebSerial** auf [hivora.eu](https://hivora.eu/).
 - fertig aufgebauter Hivora Sense Locktopf-Aufsatz (siehe {doc}`/sense/montage`)
 - Laptop oder anderer Computer mit Internetanschluss
 - USB-Datenkabel zwischen Rechner und Kameramodul
-- mindestens ein kostenloser Account bei [hivora.eu](https://hivora.eu/?pk_campaign=aufbauanleitung_de&pk_source=discourse&pk_medium=forum)
+- mindestens ein kostenloser Account bei [hivora.eu](https://hivora.eu/)
 
 :::{important}
 Es wird empfohlen, [Google Chrome](https://www.google.com/intl/de_de/chrome/)

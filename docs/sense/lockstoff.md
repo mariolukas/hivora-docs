@@ -25,7 +25,8 @@ Sie brauchen drei Zutaten zu **gleichen Teilen (1 : 1 : 1)**:
    einem sauberen Gefäß.
 2. Drehen Sie den Becher von Hivora Sense aus dem Deckel, füllen Sie den
    Lockstoff ein und drehen Sie den Becher wieder ein. Die Schritte mit Bildern
-   stehen in der {doc}`/sense/montage` (Schritte 15 bis 17).
+   stehen in der {doc}`/sense/montage`: {ref}`montage-becher-abdrehen`,
+   {ref}`montage-lockstoff-einfuellen` und {ref}`montage-becher-eindrehen`.
 
 ## Lockstoff im Sommer häufiger nachfüllen
 
