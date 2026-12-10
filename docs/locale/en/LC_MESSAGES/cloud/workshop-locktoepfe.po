@@ -1,0 +1,677 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Hivora Team
+# This file is distributed under the same license as the Hivora package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Hivora\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-10 20:44+0100\n"
+"PO-Revision-Date: 2026-12-10 21:00+0100\n"
+"Last-Translator: Hivora Team\n"
+"Language-Team: English\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../cloud/workshop-locktoepfe.md:1
+msgid ""
+"Wie bereite ich in der Hivora Cloud Hivora Sense Locktöpfe für einen "
+"Workshop vor und wie übernehmen die Teilnehmenden sie?"
+msgstr ""
+"How do I prepare Hivora Sense bait stations for a workshop in Hivora Cloud, "
+"and how do participants claim them?"
+
+#: ../../cloud/workshop-locktoepfe.md:9
+msgid "Locktöpfe für einen Workshop vorbereiten"
+msgstr "Preparing bait stations for a workshop"
+
+#: ../../cloud/workshop-locktoepfe.md:11
+msgid ""
+"Wenn Ihr Verein einen Bau-Workshop für Hivora Sense Locktöpfe veranstaltet, "
+"bereiten Sie die Kameramodule in der Hivora Cloud vorab in einem **Workshop-"
+"Pool** vor: Sie legen die Locktöpfe an, übertragen die Software auf die "
+"Kameramodule und drucken für jeden Locktopf einen Aufkleber. Die "
+"Teilnehmenden übernehmen ihren Locktopf später mit dem QR-Code auf dem "
+"Aufkleber in ihr eigenes Konto."
+msgstr ""
+"If your association runs a build workshop for Hivora Sense bait stations, "
+"you prepare the camera modules in Hivora Cloud beforehand in a **workshop "
+"pool**: you create the bait stations, transfer the software to the camera "
+"modules and print a sticker for each bait station. Later, the participants "
+"claim their bait station into their own account with the QR code on the "
+"sticker."
+
+#: ../../cloud/workshop-locktoepfe.md:18
+msgid "Was ein Workshop-Pool in der Hivora Cloud ist"
+msgstr "What a workshop pool in Hivora Cloud is"
+
+#: ../../cloud/workshop-locktoepfe.md:20
+msgid ""
+"Ein Workshop-Pool besteht aus vorbereiteten Hivora Sense Locktöpfen, die die"
+" Hivora Cloud auf Vorrat anlegt. Die Hivora Cloud nennt das Anlegen "
+"**minten**. Jeder Locktopf im Pool bekommt eine Geräte-ID (zum Beispiel "
+"`hivora-xxhynptp`) und eine PIN."
+msgstr ""
+"A workshop pool consists of pre-provisioned Hivora Sense bait stations that "
+"Hivora Cloud creates in advance. Hivora Cloud calls creating them "
+"**minting**. Each bait station in the pool gets a device ID (for example "
+"`hivora-xxhynptp`) and a PIN."
+
+#: ../../cloud/workshop-locktoepfe.md:25
+msgid ""
+"Solange niemand einen Pool-Locktopf übernommen hat, gehört er zu dem Konto, "
+"das ihn angelegt hat. Er steht dort in der Liste **Pool-Geräte (offen)** mit"
+" dem Hinweis **Offen**, aber nicht unter **Meine Locktöpfe**."
+msgstr ""
+"As long as nobody has claimed a pool bait station, it belongs to the account"
+" that created it. It is listed there under **Pool devices (open)** with the "
+"badge **Open**, but not under **My Bait Stations**."
+
+#: ../../cloud/workshop-locktoepfe.md:28
+msgid ""
+"Der Aufkleber eines Pool-Locktopfs trägt einen QR-Code sowie Geräte-ID und "
+"PIN. Mit dem QR-Code übernimmt eine Teilnehmerin oder ein Teilnehmer den "
+"Locktopf in das eigene Konto."
+msgstr ""
+"The sticker of a pool bait station carries a QR code plus the device ID and "
+"the PIN. With the QR code, a participant claims the bait station into their "
+"own account."
+
+#: ../../cloud/workshop-locktoepfe.md:31
+msgid ""
+"Nach der Übernahme verschwindet der Locktopf aus der Pool-Liste und "
+"erscheint unter **Meine Locktöpfe** der Person, die ihn übernommen hat."
+msgstr ""
+"After it has been claimed, the bait station disappears from the pool list "
+"and appears under **My Bait Stations** of the person who claimed it."
+
+#: ../../cloud/workshop-locktoepfe.md:34
+msgid "Wer in der Hivora Cloud einen Workshop-Pool anlegen darf"
+msgstr "Who may create a workshop pool in Hivora Cloud"
+
+#: ../../cloud/workshop-locktoepfe.md:36
+msgid ""
+"Den Menüpunkt **Locktopf Pools** sehen Sie in der Hivora Cloud mit einer "
+"dieser Rollen:"
+msgstr ""
+"You see the menu entry **Bait Station Pools** in Hivora Cloud with one of "
+"these roles:"
+
+#: ../../cloud/workshop-locktoepfe.md:43
+msgid "Rolle"
+msgstr "Role"
+
+#: ../../cloud/workshop-locktoepfe.md:44
+msgid "Was gilt"
+msgstr "What applies"
+
+#: ../../cloud/workshop-locktoepfe.md:45
+msgid "**Operations-Admin**"
+msgstr "**Operations Admin**"
+
+#: ../../cloud/workshop-locktoepfe.md:46
+msgid ""
+"Verwalterinnen und Verwalter eines Vereins dürfen Workshop-Pools anlegen und"
+" ihre eigenen Pool-Locktöpfe verwalten."
+msgstr ""
+"Managers of an association may create workshop pools and manage their own "
+"pool bait stations."
+
+#: ../../cloud/workshop-locktoepfe.md:48
+msgid "**Werkstatt-Organisator**"
+msgstr "**Workshop Organizer**"
+
+#: ../../cloud/workshop-locktoepfe.md:49
+msgid ""
+"Diese Rolle ist nur für Workshop-Pools gedacht: anlegen und die eigenen "
+"Pool-Locktöpfe verwalten. Sie gilt als Rolle in einem Verein. Die Plattform-"
+"Administration von Hivora vergibt sie; in der Mitgliederverwaltung des "
+"Vereins steht sie nicht zur Auswahl."
+msgstr ""
+"This role is meant only for workshop pools: creating them and managing your "
+"own pool bait stations. It is a role within an association. The Hivora "
+"platform administration assigns it; it is not offered in the association's "
+"member management."
+
+#: ../../cloud/workshop-locktoepfe.md:55
+#, python-brace-format
+msgid ""
+"Mit **Operations-Mitglied** und ohne Vereinsrolle erscheint der Menüpunkt "
+"nicht. Jede Person sieht in der Pool-Liste nur die Pool-Locktöpfe, die sie "
+"selbst angelegt hat. Wie Rollen im Verein funktionieren, beschreibt "
+"{doc}`/cloud/verein`."
+msgstr ""
+"With **Operations Member** or without a role in an association, the menu "
+"entry does not appear. In the pool list, each person sees only the pool bait"
+" stations they created themselves. How roles in an association work is "
+"described in {doc}`/cloud/verein`."
+
+#: ../../cloud/workshop-locktoepfe.md:60
+msgid ""
+"Sie finden den Workshop-Pool im Menü links unter **Plattform-"
+"Administration** und **Infrastruktur** als **Locktopf Pools**. Die Seite "
+"heißt **Workshop-Pool vorbereiten**."
+msgstr ""
+"You find the workshop pool in the menu on the left under **Platform "
+"Administration** and **Infrastructure** as **Bait Station Pools**. The page "
+"is called **Prepare workshop pool**."
+
+#: ../../cloud/workshop-locktoepfe.md:64
+msgid ""
+"Seite „Workshop-Pool vorbereiten“ der Hivora Cloud mit den Bereichen „Pool "
+"minten“, „Filter“ und „Pool-Geräte (offen)“; im Menü links ist unter "
+"Plattform-Administration und Infrastruktur der Eintrag „Locktopf Pools“ "
+"hervorgehoben."
+msgstr ""
+"The Hivora Cloud page “Prepare workshop pool” with the sections “Mint pool”,"
+" “Filter” and “Pool devices (open)”; in the menu on the left, the entry "
+"“Bait Station Pools” under Platform Administration and Infrastructure is "
+"highlighted."
+
+#: ../../cloud/workshop-locktoepfe.md:69
+msgid "Einen Workshop-Pool in der Hivora Cloud anlegen"
+msgstr "Creating a workshop pool in Hivora Cloud"
+
+#: ../../cloud/workshop-locktoepfe.md:71
+msgid ""
+"Halten Sie die Kameramodule und ein USB-Datenkabel bereit, bevor Sie den "
+"Pool anlegen: Die Daten zum Übertragen auf die Kameramodule zeigt die Hivora"
+" Cloud nur direkt nach dem Anlegen an (siehe nächster Abschnitt)."
+msgstr ""
+"Have the camera modules and a USB data cable ready before you create the "
+"pool: Hivora Cloud shows the data for transferring to the camera modules "
+"only right after creating the pool (see the next section)."
+
+#: ../../cloud/workshop-locktoepfe.md:75
+msgid "Öffnen Sie im Menü links **Locktopf Pools**."
+msgstr "In the menu on the left, open **Bait Station Pools**."
+
+#: ../../cloud/workshop-locktoepfe.md:76
+msgid ""
+"Tragen Sie unter **Pool minten** bei **Anzahl** ein, wie viele Locktöpfe Sie"
+" anlegen möchten (1 bis 200)."
+msgstr ""
+"Under **Mint pool**, enter in **Count** how many bait stations you want to "
+"create (1 to 200)."
+
+#: ../../cloud/workshop-locktoepfe.md:78
+msgid ""
+"Tragen Sie bei Bedarf ein **Namenspräfix (optional)** ein, zum Beispiel den "
+"Namen des Workshops. Die Locktöpfe heißen dann „Präfix 1“, „Präfix 2“ und so"
+" weiter. Ohne Präfix bekommen sie keinen Namen, nur ihre Geräte-ID."
+msgstr ""
+"If you like, enter a **Name prefix (optional)**, for example the name of the"
+" workshop. The bait stations are then called “Prefix 1”, “Prefix 2” and so "
+"on. Without a prefix they get no name, only their device ID."
+
+#: ../../cloud/workshop-locktoepfe.md:81
+msgid ""
+"Optional: Tragen Sie bei **Workshop-WLAN SSID (optional)** den Namen eines "
+"WLANs am Workshop-Ort ein und bei **Workshop-WLAN Passwort** sein Passwort "
+"(mindestens 8 Zeichen). Die Locktöpfe verbinden sich nach dem Start dann "
+"sofort mit diesem WLAN, ohne dass jemand vor Ort ihre Einrichtungsseite "
+"öffnen muss."
+msgstr ""
+"Optional: in the two workshop Wi-Fi fields, enter the name (SSID) of a Wi-Fi"
+" network at the workshop venue and its password (at least 8 characters). The"
+" bait stations then connect to this Wi-Fi right after they start, without "
+"anyone on site having to open their setup page."
+
+#: ../../cloud/workshop-locktoepfe.md:86
+msgid "Klicken Sie auf **Pool minten**."
+msgstr "Click **Mint pool**."
+
+#: ../../cloud/workshop-locktoepfe.md:88
+msgid ""
+"Bereich „Pool minten“ der Hivora Cloud mit den Feldern Anzahl (4), "
+"Namenspräfix (Demo-Workshop), Workshop-WLAN SSID (Demo-Workshop-WLAN) und "
+"Workshop-WLAN Passwort mit einem Beispielwert; die Schaltfläche „Pool "
+"minten“ ist hervorgehoben."
+msgstr ""
+"The Hivora Cloud section “Mint pool” with the fields Count (4), Name prefix "
+"(Demo-Workshop), the workshop Wi-Fi name (Demo-Workshop-WLAN) and the "
+"workshop Wi-Fi password with a sample value; the “Mint pool” button is "
+"highlighted."
+
+#: ../../cloud/workshop-locktoepfe.md:93
+msgid ""
+"Die Hivora Cloud meldet, wie viele Locktöpfe sie angelegt hat. Darunter "
+"erscheint die Liste **Frisch geminted** mit Geräte-ID und PIN jedes neuen "
+"Locktopfs und der Schaltfläche **Flashen (Firmware + NVS)**. Die neuen "
+"Locktöpfe stehen außerdem in der Liste **Pool-Geräte (offen)**."
+msgstr ""
+"Hivora Cloud reports how many bait stations it has created. Below, the list "
+"**Just minted** appears with the device ID and PIN of each new bait station "
+"and the button **Flash (firmware + NVS)**. The new bait stations are also "
+"listed under **Pool devices (open)**."
+
+#: ../../cloud/workshop-locktoepfe.md:98
+msgid "Die Kameramodule für den Workshop-Pool flashen"
+msgstr "Flashing the camera modules for the workshop pool"
+
+#: ../../cloud/workshop-locktoepfe.md:100
+#, python-brace-format
+msgid ""
+"Beim Flashen überträgt die Hivora Cloud die Locktopf-Software und die "
+"Geräte-Einstellungen über ein USB-Kabel auf ein Kameramodul. Das "
+"funktioniert nur in **Google Chrome** oder **Microsoft Edge** auf einem "
+"Computer, nicht auf iPhone, iPad und nicht in Firefox. Wie das Kameramodul "
+"zusammengebaut wird, beschreibt {doc}`/sense/kamera-vorbereiten`; die "
+"Software-Installation im Allgemeinen {doc}`/sense/software`."
+msgstr ""
+"When flashing, Hivora Cloud transfers the bait station software and the "
+"device settings to a camera module over a USB cable. This works only in "
+"**Google Chrome** or **Microsoft Edge** on a computer, not on iPhone or iPad"
+" and not in Firefox. How the camera module is assembled is described in "
+"{doc}`/sense/kamera-vorbereiten`; the software installation in general in "
+"{doc}`/sense/software`."
+
+#: ../../cloud/workshop-locktoepfe.md:107
+msgid "Es gibt zwei Wege:"
+msgstr "There are two ways:"
+
+#: ../../cloud/workshop-locktoepfe.md:109
+msgid ""
+"**Direkt nach dem Anlegen** mit **Flashen (Firmware + NVS)** in der Liste "
+"**Frisch geminted**. Dabei kommen die beim Anlegen erzeugten Geräte-"
+"Einstellungen auf das Kameramodul, einschließlich des Workshop-WLANs. Die "
+"PIN bleibt die beim Anlegen erzeugte. Die Liste **Frisch geminted** "
+"verschwindet, sobald Sie die Seite verlassen oder neu laden."
+msgstr ""
+"**Right after creating the pool** with **Flash (firmware + NVS)** in the "
+"list **Just minted**. This puts the device settings created with the pool "
+"onto the camera module, including the workshop Wi-Fi. The PIN stays the one "
+"created with the pool. The list **Just minted** disappears as soon as you "
+"leave or reload the page."
+
+#: ../../cloud/workshop-locktoepfe.md:114
+msgid ""
+"**Später** mit **Programmieren** in der Liste **Pool-Geräte (offen)**. Dabei"
+" erzeugt die Hivora Cloud einen neuen Geräteschlüssel und damit eine neue "
+"PIN. Das Workshop-WLAN wird auf diesem Weg nicht übertragen. Ein Etikett, "
+"das Sie vorher gedruckt haben, passt danach nicht mehr."
+msgstr ""
+"**Later** with **Program** in the list **Pool devices (open)**. Hivora Cloud"
+" then creates a new device key and with it a new PIN. The workshop Wi-Fi is "
+"not transferred this way. A label you printed before no longer matches "
+"afterwards."
+
+#: ../../cloud/workshop-locktoepfe.md:119
+msgid "So flashen Sie ein Kameramodul:"
+msgstr "How to flash a camera module:"
+
+#: ../../cloud/workshop-locktoepfe.md:121
+msgid ""
+"Schließen Sie das Kameramodul mit einem USB-Datenkabel an den Computer an."
+msgstr "Connect the camera module to the computer with a USB data cable."
+
+#: ../../cloud/workshop-locktoepfe.md:122
+msgid ""
+"Klicken Sie bei dem Locktopf auf **Flashen (Firmware + NVS)** oder auf "
+"**Programmieren**. Der Dialog **Software auf den Locktopf installieren** "
+"öffnet sich und zeigt den **Ausgewählten Locktopf**."
+msgstr ""
+"For the bait station, click **Flash (firmware + NVS)** or **Program**. The "
+"dialog **Install software on the bait station** opens and shows the "
+"**Selected bait station**."
+
+#: ../../cloud/workshop-locktoepfe.md:125
+msgid ""
+"Prüfen Sie, ob unter **Browser-Prüfung** der Hinweis **Browser ist "
+"geeignet** steht."
+msgstr "Check that **Browser check** shows **Browser is supported**."
+
+#: ../../cloud/workshop-locktoepfe.md:127
+msgid "Klicken Sie auf **Installation starten**."
+msgstr "Click **Start installation**."
+
+#: ../../cloud/workshop-locktoepfe.md:128
+msgid ""
+"Wählen Sie im Fenster des Browsers den USB-Anschluss des Kameramoduls aus "
+"und bestätigen Sie die Verbindung."
+msgstr ""
+"In the browser window, select the USB port of the camera module and confirm "
+"the connection."
+
+#: ../../cloud/workshop-locktoepfe.md:130
+msgid ""
+"Warten Sie, bis der Dialog **Installation abgeschlossen.** meldet, und "
+"klicken Sie auf **Schließen**."
+msgstr ""
+"Wait until the dialog reports **Installation completed.** and click "
+"**Close**."
+
+#: ../../cloud/workshop-locktoepfe.md:133
+msgid ""
+"Dialog „Software auf den Locktopf installieren“ der Hivora Cloud für den "
+"Pool-Locktopf Demo-Workshop 3 mit Browser-Prüfung „Browser ist geeignet“, "
+"den aufklappbaren Bereichen „USB-Treiber unter Windows“ und „Software-"
+"Details“ und dem Hinweis „Beim Flashen wird ein frischer Geräteschlüssel "
+"geschrieben – Etikett danach drucken.“"
+msgstr ""
+"The Hivora Cloud dialog “Install software on the bait station” for the pool "
+"bait station Demo-Workshop 3 with the browser check “Browser is supported”, "
+"the expandable sections “USB drivers on Windows” and “Software details” and "
+"the note “Flashing writes a fresh device key — print the label afterwards.”"
+
+#: ../../cloud/workshop-locktoepfe.md:138
+#, python-brace-format
+msgid ""
+"Nach einer erfolgreichen Installation hakt die Hivora Cloud den Locktopf in "
+"der Pool-Liste als **provisioniert** ab. Unter Windows zeigt der Dialog "
+"zusätzlich **USB-Treiber unter Windows**: Für das Kameramodul XIAO ESP32-S3 "
+"ist dort kein Treiber nötig. Hilfe bei Fehlern während der Übertragung gibt "
+"{doc}`/sense/fehlersuche`."
+msgstr ""
+"After a successful installation, Hivora Cloud ticks the bait station as "
+"**provisioned** in the pool list. On Windows the dialog also shows **USB "
+"drivers on Windows**: the XIAO ESP32-S3 camera module needs no driver. For "
+"errors during the transfer, see {doc}`/sense/fehlersuche`."
+
+#: ../../cloud/workshop-locktoepfe.md:144
+msgid "Etiketten für den Workshop-Pool drucken"
+msgstr "Printing labels for the workshop pool"
+
+#: ../../cloud/workshop-locktoepfe.md:146
+msgid ""
+"Jeder Pool-Locktopf braucht einen Aufkleber. Die Hivora Cloud erzeugt dafür "
+"Etiketten im Format 54 × 25 mm. Jedes Etikett zeigt einen QR-Code, die "
+"Adresse hivora.eu, unter **WLAN** die Geräte-ID und darunter die **PIN**. "
+"Die Geräte-ID ist zugleich der Name des eigenen WLANs, das der Locktopf zur "
+"Einrichtung öffnet; die PIN ist dessen Passwort."
+msgstr ""
+"Every pool bait station needs a sticker. Hivora Cloud creates labels of 54 ×"
+" 25 mm for this. Each label shows a QR code, the address hivora.eu, the "
+"device ID under **WLAN** (German for Wi-Fi) and below it the **PIN**. The "
+"device ID is also the name of the bait station's own Wi-Fi that it opens for"
+" setup; the PIN is its password."
+
+#: ../../cloud/workshop-locktoepfe.md:152
+msgid ""
+"Etikett eines Demo-Pool-Locktopfs aus der Hivora Cloud mit QR-Code links und"
+" rechts den Angaben Hivora Sense, https://hivora.eu, WLAN hivora-xxhynptp "
+"und einer achtstelligen PIN."
+msgstr ""
+"Label of a demo pool bait station from Hivora Cloud with a QR code on the "
+"left and on the right Hivora Sense, https://hivora.eu, WLAN hivora-xxhynptp "
+"and an eight-character PIN."
+
+#: ../../cloud/workshop-locktoepfe.md:157
+msgid "Mehrere Etiketten auf einmal:"
+msgstr "Several labels at once:"
+
+#: ../../cloud/workshop-locktoepfe.md:159
+msgid ""
+"Wählen Sie in der Liste **Pool-Geräte (offen)** die Locktöpfe mit den "
+"Kästchen links aus oder klicken Sie auf **Alle auswählen**."
+msgstr ""
+"In the list **Pool devices (open)**, select the bait stations with the boxes"
+" on the left, or click **Select all**."
+
+#: ../../cloud/workshop-locktoepfe.md:161
+msgid ""
+"Klicken Sie auf **Etiketten (Dymo) exportieren** oder auf **Etiketten (A4) "
+"exportieren**. Die Hivora Cloud lädt eine PDF-Datei herunter."
+msgstr ""
+"Click **Export labels (Dymo)** or **Export labels (A4)**. Hivora Cloud "
+"downloads a PDF file."
+
+#: ../../cloud/workshop-locktoepfe.md:164
+msgid "Drucken Sie die PDF-Datei aus."
+msgstr "Print the PDF file."
+
+#: ../../cloud/workshop-locktoepfe.md:166
+msgid ""
+"Liste „Pool-Geräte (offen)“ der Hivora Cloud mit vier ausgewählten Demo-"
+"Pool-Locktöpfen, dem Zähler „2 von 4 provisioniert“, den Kästchen "
+"„provisioniert“, dem Hinweis „Offen“ und der Schaltfläche „Programmieren“ in"
+" jeder Zeile; die Schaltfläche „Etiketten (Dymo) exportieren“ ist "
+"hervorgehoben."
+msgstr ""
+"The Hivora Cloud list “Pool devices (open)” with four selected demo pool "
+"bait stations, the counter “2 of 4 provisioned”, and in each row the "
+"“provisioned” box, the badge “Open” and the “Program” button; the “Export "
+"labels (Dymo)” button is highlighted."
+
+#: ../../cloud/workshop-locktoepfe.md:171
+msgid ""
+"Die Dymo-Datei enthält ein Etikett pro Seite in Originalgröße für eine "
+"Etikettenrolle 54 × 25 mm. Die A4-Datei setzt bis zu 33 Etiketten auf ein "
+"A4-Blatt (3 Spalten, 11 Reihen) mit feinen Schnittlinien, zum Ausschneiden "
+"oder für Aufkleberpapier. Eine Datei enthält höchstens 200 Etiketten."
+msgstr ""
+"The Dymo file contains one label per page at original size for a 54 × 25 mm "
+"label roll. The A4 file puts up to 33 labels on an A4 sheet (3 columns, 11 "
+"rows) with fine cut lines, for cutting out or for sticker paper. One file "
+"holds at most 200 labels."
+
+#: ../../cloud/workshop-locktoepfe.md:176
+msgid ""
+"Oberer Teil eines A4-Etikettenbogens aus der Hivora Cloud mit vier Etiketten"
+" von Demo-Pool-Locktöpfen in zwei Reihen, jeweils mit QR-Code, WLAN-Name und"
+" PIN, getrennt durch feine Schnittlinien."
+msgstr ""
+"Top part of an A4 label sheet from Hivora Cloud with four labels of demo "
+"pool bait stations in two rows, each with a QR code, Wi-Fi name and PIN, "
+"separated by fine cut lines."
+
+#: ../../cloud/workshop-locktoepfe.md:181
+msgid ""
+"Ein einzelnes Etikett: Bei Locktöpfen, die als **provisioniert** abgehakt "
+"sind, stehen in der Zeile zwei Symbole. Der Drucker (**Etikett drucken**) "
+"öffnet direkt den Druckdialog des Browsers, der Pfeil nach unten (**Etikett "
+"herunterladen**) lädt das Etikett als PDF-Datei herunter."
+msgstr ""
+"A single label: for bait stations ticked as **provisioned**, the row shows "
+"two icons. The printer (**Print label**) opens the browser's print dialog "
+"directly, the down arrow (**Download label**) downloads the label as a PDF "
+"file."
+
+#: ../../cloud/workshop-locktoepfe.md:187
+msgid ""
+"Haben Sie einen Locktopf mit **Programmieren** geflasht, hat er eine neue "
+"PIN. Drucken Sie sein Etikett erst danach."
+msgstr ""
+"If you flashed a bait station with **Program**, it has a new PIN. Print its "
+"label only afterwards."
+
+#: ../../cloud/workshop-locktoepfe.md:191
+msgid "Den Workshop-Pool in der Hivora Cloud im Blick behalten"
+msgstr "Keeping track of the workshop pool in Hivora Cloud"
+
+#: ../../cloud/workshop-locktoepfe.md:193
+msgid ""
+"In der Liste **Pool-Geräte (offen)** sehen Sie alle Pool-Locktöpfe, die Sie "
+"angelegt haben und die noch niemand übernommen hat."
+msgstr ""
+"The list **Pool devices (open)** shows all pool bait stations that you "
+"created and that nobody has claimed yet."
+
+#: ../../cloud/workshop-locktoepfe.md:196
+msgid ""
+"Mit dem Kästchen **provisioniert** haken Sie ab, welche Kameramodule fertig "
+"vorbereitet sind. Nach einer erfolgreichen Installation setzt die Hivora "
+"Cloud den Haken selbst. Über der Liste steht, wie viele Locktöpfe "
+"provisioniert sind, zum Beispiel „2 von 4 provisioniert“."
+msgstr ""
+"With the box **provisioned** you tick off which camera modules are fully "
+"prepared. After a successful installation, Hivora Cloud sets the tick "
+"itself. Above the list you see how many bait stations are provisioned, for "
+"example “2 of 4 provisioned”."
+
+#: ../../cloud/workshop-locktoepfe.md:200
+msgid ""
+"**Aktualisieren** lädt die Liste neu, zum Beispiel nachdem Teilnehmende ihre"
+" Locktöpfe übernommen haben."
+msgstr ""
+"**Refresh** reloads the list, for example after participants have claimed "
+"their bait stations."
+
+#: ../../cloud/workshop-locktoepfe.md:203
+msgid "Öffnen Sie **Filter**, um die Liste einzugrenzen:"
+msgstr "Open **Filter** to narrow down the list:"
+
+#: ../../cloud/workshop-locktoepfe.md:205
+msgid ""
+"**Name**: zeigt nur Locktöpfe, deren Name so beginnt, zum Beispiel mit dem "
+"Namenspräfix eines Workshops."
+msgstr ""
+"**Name**: shows only bait stations whose name starts like this, for example "
+"with the name prefix of a workshop."
+
+#: ../../cloud/workshop-locktoepfe.md:207
+msgid ""
+"**Von** und **Bis**: zeigt nur Locktöpfe, die in diesem Zeitraum angelegt "
+"wurden."
+msgstr "**From** and **To**: shows only bait stations created in this period."
+
+#: ../../cloud/workshop-locktoepfe.md:209
+msgid ""
+"**Status**: **Alle**, **Einrichtung ausstehend** (der Locktopf hat sich noch"
+" nie bei der Hivora Cloud angemeldet), **Aktiv** (er hat sich mindestens "
+"einmal angemeldet) oder **Widerrufen** (er ist gesperrt)."
+msgstr ""
+"**Status**: **All**, **Setup pending** (the bait station has never signed in"
+" to Hivora Cloud), **Active** (it has signed in at least once) or "
+"**Revoked** (it is blocked)."
+
+#: ../../cloud/workshop-locktoepfe.md:213
+msgid "**Zurücksetzen** hebt alle Filter wieder auf."
+msgstr "**Reset** clears all filters."
+
+#: ../../cloud/workshop-locktoepfe.md:215
+msgid ""
+"Aufgeklappter Filterbereich der Seite „Workshop-Pool vorbereiten“ in der "
+"Hivora Cloud mit den Feldern Name, Von, Bis und Status."
+msgstr ""
+"The expanded filter section of the Hivora Cloud page “Prepare workshop pool”"
+" with the fields Name, From, To and Status."
+
+#: ../../cloud/workshop-locktoepfe.md:220
+msgid ""
+"Einen Pool-Locktopf widerrufen oder löschen können Sie in der Pool-Liste "
+"nicht. Das kann nur die Plattform-Administration von Hivora."
+msgstr ""
+"You cannot revoke or delete a pool bait station in the pool list. Only the "
+"Hivora platform administration can do that."
+
+#: ../../cloud/workshop-locktoepfe.md:223
+msgid "Einen Workshop-Locktopf als Teilnehmerin oder Teilnehmer übernehmen"
+msgstr "Claiming a workshop bait station as a participant"
+
+#: ../../cloud/workshop-locktoepfe.md:225
+msgid ""
+"Als Teilnehmerin oder Teilnehmer eines Workshops übernehmen Sie Ihren Hivora"
+" Sense Locktopf mit dem QR-Code auf seinem Aufkleber in Ihr Hivora-Cloud-"
+"Konto."
+msgstr ""
+"As a workshop participant, you claim your Hivora Sense bait station into "
+"your Hivora Cloud account with the QR code on its sticker."
+
+#: ../../cloud/workshop-locktoepfe.md:228
+msgid ""
+"Scannen Sie den QR-Code auf dem Aufkleber mit der Kamera Ihres Smartphones "
+"oder Tablets. Die Seite **Locktopf übernehmen** der Hivora Cloud öffnet sich"
+" und zeigt die Geräte-ID."
+msgstr ""
+"Scan the QR code on the sticker with the camera of your smartphone or "
+"tablet. The Hivora Cloud page **Claim bait station** opens and shows the "
+"device ID."
+
+#: ../../cloud/workshop-locktoepfe.md:231
+msgid ""
+"Sind Sie noch nicht angemeldet, klicken Sie auf **Anmelden** oder, wenn Sie "
+"noch kein Konto haben, auf **Registrieren**. Die Daten vom Aufkleber bleiben"
+" 24 Stunden auf diesem Gerät gespeichert."
+msgstr ""
+"If you are not signed in yet, click **Log in** or, if you have no account "
+"yet, **Sign up**. The sticker data stays stored on this device for 24 hours."
+
+#: ../../cloud/workshop-locktoepfe.md:234
+msgid ""
+"Nach der Anmeldung kommen Sie automatisch auf die Seite **Locktopf "
+"übernehmen** zurück, und die Hivora Cloud übernimmt den Locktopf. Wenn Sie "
+"sich neu registrieren, übernimmt die Hivora Cloud den Locktopf schon mit der"
+" Registrierung."
+msgstr ""
+"After signing in, you return to the page **Claim bait station** "
+"automatically, and Hivora Cloud claims the bait station. If you sign up for "
+"a new account, Hivora Cloud claims the bait station together with the sign-"
+"up."
+
+#: ../../cloud/workshop-locktoepfe.md:238
+msgid ""
+"Die Seite meldet, dass der Locktopf Ihrem Konto hinzugefügt wurde. Klicken "
+"Sie auf **Zu meinen Locktöpfen**."
+msgstr ""
+"The page reports that the bait station was added to your account. Click **Go"
+" to my bait stations**."
+
+#: ../../cloud/workshop-locktoepfe.md:241
+msgid ""
+"Seite „Locktopf übernehmen“ der Hivora Cloud nach dem Scannen eines "
+"Aufklebers, ohne Anmeldung: Geräte-ID des Demo-Pool-Locktopfs, die "
+"hervorgehobenen Schaltflächen Anmelden und Registrieren, der Hinweis zur "
+"Speicherung für 24 Stunden und der Bereich „HornetLog-App installieren“ mit "
+"App Store und Google Play."
+msgstr ""
+"The Hivora Cloud page “Claim bait station” after scanning a sticker, not "
+"signed in: the device ID of the demo pool bait station, the highlighted "
+"buttons Log in and Sign up, the note about storing the data for 24 hours and"
+" the section “Install the HornetLog app” with App Store and Google Play."
+
+#: ../../cloud/workshop-locktoepfe.md:246
+msgid ""
+"Auf einem Smartphone zeigt die Seite zuerst den Hinweis, die HornetLog App "
+"zu installieren. Mit der App koppeln Sie den Locktopf direkt am Gerät und "
+"sehen seine Sichtungen."
+msgstr ""
+"On a smartphone, the page first suggests installing the HornetLog app. With "
+"the app you pair the bait station right at the device and see its sightings."
+
+#: ../../cloud/workshop-locktoepfe.md:250
+#, python-brace-format
+msgid ""
+"Ohne QR-Scan geht es auch über **Meine Locktöpfe** und **Locktopf "
+"hinzufügen** mit **Vorbereiteter Locktopf mit QR-Code**. Dort tippen Sie "
+"Geräte-ID und PIN vom Aufkleber ab, wie in {doc}`/cloud/locktoepfe` "
+"beschrieben."
+msgstr ""
+"Without scanning the QR code, you can also use **My Bait Stations** and "
+"**Add bait station** with **Pre-provisioned bait station with QR code**. "
+"There you type in the device ID and PIN from the sticker, as described in "
+"{doc}`/cloud/locktoepfe`."
+
+#: ../../cloud/workshop-locktoepfe.md:255
+msgid "Gut zu wissen:"
+msgstr "Good to know:"
+
+#: ../../cloud/workshop-locktoepfe.md:257
+msgid ""
+"Sichtungen, die der Locktopf vor der Übernahme gemacht hat, gehen mit auf "
+"Ihr Konto über."
+msgstr ""
+"Sightings that the bait station made before it was claimed move to your "
+"account with it."
+
+#: ../../cloud/workshop-locktoepfe.md:259
+msgid ""
+"Bestätigen Sie die E-Mail-Adresse Ihres neuen Kontos. Ist sie 14 Tage nach "
+"der Übernahme noch nicht bestätigt, geht der Locktopf zurück in den "
+"Workshop-Pool."
+msgstr ""
+"Confirm the e-mail address of your new account. If it is still not confirmed"
+" 14 days after the claim, the bait station goes back to the workshop pool."
+
+#: ../../cloud/workshop-locktoepfe.md:262
+msgid ""
+"Meldet die Seite „Dieser Locktopf kann nicht übernommen werden“, stimmt der "
+"Code nicht oder jemand hat den Locktopf bereits übernommen."
+msgstr ""
+"If the page says “This bait station cannot be claimed”, the code is wrong or"
+" someone has already claimed the bait station."

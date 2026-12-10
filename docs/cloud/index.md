@@ -25,7 +25,9 @@ In der Hivora Cloud können Sie, je nach gewählter Nutzungsart und Rolle:
   Nestmeldungen Ihrer Region sehen,
 - als Verwalterin oder Verwalter eines Vereins Mitglieder hinzufügen,
 - als Verein gemeldete Nester bearbeiten und Meldeformulare für die eigene
-  Webseite anlegen.
+  Webseite anlegen,
+- für einen Bau-Workshop vorbereitete Locktöpfe anlegen, die die Teilnehmenden
+  dann übernehmen.
 
 ## So hängen Hivora Sense, HornetLog App und Hivora Cloud zusammen
 
@@ -62,6 +64,9 @@ In der Hivora Cloud können Sie, je nach gewählter Nutzungsart und Rolle:
   anlegen und aktivieren.
 - {doc}`/cloud/formular-einbinden`: Ein Meldeformular auf der Webseite des
   Vereins einbinden.
+- {doc}`/cloud/workshop-locktoepfe`: Locktöpfe für einen Bau-Workshop
+  vorbereiten, flashen und mit Aufklebern versehen; Übernahme durch die
+  Teilnehmenden.
 
 Wie ein neu aufgebauter Hivora Sense Locktopf seine Software erhält und zum
 ersten Mal mit der Hivora Cloud verbunden wird, beschreibt
@@ -79,4 +84,5 @@ verein
 nester
 meldeformulare
 formular-einbinden
+workshop-locktoepfe
 ```
