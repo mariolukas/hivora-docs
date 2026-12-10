@@ -8,9 +8,8 @@ stand: "2026-12-10"
 
 # Lockstoff anmischen
 
-Den Lockstoff für Hivora Sense mischen Sie selbst an. Er wird über den Docht
-nach oben gezogen und lockt die Asiatischen Hornissen an den Locktopf, wo die
-Kamera sie beobachtet.
+Den Lockstoff für Hivora Sense mischen Sie selbst an. Er lockt die Asiatischen
+Hornissen an den Locktopf, wo die Kamera sie beobachtet.
 
 ## Zutaten für den Lockstoff von Hivora Sense
 

@@ -90,7 +90,7 @@ Resolve ambiguous German source words first (e.g. "laden" = charge a battery, no
 ## Assets
 
 - Path: `docs/_assets/<produkt>/<lang>/<name>.<ext>`, `<produkt>` as in frontmatter. German in `de/`, English variant in `en/` only when the image contains UI text.
-- Reference neutrally, without the language dir: `![Alt text](/_assets/sense/name.png)`, or `{image}` with `:alt:`/`:width:`. The EN build uses `en/<name>` and falls back to `de/<name>`.
+- Reference neutrally, without the language dir: `![Alt text](/_assets/sense/name.png)`, or `{image}` with `:alt:`/`:width:`. The EN build uses `en/<name>` and falls back to `de/<name>`. Subfolders work the same: `/_assets/sense/montage/x.webp` resolves to `<lang>/montage/x.webp`.
 - Name files in lowercase with hyphens, describing content (`locktopf-laden.jpeg`).
 - Never commit real user data in screenshots (Cloud uses demo data).
 - Videos (sphinxcontrib-youtube): a fenced `{youtube}` directive with the video id on one line, e.g. a block opening with three backticks followed by `{youtube} VIDEO_ID` and closing with three backticks. Only published YouTube videos, with a heading and a sentence of text around them.

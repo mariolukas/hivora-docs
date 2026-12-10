@@ -24,7 +24,7 @@ sind alle Teile im Lieferumfang:
 - WLAN-Antenne (flache Antenne mit Kabel)
 - microSD-Karte (nicht im Lieferumfang)
 
-```{image} /_assets/sense/de/kamera/xiao-esp32-s3-sense-lieferumfang.jpeg
+```{image} /_assets/sense/kamera/xiao-esp32-s3-sense-lieferumfang.jpeg
 :alt: Einzelteile des XIAO ESP32-S3 Sense nebeneinander: microSD-Karte, Hauptplatine mit USB-C-Buchse, Kameraplatine mit Kamera, Kühlkörper und flache WLAN-Antenne mit Kabel
 :width: 90%
 ```
@@ -34,7 +34,7 @@ sind alle Teile im Lieferumfang:
 Im Auslieferungszustand klebt auf der Linse der Kamera eine kleine Schutzfolie.
 Ziehen Sie diese Folie ab. Mit Folie bleibt das Bild von Hivora Sense unscharf.
 
-```{image} /_assets/sense/de/kamera/schutzfolie-auf-der-linse.jpeg
+```{image} /_assets/sense/kamera/schutzfolie-auf-der-linse.jpeg
 :alt: Kameraplatine des XIAO ESP32-S3 Sense in der Verpackung, ein Pfeil zeigt auf die grüne Schutzfolie an der Kameralinse
 :width: 50%
 ```
@@ -46,7 +46,7 @@ Ziehen Sie diese Folie ab. Mit Folie bleibt das Bild von Hivora Sense unscharf.
    oberen rechten Ecke der Hauptplatine.
 3. Drücken Sie den Stecker mit leichtem Druck auf, bis er fest sitzt.
 
-```{image} /_assets/sense/de/kamera/wlan-antenne-anstecken.jpeg
+```{image} /_assets/sense/kamera/wlan-antenne-anstecken.jpeg
 :alt: Hauptplatine des XIAO ESP32-S3 Sense mit USB-C-Buchse unten, ein Pfeil zeigt auf den Antennenstecker oben rechts
 :width: 60%
 ```
@@ -56,12 +56,12 @@ Ziehen Sie diese Folie ab. Mit Folie bleibt das Bild von Hivora Sense unscharf.
 Hauptplatine und Kameraplatine haben je einen Steckverbinder. Stecken Sie beide
 Platinen mit sanftem Druck aufeinander, bis sie fest verbunden sind.
 
-```{image} /_assets/sense/de/kamera/platinen-zusammenstecken.jpeg
+```{image} /_assets/sense/kamera/platinen-zusammenstecken.jpeg
 :alt: Kameraplatine und Hauptplatine nebeneinander, ein gebogener Pfeil zeigt, wie die beiden Steckverbinder aufeinandergesteckt werden
 :width: 60%
 ```
 
-```{image} /_assets/sense/de/kamera/platinen-gestapelt.jpeg
+```{image} /_assets/sense/kamera/platinen-gestapelt.jpeg
 :alt: Die zusammengesteckten Platinen des XIAO ESP32-S3 Sense mit Kamera oben und angeschlossener WLAN-Antenne
 :width: 60%
 ```
@@ -72,7 +72,7 @@ Schieben Sie die microSD-Karte in den Slot unter der Kamera. Die Karte ragt
 danach sichtbar aus dem Slot heraus. Der Slot ist nicht dafür gemacht, die Karte
 ganz zu versenken.
 
-```{image} /_assets/sense/de/kamera/sd-karte-einstecken.jpeg
+```{image} /_assets/sense/kamera/sd-karte-einstecken.jpeg
 :alt: Zusammengesteckte Platinen des XIAO ESP32-S3 Sense, Pfeile zeigen auf den Slot unter der Kamera und die halb eingesteckte microSD-Karte
 :width: 60%
 ```
@@ -83,7 +83,7 @@ Kleben Sie den Kühlkörper auf die Hauptplatine des XIAO ESP32-S3 Sense.
 Montieren Sie den Kühlkörper unbedingt, denn in der Sommersonne wird es im
 Gehäuse sehr warm. Im Gehäuse sitzt der Kühlkörper oben in der Öffnung.
 
-```{image} /_assets/sense/de/kamera/kuehlkoerper-altes-gehaeuse.jpeg
+```{image} /_assets/sense/kamera/kuehlkoerper-altes-gehaeuse.jpeg
 :alt: Kühlkörper oben in der Öffnung eines geschlossenen grünen Kameragehäuses, daneben die WLAN-Antenne
 :width: 50%
 ```

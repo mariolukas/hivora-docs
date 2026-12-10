@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Hivora Sense\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-10 16:42+0100\n"
+"POT-Creation-Date: 2026-12-10 16:51+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: en <LL@li.org>\n"
@@ -89,21 +89,20 @@ msgstr "What is a bait station and how does Hivora Sense help?"
 msgid ""
 "Ein **Locktopf** (oft auch Dochttopf genannt) ist ein bewährtes Hilfsmittel "
 "bei der Suche nach Nestern der invasiven **Asiatischen Hornisse (*Vespa "
-"velutina*)**. Er enthält einen Lockstoff, der über einen Docht nach oben "
-"gezogen wird und die Hornissen anzieht. Ziel ist es, die Tiere an einer "
-"festen Futterstelle zu beobachten, um von dort aus über die Flugrichtung ihr"
-" Nest zu finden. Wie ein Dochttopf grundsätzlich funktioniert, beschreibt "
-"die [Velutina Army](https://velutina-army.de/locktopf/)."
+"velutina*)**. Er enthält einen Lockstoff, der die Hornissen anzieht. Ziel "
+"ist es, die Tiere an einer festen Futterstelle zu beobachten, um von dort "
+"aus über die Flugrichtung ihr Nest zu finden. Wie ein Dochttopf "
+"grundsätzlich funktioniert, beschreibt die [Velutina Army](https://velutina-"
+"army.de/locktopf/)."
 msgstr ""
 "A **bait station** (often also called a wick bait pot) is a proven tool in "
 "the search for nests of the invasive **Asian hornet (*Vespa velutina*)**. It"
-" contains a bait that is drawn up through a wick and attracts the hornets. "
-"The goal is to observe the insects at a fixed feeding spot so that their "
-"nest can be found from there by following their flight direction. The "
-"[Velutina Army](https://velutina-army.de/locktopf/) explains how a wick bait"
-" pot works in general."
+" contains a bait that attracts the hornets. The goal is to observe the "
+"insects at a fixed feeding spot so that their nest can be found from there "
+"by following their flight direction. The [Velutina Army](https://velutina-"
+"army.de/locktopf/) explains how a wick bait pot works in general."
 
-#: ../../sense/einfuehrung.md:39
+#: ../../sense/einfuehrung.md:38
 msgid ""
 "**Hivora Sense** ergänzt den Locktopf um eine kleine Kamera mit "
 "**automatischer Erkennung**. Anstatt stundenlang selbst vor dem Topf zu "
@@ -113,7 +112,7 @@ msgstr ""
 "**automatic detection**. Instead of sitting in front of the station for "
 "hours yourself waiting for the hornet, the technology does it for you:"
 
-#: ../../sense/einfuehrung.md:43
+#: ../../sense/einfuehrung.md:42
 msgid ""
 "**Automatische Erkennung:** Die Kamera schaut von oben auf den Docht und "
 "erkennt per KI-Modell automatisch, ob eine Asiatische Hornisse zu sehen ist."
@@ -121,7 +120,7 @@ msgstr ""
 "**Automatic detection:** The camera looks down at the wick and uses an AI "
 "model to detect automatically whether an Asian hornet is present."
 
-#: ../../sense/einfuehrung.md:45
+#: ../../sense/einfuehrung.md:44
 msgid ""
 "**Digitale Dokumentation:** Sobald eine Asiatische Hornisse landet, wird ein"
 " Foto gemacht und die Sichtung mit Zeitstempel gespeichert."
@@ -129,7 +128,7 @@ msgstr ""
 "**Digital documentation:** As soon as an Asian hornet lands, a photo is "
 "taken and the sighting is saved with a timestamp."
 
-#: ../../sense/einfuehrung.md:47
+#: ../../sense/einfuehrung.md:46
 msgid ""
 "**Überwachung rund um die Uhr:** Sie erfahren genau, wie oft und zu welchen "
 "Zeiten die Hornissen den Topf anfliegen – auch wenn Sie gerade nicht vor Ort"
@@ -138,7 +137,7 @@ msgstr ""
 "**Round-the-clock monitoring:** You find out exactly how often and at what "
 "times the hornets visit the station – even when you are not on site."
 
-#: ../../sense/einfuehrung.md:51
+#: ../../sense/einfuehrung.md:50
 msgid ""
 "Hivora Sense ist ein reines Beobachtungsgerät: Die Tiere nehmen am Docht "
 "Lockstoff auf und fliegen wieder ab."
@@ -146,11 +145,11 @@ msgstr ""
 "Hivora Sense is purely an observation device: the insects take up bait at "
 "the wick and fly off again."
 
-#: ../../sense/einfuehrung.md:55
+#: ../../sense/einfuehrung.md:54
 msgid "Aufbau von Hivora Sense im Überblick"
 msgstr "Overview of how Hivora Sense is built"
 
-#: ../../sense/einfuehrung.md:57
+#: ../../sense/einfuehrung.md:56
 msgid ""
 "Hivora Sense besteht aus einem handelsüblichen 100-ml-Becher mit "
 "Schraubdeckel, einem Docht und einigen 3D-gedruckten Teilen: Standfuß, "
@@ -162,21 +161,21 @@ msgstr ""
 " roof. The camera is a Seeed Studio XIAO ESP32-S3 Sense. No soldering is "
 "needed."
 
-#: ../../sense/einfuehrung.md:62
+#: ../../sense/einfuehrung.md:61
 msgid "Der Aufbau folgt diesen Seiten:"
 msgstr "The build follows these pages:"
 
-#: ../../sense/einfuehrung.md:64
+#: ../../sense/einfuehrung.md:63
 #, python-brace-format
 msgid "{doc}`/sense/material`: Was Sie drucken und kaufen müssen."
 msgstr "{doc}`/sense/material`: what you need to print and buy."
 
-#: ../../sense/einfuehrung.md:65
+#: ../../sense/einfuehrung.md:64
 #, python-brace-format
 msgid "{doc}`/sense/3d-druck`: Wie Sie die Teile drucken."
 msgstr "{doc}`/sense/3d-druck`: how to print the parts."
 
-#: ../../sense/einfuehrung.md:66
+#: ../../sense/einfuehrung.md:65
 #, python-brace-format
 msgid ""
 "{doc}`/sense/kamera-vorbereiten`: Antenne, Platinen, SD-Karte und Kühlkörper"
@@ -185,32 +184,32 @@ msgstr ""
 "{doc}`/sense/kamera-vorbereiten`: put together the camera's antenna, boards,"
 " SD card and heat sink."
 
-#: ../../sense/einfuehrung.md:68
+#: ../../sense/einfuehrung.md:67
 #, python-brace-format
 msgid "{doc}`/sense/montage`: Hivora Sense Schritt für Schritt zusammenbauen."
 msgstr "{doc}`/sense/montage`: assemble Hivora Sense step by step."
 
-#: ../../sense/einfuehrung.md:69
+#: ../../sense/einfuehrung.md:68
 #, python-brace-format
 msgid "{doc}`/sense/lockstoff`: Den Lockstoff anmischen und einfüllen."
 msgstr "{doc}`/sense/lockstoff`: mix and fill in the bait."
 
-#: ../../sense/einfuehrung.md:70
+#: ../../sense/einfuehrung.md:69
 #, python-brace-format
 msgid ""
 "{doc}`/sense/software`: Firmware installieren und Hivora Sense einrichten."
 msgstr "{doc}`/sense/software`: install the firmware and set up Hivora Sense."
 
-#: ../../sense/einfuehrung.md:72
+#: ../../sense/einfuehrung.md:71
 #, python-brace-format
 msgid "Hilfe bei Problemen finden Sie unter {doc}`/sense/fehlersuche`."
 msgstr "Help with problems is available under {doc}`/sense/fehlersuche`."
 
-#: ../../sense/einfuehrung.md:74
+#: ../../sense/einfuehrung.md:73
 msgid "Grenzen der aktuellen Ausbaustufe von Hivora Sense"
 msgstr "Limits of the current Hivora Sense build"
 
-#: ../../sense/einfuehrung.md:76
+#: ../../sense/einfuehrung.md:75
 msgid ""
 "Der Fokus liegt auf einem möglichst einfachen, nachvollziehbaren und "
 "nachbaubaren Aufbau mit handelsüblichen Komponenten. Weil nicht jeder ein "
@@ -228,7 +227,7 @@ msgstr ""
 " LoRa is not yet supported in this build stage either – however, this is "
 "planned."
 
-#: ../../sense/einfuehrung.md:85
+#: ../../sense/einfuehrung.md:84
 msgid ""
 "Das Projekt lebt vom Mitmachen: Verbesserungen, bessere Gehäuse, stabilere "
 "Stromversorgung oder andere praktische Anpassungen können und sollen im "

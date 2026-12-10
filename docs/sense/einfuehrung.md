@@ -8,7 +8,7 @@ stand: "2026-12-10"
 
 # Einführung
 
-```{image} /_assets/sense/de/montage/titelbild.webp
+```{image} /_assets/sense/montage/titelbild.webp
 :alt: Rendering des fertig aufgebauten Hivora Sense: Becher im Standfuß, darauf Deckel und Deckelring, dahinter der Ständer mit Kameragehäuse und kuppelförmigem Dach über dem Docht
 :width: 70%
 ```
@@ -30,8 +30,7 @@ Dieses Zusammenspiel aus lokaler Inferenz, Sensorik und optionaler Cloud-Anbindu
 
 Ein **Locktopf** (oft auch Dochttopf genannt) ist ein bewährtes Hilfsmittel bei
 der Suche nach Nestern der invasiven **Asiatischen Hornisse (*Vespa velutina*)**.
-Er enthält einen Lockstoff, der über einen Docht nach oben gezogen wird und die
-Hornissen anzieht. Ziel ist es, die Tiere an einer festen Futterstelle zu
+Er enthält einen Lockstoff, der die Hornissen anzieht. Ziel ist es, die Tiere an einer festen Futterstelle zu
 beobachten, um von dort aus über die Flugrichtung ihr Nest zu finden. Wie ein
 Dochttopf grundsätzlich funktioniert, beschreibt die
 [Velutina Army](https://velutina-army.de/locktopf/).

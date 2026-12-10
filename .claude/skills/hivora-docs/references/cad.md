@@ -49,10 +49,9 @@ Outputs, with deterministic names:
 | `montage/explosion.webp` | exploded view without the wick, 1200x1600 |
 | `montage/teile/<id>.webp` | one per CAD part, neutral, 800x800 |
 
-Pages reference the images with the `de` path,
-`/_assets/sense/de/montage/<name>.webp`. The language-neutral form does not work
-for subfolders: Sphinx looks for `montage/de/<name>.webp`. The same applies to
-the camera photos in `/_assets/sense/de/kamera/`.
+Pages reference the images language-neutrally as
+`/_assets/sense/montage/<name>.webp`; `hivora_assets` resolves subfolders to
+`/_assets/sense/<lang>/montage/<name>.webp` and falls back to `de`.
 
 ## Assembly sequence (montage.yaml)
 

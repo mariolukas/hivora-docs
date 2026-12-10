@@ -71,10 +71,10 @@ msgstr "Quantity"
 msgid ""
 "![Rendering des Standfußes: runde Bodenplatte mit zwei Bohrungen und einer "
 "Aufnahme für den "
-"Becher](/_assets/sense/de/montage/teile/standfuss.webp){w=120px}"
+"Becher](/_assets/sense/montage/teile/standfuss.webp){w=120px}"
 msgstr ""
 "![Rendering of the base: round base plate with two holes and a holder for "
-"the cup](/_assets/sense/de/montage/teile/standfuss.webp){w=120px}"
+"the cup](/_assets/sense/montage/teile/standfuss.webp){w=120px}"
 
 #: ../../sense/material.md:26
 msgid ""
@@ -104,10 +104,10 @@ msgstr "1"
 #, python-brace-format
 msgid ""
 "![Rendering des Deckelrings: Ring mit Halter für den Ständer an der "
-"Rückseite](/_assets/sense/de/montage/teile/deckelring.webp){w=120px}"
+"Rückseite](/_assets/sense/montage/teile/deckelring.webp){w=120px}"
 msgstr ""
 "![Rendering of the lid ring: ring with a holder for the stand at the "
-"back](/_assets/sense/de/montage/teile/deckelring.webp){w=120px}"
+"back](/_assets/sense/montage/teile/deckelring.webp){w=120px}"
 
 #: ../../sense/material.md:31
 msgid ""
@@ -127,11 +127,11 @@ msgstr "`Deckelring_Standard.stl`"
 #, python-brace-format
 msgid ""
 "![Rendering des Ständers: senkrechter Pfosten mit Gabel oben und Nut für das"
-" Kameragehäuse](/_assets/sense/de/montage/teile/staender.webp){w=120px}"
+" Kameragehäuse](/_assets/sense/montage/teile/staender.webp){w=120px}"
 msgstr ""
 "![Rendering of the stand: upright post with a fork at the top and a groove "
 "for the camera "
-"housing](/_assets/sense/de/montage/teile/staender.webp){w=120px}"
+"housing](/_assets/sense/montage/teile/staender.webp){w=120px}"
 
 #: ../../sense/material.md:36
 msgid ""
@@ -153,10 +153,10 @@ msgstr "`Staender_Rast_liegend_Drucklage.stl`"
 #, python-brace-format
 msgid ""
 "![Rendering der linken Hälfte des Kameragehäuses mit "
-"Lüftungsschlitzen](/_assets/sense/de/montage/teile/kameragehaeuse_links.webp){w=120px}"
+"Lüftungsschlitzen](/_assets/sense/montage/teile/kameragehaeuse_links.webp){w=120px}"
 msgstr ""
 "![Rendering of the left half of the camera housing with ventilation "
-"slots](/_assets/sense/de/montage/teile/kameragehaeuse_links.webp){w=120px}"
+"slots](/_assets/sense/montage/teile/kameragehaeuse_links.webp){w=120px}"
 
 #: ../../sense/material.md:41
 msgid "Rendering der linken Hälfte des Kameragehäuses mit Lüftungsschlitzen"
@@ -183,10 +183,10 @@ msgstr "without: `Kameragehaeuse_links_liegend_Drucklage.stl`"
 #, python-brace-format
 msgid ""
 "![Rendering der rechten Hälfte des Kameragehäuses mit "
-"Antennenclip](/_assets/sense/de/montage/teile/kameragehaeuse_rechts.webp){w=120px}"
+"Antennenclip](/_assets/sense/montage/teile/kameragehaeuse_rechts.webp){w=120px}"
 msgstr ""
 "![Rendering of the right half of the camera housing with antenna "
-"clip](/_assets/sense/de/montage/teile/kameragehaeuse_rechts.webp){w=120px}"
+"clip](/_assets/sense/montage/teile/kameragehaeuse_rechts.webp){w=120px}"
 
 #: ../../sense/material.md:48
 msgid "Rendering der rechten Hälfte des Kameragehäuses mit Antennenclip"
@@ -212,10 +212,10 @@ msgstr "without: `Kameragehaeuse_rechts_liegend_Drucklage.stl`"
 #, python-brace-format
 msgid ""
 "![Rendering des Dachs: Halbkugel als Wetterschutz über der "
-"Kamera](/_assets/sense/de/montage/teile/dach.webp){w=120px}"
+"Kamera](/_assets/sense/montage/teile/dach.webp){w=120px}"
 msgstr ""
 "![Rendering of the roof: hemisphere that shields the camera from the "
-"weather](/_assets/sense/de/montage/teile/dach.webp){w=120px}"
+"weather](/_assets/sense/montage/teile/dach.webp){w=120px}"
 
 #: ../../sense/material.md:55
 msgid "Rendering des Dachs: Halbkugel als Wetterschutz über der Kamera"
@@ -264,10 +264,10 @@ msgstr "Note"
 #, python-brace-format
 msgid ""
 "![Rendering des Bechers: transparenter, sich nach unten verjüngender "
-"Becher](/_assets/sense/de/montage/teile/becher.webp){w=120px}"
+"Becher](/_assets/sense/montage/teile/becher.webp){w=120px}"
 msgstr ""
 "![Rendering of the cup: transparent cup that tapers towards the "
-"bottom](/_assets/sense/de/montage/teile/becher.webp){w=120px}"
+"bottom](/_assets/sense/montage/teile/becher.webp){w=120px}"
 
 #: ../../sense/material.md:81
 msgid ""
@@ -287,10 +287,10 @@ msgstr "Available at pharmacies or from [Amazon.de](https://amzn.to/4uyTTnX)."
 #, python-brace-format
 msgid ""
 "![Rendering des Becherdeckels: flacher runder Schraubdeckel mit Schlitz in "
-"der Mitte](/_assets/sense/de/montage/teile/becherdeckel.webp){w=120px}"
+"der Mitte](/_assets/sense/montage/teile/becherdeckel.webp){w=120px}"
 msgstr ""
 "![Rendering of the cup lid: flat round screw lid with a slot in the "
-"middle](/_assets/sense/de/montage/teile/becherdeckel.webp){w=120px}"
+"middle](/_assets/sense/montage/teile/becherdeckel.webp){w=120px}"
 
 #: ../../sense/material.md:85
 msgid ""
@@ -313,10 +313,10 @@ msgstr "Comes with the cup. The wick sits in a slot in the middle of the lid."
 #, python-brace-format
 msgid ""
 "![Rendering des Dochts: schmaler, langer "
-"Streifen](/_assets/sense/de/montage/teile/docht.webp){w=120px}"
+"Streifen](/_assets/sense/montage/teile/docht.webp){w=120px}"
 msgstr ""
 "![Rendering of the wick: narrow, long "
-"strip](/_assets/sense/de/montage/teile/docht.webp){w=120px}"
+"strip](/_assets/sense/montage/teile/docht.webp){w=120px}"
 
 #: ../../sense/material.md:89
 msgid "Rendering des Dochts: schmaler, langer Streifen"
@@ -338,10 +338,10 @@ msgstr ""
 #, python-brace-format
 msgid ""
 "![Rendering der Elektronik: XIAO-Platine mit aufgesteckter "
-"Kameraplatine](/_assets/sense/de/montage/teile/elektronik.webp){w=120px}"
+"Kameraplatine](/_assets/sense/montage/teile/elektronik.webp){w=120px}"
 msgstr ""
 "![Rendering of the electronics: XIAO board with the camera board "
-"attached](/_assets/sense/de/montage/teile/elektronik.webp){w=120px}"
+"attached](/_assets/sense/montage/teile/elektronik.webp){w=120px}"
 
 #: ../../sense/material.md:93
 msgid "Rendering der Elektronik: XIAO-Platine mit aufgesteckter Kameraplatine"

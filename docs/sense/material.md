@@ -23,36 +23,36 @@ Druckbett ausrichten, steht unter {doc}`/sense/3d-druck`.
 - - Bild
   - Teil und Druckdatei
   - Anzahl
-- - ![Rendering des Standfußes: runde Bodenplatte mit zwei Bohrungen und einer Aufnahme für den Becher](/_assets/sense/de/montage/teile/standfuss.webp){w=120px}
+- - ![Rendering des Standfußes: runde Bodenplatte mit zwei Bohrungen und einer Aufnahme für den Becher](/_assets/sense/montage/teile/standfuss.webp){w=120px}
   - **Standfuß**
 
     `Standfuss.stl`
   - 1
-- - ![Rendering des Deckelrings: Ring mit Halter für den Ständer an der Rückseite](/_assets/sense/de/montage/teile/deckelring.webp){w=120px}
+- - ![Rendering des Deckelrings: Ring mit Halter für den Ständer an der Rückseite](/_assets/sense/montage/teile/deckelring.webp){w=120px}
   - **Deckelring**
 
     `Deckelring_Standard.stl`
   - 1
-- - ![Rendering des Ständers: senkrechter Pfosten mit Gabel oben und Nut für das Kameragehäuse](/_assets/sense/de/montage/teile/staender.webp){w=120px}
+- - ![Rendering des Ständers: senkrechter Pfosten mit Gabel oben und Nut für das Kameragehäuse](/_assets/sense/montage/teile/staender.webp){w=120px}
   - **Ständer**
 
     `Staender_Rast_liegend_Drucklage.stl`
   - 1
-- - ![Rendering der linken Hälfte des Kameragehäuses mit Lüftungsschlitzen](/_assets/sense/de/montage/teile/kameragehaeuse_links.webp){w=120px}
+- - ![Rendering der linken Hälfte des Kameragehäuses mit Lüftungsschlitzen](/_assets/sense/montage/teile/kameragehaeuse_links.webp){w=120px}
   - **Kameragehäuse, linke Hälfte**
 
     mit Öffnung für den Kühlkörper: `Kameragehaeuse_links_liegend_Kuehl_Drucklage.stl`
 
     ohne: `Kameragehaeuse_links_liegend_Drucklage.stl`
   - 1
-- - ![Rendering der rechten Hälfte des Kameragehäuses mit Antennenclip](/_assets/sense/de/montage/teile/kameragehaeuse_rechts.webp){w=120px}
+- - ![Rendering der rechten Hälfte des Kameragehäuses mit Antennenclip](/_assets/sense/montage/teile/kameragehaeuse_rechts.webp){w=120px}
   - **Kameragehäuse, rechte Hälfte (mit Antennenclip)**
 
     mit Öffnung für den Kühlkörper: `Kameragehaeuse_rechts_liegend_Kuehl_Drucklage.stl`
 
     ohne: `Kameragehaeuse_rechts_liegend_Drucklage.stl`
   - 1
-- - ![Rendering des Dachs: Halbkugel als Wetterschutz über der Kamera](/_assets/sense/de/montage/teile/dach.webp){w=120px}
+- - ![Rendering des Dachs: Halbkugel als Wetterschutz über der Kamera](/_assets/sense/montage/teile/dach.webp){w=120px}
   - **Dach**
 
     `Dach_Rast.stl`
@@ -78,19 +78,19 @@ unterstützt das Projekt.
   - Teil
   - Anzahl
   - Hinweis
-- - ![Rendering des Bechers: transparenter, sich nach unten verjüngender Becher](/_assets/sense/de/montage/teile/becher.webp){w=120px}
+- - ![Rendering des Bechers: transparenter, sich nach unten verjüngender Becher](/_assets/sense/montage/teile/becher.webp){w=120px}
   - Becher (100-ml-Urinbecher)
   - 1
   - Erhältlich in der Apotheke oder bei [Amazon.de](https://amzn.to/4uyTTnX).
-- - ![Rendering des Becherdeckels: flacher runder Schraubdeckel mit Schlitz in der Mitte](/_assets/sense/de/montage/teile/becherdeckel.webp){w=120px}
+- - ![Rendering des Becherdeckels: flacher runder Schraubdeckel mit Schlitz in der Mitte](/_assets/sense/montage/teile/becherdeckel.webp){w=120px}
   - Becherdeckel (Schraubdeckel des Bechers)
   - 1
   - Gehört zum Becher. Der Docht steckt in einem Schlitz in der Mitte des Deckels.
-- - ![Rendering des Dochts: schmaler, langer Streifen](/_assets/sense/de/montage/teile/docht.webp){w=120px}
+- - ![Rendering des Dochts: schmaler, langer Streifen](/_assets/sense/montage/teile/docht.webp){w=120px}
   - Docht aus Spülschwamm
   - 1
   - Ein Streifen von etwa 10 mm Breite, passend zum Schlitz im Deckel. Er reicht vom Becherboden bis knapp über den Deckel.
-- - ![Rendering der Elektronik: XIAO-Platine mit aufgesteckter Kameraplatine](/_assets/sense/de/montage/teile/elektronik.webp){w=120px}
+- - ![Rendering der Elektronik: XIAO-Platine mit aufgesteckter Kameraplatine](/_assets/sense/montage/teile/elektronik.webp){w=120px}
   - Seeed Studio XIAO ESP32-S3 Sense
   - 1
   - Hauptplatine, Kameraplatine mit Kamera, Kühlkörper und WLAN-Antenne sind im Lieferumfang.

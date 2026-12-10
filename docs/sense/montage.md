@@ -8,7 +8,7 @@ stand: "2026-12-10"
 
 # Montage
 
-```{image} /_assets/sense/de/montage/titelbild.webp
+```{image} /_assets/sense/montage/titelbild.webp
 :alt: Rendering des fertig montierten Hivora Sense: Becher im Standfuß, darauf Deckel und Deckelring, dahinter der Ständer mit Kameragehäuse und Dach, das USB-C-Kabel läuft am Ständer nach unten
 :width: 70%
 ```
@@ -30,7 +30,7 @@ Die Explosionszeichnung zeigt alle Teile von Hivora Sense in ihrer Lage
 zueinander. Von unten nach oben: Standfuß, Becher, Becherdeckel, Deckelring,
 Ständer, Kameragehäuse mit Elektronik und Dach.
 
-```{image} /_assets/sense/de/montage/explosion.webp
+```{image} /_assets/sense/montage/explosion.webp
 :alt: Explosionszeichnung von Hivora Sense: unten Standfuß, Becher, Becherdeckel und Deckelring übereinander, darüber der Ständer mit den beiden Gehäusehälften und der Elektronik seitlich daneben und ganz oben das Dach
 :width: 50%
 ```
@@ -39,7 +39,7 @@ Ständer, Kameragehäuse mit Elektronik und Dach.
 
 Stellen Sie den Standfuß von Hivora Sense auf eine ebene Fläche.
 
-```{image} /_assets/sense/de/montage/schritt-01.webp
+```{image} /_assets/sense/montage/schritt-01.webp
 :alt: Rendering: der Standfuß von Hivora Sense, orange hervorgehoben, steht allein auf einer Fläche
 :width: 70%
 ```
@@ -49,7 +49,7 @@ Stellen Sie den Standfuß von Hivora Sense auf eine ebene Fläche.
 Drücken Sie den Becher von oben bis zum Anschlag in die Aufnahme des Standfußes
 von Hivora Sense.
 
-```{image} /_assets/sense/de/montage/schritt-02.webp
+```{image} /_assets/sense/montage/schritt-02.webp
 :alt: Rendering: der Becher, orange hervorgehoben, schwebt über dem Standfuß, ein Pfeil zeigt nach unten in die Aufnahme
 :width: 70%
 ```
@@ -59,7 +59,7 @@ von Hivora Sense.
 Nehmen Sie den Becherdeckel von Hivora Sense in die Hand. Schieben Sie den Docht
 von unten durch den Schlitz im Deckel, bis er oben etwa 8 mm herausragt.
 
-```{image} /_assets/sense/de/montage/schritt-03.webp
+```{image} /_assets/sense/montage/schritt-03.webp
 :alt: Rendering: der Becherdeckel von unten gesehen, darunter der Docht, orange hervorgehoben, ein Pfeil zeigt nach oben in den Schlitz des Deckels
 :width: 70%
 ```
@@ -69,7 +69,7 @@ von unten durch den Schlitz im Deckel, bis er oben etwa 8 mm herausragt.
 Setzen Sie den Becherdeckel mit dem Docht nach unten auf den Becher. Drehen Sie
 dann den Becher im Standfuß in den Deckel ein. Der Docht hängt in den Becher.
 
-```{image} /_assets/sense/de/montage/schritt-04.webp
+```{image} /_assets/sense/montage/schritt-04.webp
 :alt: Rendering: Becher und Standfuß, orange hervorgehoben, unter dem Becherdeckel mit Docht, ein gerader Pfeil nach oben und ein Drehpfeil um den Becher
 :width: 70%
 ```
@@ -79,7 +79,7 @@ dann den Becher im Standfuß in den Deckel ein. Der Docht hängt in den Becher.
 Stecken Sie den Deckelring von Hivora Sense von oben auf den Becherdeckel. Der
 Halter für den Ständer zeigt nach hinten.
 
-```{image} /_assets/sense/de/montage/schritt-05.webp
+```{image} /_assets/sense/montage/schritt-05.webp
 :alt: Rendering: der Deckelring, orange hervorgehoben, über dem verschlossenen Becher im Standfuß, ein Pfeil zeigt nach unten auf den Deckel
 :width: 70%
 ```
@@ -92,7 +92,7 @@ Fädeln Sie den Kabelbinder hinten durch die Öffnung am Halter des Deckelrings,
 legen Sie ihn außen um den Ring und ziehen Sie ihn fest. Schneiden Sie das
 überstehende Ende ab.
 
-```{image} /_assets/sense/de/montage/schritt-06.webp
+```{image} /_assets/sense/montage/schritt-06.webp
 :alt: Rendering in Nahaufnahme: der Kabelbinder, orange hervorgehoben, läuft durch die Öffnung am Halter auf der Rückseite des Deckelrings und außen um den Ring
 :width: 70%
 ```
@@ -102,7 +102,7 @@ legen Sie ihn außen um den Ring und ziehen Sie ihn fest. Schneiden Sie das
 Legen Sie die rechte Hälfte des Kameragehäuses von Hivora Sense bereit, die
 Innenseite nach oben. Es ist die Hälfte mit dem Antennenclip.
 
-```{image} /_assets/sense/de/montage/schritt-07.webp
+```{image} /_assets/sense/montage/schritt-07.webp
 :alt: Rendering: die rechte Hälfte des Kameragehäuses, orange hervorgehoben, liegt mit der Innenseite nach oben
 :width: 70%
 ```
@@ -114,7 +114,7 @@ in die rechte Gehäusehälfte: das Objektiv in die Öffnung unten, die USB-C-Buc
 nach hinten. Drücken Sie die flache WLAN-Antenne von oben in den Antennenclip am
 Gehäuse.
 
-```{image} /_assets/sense/de/montage/schritt-08.webp
+```{image} /_assets/sense/montage/schritt-08.webp
 :alt: Rendering: die Elektronik mit XIAO-Platine und Kamera, orange hervorgehoben, wird seitlich in die graue rechte Gehäusehälfte geschoben, ein Pfeil zeigt die Richtung
 :width: 70%
 ```
@@ -124,7 +124,7 @@ Gehäuse.
 Setzen Sie die linke Gehäusehälfte seitlich an und drücken Sie sie an, bis die
 Federzunge oben einrastet. Achten Sie darauf, dass kein Kabel eingeklemmt wird.
 
-```{image} /_assets/sense/de/montage/schritt-09.webp
+```{image} /_assets/sense/montage/schritt-09.webp
 :alt: Rendering: die linke Gehäusehälfte, orange hervorgehoben, wird seitlich an die rechte Hälfte mit der Elektronik gesteckt, ein Pfeil zeigt die Richtung
 :width: 70%
 ```
@@ -133,7 +133,7 @@ Federzunge oben einrastet. Achten Sie darauf, dass kein Kabel eingeklemmt wird.
 
 Legen Sie den Ständer von Hivora Sense bereit, die Gabel zeigt nach oben.
 
-```{image} /_assets/sense/de/montage/schritt-10.webp
+```{image} /_assets/sense/montage/schritt-10.webp
 :alt: Rendering: der Ständer, orange hervorgehoben, steht senkrecht mit der Gabel oben
 :width: 70%
 ```
@@ -143,7 +143,7 @@ Legen Sie den Ständer von Hivora Sense bereit, die Gabel zeigt nach oben.
 Schieben Sie das geschlossene Kameragehäuse mit dem Schwalbenschwanz von oben in
 die Nut am Ständer, bis die Rastnase einrastet. Das Objektiv zeigt nach unten.
 
-```{image} /_assets/sense/de/montage/schritt-11.webp
+```{image} /_assets/sense/montage/schritt-11.webp
 :alt: Rendering: das geschlossene Kameragehäuse, orange hervorgehoben, über der Nut am Arm des Ständers, ein Pfeil zeigt nach unten
 :width: 70%
 ```
@@ -156,7 +156,7 @@ Stecken Sie das USB-C-Kabel hinten oben in die USB-C-Buchse der Kamera, nicht in
 den flachen SD-Kartenschlitz darunter. Führen Sie das Kabel nach hinten durch
 die Gabel des Ständers.
 
-```{image} /_assets/sense/de/montage/schritt-12.webp
+```{image} /_assets/sense/montage/schritt-12.webp
 :alt: Rendering in Nahaufnahme: der USB-C-Stecker, orange hervorgehoben, wird in die obere Buchse an der Rückseite des Kameragehäuses gesteckt, das Kabel liegt in der Gabel des Ständers
 :width: 70%
 ```
@@ -166,7 +166,7 @@ die Gabel des Ständers.
 Drücken Sie das Dach von Hivora Sense von oben auf die Gabel des Ständers. Das
 USB-C-Kabel liegt dabei in der Kabeltasche des Dachs.
 
-```{image} /_assets/sense/de/montage/schritt-13.webp
+```{image} /_assets/sense/montage/schritt-13.webp
 :alt: Rendering: das Dach, orange hervorgehoben, über dem Ständer mit Kameragehäuse, ein Pfeil zeigt nach unten auf die Gabel
 :width: 70%
 ```
@@ -177,7 +177,7 @@ Schieben Sie den Ständer mit Kamera und Dach von oben in den Halter am
 Deckelring, bis er aufsitzt. Führen Sie das USB-C-Kabel am Ständer entlang nach
 unten.
 
-```{image} /_assets/sense/de/montage/schritt-14.webp
+```{image} /_assets/sense/montage/schritt-14.webp
 :alt: Rendering: Ständer mit Kameragehäuse und Dach, orange hervorgehoben, über dem Halter des Deckelrings auf dem Becher, ein Pfeil zeigt nach unten
 :width: 70%
 ```
@@ -188,7 +188,7 @@ Halten Sie den Becherdeckel mit Deckelring und Ständer fest. Drehen Sie den
 Becher gegen den Uhrzeigersinn (von unten gesehen) aus dem Deckel. Der Docht
 bleibt im Deckel.
 
-```{image} /_assets/sense/de/montage/schritt-15.webp
+```{image} /_assets/sense/montage/schritt-15.webp
 :alt: Rendering: der fertige Hivora Sense, Becher und Standfuß orange hervorgehoben, ein Pfeil nach unten und ein Drehpfeil zeigen, wie der Becher aus dem Deckel gedreht wird
 :width: 70%
 ```
@@ -201,7 +201,7 @@ Mischen Sie den Lockstoff nach der Anleitung unter {doc}`/sense/lockstoff` an
 und füllen Sie ihn in den Becher von Hivora Sense. Der Becher bleibt dabei im
 Standfuß.
 
-```{image} /_assets/sense/de/montage/schritt-16.webp
+```{image} /_assets/sense/montage/schritt-16.webp
 :alt: Rendering: aus einer Flasche fließt dunkelroter Lockstoff in den Becher im Standfuß
 :width: 70%
 ```
@@ -212,7 +212,7 @@ Drehen Sie den Becher im Uhrzeigersinn (von unten gesehen) wieder in den
 Becherdeckel. Der Docht taucht in den Lockstoff. Hivora Sense ist jetzt fertig
 montiert. Wie Sie die Firmware installieren, steht unter {doc}`/sense/software`.
 
-```{image} /_assets/sense/de/montage/schritt-17.webp
+```{image} /_assets/sense/montage/schritt-17.webp
 :alt: Rendering: der fertige Hivora Sense, Becher und Standfuß orange hervorgehoben, ein Pfeil nach oben und ein Drehpfeil zeigen, wie der Becher in den Deckel gedreht wird
 :width: 70%
 ```

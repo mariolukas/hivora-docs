@@ -1,13 +1,20 @@
-"""Language fallback for images under ``_assets/<product>/<language>/``.
+"""Language resolution for images under ``_assets/<product>/<language>/``.
 
-Pages reference images language-neutrally, e.g. ``/_assets/sense/foo.png``.
-Sphinx resolves that through ``figure_language_filename`` to
-``/_assets/sense/<language>/foo.png``. If no variant exists for the build
-language, this extension points the image at the German variant
-(``/_assets/sense/de/foo.png``), German being the source language.
+Pages reference images language-neutrally, e.g. ``/_assets/sense/foo.png`` or,
+for images in a subfolder, ``/_assets/sense/montage/foo.webp``. This extension
+points each image at
+
+1. ``/_assets/<product>/<language>/<sub…>/<name>`` for the build language,
+2. the neutral file itself, if it exists,
+3. ``/_assets/<product>/de/<sub…>/<name>``, German being the source language.
+
+Sphinx's own ``figure_language_filename`` puts the language directly before
+the file name (``montage/de/foo.webp``), which does not match the asset layout
+for subfolders, so the language directory is inserted after the product here.
+Other image paths keep the plain ``figure_language_filename`` fallback to German.
 
 The hook runs on ``doctree-read`` before Sphinx's own ImageCollector
-(priority 500), so the collector then registers the fallback file.
+(priority 500), so the collector then registers the resolved file.
 """
 
 import os
@@ -16,6 +23,7 @@ from docutils import nodes
 from sphinx.application import Sphinx
 
 FALLBACK_LANGUAGE = "de"
+ASSETS = "/_assets/"
 
 
 def _exists(env, uri: str, docname: str) -> bool:
@@ -38,28 +46,42 @@ def _filename_for_language(uri: str, env, language: str) -> str:
     )
 
 
-def fallback_images(app: Sphinx, doctree: nodes.document) -> None:
+def asset_for_language(uri: str, language: str) -> str | None:
+    """``/_assets/<product>/<rest>`` -> ``/_assets/<product>/<language>/<rest>``."""
+    if not uri.startswith(ASSETS):
+        return None
+    product, sep, rest = uri[len(ASSETS):].partition("/")
+    if not sep or not rest:
+        return None
+    return f"{ASSETS}{product}/{language}/{rest}"
+
+
+def _candidates(uri: str, env, language: str) -> list[str]:
+    """Paths to try in order; the neutral ``uri`` is checked between them."""
+    own = asset_for_language(uri, language)
+    if own is not None:
+        return [own, uri, asset_for_language(uri, FALLBACK_LANGUAGE)]
+    return [_filename_for_language(uri, env, language), uri,
+            _filename_for_language(uri, env, FALLBACK_LANGUAGE)]
+
+
+def resolve_images(app: Sphinx, doctree: nodes.document) -> None:
     env = app.env
     language = env.config.language or FALLBACK_LANGUAGE
-    if language == FALLBACK_LANGUAGE:
-        return
     docname = env.current_document.docname
 
     for node in doctree.findall(nodes.image):
         uri = node["uri"]
         if uri.startswith("data:") or "://" in uri or uri.endswith(".*"):
             continue
-        if _exists(env, _filename_for_language(uri, env, language), docname):
-            continue  # language-specific variant present
-        if _exists(env, uri, docname):
-            continue  # neutral file present
-
-        fallback = _filename_for_language(uri, env, FALLBACK_LANGUAGE)
-        if _exists(env, fallback, docname):
-            rel, _ = env.relfn2path(fallback, docname)
-            node["uri"] = "/" + rel
+        for candidate in _candidates(uri, env, language):
+            if _exists(env, candidate, docname):
+                if candidate != uri:
+                    rel, _ = env.relfn2path(candidate, docname)
+                    node["uri"] = "/" + rel
+                break
 
 
 def setup(app: Sphinx) -> dict:
-    app.connect("doctree-read", fallback_images, priority=400)
+    app.connect("doctree-read", resolve_images, priority=400)
     return {"parallel_read_safe": True, "parallel_write_safe": True}
