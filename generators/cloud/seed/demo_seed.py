@@ -12,11 +12,21 @@ Creates, through the public/admin HTTP API of a LOCAL dev stack only:
 - 10 demo sightings uploaded *as those bait stations* (device auth + media
   upload + sighting), with fictional field coordinates east of Karlsruhe and a
   placeholder image clearly labelled "Hivora Demo · sample image"
+- fictional master data of the demo club (only fields that are still empty;
+  activating a report form requires them)
+- the report form ``Demo-Vereinswebsite`` of the demo club (active, allowed
+  domains ``www.demo-imkerverein.example`` and ``localhost``)
+- 4 demo nests ``Demo-Nest A..D``: A reported by a fictional citizen through
+  the demo report form (open, unclaimed, e-mail not verified), B claimed by the
+  club admin (in progress, with reporter contact and a comment), C claimed by
+  the club member, D claimed by the club admin and closed as "removed"
 
-The seed only ever creates records. It never updates or deletes anything that
-is not one of the demo records above; the one update it may do is rotating the
-secret of a demo bait station when that station still lacks sightings (the
-secret is only shown once at creation).
+The seed only creates records and moves the demo records into their planned
+state. It never updates or deletes anything that is not one of the demo records
+above. Updates it may do: rotating the secret of a demo bait station when that
+station still lacks sightings (the secret is only shown once at creation),
+filling empty master-data fields of the demo club, activating the demo report
+form, and claiming / closing the demo nests.
 
 Usage:
     python3 generators/cloud/seed/demo_seed.py --backend http://localhost:8000
@@ -72,6 +82,55 @@ DEMO_STATIONS = (
     DemoStation("Demo Sense 1", 49.0215, 8.5480, 4),
     DemoStation("Demo Sense 2", 49.0342, 8.5627, 3),
     DemoStation("Demo Sense 3", 49.0127, 8.5713, 3),
+)
+
+# Fictional master data of the demo club. Activating a report form requires
+# legal name, address, postal code, city, country and contact e-mail.
+DEMO_MASTER_DATA = {
+    "legal_name": "Hivora Demo-Verein e. V.",
+    "address_line_1": "Beispielweg 1",
+    "postal_code": "00000",
+    "city": "Demostadt",
+    "country_code": "DE",
+    "contact_email": "verein@hivora.example",
+}
+
+# Demo report form of the club. "localhost" lets the local embed fixture
+# (generators/cloud/fixtures/) load it; the .example host stands for the club site.
+DEMO_FORM = {
+    "name": "Demo-Vereinswebsite",
+    "title": "Hornisse oder Nest melden",
+    "language": "de",
+    "require_location": True,
+    "report_kinds": ["hornet_sighting", "nest_report"],
+    "widget_type": "report_form",
+    "domains": ["www.demo-imkerverein.example", "localhost"],
+}
+
+# Fictional reporter of the demo nest reports (no real address).
+DEMO_REPORTER = {"address": "Beispielweg 7, 00000 Demostadt", "email": "melder-demo@hivora.example"}
+
+
+@dataclass(frozen=True)
+class DemoNest:
+    description: str
+    lat: float
+    lng: float
+    height_m: float | None = None
+    via_form: bool = False        # reported by a citizen through the demo report form
+    claimed_by: str | None = None  # "demo" (club admin) or "member" (docs-demo)
+    contact: bool = False         # add the reporter contact after the claim
+    comment: str | None = None
+    nest_status: str | None = None  # physical outcome, e.g. "removed" (closes the nest)
+
+
+# Fictional field points east of Karlsruhe, about 1 km apart (no addresses).
+DEMO_NESTS = (
+    DemoNest("Demo-Nest A", 49.0260, 8.5560, via_form=True),
+    DemoNest("Demo-Nest B", 49.0330, 8.5400, height_m=8, claimed_by="demo", contact=True,
+             comment="Demo: Termin vor Ort vereinbart."),
+    DemoNest("Demo-Nest C", 49.0170, 8.5680, height_m=15, claimed_by="member"),
+    DemoNest("Demo-Nest D", 49.0080, 8.5500, height_m=5, claimed_by="demo", nest_status="removed"),
 )
 
 
@@ -462,6 +521,155 @@ def review_sightings(
         summary["existing"].append("review of demo sightings")
 
 
+# --------------------------------------------------------------------------- report form + nests
+
+
+def tenant_call(
+    api: Api, method: str, path: str, token: str, tenant_id: str, **kwargs: Any
+) -> Any:
+    """API call in the club context (X-Tenant-Id), as the frontend does it."""
+    url = api.base + path
+    query = kwargs.pop("query", None)
+    if query:
+        url += "?" + urllib.parse.urlencode(query)
+    headers = {"Accept": "application/json", "Authorization": f"Bearer {token}", "X-Tenant-Id": tenant_id}
+    extra_headers = kwargs.pop("headers", None) or {}
+    headers.update(extra_headers)
+    data = None
+    if "json_body" in kwargs:
+        data = json.dumps(kwargs.pop("json_body")).encode()
+        headers["Content-Type"] = "application/json"
+    ok = kwargs.pop("ok", (200, 201))
+    req = urllib.request.Request(url, data=data, method=method, headers=headers)
+    try:
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            status, body = resp.status, resp.read()
+    except urllib.error.HTTPError as exc:
+        status, body = exc.code, exc.read()
+    if status not in ok:
+        raise ApiError(f"{method} {path} -> {status}: {body[:500].decode('utf-8', 'replace')}")
+    return json.loads(body) if body else None
+
+
+def ensure_master_data(api: Api, admin: str, tenant_id: str, summary: dict[str, Any]) -> None:
+    """Fill the demo club's empty master-data fields (required to activate a report form).
+
+    Only touches the demo tenant and only fields that are still empty.
+    """
+    tenant = api.call("GET", f"/admin/tenants/{tenant_id}", token=admin)
+    missing = {k: v for k, v in DEMO_MASTER_DATA.items() if not tenant.get(k)}
+    if not missing:
+        summary["existing"].append("master data of the demo club")
+        return
+    api.call("PATCH", f"/admin/tenants/{tenant_id}/stammdaten", token=admin, json_body=missing)
+    summary["created"].append(f"master data of the demo club ({', '.join(sorted(missing))})")
+
+
+def ensure_report_form(api: Api, demo_token: str, tenant_id: str, summary: dict[str, Any]) -> dict[str, Any]:
+    """Create the demo report form (as the club admin) and make sure it is active."""
+    listing = tenant_call(api, "GET", "/tenant-admin/widget-forms", demo_token, tenant_id, query={"page_size": 100})
+    form = next((f for f in items(listing) if f.get("name") == DEMO_FORM["name"]), None)
+    if form is None:
+        form = tenant_call(api, "POST", "/tenant-admin/widget-forms", demo_token, tenant_id, json_body=DEMO_FORM)
+        summary["created"].append(f"report form {DEMO_FORM['name']}")
+    else:
+        summary["existing"].append(f"report form {DEMO_FORM['name']}")
+    if form.get("status") != "active":
+        form = tenant_call(
+            api, "PATCH", f"/tenant-admin/widget-forms/{form['id']}", demo_token, tenant_id,
+            json_body={"status": "active"},
+        )
+        summary["created"].append(f"report form {DEMO_FORM['name']} activated")
+    return form
+
+
+def public_report(api: Api, payload: dict[str, Any]) -> Any:
+    """Anonymous nest report through the public widget API, sent from an allowed origin."""
+    req = urllib.request.Request(
+        api.base + "/public/nest-reports",
+        data=json.dumps(payload).encode(),
+        method="POST",
+        headers={"Content-Type": "application/json", "Accept": "application/json", "Origin": "http://localhost"},
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            return json.loads(resp.read())
+    except urllib.error.HTTPError as exc:
+        raise ApiError(f"POST /public/nest-reports -> {exc.code}: {exc.read()[:500]!r}") from exc
+
+
+def find_demo_nest(api: Api, token: str, tenant_id: str, description: str) -> dict[str, Any] | None:
+    listing = tenant_call(
+        api, "GET", "/dashboard/nests", token, tenant_id,
+        query={"include_archived": "true", "q": description, "page_size": 50},
+    )
+    return next((n for n in items(listing) if (n.get("description") or "") == description), None)
+
+
+def ensure_nests(
+    api: Api, demo_token: str, member_token: str, tenant_id: str, form: dict[str, Any], summary: dict[str, Any]
+) -> None:
+    """Create the demo nests and bring each into its planned state (claim, status).
+
+    Every step checks the current state first, so a re-run creates nothing.
+    """
+    tokens = {"demo": demo_token, "member": member_token}
+    for plan in DEMO_NESTS:
+        nest = find_demo_nest(api, demo_token, tenant_id, plan.description)
+        if nest is None:
+            if plan.via_form:
+                # A citizen report through the demo report form (same path as the widget).
+                public_report(
+                    api,
+                    {
+                        "embed_key": form["embed_key"],
+                        "report_kind": "nest_report",
+                        "consent_accepted": True,
+                        "contact_consent_accepted": True,
+                        "location": {"lat": plan.lat, "lng": plan.lng},
+                        "contact": {"address": DEMO_REPORTER["address"], "email": DEMO_REPORTER["email"]},
+                        "notes": plan.description,
+                    },
+                )
+            else:
+                tenant_call(
+                    api, "POST", "/nests/admin", demo_token, tenant_id,
+                    json_body={
+                        "description": plan.description,
+                        "latitude": plan.lat,
+                        "longitude": plan.lng,
+                        "nest_type": "primary",
+                        "height_estimate_m": plan.height_m,
+                    },
+                )
+            nest = find_demo_nest(api, demo_token, tenant_id, plan.description)
+            if nest is None:
+                raise ApiError(f"Created {plan.description} but it is not listed")
+            summary["created"].append(f"nest {plan.description}")
+        else:
+            summary["existing"].append(f"nest {plan.description}")
+        nid = nest["id"]
+        if plan.claimed_by and not nest.get("assigned_to_user_id") and nest.get("workflow_status") == "open":
+            tenant_call(api, "POST", f"/nests/admin/{nid}/claim", tokens[plan.claimed_by], tenant_id, json_body={})
+            summary["created"].append(f"claim of {plan.description} ({plan.claimed_by})")
+            if plan.contact:
+                tenant_call(
+                    api, "POST", f"/nests/admin/{nid}/report-intakes", tokens[plan.claimed_by], tenant_id,
+                    json_body={"contact_address": DEMO_REPORTER["address"], "contact_email": DEMO_REPORTER["email"]},
+                )
+            if plan.comment:
+                tenant_call(
+                    api, "POST", f"/nests/admin/{nid}/comments", tokens[plan.claimed_by], tenant_id,
+                    json_body={"content": plan.comment},
+                )
+        if plan.nest_status and nest.get("nest_status") != plan.nest_status:
+            tenant_call(
+                api, "PATCH", f"/nests/admin/{nid}/status", tokens[plan.claimed_by or "demo"], tenant_id,
+                json_body={"nest_status": plan.nest_status},
+            )
+            summary["created"].append(f"status {plan.nest_status} of {plan.description}")
+
+
 def run(backend: str) -> dict[str, Any]:
     assert_local_backend(backend)
     api = Api(backend)
@@ -475,6 +683,11 @@ def run(backend: str) -> dict[str, Any]:
     stations = ensure_stations(api, admin, demo_user["id"], tenant["id"], summary)
     ensure_sightings(api, admin, stations, summary)
     review_sightings(api, admin, stations, summary)
+    ensure_master_data(api, admin, tenant["id"], summary)
+    demo_token = login(api, DEMO_USER_EMAIL, DEMO_PASSWORD)
+    member_token = login(api, DOCS_USER_EMAIL, DEMO_PASSWORD)
+    form = ensure_report_form(api, demo_token, tenant["id"], summary)
+    ensure_nests(api, demo_token, member_token, tenant["id"], form, summary)
     summary["tenant_id"] = tenant["id"]
     summary["demo_user_id"] = demo_user["id"]
     return summary

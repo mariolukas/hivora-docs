@@ -72,6 +72,29 @@ def test_jpeg_variant_keeps_jfif_header_and_changes_bytes():
         assert v.endswith(b"\xff\xd9")
 
 
+def test_demo_nests_cover_open_claimed_and_closed():
+    nests = demo_seed.DEMO_NESTS
+    assert all(n.description.startswith("Demo-Nest ") for n in nests)
+    assert len({n.description for n in nests}) == len(nests)
+    # one unclaimed citizen report, claims by the admin and by the member, one closed
+    assert any(n.via_form and n.claimed_by is None for n in nests)
+    assert {n.claimed_by for n in nests} >= {"demo", "member"}
+    assert any(n.nest_status == "removed" for n in nests)
+    for n in nests:
+        assert 48.95 < n.lat < 49.10 and 8.45 < n.lng < 8.65
+        assert not (n.via_form and n.claimed_by), "a form report stays unclaimed"
+
+
+def test_demo_form_and_contacts_are_fictional():
+    form = demo_seed.DEMO_FORM
+    assert form["name"].startswith("Demo-")
+    assert set(form["report_kinds"]) == {"hornet_sighting", "nest_report"}
+    # localhost for the local embed fixture, otherwise only reserved .example hosts
+    assert all(d == "localhost" or d.endswith(".example") for d in form["domains"])
+    assert demo_seed.DEMO_REPORTER["email"].endswith("@hivora.example")
+    assert demo_seed.DEMO_MASTER_DATA["contact_email"].endswith("@hivora.example")
+
+
 def _backend_reachable() -> bool:
     try:
         with urllib.request.urlopen(f"{BACKEND}/api/v1/health", timeout=2) as resp:
