@@ -31,7 +31,7 @@ def test_refuses_remote_backend():
 
 
 def test_demo_identities_use_reserved_example_domain():
-    for email in (demo_seed.DEMO_USER_EMAIL, demo_seed.DOCS_USER_EMAIL):
+    for email in (demo_seed.DEMO_USER_EMAIL, demo_seed.DOCS_USER_EMAIL, demo_seed.NEW_USER_EMAIL):
         assert email.endswith("@hivora.example")
     assert demo_seed.DEMO_TENANT_NAME == "Hivora Demo-Verein"
     assert len(demo_seed.DEMO_STATIONS) == 3

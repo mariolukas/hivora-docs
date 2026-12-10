@@ -14,7 +14,7 @@ import { fileURLToPath } from 'node:url'
 import sharp from 'sharp'
 
 import { seedCookieConsent } from './e2e-helpers'
-import { guardHasPassed } from './guard'
+import { guardHasPassed, isLocalHost } from './guard'
 
 export type DocsLang = 'de' | 'en'
 
@@ -93,6 +93,46 @@ export interface ShotOptions {
     lang: DocsLang
     /** Draws an outline overlay around this element for the shot only. */
     highlight?: Locator
+    /**
+     * Crop the shot to this element's box (plus a small margin), e.g. the main
+     * content area or a dialog. Default: the whole 1440x900 viewport.
+     */
+    clip?: Locator
+    /** Margin around `clip` in px (default 12, room for dialog shadows). */
+    clipMargin?: number
+    /** Cut the clipped region off after this many px (keeps a shot focused). */
+    clipMaxHeight?: number
+    /**
+     * Hide the "not protected by two-factor authentication" reminder bar. The
+     * demo users have OTP off, so the bar would sit on every shot. Default true.
+     */
+    hideMfaBanner?: boolean
+}
+
+// DashboardLayout.tsx renders the OTP reminder as a bar right below the header
+// whose only link points at the security settings.
+const MFA_BANNER_HIDE = `(() => {
+    for (const link of document.querySelectorAll('a[href="/account/settings/security"]')) {
+        const bar = link.closest('div.border-b')
+        if (bar && bar.previousElementSibling && bar.previousElementSibling.tagName === 'HEADER') {
+            bar.setAttribute('data-docs-hidden', '')
+            bar.style.display = 'none'
+        }
+    }
+})()`
+const MFA_BANNER_RESTORE = `document.querySelectorAll('[data-docs-hidden]').forEach((n) => { n.style.display = ''; n.removeAttribute('data-docs-hidden') })`
+
+/** Throws unless the page is served from localhost / 127.0.0.1. */
+export function assertLocalPage(url: string): void {
+    let host = ''
+    try {
+        host = new URL(url).hostname
+    } catch {
+        /* about:blank and friends have no host */
+    }
+    if (!isLocalHost(host)) {
+        throw new Error(`Refusing to capture a page that is not on localhost/127.0.0.1: ${url}`)
+    }
 }
 
 const NAME_RE = /^[a-z0-9][a-z0-9-]*$/
@@ -104,12 +144,23 @@ export async function shot(page: Page, name: string, opts: ShotOptions): Promise
     if (!prepared.has(page)) throw new Error('shot() needs preparePage(page) before the first navigation.')
     if (!NAME_RE.test(name)) throw new Error(`Invalid shot name "${name}" (use lowercase kebab-case).`)
     if (opts.lang !== 'de' && opts.lang !== 'en') throw new Error(`Unsupported lang "${opts.lang}"`)
+    assertLocalPage(page.url())
+
+    // An error toast in a handbook screenshot is always a capture bug.
+    const errorToasts = await page.locator('[data-sonner-toast][data-type="error"]').count()
+    if (errorToasts > 0) {
+        const text = await page.locator('[data-sonner-toast][data-type="error"]').first().innerText()
+        throw new Error(`Error toast visible while capturing "${name}": ${text}`)
+    }
 
     await page.setViewportSize(VIEWPORT)
     await page.emulateMedia({ colorScheme: 'light' })
     // Park the pointer in the bottom-left corner (sidebar footer) so no hover
     // tooltip from the last click (e.g. a chart tooltip) ends up in the shot.
     await page.mouse.move(1, VIEWPORT.height - 1)
+
+    const hideBanner = opts.hideMfaBanner ?? true
+    if (hideBanner) await page.evaluate(MFA_BANNER_HIDE)
 
     let overlayAdded = false
     if (opts.highlight) {
@@ -138,7 +189,22 @@ export async function shot(page: Page, name: string, opts: ShotOptions): Promise
     }
 
     try {
-        const png = await page.screenshot({ type: 'png', animations: 'disabled', caret: 'hide' })
+        let clip: { x: number; y: number; width: number; height: number } | undefined
+        if (opts.clip) {
+            const box = await opts.clip.boundingBox()
+            if (!box) throw new Error(`Clip target for "${name}" is not visible.`)
+            const m = opts.clipMargin ?? 12
+            const x = Math.max(0, Math.floor(box.x - m))
+            const y = Math.max(0, Math.floor(box.y - m))
+            clip = {
+                x,
+                y,
+                width: Math.min(VIEWPORT.width, Math.ceil(box.x + box.width + m)) - x,
+                height: Math.min(VIEWPORT.height, Math.ceil(box.y + box.height + m)) - y,
+            }
+            if (opts.clipMaxHeight) clip.height = Math.min(clip.height, opts.clipMaxHeight)
+        }
+        const png = await page.screenshot({ type: 'png', animations: 'disabled', caret: 'hide', clip })
         const dir = path.join(assetRoot(), opts.lang)
         mkdirSync(dir, { recursive: true })
         await sharp(png).webp({ quality: 85 }).toFile(path.join(dir, `${name}.webp`))
@@ -146,5 +212,6 @@ export async function shot(page: Page, name: string, opts: ShotOptions): Promise
         if (overlayAdded) {
             await page.evaluate(() => document.querySelectorAll('[data-docs-highlight]').forEach((n) => n.remove()))
         }
+        if (hideBanner) await page.evaluate(MFA_BANNER_RESTORE)
     }
 }

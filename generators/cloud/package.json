@@ -6,7 +6,8 @@
   "scripts": {
     "test": "playwright test tests/",
     "seed": "python3 seed/demo_seed.py --backend ${DOCS_BACKEND_URL:-http://localhost:8000}",
-    "typecheck": "tsc -p ."
+    "typecheck": "tsc -p .",
+    "flows": "playwright test flows/"
   },
   "devDependencies": {
     "@playwright/test": "1.59.1",

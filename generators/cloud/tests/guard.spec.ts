@@ -9,9 +9,17 @@ import type { AddressInfo } from 'node:net'
 import { mkdtempSync, existsSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
+import sharp from 'sharp'
 
 import { assertDocsEnvironment, DEMO_TENANT_NAME } from '../lib/guard'
 import { preparePage, shot } from '../lib/capture'
+
+// Mimics DashboardLayout: header, OTP reminder bar, main content.
+const DEMO_PAGE = `<!doctype html><html><body style="margin:0">
+<header style="height:60px">Header</header>
+<div class="border-b" id="mfa" style="height:40px;background:#ff0000">Not protected <a href="/account/settings/security">Enable now</a></div>
+<main id="main" style="padding:20px"><h1>Demo</h1><button id="b">Button</button></main>
+</body></html>`
 
 async function startFakeBackend(tenantNames: string[]): Promise<{ url: string; server: Server }> {
     const server = createServer((req, res) => {
@@ -29,6 +37,11 @@ async function startFakeBackend(tenantNames: string[]): Promise<{ url: string; s
             res.end(JSON.stringify(tenantNames.map((name, i) => ({ id: `t-${i}`, name }))))
             return
         }
+        if (req.method === 'GET' && req.url === '/page') {
+            res.setHeader('Content-Type', 'text/html')
+            res.end(DEMO_PAGE)
+            return
+        }
         res.statusCode = 404
         res.end('{}')
     })
@@ -44,6 +57,13 @@ test('guard rejects remote host', async () => {
     await expect(assertDocsEnvironment('http://localhost:5173', 'https://api.hivora.eu')).rejects.toThrow(
         /localhost/,
     )
+})
+
+test('guard rejects lookalike hosts', async () => {
+    for (const url of ['http://localhost.evil.com', 'http://127.0.0.1.evil.com', 'http://evil.com/localhost']) {
+        await expect(assertDocsEnvironment(url, 'http://localhost:8000')).rejects.toThrow(/localhost/)
+        await expect(assertDocsEnvironment('http://localhost:5173', url)).rejects.toThrow(/localhost/)
+    }
 })
 
 test('guard rejects missing demo tenant', async () => {
@@ -64,7 +84,7 @@ test('shot writes webp under lang folder', async ({ page }) => {
     try {
         await assertDocsEnvironment('http://localhost:5173', url)
         await preparePage(page)
-        await page.setContent('<main><h1>Demo</h1><button id="b">Button</button></main>')
+        await page.goto(`${url}/page`)
         await shot(page, 'sample-page', { lang: 'en', highlight: page.locator('#b') })
 
         const file = path.join(outRoot, 'en', 'sample-page.webp')
@@ -76,9 +96,89 @@ test('shot writes webp under lang folder', async ({ page }) => {
         // Highlight overlay is removed after the shot.
         await expect(page.locator('[data-docs-highlight]')).toHaveCount(0)
         expect(page.viewportSize()).toEqual({ width: 1440, height: 900 })
+        // The OTP reminder bar is hidden only for the shot.
+        await expect(page.locator('#mfa')).toBeVisible()
+        const meta = await sharp(file).metadata()
+        expect([meta.width, meta.height]).toEqual([1440, 900])
     } finally {
         delete process.env.DOCS_CLOUD_ASSET_ROOT
         rmSync(outRoot, { recursive: true, force: true })
+        server.close()
+    }
+})
+
+test('shot hides the OTP reminder and clips to a region', async ({ page }) => {
+    const { url, server } = await startFakeBackend([DEMO_TENANT_NAME])
+    const outRoot = mkdtempSync(path.join(tmpdir(), 'hivora-shot-'))
+    process.env.DOCS_CLOUD_ASSET_ROOT = outRoot
+    try {
+        await assertDocsEnvironment('http://localhost:5173', url)
+        await preparePage(page)
+        await page.goto(`${url}/page`)
+
+        // Full shot: the red reminder bar (y 60..100) must not be in the image.
+        await shot(page, 'no-banner', { lang: 'de' })
+        const { data, info } = await sharp(path.join(outRoot, 'de', 'no-banner.webp'))
+            .raw()
+            .toBuffer({ resolveWithObject: true })
+        const px = (x: number, y: number) => {
+            const i = (y * info.width + x) * info.channels
+            return [data[i], data[i + 1], data[i + 2]]
+        }
+        const [r, g, b] = px(5, 80)
+        expect(r > 200 && g < 60 && b < 60).toBe(false)
+
+        // Opting out keeps the bar.
+        await shot(page, 'with-banner', { lang: 'de', hideMfaBanner: false })
+        const withBanner = await sharp(path.join(outRoot, 'de', 'with-banner.webp')).raw().toBuffer({ resolveWithObject: true })
+        const i = (80 * withBanner.info.width + 5) * withBanner.info.channels
+        expect(withBanner.data[i]).toBeGreaterThan(200)
+        expect(withBanner.data[i + 1]).toBeLessThan(60)
+
+        // Clip: image is the <main> box plus margin, not the full viewport.
+        await shot(page, 'clipped', { lang: 'de', clip: page.locator('#main') })
+        const meta = await sharp(path.join(outRoot, 'de', 'clipped.webp')).metadata()
+        expect(meta.height).toBeLessThan(300)
+        await expect(page.locator('#mfa')).toBeVisible()
+    } finally {
+        delete process.env.DOCS_CLOUD_ASSET_ROOT
+        rmSync(outRoot, { recursive: true, force: true })
+        server.close()
+    }
+})
+
+test('shot refuses pages that are not on localhost', async ({ page }) => {
+    const { url, server } = await startFakeBackend([DEMO_TENANT_NAME])
+    try {
+        await assertDocsEnvironment('http://localhost:5173', url)
+        await preparePage(page)
+        await page.route('http://localhost.evil.com/**', (route) =>
+            route.fulfill({ contentType: 'text/html', body: '<p>remote</p>' }),
+        )
+        await page.goto('http://localhost.evil.com/dashboard')
+        await expect(shot(page, 'remote', { lang: 'de' })).rejects.toThrow(/not on localhost/)
+        await page.setContent('<p>blank</p>')
+        await expect(shot(page, 'blank', { lang: 'de' })).rejects.toThrow(/not on localhost/)
+    } finally {
+        server.close()
+    }
+})
+
+test('shot refuses to run while an error toast is visible', async ({ page }) => {
+    const { url, server } = await startFakeBackend([DEMO_TENANT_NAME])
+    try {
+        await assertDocsEnvironment('http://localhost:5173', url)
+        await preparePage(page)
+        await page.goto(`${url}/page`)
+        await page.evaluate(() => {
+            const t = document.createElement('li')
+            t.setAttribute('data-sonner-toast', '')
+            t.setAttribute('data-type', 'error')
+            t.textContent = 'Failed to load'
+            document.body.appendChild(t)
+        })
+        await expect(shot(page, 'toast', { lang: 'de' })).rejects.toThrow(/Error toast/)
+    } finally {
         server.close()
     }
 })
@@ -87,6 +187,6 @@ test('shot refuses to run before the guard passed', async ({ page }) => {
     const { resetGuardForTests } = await import('../lib/guard')
     resetGuardForTests()
     await preparePage(page)
-    await page.setContent('<p>x</p>')
+    await page.goto('about:blank')
     await expect(shot(page, 'never', { lang: 'de' })).rejects.toThrow(/assertDocsEnvironment/)
 })

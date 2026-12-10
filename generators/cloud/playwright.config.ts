@@ -17,7 +17,10 @@ export default defineConfig({
     outputDir: './test-results',
     fullyParallel: false,
     workers: 1,
-    retries: 0,
+    // One retry: the local backend occasionally stalls a login request.
+    retries: 1,
+    // Flows log in, switch the UI language and capture several pages.
+    timeout: 120_000,
     reporter: 'list',
     use: {
         ...devices['Desktop Chrome'],

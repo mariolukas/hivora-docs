@@ -9,6 +9,11 @@ export const DEMO_TENANT_NAME = 'Hivora Demo-Verein'
 
 const LOCAL_HOSTS = new Set(['localhost', '127.0.0.1'])
 
+/** True for exactly "localhost" / "127.0.0.1" (no lookalike hosts). */
+export function isLocalHost(host: string): boolean {
+    return LOCAL_HOSTS.has(host)
+}
+
 let guardPassed = false
 
 export function guardHasPassed(): boolean {
@@ -27,7 +32,7 @@ function assertLocal(label: string, url: string): void {
     } catch {
         throw new Error(`${label} is not a valid URL: ${url}`)
     }
-    if (!LOCAL_HOSTS.has(host)) {
+    if (!isLocalHost(host)) {
         throw new Error(`${label} must point at localhost or 127.0.0.1, got "${host}" (${url}). Refusing to capture.`)
     }
 }

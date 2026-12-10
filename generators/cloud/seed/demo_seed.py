@@ -3,8 +3,9 @@
 
 Creates, through the public/admin HTTP API of a LOCAL dev stack only:
 
-- users ``demo@hivora.example`` (club admin, owns the bait stations) and
-  ``docs-demo@hivora.example`` (club member)
+- users ``demo@hivora.example`` (club admin, owns the bait stations),
+  ``docs-demo@hivora.example`` (club member) and ``neu-demo@hivora.example``
+  (new account without a plan, for the first-login plan picker)
 - the club (tenant) ``Hivora Demo-Verein`` via the regular operator signup of
   the demo user (trial license, home region Landkreis Karlsruhe)
 - 3 demo bait stations (Locktöpfe / Hivora Sense) named ``Demo Sense 1..3``
@@ -43,6 +44,9 @@ from typing import Any
 DEMO_TENANT_NAME = "Hivora Demo-Verein"
 DEMO_USER_EMAIL = "demo@hivora.example"
 DOCS_USER_EMAIL = "docs-demo@hivora.example"
+# A fresh account with no plan chosen and no club: first login shows the
+# "How will you use Hivora?" picker (/choose-plan). Flows must never pick a plan.
+NEW_USER_EMAIL = "neu-demo@hivora.example"
 DEMO_PASSWORD = os.environ.get("DOCS_DEMO_PASSWORD", "HivoraDemo-2026!")
 ADMIN_EMAIL = os.environ.get("E2E_ADMIN_EMAIL", "admin@hivora.eu")
 ADMIN_PASSWORD = os.environ.get("E2E_ADMIN_PASSWORD", "admin")
@@ -465,6 +469,7 @@ def run(backend: str) -> dict[str, Any]:
     admin = login(api, ADMIN_EMAIL, ADMIN_PASSWORD)
     demo_user = ensure_user(api, admin, DEMO_USER_EMAIL, summary)
     docs_user = ensure_user(api, admin, DOCS_USER_EMAIL, summary)
+    ensure_user(api, admin, NEW_USER_EMAIL, summary)
     tenant = ensure_tenant(api, admin, summary)
     ensure_member(api, admin, tenant["id"], docs_user, summary)
     stations = ensure_stations(api, admin, demo_user["id"], tenant["id"], summary)
