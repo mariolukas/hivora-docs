@@ -39,6 +39,7 @@ SIZES = {
     "schritt": (1600, 1200),
     "explosion": (1200, 1600),
     "titelbild": (1600, 1200),
+    "produktbild": (1200, 1200),
     "teil": (800, 800),
 }
 WEBP_QUALITY = 90
@@ -127,6 +128,12 @@ ROTATION_SPAN_DEG = 150.0
 
 # --- whole-product views ---------------------------------------------------------------
 TITELBILD = {"view": (-20, -15), "highlight": []}
+# Free-standing product shot for the docs overview image (generators/cloud/overview):
+# from the upper front left, roof and camera housing in the accent, transparent
+# background so it can be layered over the screenshots.
+PRODUKTBILD = {"view": (-35, 20),
+               "highlight": ["dach", "kameragehaeuse_links", "kameragehaeuse_rechts"]}
+TRANSPARENT_KINDS = {"produktbild"}    # rendered with alpha (film_transparent)
 EXPLOSION = {
     "view": (-35, 22),
     "exclude": ["docht"],   # Mario: explosion drawing without the wick

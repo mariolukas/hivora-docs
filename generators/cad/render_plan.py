@@ -47,7 +47,7 @@ class Rotation:
 @dataclass
 class Job:
     name: str                    # output path relative to the language folder
-    kind: str                    # schritt | titelbild | explosion | teil (key of style.SIZES)
+    kind: str                    # schritt | titelbild | produktbild | explosion | teil (key of style.SIZES)
     shown: list[str]
     highlight: set[str]
     offsets: dict[str, Vec] = field(default_factory=dict)
@@ -69,7 +69,7 @@ def part_name(pid: str) -> str:
 
 
 def output_names(steps, parts) -> list[str]:
-    return ([f"{OUT_DIR}/titelbild.webp", f"{OUT_DIR}/explosion.webp"]
+    return ([f"{OUT_DIR}/titelbild.webp", f"{OUT_DIR}/produktbild.webp", f"{OUT_DIR}/explosion.webp"]
             + [step_name(s.nr) for s in steps] + [part_name(p["id"]) for p in parts])
 
 
@@ -284,6 +284,9 @@ def plan_jobs(steps, parts) -> list[Job]:
         Job(name=f"{OUT_DIR}/titelbild.webp", kind="titelbild", shown=list(ids),
             highlight=set(style.TITELBILD["highlight"]) & set(ids),
             standins=dict(all_standins), view=tuple(style.TITELBILD["view"])),
+        Job(name=f"{OUT_DIR}/produktbild.webp", kind="produktbild", shown=list(ids),
+            highlight=set(style.PRODUKTBILD["highlight"]) & set(ids),
+            standins=dict(all_standins), view=tuple(style.PRODUKTBILD["view"])),
         Job(name=f"{OUT_DIR}/explosion.webp", kind="explosion", shown=exploded, highlight=set(),
             offsets={pid: tuple(float(x) for x in style.EXPLOSION["offsets"].get(pid, ZERO))
                      for pid in exploded},

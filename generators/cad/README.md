@@ -113,7 +113,8 @@ generators/cad/run_render.sh … --only titelbild,schritt-07,teile/dach  # subse
 ```
 
 - `BLENDER` – Blender binary, default the macOS `Blender.app`, then `PATH` (tested with 5.2).
-- Output: `montage/titelbild.webp`, `montage/explosion.webp`,
+- Output: `montage/titelbild.webp`, `montage/produktbild.webp` (transparent,
+  input of `generators/cloud/overview`), `montage/explosion.webp`,
   `montage/schritt-<nr:02d>.webp`, `montage/teile/<id>.webp`. A full run (no
   `--only`) deletes images in those places that are no longer produced.
 - `render_plan.py` (pure Python, tested) decides per image what is shown,

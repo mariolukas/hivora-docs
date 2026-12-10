@@ -45,12 +45,13 @@ def test_output_names_are_deterministic():
     names = output_names(STEPS, PARTS)
     assert names == output_names(STEPS, PARTS)
     assert "montage/titelbild.webp" in names
+    assert "montage/produktbild.webp" in names
     assert "montage/explosion.webp" in names
     for s in STEPS:
         assert f"montage/schritt-{s.nr:02d}.webp" in names
     for p in PARTS:
         assert f"montage/teile/{p['id']}.webp" in names
-    assert len(names) == len(set(names)) == 2 + len(STEPS) + len(PARTS)
+    assert len(names) == len(set(names)) == 3 + len(STEPS) + len(PARTS)
 
 
 def test_plan_has_a_job_per_output(jobs):
@@ -187,6 +188,10 @@ def test_whole_product_jobs(jobs):
     titel = jobs["montage/titelbild.webp"]
     assert set(titel.shown) == {p["id"] for p in PARTS}
     assert titel.highlight == set(style.TITELBILD["highlight"])
+    produkt = jobs["montage/produktbild.webp"]
+    assert set(produkt.shown) == {p["id"] for p in PARTS}
+    assert produkt.highlight == set(style.PRODUKTBILD["highlight"])
+    assert produkt.kind in style.TRANSPARENT_KINDS
     expl = jobs["montage/explosion.webp"]
     assert set(expl.shown) == {p["id"] for p in PARTS} - {"docht"}
     for p in PARTS:
@@ -251,7 +256,7 @@ def test_outputs_for_every_step(render_dir):
         assert path.is_file(), f"missing {path}"
         w, h = webp_size(path)
         assert w == 160 and h == 120
-    for name in ("titelbild", "explosion"):
+    for name in ("titelbild", "produktbild", "explosion"):
         assert (render_dir / "montage" / f"{name}.webp").is_file()
 
 

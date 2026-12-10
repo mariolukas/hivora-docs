@@ -46,6 +46,7 @@ Outputs, with deterministic names:
 |---|---|
 | `montage/schritt-<nr:02d>.webp` | one per step, 1600x1200 |
 | `montage/titelbild.webp` | assembled product, all neutral, 1600x1200 |
+| `montage/produktbild.webp` | assembled product, roof + camera housing in the accent, transparent, 1200x1200 (input of the start-page overview) |
 | `montage/explosion.webp` | exploded view without the wick, 1200x1600 |
 | `montage/teile/<id>.webp` | one per CAD part, neutral, 800x800 |
 

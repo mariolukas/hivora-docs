@@ -5,7 +5,7 @@ Run through run_render.sh, or directly:
       <parts.json> <montage.yaml> <outdir> [--preview] [--width W] [--samples N] [--only a,b]
 
 <parts.json> is an export from run_export.sh (GLBs next to it). Writes to
-<outdir>/montage/: titelbild.webp, explosion.webp, schritt-<nr:02d>.webp,
+<outdir>/montage/: titelbild.webp, produktbild.webp (alpha), explosion.webp, schritt-<nr:02d>.webp,
 teile/<id>.webp. Look (colours, light, cameras) lives in style.py, the
 per-image plan (shown/highlighted parts, explode offsets, guides) in
 render_plan.py. Errors (unknown part, missing GLB) go to stderr, exit code 1.
@@ -856,6 +856,10 @@ def main():
         h = max(16, round(base_h * width / style.FINAL["width"]))
         frame_camera(cam, scene, frame_pts, az, el, w, h)
         scene.render.line_thickness = max(0.5, style.OUTLINE_PX_AT_1600 * w / 1600)
+
+        transparent = job.kind in style.TRANSPARENT_KINDS
+        scene.render.film_transparent = transparent
+        scene.render.image_settings.color_mode = "RGBA" if transparent else "RGB"
 
         target = out_root / job.name
         target.parent.mkdir(parents=True, exist_ok=True)

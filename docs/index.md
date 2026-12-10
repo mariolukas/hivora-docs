@@ -7,12 +7,12 @@ stand: "2026-11-09"
 
 # Hivora Dokumentation
 
-```{image} /_assets/allgemein/overview.png
-:alt: Hivora Überblick
+```{image} /_assets/allgemein/overview.webp
+:alt: Die drei Bausteine von Hivora: Rendering des Hivora Sense, das Dashboard der Hivora Cloud im Browser und die HornetLog App mit einer erkannten Asiatischen Hornisse
 :width: 100%
 ```
 
-Willkommen zur Dokumentation von **Hivora** – dem offenen System zur
+Willkommen zur Dokumentation von **Hivora** – dem System zur
 Beobachtung und Eindämmung der invasiven **Asiatischen Hornisse**
 (*Vespa velutina*). Hivora besteht aus drei Bausteinen, die ineinandergreifen:
 

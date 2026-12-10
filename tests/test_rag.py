@@ -162,5 +162,5 @@ def test_en_build_has_english_text_and_language_en(tmp_path):
     assert all(c["url"].startswith("https://docs.hivora.eu/en/latest/") for c in chunks)
     # Translated text and translated image alt text, not the German source.
     index_text = "\n".join(c["text"] for c in chunks if c["id"].startswith("index#"))
-    assert "Hivora Overview" in index_text
+    assert "The three building blocks of Hivora" in index_text
     assert "Hivora Überblick" not in index_text

@@ -114,6 +114,15 @@ Then look at every changed image (personal data, error toasts, spinners, empty
 states, half-loaded charts) before committing the `.webp` files. Update
 `gilt_fuer` and `stand` on the pages you checked against the new UI.
 
+## Start-page overview image
+
+`docs/_assets/allgemein/<lang>/overview.webp` is composed from real material by
+`npm run overview` (`overview/build.mjs`): the dashboard screenshot
+(`cloud/<lang>/ueberblick-dashboard.webp`), the transparent Sense render
+(`sense/de/montage/produktbild.webp`, from generators/cad) and the app detection
+screen (`app/<lang>/sichtung-erkannt.webp`). Re-run it after re-recording the
+dashboard or re-rendering the product; look at both languages before committing.
+
 ## Adding a new guide
 
 1. Read the feature in hivora-cloud (`docker/hivora-frontend/src/App.tsx` for the
