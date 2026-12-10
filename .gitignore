@@ -7,3 +7,5 @@ node_modules/
 .superpowers/
 .DS_Store
 *.mo
+test-results/
+playwright-report/
