@@ -247,13 +247,11 @@ Erkennung:
   - OV5640 (Fixfokus)
   - Neueste Module, die Seeed inzwischen mit dem XIAO ESP32-S3 Sense
     ausliefert. Das mitgelieferte OV5640-Modul hat immer einen festen Fokus,
-    keinen Autofokus. Wird von der Firmware **derzeit noch nicht
-    unterstützt**.
+    keinen Autofokus. Wird von der aktuellen Firmware unterstützt.
 - - –
   - OV5640 (Autofokus)
   - Wird von Seeed nur als separates Zubehör verkauft, nicht mit dem
-    XIAO ESP32-S3 Sense. Wird von der Firmware **derzeit noch nicht
-    unterstützt**. Einzeln gekaufte OV5640-Kameras passen wegen
+    XIAO ESP32-S3 Sense. Wird von der aktuellen Firmware unterstützt. Einzeln gekaufte OV5640-Kameras passen wegen
     unterschiedlicher Pinbelegung teils nicht auf das Board – davon wird
     abgeraten.
 :::

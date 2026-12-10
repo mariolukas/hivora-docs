@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Hivora Sense\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 00:39+0100\n"
+"POT-Creation-Date: 2026-12-11 00:45+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: en <LL@li.org>\n"
@@ -717,7 +717,7 @@ msgid ""
 "Größeres Sichtfeld. Benötigt ggf. eine Fokus-Einstellung (siehe unten)."
 msgstr "Wider field of view. May need a focus adjustment (see below)."
 
-#: ../../sense/fehlersuche.md:246 ../../sense/fehlersuche.md:252
+#: ../../sense/fehlersuche.md:246 ../../sense/fehlersuche.md:251
 msgid "–"
 msgstr "–"
 
@@ -729,30 +729,29 @@ msgstr "OV5640 (fixed focus)"
 msgid ""
 "Neueste Module, die Seeed inzwischen mit dem XIAO ESP32-S3 Sense "
 "ausliefert. Das mitgelieferte OV5640-Modul hat immer einen festen Fokus, "
-"keinen Autofokus. Wird von der Firmware **derzeit noch nicht "
-"unterstützt**."
+"keinen Autofokus. Wird von der aktuellen Firmware unterstützt."
 msgstr ""
 "Newest modules, now shipped by Seeed with the XIAO ESP32-S3 Sense. The "
-"included OV5640 module always has a fixed focus, not autofocus. **Not yet "
-"supported** by the firmware."
+"included OV5640 module always has a fixed focus, not autofocus. Supported "
+"by the current firmware."
 
-#: ../../sense/fehlersuche.md:253
+#: ../../sense/fehlersuche.md:252
 msgid "OV5640 (Autofokus)"
 msgstr "OV5640 (autofocus)"
 
-#: ../../sense/fehlersuche.md:254
+#: ../../sense/fehlersuche.md:253
 msgid ""
 "Wird von Seeed nur als separates Zubehör verkauft, nicht mit dem XIAO "
-"ESP32-S3 Sense. Wird von der Firmware **derzeit noch nicht unterstützt**. "
-"Einzeln gekaufte OV5640-Kameras passen wegen unterschiedlicher Pinbelegung"
-" teils nicht auf das Board – davon wird abgeraten."
+"ESP32-S3 Sense. Wird von der aktuellen Firmware unterstützt. Einzeln "
+"gekaufte OV5640-Kameras passen wegen unterschiedlicher Pinbelegung teils "
+"nicht auf das Board – davon wird abgeraten."
 msgstr ""
 "Sold by Seeed only as a separate accessory, not with the XIAO ESP32-S3 "
-"Sense. **Not yet supported** by the firmware. Separately purchased OV5640 "
+"Sense. Supported by the current firmware. Separately purchased OV5640 "
 "cameras sometimes do not fit the board due to different pinouts – this is "
 "not recommended."
 
-#: ../../sense/fehlersuche.md:261
+#: ../../sense/fehlersuche.md:259
 msgid ""
 "Die Revision wird in der HornetLog App nach einer Synchronisation in der "
 "Locktopf-Kachel angezeigt (z. B. „Rev. B – FW 1.6.0“). Sie steht außerdem "
@@ -762,7 +761,7 @@ msgstr ""
 "tile (e.g. “Rev. B – FW 1.6.0”). It is also printed on the camera's ribbon"
 " cable."
 
-#: ../../sense/fehlersuche.md:265
+#: ../../sense/fehlersuche.md:263
 msgid ""
 "Die beiden OV5640-Varianten sind nur an der Bauform zu unterscheiden: Das "
 "Kameramodul mit Autofokus ist länger als das mit festem Fokus. Eine "
@@ -772,7 +771,7 @@ msgstr ""
 "autofocus camera module is longer than the fixed-focus one. So far there "
 "is no marking on the ribbon cable."
 
-#: ../../sense/fehlersuche.md:269
+#: ../../sense/fehlersuche.md:267
 #, python-brace-format
 msgid ""
 "**Keine Bilder, Hornissen werden nicht erkannt**: Die neueste Firmware "
@@ -783,7 +782,7 @@ msgstr ""
 "{doc}`/sense/software`) and check in the live image whether the wick is "
 "sharp and centred."
 
-#: ../../sense/fehlersuche.md:272
+#: ../../sense/fehlersuche.md:270
 #, python-brace-format
 msgid ""
 "**Bild ist unscharf**: Zuerst prüfen, ob die Schutzfolie von der Linse "
@@ -794,7 +793,7 @@ msgstr ""
 " from the lens – this is forgotten surprisingly often. Then adjust the "
 "focus as described under {ref}`fokus-einstellen`."
 
-#: ../../sense/fehlersuche.md:275
+#: ../../sense/fehlersuche.md:273
 msgid ""
 "**Bild ist spiegelverkehrt oder gedreht**: Die Bildrichtung (spiegeln, "
 "drehen) lässt sich in der Weboberfläche des Locktopfs im Tab „Kamera“ "
@@ -803,7 +802,7 @@ msgstr ""
 "**Image is mirrored or rotated**: The image orientation (mirror, rotate) "
 "can be set in the bait station's web interface on the “Camera” tab."
 
-#: ../../sense/fehlersuche.md:278
+#: ../../sense/fehlersuche.md:276
 msgid ""
 "**Bild ist violett überstrahlt**: Deutet auf ein defektes Kameramodul hin,"
 " z. B. nach Überhitzung. Kamera tauschen."
@@ -811,7 +810,7 @@ msgstr ""
 "**Image has a violet cast**: Indicates a defective camera module, e.g. "
 "after overheating. Replace the camera."
 
-#: ../../sense/fehlersuche.md:280
+#: ../../sense/fehlersuche.md:278
 msgid ""
 "**Live-Bild prüfen**: Die aktuelle HornetLog App zeigt ein Live-Bild der "
 "Kamera. Alternativ ist es in der Weboberfläche des Locktopfs im Tab "
@@ -822,11 +821,11 @@ msgstr ""
 "from the camera. It is also available in the bait station's web interface "
 "on the “Camera” tab. Use it to check that the camera is aimed at the wick."
 
-#: ../../sense/fehlersuche.md:286
+#: ../../sense/fehlersuche.md:284
 msgid "Fokus der Kamera einstellen"
 msgstr "Adjusting the camera focus"
 
-#: ../../sense/fehlersuche.md:288
+#: ../../sense/fehlersuche.md:286
 msgid ""
 "Die Linse der OV3660-Kamera lässt sich durch Drehen scharf stellen. Dafür "
 "gibt es ein druckbares Werkzeug in zwei Größen sowie eine Einspannung für "
@@ -839,7 +838,7 @@ msgstr ""
 "post with the files](https://hivora.discourse.group/t/schlechte-"
 "bildqualitaet-falsche-bestimmung-keine-synchonisation-moeglich/37/5)):"
 
-#: ../../sense/fehlersuche.md:292
+#: ../../sense/fehlersuche.md:290
 msgid ""
 "Die **große Version** ragt über das Kameragehäuse hinaus und lässt sich "
 "auch im montierten Zustand gut drehen."
@@ -847,7 +846,7 @@ msgstr ""
 "The **large version** extends beyond the camera housing and is easy to "
 "turn even when assembled."
 
-#: ../../sense/fehlersuche.md:294
+#: ../../sense/fehlersuche.md:292
 msgid ""
 "Die **kleinere Version** funktioniert ebenfalls im montierten Zustand, ist"
 " aber etwas schwerer zu drehen."
@@ -855,7 +854,7 @@ msgstr ""
 "The **smaller version** also works when assembled, but is a little harder "
 "to turn."
 
-#: ../../sense/fehlersuche.md:296
+#: ../../sense/fehlersuche.md:294
 msgid ""
 "Die **Einspannung** hält das ausgebaute Kameramodul fest, damit es beim "
 "Drehen an der Linse nicht beschädigt wird. Ist die Kamera im Gehäuse "
@@ -865,15 +864,15 @@ msgstr ""
 "damaged while turning the lens. It is not needed when the camera is "
 "mounted in the housing."
 
-#: ../../sense/fehlersuche.md:300
+#: ../../sense/fehlersuche.md:298
 msgid "Vorgehen:"
 msgstr "Procedure:"
 
-#: ../../sense/fehlersuche.md:302
+#: ../../sense/fehlersuche.md:300
 msgid "Das Live-Bild der Kamera öffnen (App oder Weboberfläche)."
 msgstr "Open the camera's live image (app or web interface)."
 
-#: ../../sense/fehlersuche.md:303
+#: ../../sense/fehlersuche.md:301
 msgid ""
 "Das Werkzeug auf die Linse setzen und vorsichtig drehen. Beim ersten "
 "Drehen ist ein leichter Widerstand zu spüren, da die Linse mit einem "
@@ -884,7 +883,7 @@ msgstr ""
 "resistance the first time because the lens is fixed with a dot of glue. A "
 "quiet crack when the glue breaks is normal."
 
-#: ../../sense/fehlersuche.md:306
+#: ../../sense/fehlersuche.md:304
 msgid ""
 "Die Linse in kleinen Schritten hinein- oder herausdrehen und nach jedem "
 "Schritt das Live-Bild kontrollieren, bis der Docht scharf ist."
@@ -892,11 +891,11 @@ msgstr ""
 "Turn the lens in or out in small steps and check the live image after each"
 " step until the wick is in focus."
 
-#: ../../sense/fehlersuche.md:309
+#: ../../sense/fehlersuche.md:307
 msgid "Erkennung"
 msgstr "Detection"
 
-#: ../../sense/fehlersuche.md:311
+#: ../../sense/fehlersuche.md:309
 msgid ""
 "**Wespen oder Europäische Hornissen werden als Asiatische Hornisse "
 "erkannt**: Fehlerkennungen kommen bei so kleinen KI-Modellen vor. Das "
@@ -911,7 +910,7 @@ msgstr ""
 "firmware versions. Please **do not delete** misdetected images but sync "
 "them – they are especially valuable for training."
 
-#: ../../sense/fehlersuche.md:316
+#: ../../sense/fehlersuche.md:314
 msgid ""
 "**Empfindlichkeit anpassen**: Im Tab „KI“ der Weboberfläche lassen sich "
 "die Empfindlichkeit (Vorsichtig, Normal, Empfindlich), die Anzahl der "
@@ -923,7 +922,7 @@ msgstr ""
 "per hour and which species are saved. Deselected species are neither saved"
 " nor reported."
 
-#: ../../sense/fehlersuche.md:320
+#: ../../sense/fehlersuche.md:318
 msgid ""
 "**Tiere sind schlecht im Bild**: Den Docht weiter in den Deckel ziehen, "
 "sodass er nur 2–3 mm herausragt. Die Tiere laufen dann flach darüber und "
@@ -936,7 +935,7 @@ msgstr ""
 "across it and are visible at full length. Alternatively, pull a strip of "
 "sponge cloth through two holes in the lid so it lies flat on top."
 
-#: ../../sense/fehlersuche.md:324
+#: ../../sense/fehlersuche.md:322
 msgid ""
 "**Hunderte gleiche Sichtungen durch ein totes Tier oder Präparat**: Ab "
 "Firmware 1.6.0 speichert der Locktopf keine weiteren Bilder mehr, wenn "
@@ -948,11 +947,11 @@ msgstr ""
 "detected objects stay in the same place for 90 seconds. Update the "
 "firmware."
 
-#: ../../sense/fehlersuche.md:329
+#: ../../sense/fehlersuche.md:327
 msgid "Synchronisation mit der App"
 msgstr "Syncing with the app"
 
-#: ../../sense/fehlersuche.md:331
+#: ../../sense/fehlersuche.md:329
 msgid ""
 "**Synchronisation bricht ab oder dauert sehr lange**: Bei vielen Bildern "
 "auf der SD-Karte gab es in älteren Versionen Probleme. Firmware **und** "
@@ -963,7 +962,7 @@ msgstr ""
 "images on the SD card. Update the firmware **and** the HornetLog app to at"
 " least version 1.6.0 – together they fix the problem."
 
-#: ../../sense/fehlersuche.md:335
+#: ../../sense/fehlersuche.md:333
 msgid ""
 "**„Index wird aufgebaut“ nach einem Update**: Ab Firmware 1.6.0 legt der "
 "Locktopf Aufnahmen in Tagesordnern ab und baut nach dem Update einmalig "
@@ -975,7 +974,7 @@ msgstr ""
 "after the update. Existing captures are kept. The message disappears on "
 "its own."
 
-#: ../../sense/fehlersuche.md:339
+#: ../../sense/fehlersuche.md:337
 msgid ""
 "**Sync und Live-Bild in der App funktionieren nicht, obwohl der Locktopf "
 "im WLAN ist**: Ein bekannter Fehler der App, vor allem unter Android. Bis "
@@ -990,7 +989,7 @@ msgstr ""
 " on the “Network” tab. The bait station is then no longer on Wi-Fi, but "
 "syncing via the app works again."
 
-#: ../../sense/fehlersuche.md:344
+#: ../../sense/fehlersuche.md:342
 msgid ""
 "**Nach einigen Minuten sind Sync und Live-Bild nicht mehr möglich**: In "
 "Firmware 1.6.0 behoben. Firmware aktualisieren."
@@ -998,7 +997,7 @@ msgstr ""
 "**Sync and live image stop working after a few minutes**: Fixed in "
 "firmware 1.6.0. Update the firmware."
 
-#: ../../sense/fehlersuche.md:346
+#: ../../sense/fehlersuche.md:344
 msgid ""
 "**Locktopf wird in der App nicht gefunden**: Bluetooth und Standort am "
 "Smartphone einschalten und der App die Berechtigungen „Geräte in der Nähe“"
@@ -1010,11 +1009,11 @@ msgstr ""
 "permissions. At night the bait station rests and cannot be reached (see "
 "below)."
 
-#: ../../sense/fehlersuche.md:351
+#: ../../sense/fehlersuche.md:349
 msgid "WLAN- und Offline-Betrieb"
 msgstr "Wi-Fi and offline operation"
 
-#: ../../sense/fehlersuche.md:353
+#: ../../sense/fehlersuche.md:351
 msgid ""
 "Einen eigenen Schalter für WLAN- oder Offline-Betrieb gibt es nicht. Der "
 "Modus ergibt sich aus den gespeicherten WLAN-Zugangsdaten:"
@@ -1022,7 +1021,7 @@ msgstr ""
 "There is no separate switch for Wi-Fi or offline operation. The mode "
 "follows from the stored Wi-Fi credentials:"
 
-#: ../../sense/fehlersuche.md:356
+#: ../../sense/fehlersuche.md:354
 msgid ""
 "Nach jedem Start öffnet der Locktopf sein eigenes Einrichtungs-WLAN (Name "
 "= Gerätekennung, Weboberfläche unter <http://192.168.4.1>)."
@@ -1030,7 +1029,7 @@ msgstr ""
 "After every start the bait station opens its own setup Wi-Fi (name = "
 "device ID, web interface at <http://192.168.4.1>)."
 
-#: ../../sense/fehlersuche.md:358
+#: ../../sense/fehlersuche.md:356
 msgid ""
 "Wird im Tab „Netzwerk“ ein Heim-WLAN eingetragen, verbindet sich der "
 "Locktopf damit, schließt das Einrichtungs-WLAN und meldet Sichtungen an "
@@ -1039,7 +1038,7 @@ msgstr ""
 "If a home Wi-Fi is entered on the “Network” tab, the bait station connects"
 " to it, closes the setup Wi-Fi and reports sightings to the cloud."
 
-#: ../../sense/fehlersuche.md:361
+#: ../../sense/fehlersuche.md:359
 msgid ""
 "Für den **Offline-Betrieb** im selben Tab das gespeicherte Netz vergessen "
 "(oder gar keins eintragen). Bilder landen dann nur auf der SD-Karte und "
@@ -1049,7 +1048,7 @@ msgstr ""
 "don't enter one at all). Images are then only stored on the SD card and "
 "are collected via the gallery in the setup Wi-Fi or via the app."
 
-#: ../../sense/fehlersuche.md:364
+#: ../../sense/fehlersuche.md:362
 msgid ""
 "Das Einrichtungs-WLAN schließt sich nach 5 Minuten ohne Zugriff von "
 "selbst. Wieder öffnen lässt es sich über die App per Bluetooth oder durch "
@@ -1058,7 +1057,7 @@ msgstr ""
 "The setup Wi-Fi closes on its own after 5 minutes without access. It can "
 "be reopened from the app via Bluetooth or by restarting."
 
-#: ../../sense/fehlersuche.md:367
+#: ../../sense/fehlersuche.md:365
 msgid ""
 "**WLAN-Passwort wird nicht akzeptiert**: In der Weboberfläche lässt sich "
 "das Passwort über das Augen-Symbol sichtbar machen, um Tippfehler zu "
@@ -1067,11 +1066,11 @@ msgstr ""
 "**Wi-Fi password is not accepted**: In the web interface the password can "
 "be revealed with the eye icon to spot typos."
 
-#: ../../sense/fehlersuche.md:370
+#: ../../sense/fehlersuche.md:368
 msgid "Stromversorgung und Nachtmodus"
 msgstr "Power supply and night mode"
 
-#: ../../sense/fehlersuche.md:372
+#: ../../sense/fehlersuche.md:370
 msgid ""
 "Der Locktopf misst jede Minute die Helligkeit. Wird es dunkel, geht er in "
 "den Nachtmodus und prüft danach alle 45 Minuten, ob es wieder hell ist. "
@@ -1083,7 +1082,7 @@ msgstr ""
 "again. In the morning it can therefore take up to 45 minutes until it is "
 "active again. It can be woken manually with the BOOT button."
 
-#: ../../sense/fehlersuche.md:377
+#: ../../sense/fehlersuche.md:375
 msgid ""
 "**Locktopf nachts nicht erreichbar oder in der Cloud „offline“**: Das ist "
 "im Nachtmodus normal und kein Fehler. Steht der Locktopf sehr schattig und"
@@ -1095,7 +1094,7 @@ msgstr ""
 "shade and already falls asleep during the day, lower the brightness "
 "threshold in the settings or turn night mode off."
 
-#: ../../sense/fehlersuche.md:381
+#: ../../sense/fehlersuche.md:379
 msgid ""
 "**Powerbank schaltet sich ab und der Locktopf bleibt aus**: Viele "
 "Powerbanks schalten ihren Ausgang ab, wenn kaum Strom fließt. In den "
@@ -1109,7 +1108,7 @@ msgstr ""
 "sleep”. “Deep sleep” is only suitable for mains adapters or solar "
 "controllers with a permanent output."
 
-#: ../../sense/fehlersuche.md:386
+#: ../../sense/fehlersuche.md:384
 msgid ""
 "**Wie lange hält eine Powerbank?** Mit einer Powerbank mit 20.000 mAh "
 "läuft der Locktopf erfahrungsgemäß bis zu fünf Tage."
@@ -1117,11 +1116,11 @@ msgstr ""
 "**How long does a power bank last?** In practice, a 20,000 mAh power bank "
 "runs the bait station for up to five days."
 
-#: ../../sense/fehlersuche.md:389
+#: ../../sense/fehlersuche.md:387
 msgid "Weitere Hilfe"
 msgstr "Further help"
 
-#: ../../sense/fehlersuche.md:391
+#: ../../sense/fehlersuche.md:389
 msgid ""
 "Lässt sich ein Problem nicht beheben, kann ein Issue im Projekt-Repository"
 " angelegt werden: <https://github.com/mariolukas/hivora-sense>"
@@ -1129,7 +1128,7 @@ msgstr ""
 "If you cannot resolve a problem, you can open an issue in the project "
 "repository: <https://github.com/mariolukas/hivora-sense>"
 
-#: ../../sense/fehlersuche.md:394
+#: ../../sense/fehlersuche.md:392
 msgid ""
 "Weiterer Austausch und Hilfe ist im [Hivora Community "
 "Forum](https://hivora.discourse.group/) möglich."
