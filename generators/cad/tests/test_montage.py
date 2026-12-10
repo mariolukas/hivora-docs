@@ -86,8 +86,27 @@ def test_steps_numbered_and_complete(steps):
     assert set(last.sichtbar) | set(last.neu) | set(last.bewegt) == PART_IDS
 
 
-def test_roof_is_last(steps):
-    assert steps[-1].neu == ["dach"]
+POT = {"standfuss", "becher", "docht", "becherdeckel", "deckelring"}
+STAND_UNIT = {"staender", "kameragehaeuse_rechts", "elektronik", "kameragehaeuse_links", "dach"}
+
+
+def test_stand_unit_built_separately_and_docked_last(steps):
+    # camera + roof are built onto the stand away from the pot ...
+    for step in steps:
+        if set(step.neu) & STAND_UNIT:
+            assert not set(step.sichtbar) & POT, f"step {step.nr} shows the pot"
+    # ... and the finished stand unit goes into the holder on the Deckelring last
+    last = steps[-1]
+    assert last.neu == [] and set(last.bewegt) == STAND_UNIT and set(last.sichtbar) == POT
+    order = {pid: s.nr for s in steps for pid in s.neu}
+    assert order["staender"] > order["kameragehaeuse_links"]
+    assert order["dach"] == len(steps) - 1
+
+
+def test_purchased_parts(steps):
+    ring = next(s for s in steps if "deckelring" in s.neu)
+    assert ring.kaufteile == ["Kabelbinder"]
+    assert any(s.kaufteile == ["USB-C-Kabel"] for s in steps)
 
 
 # --- loader validation -----------------------------------------------------
@@ -97,6 +116,7 @@ def test_load_minimal(tmp_path):
     assert result[1] == Step(
         nr=2, titel="Becher einsetzen", neu=["becher"], sichtbar=["standfuss"],
         richtung=(0.0, 0.0, -1.0), kamera="front_iso", hinweis="Becher rein", bewegt=[],
+        kaufteile=[],
     )
 
 
@@ -114,6 +134,9 @@ def test_visible_part_must_be_mounted_before(tmp_path):
 
 def test_kamera_values(tmp_path):
     load_montage(write(tmp_path, mini(step2(kamera="detail_becher"))), MINI_PARTS)
+    load_montage(write(tmp_path, mini(step2(kamera="detail_standfuss"))), MINI_PARTS)
+    with pytest.raises(ValueError, match="detail_dach"):  # dach is not in this step
+        load_montage(write(tmp_path, mini(step2(kamera="detail_dach"))), MINI_PARTS)
     with pytest.raises(ValueError, match="kamera"):
         load_montage(write(tmp_path, mini(step2(kamera="fisheye"))), MINI_PARTS)
     with pytest.raises(ValueError, match="detail_tasse"):
@@ -125,6 +148,10 @@ def test_richtung_must_be_unit_vector(tmp_path):
         load_montage(write(tmp_path, mini(step2(richtung="[0, 0, -2]"))), MINI_PARTS)
     with pytest.raises(ValueError, match="richtung"):
         load_montage(write(tmp_path, mini(step2(richtung="[0, -1]"))), MINI_PARTS)
+    with pytest.raises(ValueError, match="richtung"):
+        load_montage(write(tmp_path, mini(step2(richtung="[false, false, true]"))), MINI_PARTS)
+    with pytest.raises(ValueError, match="richtung"):
+        load_montage(write(tmp_path, mini(step2(richtung="[.nan, 0, 1]"))), MINI_PARTS)
 
 
 def test_numbering_must_be_sequential(tmp_path):
@@ -155,3 +182,48 @@ def test_bewegt_moves_mounted_subassembly(tmp_path):
 def test_step_needs_new_or_moved_part(tmp_path):
     with pytest.raises(ValueError, match="neu"):
         load_montage(write(tmp_path, mini(step2(neu=""))), MINI_PARTS)
+
+
+def test_unknown_id_in_bewegt_names_part(tmp_path):
+    text = mini(step2()).replace("    sichtbar: [standfuss]\n", "    sichtbar: [standfuss]\n    bewegt: [teekanne]\n")
+    with pytest.raises(ValueError, match="teekanne"):
+        load_montage(write(tmp_path, text), MINI_PARTS)
+
+
+def test_duplicate_id_in_neu(tmp_path):
+    with pytest.raises(ValueError, match="becher"):
+        load_montage(write(tmp_path, mini(step2(neu="becher, becher"))), MINI_PARTS)
+
+
+@pytest.mark.parametrize("text", [
+    "- just a list\n",
+    "produkt: sense\nschritte: 5\n",
+    "produkt: sense\nschritte:\n  - 5\n",
+    "produkt: sense\nschritte:\n  - {nr: 1, titel: [a], neu: [standfuss], sichtbar: [], "
+    "richtung: [0, 0, 1], kamera: top, hinweis: x}\n",
+    "produkt: sense\nschritte:\n  - {nr: 1, titel: a, neu: [standfuss], sichtbar: [], "
+    "richtung: [0, 0, 1], kamera: 5, hinweis: x}\n",
+    "produkt: sense\nschritte:\n  - {nr: true, titel: a, neu: [standfuss], sichtbar: [], "
+    "richtung: [0, 0, 1], kamera: top, hinweis: x}\n",
+    "produkt: sense\nschritte:\n  - {nr: 1, titel: a, neu: standfuss, sichtbar: [], "
+    "richtung: [0, 0, 1], kamera: top, hinweis: x}\n",
+])
+def test_malformed_yaml_raises_value_error(tmp_path, text):
+    with pytest.raises(ValueError):
+        load_montage(write(tmp_path, text), MINI_PARTS)
+
+
+def test_kaufteile(tmp_path):
+    text = mini(step2()) + """\
+  - nr: 3
+    titel: Kabel einstecken
+    neu: []
+    kaufteile: [USB-C-Kabel]
+    sichtbar: [standfuss, becher]
+    richtung: [0, 0, 1]
+    kamera: front_iso
+    hinweis: einstecken
+"""
+    assert load_montage(write(tmp_path, text), MINI_PARTS)[2].kaufteile == ["USB-C-Kabel"]
+    with pytest.raises(ValueError, match="kaufteile"):
+        load_montage(write(tmp_path, text.replace("[USB-C-Kabel]", "[3]")), MINI_PARTS)

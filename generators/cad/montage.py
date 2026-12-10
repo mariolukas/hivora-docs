@@ -26,19 +26,27 @@ class Step:
     kamera: str
     hinweis: str
     bewegt: list[str] = field(default_factory=list)
+    kaufteile: list[str] = field(default_factory=list)
 
 
 def _ids(raw, key: str, nr) -> list[str]:
     if raw is None:
         return []
-    if not isinstance(raw, list) or not all(isinstance(x, str) for x in raw):
-        raise ValueError(f"step {nr}: {key} must be a list of part ids, got {raw!r}")
+    if not isinstance(raw, list) or not all(isinstance(x, str) and x for x in raw):
+        raise ValueError(f"step {nr}: {key} must be a list of names, got {raw!r}")
     return list(raw)
 
 
+def _text(raw, key: str, nr) -> str:
+    if not isinstance(raw, str) or not raw.strip():
+        raise ValueError(f"step {nr}: {key} must be a non-empty string, got {raw!r}")
+    return raw
+
+
 def _richtung(raw, nr) -> tuple[float, float, float]:
-    if not isinstance(raw, list) or len(raw) != 3 or not all(isinstance(x, (int, float)) for x in raw):
-        raise ValueError(f"step {nr}: richtung must be [x, y, z], got {raw!r}")
+    if (not isinstance(raw, list) or len(raw) != 3
+            or not all(isinstance(x, (int, float)) and not isinstance(x, bool) and math.isfinite(x) for x in raw)):
+        raise ValueError(f"step {nr}: richtung must be [x, y, z] (finite numbers), got {raw!r}")
     if abs(math.sqrt(sum(x * x for x in raw)) - 1.0) > 1e-3:
         raise ValueError(f"step {nr}: richtung must be a unit vector, got {raw!r}")
     return tuple(float(x) for x in raw)
@@ -47,30 +55,38 @@ def _richtung(raw, nr) -> tuple[float, float, float]:
 def load_montage(path: str | Path, parts: list[dict]) -> list[Step]:
     """Read `path` and check it against `parts` (the parts.json list).
 
-    Raises ValueError (naming the offending part id / field) when a step uses an
-    unknown part, shows or moves a part that is not mounted yet, mounts a part
-    twice, has a bad camera, direction or numbering.
+    Raises ValueError (naming the offending part id / field) when the file is
+    malformed, a step uses an unknown part, lists a part twice, shows or moves a
+    part that is not mounted yet, mounts a part twice, or has a bad camera,
+    direction or numbering.
     """
     known = {p["id"] for p in parts}
     data = yaml.safe_load(Path(path).read_text(encoding="utf-8"))
-    raw_steps = (data or {}).get("schritte")
+    raw_steps = data.get("schritte") if isinstance(data, dict) else None
     if not isinstance(raw_steps, list) or not raw_steps:
         raise ValueError(f"{path}: no 'schritte' list")
 
     mounted: set[str] = set()
     steps: list[Step] = []
     for i, raw in enumerate(raw_steps, start=1):
+        if not isinstance(raw, dict):
+            raise ValueError(f"step #{i}: must be a mapping, got {raw!r}")
         nr = raw.get("nr")
-        if nr != i:
+        if isinstance(nr, bool) or nr != i:
             raise ValueError(f"step #{i}: nr must be {i}, got {nr!r}")
         neu = _ids(raw.get("neu"), "neu", nr)
         sichtbar = _ids(raw.get("sichtbar"), "sichtbar", nr)
         bewegt = _ids(raw.get("bewegt"), "bewegt", nr)
+        kaufteile = _ids(raw.get("kaufteile"), "kaufteile", nr)
         for pid in neu + sichtbar + bewegt:
             if pid not in known:
                 raise ValueError(f"step {nr}: unknown part id '{pid}' (not in parts.json)")
-        if not neu and not bewegt:
-            raise ValueError(f"step {nr}: neu (or bewegt) must name at least one part")
+        if not (neu or bewegt or kaufteile):
+            raise ValueError(f"step {nr}: neu, bewegt or kaufteile must name at least one item")
+        in_step = neu + sichtbar + bewegt
+        for pid in in_step:
+            if in_step.count(pid) > 1:
+                raise ValueError(f"step {nr}: part '{pid}' listed twice in neu/sichtbar/bewegt")
         for pid in neu:
             if pid in mounted:
                 raise ValueError(f"step {nr}: part '{pid}' is already mounted (neu twice)")
@@ -78,20 +94,21 @@ def load_montage(path: str | Path, parts: list[dict]) -> list[Step]:
             for pid in ids:
                 if pid not in mounted:
                     raise ValueError(f"step {nr}: {key} part '{pid}' is not mounted yet")
-        kamera = raw.get("kamera")
-        detail = _DETAIL.match(kamera) if isinstance(kamera, str) else None
+        kamera = _text(raw.get("kamera"), "kamera", nr)
+        detail = _DETAIL.match(kamera)
         if detail:
             if detail.group(1) not in known:
                 raise ValueError(f"step {nr}: kamera '{kamera}' names unknown part '{detail.group(1)}'")
+            if detail.group(1) not in in_step:
+                raise ValueError(f"step {nr}: kamera '{kamera}' names a part not shown in this step")
         elif kamera not in KAMERAS:
             raise ValueError(f"step {nr}: kamera must be one of {KAMERAS} or detail_<part>, got {kamera!r}")
-        titel, hinweis = raw.get("titel"), raw.get("hinweis")
-        if not titel or not hinweis:
-            raise ValueError(f"step {nr}: titel and hinweis are required")
+        titel = _text(raw.get("titel"), "titel", nr)
+        hinweis = _text(raw.get("hinweis"), "hinweis", nr)
         mounted.update(neu)
         steps.append(Step(
-            nr=nr, titel=str(titel), neu=neu, sichtbar=sichtbar,
+            nr=nr, titel=titel, neu=neu, sichtbar=sichtbar,
             richtung=_richtung(raw.get("richtung"), nr), kamera=kamera,
-            hinweis=str(hinweis), bewegt=bewegt,
+            hinweis=hinweis, bewegt=bewegt, kaufteile=kaufteile,
         ))
     return steps

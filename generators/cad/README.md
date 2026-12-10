@@ -92,7 +92,8 @@ The tests run the export once per session (≈2 s) and skip with a message when
 `sense/montage.yaml` defines the guide steps (schema in its header comment);
 `montage.py` loads and validates it (`load_montage(path, parts) -> list[Step]`,
 tested by `tests/test_montage.py`). `richtung` is the explode direction in the
-FreeCAD frame (Z up). Throwaway review previews (Workbench, one PNG per step):
+FreeCAD frame (Z up); `bewegt` moves pre-assembled parts as a unit and
+`kaufteile` names purchased items (not rendered). Throwaway review previews (Workbench, one PNG per step):
 
 ```sh
 /Applications/Blender.app/Contents/MacOS/Blender -b -P generators/cad/preview_steps.py -- \
