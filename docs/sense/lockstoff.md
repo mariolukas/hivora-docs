@@ -64,10 +64,7 @@ experimentiert werden kann.
 ## Sicherheit und rechtliche Hinweise
 
 - Hivora Sense fängt oder tötet keine Tiere, es beobachtet nur. Der Lockstoff
-  lockt die Hornissen vor die Kamera. Geräte, die Hornissen oder Wespen fangen,
-  sind dagegen in Deutschland teils verboten oder genehmigungspflichtig; die
-  Universität Hohenheim holte für ihre Fanggeräte Genehmigungen der unteren
-  Naturschutzbehörde ein.
+  lockt die Hornissen vor die Kamera.
 - Der Lockstoff enthält Alkohol. Bewahren Sie ihn außerhalb der Reichweite von
   Kindern und Haustieren auf und beschriften Sie das Gefäß.
 - Hornissen können stechen. Befüllen Sie den Becher ruhig und ohne Hast
