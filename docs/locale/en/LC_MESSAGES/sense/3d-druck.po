@@ -1,0 +1,147 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Hivora Team
+# This file is distributed under the same license as the Hivora package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Hivora\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-10 16:42+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: en <LL@li.org>\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../sense/3d-druck.md:1
+msgid "Wie drucke ich die Teile von Hivora Sense auf dem 3D-Drucker?"
+msgstr "How do I print the parts of Hivora Sense on a 3D printer?"
+
+#: ../../sense/3d-druck.md:9
+msgid "3D-Druck"
+msgstr "3D printing"
+
+#: ../../sense/3d-druck.md:11
+#, python-brace-format
+msgid ""
+"Diese Seite beschreibt, wie Sie die Druckteile von Hivora Sense drucken. "
+"Welche Teile und Dateien Sie brauchen, steht unter {doc}`/sense/material`."
+msgstr ""
+"This page describes how to print the parts of Hivora Sense. Which parts and "
+"files you need is listed under {doc}`/sense/material`."
+
+#: ../../sense/3d-druck.md:14
+msgid "Filament und Farbe für Hivora Sense"
+msgstr "Filament and colour for Hivora Sense"
+
+#: ../../sense/3d-druck.md:16
+msgid ""
+"Für den Außeneinsatz sind **PETG** oder **ASA** besser geeignet als PLA. PLA"
+" kann sich bei Wärme verformen und ist draußen langfristig weniger robust."
+msgstr ""
+"For outdoor use, **PETG** or **ASA** are better suited than PLA. PLA can "
+"deform in the heat and is less durable outdoors in the long run."
+
+#: ../../sense/3d-druck.md:19
+msgid ""
+"Wählen Sie **helle Farben**, zum Beispiel Weiß, Gelb, Hellgrün oder "
+"Hellgrau. Schwarze Teile heizen sich in der Sonne so stark auf, dass sich "
+"Dach und Ständer verformen können und die Kamera den Docht aus dem Blick "
+"verliert."
+msgstr ""
+"Choose **light colours**, for example white, yellow, light green or light "
+"grey. Black parts heat up so much in the sun that the roof and stand can "
+"deform and the camera loses sight of the wick."
+
+#: ../../sense/3d-druck.md:23
+msgid "Kameragehäuse und Ständer liegend drucken"
+msgstr "Print the camera housing and stand lying flat"
+
+#: ../../sense/3d-druck.md:25
+msgid ""
+"Das Kameragehäuse und der Ständer von Hivora Sense sind für den liegenden "
+"Druck ohne Stützstrukturen konstruiert:"
+msgstr ""
+"The camera housing and the stand of Hivora Sense are designed to be printed "
+"lying flat without supports:"
+
+#: ../../sense/3d-druck.md:28
+msgid ""
+"Legen Sie beide Gehäusehälften **liegend auf ihre Außenseite** auf das "
+"Druckbett. Die Dateien mit `_Drucklage` sind bereits so ausgerichtet."
+msgstr ""
+"Place both housing halves on the print bed **lying on their outer side**. "
+"The files with `_Drucklage` are already oriented this way."
+
+#: ../../sense/3d-druck.md:30
+msgid ""
+"Legen Sie den Ständer (`Staender_Rast_liegend_Drucklage.stl`) **liegend auf "
+"die Seite**."
+msgstr ""
+"Place the stand (`Staender_Rast_liegend_Drucklage.stl`) **lying on its "
+"side**."
+
+#: ../../sense/3d-druck.md:32
+msgid ""
+"Drucken Sie ohne Stützstrukturen. An der Hinterkante des Schwalbenschwanzes "
+"der Gehäusehälften setzt der Slicer eventuell einen kleinen Stützpunkt. Das "
+"ist in Ordnung."
+msgstr ""
+"Print without supports. The slicer may add a small support point at the rear"
+" edge of the dovetail on the housing halves. That is fine."
+
+#: ../../sense/3d-druck.md:36
+msgid ""
+"Für die Gehäusehälften gibt es zwei Ausführungen: mit `_Kuehl` im Namen mit "
+"einer größeren Öffnung oben für den Kühlkörper, ohne `_Kuehl` mit kleinerer "
+"Öffnung. Drucken Sie beide Hälften aus derselben Ausführung."
+msgstr ""
+"The housing halves come in two versions: with `_Kuehl` in the name, they "
+"have a larger opening at the top for the heat sink; without `_Kuehl`, the "
+"opening is smaller. Print both halves from the same version."
+
+#: ../../sense/3d-druck.md:41
+msgid ""
+"Die fertige Druckplatte `Rast_liegend_Buildplate.3mf` enthält noch die "
+"älteren Gehäusehälften. Laden Sie stattdessen die STL-Dateien der beiden "
+"Hälften und ordnen Sie sie im Slicer selbst auf dem Druckbett an."
+msgstr ""
+"The ready-made build plate `Rast_liegend_Buildplate.3mf` still contains the "
+"older housing halves. Load the STL files of the two halves instead and "
+"arrange them on the print bed in the slicer yourself."
+
+#: ../../sense/3d-druck.md:46
+msgid "Dach drucken"
+msgstr "Print the roof"
+
+#: ../../sense/3d-druck.md:48
+msgid ""
+"Drucken Sie das Dach von Hivora Sense (`Dach_Rast.stl`) mit einem Brim von "
+"etwa 5 mm. So haftet es besser auf dem Druckbett."
+msgstr ""
+"Print the roof of Hivora Sense (`Dach_Rast.stl`) with a brim of about 5 mm. "
+"This helps it stick to the print bed."
+
+#: ../../sense/3d-druck.md:51
+msgid "Passung von Gehäuse und Ständer prüfen"
+msgstr "Check the fit of the housing and stand"
+
+#: ../../sense/3d-druck.md:53
+msgid ""
+"Das Kameragehäuse von Hivora Sense rastet mit einer kleinen Rastnase in der "
+"Nut des Ständers ein. Die beiden Gehäusehälften halten über eine Federzunge "
+"oben an der linken Hälfte zusammen. Wie stramm beides sitzt, hängt vom "
+"Drucker und vom Filament ab. Sitzt das Gehäuse zu locker oder zu stramm im "
+"Ständer, melden Sie das bitte im [Hivora Community "
+"Forum](https://hivora.discourse.group/)."
+msgstr ""
+"The camera housing of Hivora Sense snaps into the groove of the stand with a"
+" small latch. The two housing halves are held together by a spring tongue at"
+" the top of the left half. How tight both fit depends on the printer and the"
+" filament. If the housing sits too loose or too tight in the stand, please "
+"report it in the [Hivora Community Forum](https://hivora.discourse.group/)."

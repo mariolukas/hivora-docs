@@ -1,0 +1,230 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Hivora Team
+# This file is distributed under the same license as the Hivora package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Hivora\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-10 16:42+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: en <LL@li.org>\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../sense/kamera-vorbereiten.md:1
+msgid ""
+"Wie bereite ich die Kamera-Elektronik des Hivora Sense vor dem Einbau ins "
+"Gehäuse vor?"
+msgstr ""
+"How do I prepare the camera electronics of Hivora Sense before fitting them "
+"into the housing?"
+
+#: ../../sense/kamera-vorbereiten.md:9
+msgid "Kamera vorbereiten"
+msgstr "Prepare the camera"
+
+#: ../../sense/kamera-vorbereiten.md:11
+#, python-brace-format
+msgid ""
+"Bevor die Kamera in das Gehäuse von Hivora Sense kommt, stecken Sie die "
+"Elektronik des **Seeed Studio XIAO ESP32-S3 Sense** zusammen. Dafür brauchen"
+" Sie kein Werkzeug und keinen Lötkolben. Danach geht es weiter mit der "
+"{doc}`/sense/montage`."
+msgstr ""
+"Before the camera goes into the housing of Hivora Sense, you put together "
+"the electronics of the **Seeed Studio XIAO ESP32-S3 Sense**. You need no "
+"tools and no soldering iron for this. After that, continue with "
+"{doc}`/sense/montage`."
+
+#: ../../sense/kamera-vorbereiten.md:16
+msgid "Teile der Kamera bereitlegen"
+msgstr "Lay out the camera parts"
+
+#: ../../sense/kamera-vorbereiten.md:18
+msgid ""
+"Legen Sie alle Teile des XIAO ESP32-S3 Sense bereit. Bis auf die microSD-"
+"Karte sind alle Teile im Lieferumfang:"
+msgstr ""
+"Lay out all parts of the XIAO ESP32-S3 Sense. Except for the microSD card, "
+"all parts are included:"
+
+#: ../../sense/kamera-vorbereiten.md:21
+msgid "kleine Hauptplatine mit USB-C-Buchse"
+msgstr "small main board with USB-C port"
+
+#: ../../sense/kamera-vorbereiten.md:22
+msgid "Kameraplatine mit Kamera und SD-Kartenslot"
+msgstr "camera board with camera and SD card slot"
+
+#: ../../sense/kamera-vorbereiten.md:23
+msgid "Kühlkörper"
+msgstr "heat sink"
+
+#: ../../sense/kamera-vorbereiten.md:24
+msgid "WLAN-Antenne (flache Antenne mit Kabel)"
+msgstr "Wi-Fi antenna (flat antenna with cable)"
+
+#: ../../sense/kamera-vorbereiten.md:25
+msgid "microSD-Karte (nicht im Lieferumfang)"
+msgstr "microSD card (not included)"
+
+#: ../../sense/kamera-vorbereiten.md:27
+msgid ""
+"Einzelteile des XIAO ESP32-S3 Sense nebeneinander: microSD-Karte, "
+"Hauptplatine mit USB-C-Buchse, Kameraplatine mit Kamera, Kühlkörper und "
+"flache WLAN-Antenne mit Kabel"
+msgstr ""
+"Parts of the XIAO ESP32-S3 Sense side by side: microSD card, main board with"
+" USB-C port, camera board with camera, heat sink and flat Wi-Fi antenna with"
+" cable"
+
+#: ../../sense/kamera-vorbereiten.md:32
+msgid "Schutzfolie von der Kameralinse entfernen"
+msgstr "Remove the protective film from the camera lens"
+
+#: ../../sense/kamera-vorbereiten.md:34
+msgid ""
+"Im Auslieferungszustand klebt auf der Linse der Kamera eine kleine "
+"Schutzfolie. Ziehen Sie diese Folie ab. Mit Folie bleibt das Bild von Hivora"
+" Sense unscharf."
+msgstr ""
+"When delivered, a small protective film is stuck on the camera lens. Peel "
+"this film off. With the film on, the image of Hivora Sense stays blurred."
+
+#: ../../sense/kamera-vorbereiten.md:37
+msgid ""
+"Kameraplatine des XIAO ESP32-S3 Sense in der Verpackung, ein Pfeil zeigt auf"
+" die grüne Schutzfolie an der Kameralinse"
+msgstr ""
+"Camera board of the XIAO ESP32-S3 Sense in its packaging, an arrow points to"
+" the green protective film on the camera lens"
+
+#: ../../sense/kamera-vorbereiten.md:42
+msgid "WLAN-Antenne an die Hauptplatine stecken"
+msgstr "Plug the Wi-Fi antenna into the main board"
+
+#: ../../sense/kamera-vorbereiten.md:44
+msgid ""
+"Legen Sie die Hauptplatine so hin, dass die USB-C-Buchse nach unten zeigt."
+msgstr "Place the main board so that the USB-C port points down."
+
+#: ../../sense/kamera-vorbereiten.md:45
+msgid ""
+"Setzen Sie den runden Stecker der WLAN-Antenne auf den Anschluss an der "
+"oberen rechten Ecke der Hauptplatine."
+msgstr ""
+"Put the round plug of the Wi-Fi antenna onto the connector at the top right "
+"corner of the main board."
+
+#: ../../sense/kamera-vorbereiten.md:47
+msgid "Drücken Sie den Stecker mit leichtem Druck auf, bis er fest sitzt."
+msgstr "Press the plug on gently until it sits firmly."
+
+#: ../../sense/kamera-vorbereiten.md:49
+msgid ""
+"Hauptplatine des XIAO ESP32-S3 Sense mit USB-C-Buchse unten, ein Pfeil zeigt"
+" auf den Antennenstecker oben rechts"
+msgstr ""
+"Main board of the XIAO ESP32-S3 Sense with the USB-C port at the bottom, an "
+"arrow points to the antenna plug at the top right"
+
+#: ../../sense/kamera-vorbereiten.md:54
+msgid "Hauptplatine und Kameraplatine zusammenstecken"
+msgstr "Plug the main board and camera board together"
+
+#: ../../sense/kamera-vorbereiten.md:56
+msgid ""
+"Hauptplatine und Kameraplatine haben je einen Steckverbinder. Stecken Sie "
+"beide Platinen mit sanftem Druck aufeinander, bis sie fest verbunden sind."
+msgstr ""
+"The main board and the camera board each have a connector. Press the two "
+"boards together gently until they are firmly connected."
+
+#: ../../sense/kamera-vorbereiten.md:59
+msgid ""
+"Kameraplatine und Hauptplatine nebeneinander, ein gebogener Pfeil zeigt, wie"
+" die beiden Steckverbinder aufeinandergesteckt werden"
+msgstr ""
+"Camera board and main board side by side, a curved arrow shows how the two "
+"connectors are plugged together"
+
+#: ../../sense/kamera-vorbereiten.md:64
+msgid ""
+"Die zusammengesteckten Platinen des XIAO ESP32-S3 Sense mit Kamera oben und "
+"angeschlossener WLAN-Antenne"
+msgstr ""
+"The plugged-together boards of the XIAO ESP32-S3 Sense with the camera on "
+"top and the Wi-Fi antenna connected"
+
+#: ../../sense/kamera-vorbereiten.md:69
+msgid "microSD-Karte einstecken"
+msgstr "Insert the microSD card"
+
+#: ../../sense/kamera-vorbereiten.md:71
+msgid ""
+"Schieben Sie die microSD-Karte in den Slot unter der Kamera. Die Karte ragt "
+"danach sichtbar aus dem Slot heraus. Der Slot ist nicht dafür gemacht, die "
+"Karte ganz zu versenken."
+msgstr ""
+"Slide the microSD card into the slot under the camera. The card then visibly"
+" sticks out of the slot. The slot is not designed to hold the card fully "
+"inside."
+
+#: ../../sense/kamera-vorbereiten.md:75
+msgid ""
+"Zusammengesteckte Platinen des XIAO ESP32-S3 Sense, Pfeile zeigen auf den "
+"Slot unter der Kamera und die halb eingesteckte microSD-Karte"
+msgstr ""
+"Plugged-together boards of the XIAO ESP32-S3 Sense, arrows point to the slot"
+" under the camera and the half-inserted microSD card"
+
+#: ../../sense/kamera-vorbereiten.md:80
+msgid "Kühlkörper aufkleben"
+msgstr "Stick on the heat sink"
+
+#: ../../sense/kamera-vorbereiten.md:82
+msgid ""
+"Kleben Sie den Kühlkörper auf die Hauptplatine des XIAO ESP32-S3 Sense. "
+"Montieren Sie den Kühlkörper unbedingt, denn in der Sommersonne wird es im "
+"Gehäuse sehr warm. Im Gehäuse sitzt der Kühlkörper oben in der Öffnung."
+msgstr ""
+"Stick the heat sink onto the main board of the XIAO ESP32-S3 Sense. Always "
+"fit the heat sink, because the housing gets very warm in the summer sun. In "
+"the housing, the heat sink sits in the opening at the top."
+
+#: ../../sense/kamera-vorbereiten.md:86
+msgid ""
+"Kühlkörper oben in der Öffnung eines geschlossenen grünen Kameragehäuses, "
+"daneben die WLAN-Antenne"
+msgstr ""
+"Heat sink in the opening at the top of a closed green camera housing, with "
+"the Wi-Fi antenna next to it"
+
+#: ../../sense/kamera-vorbereiten.md:92
+#, python-brace-format
+msgid ""
+"Dieses Foto zeigt noch das ältere Kameragehäuse. Beim aktuellen Gehäuse "
+"haben die Hälften mit `_Kuehl` im Dateinamen oben eine passende Öffnung für "
+"den Kühlkörper (siehe {doc}`/sense/3d-druck`)."
+msgstr ""
+"This photo still shows the older camera housing. In the current housing, the"
+" halves with `_Kuehl` in the file name have a matching opening for the heat "
+"sink at the top (see {doc}`/sense/3d-druck`)."
+
+#: ../../sense/kamera-vorbereiten.md:97
+#, python-brace-format
+msgid ""
+"Die vorbereitete Elektronik legen Sie danach in die rechte Gehäusehälfte. "
+"Das beschreibt die {doc}`/sense/montage` ab dem Schritt „Elektronik "
+"einlegen“."
+msgstr ""
+"You then place the prepared electronics into the right housing half. "
+"{doc}`/sense/montage` describes this from the step “Insert the electronics” "
+"onwards."

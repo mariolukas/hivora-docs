@@ -41,7 +41,10 @@ erste-schritte/index
 
 sense/einfuehrung
 sense/material
+sense/3d-druck
+sense/kamera-vorbereiten
 sense/montage
+sense/lockstoff
 sense/software
 sense/fehlersuche
 ```

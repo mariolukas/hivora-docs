@@ -1,8 +1,9 @@
 ---
 produkt: sense
 thema: Software-Installation
+gilt_fuer: "Hivora Sense (Variante Rastung liegend)"
 zusammenfassung: "Wie installiere ich die Firmware und koppele den Locktopf mit der HornetLog App?"
-stand: "2026-11-09"
+stand: "2026-12-10"
 ---
 
 # Installation Software

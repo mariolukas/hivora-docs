@@ -1,0 +1,93 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Hivora Team
+# This file is distributed under the same license as the Hivora package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Hivora\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-10 16:42+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: en <LL@li.org>\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../sense/lockstoff.md:1
+msgid "Wie mische ich den Lockstoff für Hivora Sense an?"
+msgstr "How do I mix the bait for Hivora Sense?"
+
+#: ../../sense/lockstoff.md:9
+msgid "Lockstoff anmischen"
+msgstr "Mix the bait"
+
+#: ../../sense/lockstoff.md:11
+msgid ""
+"Den Lockstoff für Hivora Sense mischen Sie selbst an. Er wird über den Docht"
+" nach oben gezogen und lockt die Asiatischen Hornissen an den Locktopf, wo "
+"die Kamera sie beobachtet."
+msgstr ""
+"You mix the bait for Hivora Sense yourself. It is drawn up through the wick "
+"and attracts Asian hornets to the bait station, where the camera observes "
+"them."
+
+#: ../../sense/lockstoff.md:15
+msgid "Zutaten für den Lockstoff von Hivora Sense"
+msgstr "Ingredients for the Hivora Sense bait"
+
+#: ../../sense/lockstoff.md:17
+msgid "Sie brauchen drei Zutaten zu **gleichen Teilen (1 : 1 : 1)**:"
+msgstr "You need three ingredients in **equal parts (1 : 1 : 1)**:"
+
+#: ../../sense/lockstoff.md:19
+msgid "hochprozentiges Schwarzbier"
+msgstr "strong dark beer (Schwarzbier)"
+
+#: ../../sense/lockstoff.md:20
+msgid "lieblichen Weißwein"
+msgstr "sweet white wine"
+
+#: ../../sense/lockstoff.md:21
+msgid "Himbeersirup"
+msgstr "raspberry syrup"
+
+#: ../../sense/lockstoff.md:23
+msgid "Lockstoff anmischen und einfüllen"
+msgstr "Mix and fill in the bait"
+
+#: ../../sense/lockstoff.md:25
+msgid ""
+"Mischen Sie Schwarzbier, Weißwein und Himbeersirup zu gleichen Teilen in "
+"einem sauberen Gefäß."
+msgstr ""
+"Mix the dark beer, white wine and raspberry syrup in equal parts in a clean "
+"container."
+
+#: ../../sense/lockstoff.md:27
+#, python-brace-format
+msgid ""
+"Drehen Sie den Becher von Hivora Sense aus dem Deckel, füllen Sie den "
+"Lockstoff ein und drehen Sie den Becher wieder ein. Die Schritte mit Bildern"
+" stehen in der {doc}`/sense/montage` (Schritte 15 bis 17)."
+msgstr ""
+"Unscrew the cup of Hivora Sense from the lid, pour in the bait and screw the"
+" cup back in. The steps with pictures are in {doc}`/sense/montage` (steps 15"
+" to 17)."
+
+#: ../../sense/lockstoff.md:31
+msgid "Lockstoff im Sommer häufiger nachfüllen"
+msgstr "Top up the bait more often in summer"
+
+#: ../../sense/lockstoff.md:33
+msgid ""
+"Vor allem ab dem Hochsommer trinken Wespen einen kleinen Becher teils "
+"innerhalb eines Tages leer. Prüfen Sie den Füllstand von Hivora Sense dann "
+"häufiger und füllen Sie Lockstoff nach."
+msgstr ""
+"Especially from midsummer on, wasps can empty a small cup within a day. "
+"Check the level of Hivora Sense more often then and top up the bait."

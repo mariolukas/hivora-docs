@@ -1,8 +1,9 @@
 ---
 produkt: sense
 thema: Fehlersuche
+gilt_fuer: "Hivora Sense (Variante Rastung liegend)"
 zusammenfassung: "Was tue ich, wenn der Hivora-Sense-Locktopf nicht wie erwartet funktioniert?"
-stand: "2026-11-09"
+stand: "2026-12-10"
 ---
 
 # Problembehebung
@@ -70,7 +71,7 @@ Blinkt die LED nach einem Neustart weiterhin schnell, hilft folgende
 Reihenfolge:
 
 1. Sitzt die Kamera richtig? Das flache Kamerakabel muss sauber und vollständig
-   im Steckplatz des Moduls stecken (siehe {doc}`/sense/montage`).
+   im Steckplatz des Moduls stecken (siehe {doc}`/sense/kamera-vorbereiten`).
 2. Ist die Stromversorgung stabil? Ein schwaches Netzteil oder ein reines
    Ladekabel ohne Datenleitungen kann einen Fehlstart verursachen.
 3. Hilft beides nicht, die Software über den Cloud-Installer erneut
@@ -152,8 +153,8 @@ Nach der ersten Inbetriebnahme sollte regelmäßig geprüft werden:
 - Ist das Gehäuse dicht?
 - Muss die Kamera neu ausgerichtet werden?
 
-Erfahrungen aus dem Außeneinsatz sind besonders wertvoll. Wenn du etwas
-beobachtest, teile es gerne in der Community.
+Erfahrungen aus dem Außeneinsatz sind besonders wertvoll. Wenn Sie etwas
+beobachten, teilen Sie es gerne im [Hivora Community Forum](https://hivora.discourse.group/).
 
 ## Software-Installation
 
@@ -194,32 +195,40 @@ browserbasierten Meshtastic-Flasher (Community-Tipp von *Einhorndg*, siehe
 - **Gerät startet nicht**: Stromversorgung und USB-C-Kabel kontrollieren
   (Datenkabel verwenden).
 - **Kein Bild / schlechte Bildqualität**: Prüfen, ob die Schutzfolie von der
-  Linse entfernt wurde und die Kamera korrekt im Gehäuse und am Ständer sitzt.
+  Linse entfernt wurde und das Kameragehäuse in der Nut des Ständers
+  eingerastet ist.
 - **Kamera beschlägt / Kondensation**: Auf ausreichende Belüftung und Dichtheit
   des Gehäuses achten.
-- **WiFi-Verbindung instabil**: Festen Sitz der WLAN-Antenne prüfen.
+- **WLAN-Verbindung instabil**: Festen Sitz des Antennensteckers auf der
+  Hauptplatine prüfen und ob die flache Antenne im Antennenclip am Gehäuse
+  sitzt.
 - **Keine Sichtungen auf der SD-Karte**: Prüfen, ob die SD-Karte korrekt im Slot
   unter dem Kameramodul sitzt (sie ragt sichtbar heraus).
 - **Dach oder Ständer verformen sich in der Sonne**: Schwarze Druckteile werden
   im Sommer sehr heiß, das Dach neigt sich nach vorne und die Kamera verliert
   den Docht aus dem Blick. Teile in einer hellen Farbe aus PETG oder ASA drucken
-  (siehe {doc}`/sense/material`) und den Kühlkörper der Kamera unbedingt montieren.
-- **Locktopf kippt um**: Der hohe Aufbau verlagert den Schwerpunkt. Den
-  Aufsteller aus den Druckdateien verwenden, den Locktopf mit einer Halterung
-  befestigen oder auf ein schwereres Glas umsteigen.
+  (siehe {doc}`/sense/3d-druck`) und den Kühlkörper der Kamera unbedingt
+  montieren (siehe {doc}`/sense/kamera-vorbereiten`).
+- **Locktopf kippt um**: Der hohe Aufbau verlagert den Schwerpunkt. Der
+  Standfuß hat zwei Bohrungen, mit denen er sich auf einer Unterlage
+  festschrauben lässt.
 - **Lockstoff ist schnell leer**: Vor allem ab Hochsommer trinken Wespen einen
-  kleinen Urinbecher teils innerhalb eines Tages leer. Ein größeres Glas (z. B.
-  250 g oder 500 g) mit passendem Deckelring hält deutlich länger.
+  kleinen Urinbecher teils innerhalb eines Tages leer. Den Füllstand dann
+  häufiger prüfen und nachfüllen (siehe {doc}`/sense/lockstoff`).
+- **Kameragehäuse sitzt zu locker oder zu stramm im Ständer**: Die Passung der
+  Rastnase hängt vom Drucker und vom Filament ab. Bitte im
+  [Hivora Community Forum](https://hivora.discourse.group/) melden.
 - **USB-C-Kabel drückt gegen das Dach**: Steife Kabel üben eingesteckt Druck
-  auf das Dach aus. Ein dünnes, abgewinkeltes USB-C-Kabel schafft Abhilfe.
+  auf das Dach aus. Das Kabel muss in der Kabeltasche des Dachs liegen. Ein
+  dünnes, abgewinkeltes USB-C-Kabel schafft zusätzlich Abhilfe.
 
 (kamera-revision)=
 
 ## Kameramodul und Bildqualität
 
 Seeed Studio hat beim XIAO ESP32-S3 Sense mehrfach das Kameramodul gewechselt.
-Welche Kamera verbaut ist, hat großen Einfluss auf den richtigen Abstand zum
-Docht und damit auf die Erkennung:
+Welche Kamera verbaut ist, hat großen Einfluss auf das Bild und damit auf die
+Erkennung:
 
 :::{list-table}
 :header-rows: 1
@@ -230,11 +239,10 @@ Docht und damit auf die Erkennung:
   - Hinweise
 - - **Rev. A**
   - OV2640
-  - Ältere Module. Funktioniert mit dem Standard-Ständer.
+  - Ältere Module.
 - - **Rev. B**
   - OV3660
-  - Größeres Sichtfeld. Benötigt den kürzeren Ständer `stand_REV_B.stl`
-    und ggf. eine Fokus-Einstellung (siehe unten).
+  - Größeres Sichtfeld. Benötigt ggf. eine Fokus-Einstellung (siehe unten).
 - - –
   - OV5640 (Autofokus)
   - Neueste Module, die Seeed inzwischen ausliefert. Werden von der
@@ -247,9 +255,9 @@ Die Revision wird in der HornetLog App nach einer Synchronisation in der
 Locktopf-Kachel angezeigt (z. B. „Rev. B – FW 1.6.0“). Sie steht außerdem auf
 dem Flachbandkabel der Kamera.
 
-- **Keine Bilder, Hornissen werden nicht erkannt**: Bei Rev.-B-Modulen fast
-  immer ein zu großer Abstand. Ständer `stand_REV_B.stl` verwenden und die
-  neueste Firmware installieren.
+- **Keine Bilder, Hornissen werden nicht erkannt**: Die neueste Firmware
+  installieren (siehe {doc}`/sense/software`) und im Live-Bild prüfen, ob der
+  Docht scharf und mittig im Bild ist.
 - **Bild ist unscharf**: Zuerst prüfen, ob die Schutzfolie von der Linse
   entfernt wurde – das wird erstaunlich oft vergessen. Danach den Fokus wie
   unter {ref}`fokus-einstellen` beschrieben anpassen.
@@ -298,8 +306,8 @@ Vorgehen:
   Empfindlichkeit (Vorsichtig, Normal, Empfindlich), die Anzahl der Bilder pro
   Stunde und die gespeicherten Arten einstellen. Abgewählte Arten werden weder
   gespeichert noch gemeldet.
-- **Tiere sind schlecht im Bild**: Den Docht nur 2–3 mm aus dem Deckel ragen
-  lassen. Die Tiere laufen dann flach darüber und sind in voller Länge im Bild.
+- **Tiere sind schlecht im Bild**: Den Docht weiter in den Deckel ziehen, sodass
+  er nur 2–3 mm herausragt. Die Tiere laufen dann flach darüber und sind in voller Länge im Bild.
   Alternativ kann ein Streifen Schwammtuch durch zwei Löcher im Deckel gezogen
   werden, der flach auf dem Deckel aufliegt.
 - **Hunderte gleiche Sichtungen durch ein totes Tier oder Präparat**: Ab
