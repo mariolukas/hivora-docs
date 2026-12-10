@@ -7,7 +7,7 @@ text before the first H2. Level-3+ sections belong to their H2 chunk.
 Chunk ids and URLs use the anchors Sphinx wrote into the HTML (the section's
 first ``ids`` entry), never a self-made slug. The intro chunk uses the id of
 the page's top-level section (the H1), so its URL is ``<page>.html#<h1-id>``.
-Texts come from the pickled doctrees, i.e. after translation: an English
+Texts come from the resolved doctrees, i.e. after translation: an English
 build exports English text.
 """
 
@@ -21,7 +21,13 @@ from sphinx.util import logging
 
 logger = logging.getLogger(__name__)
 
-SKIPPED = (nodes.comment, nodes.system_message, nodes.target, nodes.substitution_definition)
+SKIPPED = (
+    nodes.comment,
+    nodes.system_message,
+    nodes.target,
+    nodes.substitution_definition,
+    nodes.raw,
+)
 
 
 def _text(node: nodes.Node) -> str:
@@ -105,7 +111,9 @@ def _write_chunks(app: Sphinx, exception) -> None:
         meta = env.metadata.get(docname, {})
         if "orphan" in meta:
             continue
-        doctree = env.get_doctree(docname)
+        # Resolved doctree: cross-references ({doc}, {ref}) carry their link
+        # text instead of the raw target path.
+        doctree = env.get_and_resolve_doctree(docname, app.builder)
         for chunk in chunks_for_doctree(docname, doctree, meta, base_url, app.config.language):
             lines.append(json.dumps(chunk, ensure_ascii=False))
     out = Path(app.outdir) / "_rag" / "chunks.jsonl"

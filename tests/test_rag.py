@@ -27,7 +27,9 @@ def build(tmp_path, pages: dict[str, str], language="de", extra_conf=""):
         encoding="utf-8",
     )
     for name, body in pages.items():
-        (src / name).write_text(FRONTMATTER + body, encoding="utf-8")
+        # A page that brings its own frontmatter is written as is.
+        text = body if body.startswith("---\n") else FRONTMATTER + body
+        (src / name).write_text(text, encoding="utf-8")
     out = tmp_path / "html"
     result = sphinx_build(src, out)
     assert result.returncode == 0, result.stderr
@@ -90,7 +92,7 @@ def test_image_alt_text_in_chunk_text(tmp_path):
     assert "Der Alt-Text" in chunks[0]["text"]
 
 
-def test_orphan_pages_excluded(tmp_path):
+def test_toctree_child_pages_included(tmp_path):
     chunks, _ = build(
         tmp_path,
         {
@@ -99,6 +101,39 @@ def test_orphan_pages_excluded(tmp_path):
         },
     )
     assert {c["id"].split("#")[0] for c in chunks} == {"index", "hidden"}
+
+
+def test_orphan_pages_excluded(tmp_path):
+    orphan = FRONTMATTER.replace("---\n", "---\norphan: true\n", 1) + "# Waise\n\nText.\n"
+    chunks, _ = build(
+        tmp_path,
+        {"index.md": "# Seite\n\nIntro.\n", "waise.md": orphan},
+    )
+    assert {c["id"].split("#")[0] for c in chunks} == {"index"}
+
+
+def test_doc_link_text_not_path_in_chunk(tmp_path):
+    chunks, _ = build(
+        tmp_path,
+        {
+            "index.md": "# Seite\n\n## Links\n\nSiehe {doc}`ziel`.\n\n"
+            "```{toctree}\nziel.md\n```\n",
+            "ziel.md": "# Zielseite\n\nText.\n",
+        },
+    )
+    links = next(c for c in chunks if c["abschnitt"] == "Links")
+    assert "Siehe Zielseite." in links["text"]
+    assert "ziel." not in links["text"].replace("Zielseite", "")
+
+
+def test_raw_html_excluded_from_chunk(tmp_path):
+    chunks, _ = build(
+        tmp_path,
+        {"index.md": "# Seite\n\n## Roh\n\nSichtbar.\n\n<div class=\"geheim\">RAWMARKER</div>\n"},
+    )
+    roh = next(c for c in chunks if c["abschnitt"] == "Roh")
+    assert "Sichtbar." in roh["text"]
+    assert "RAWMARKER" not in roh["text"] and "<div" not in roh["text"]
 
 
 def test_en_build_has_english_text_and_language_en(tmp_path):
