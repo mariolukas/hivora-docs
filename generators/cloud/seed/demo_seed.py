@@ -26,7 +26,8 @@ state. It never updates or deletes anything that is not one of the demo records
 above. Updates it may do: rotating the secret of a demo bait station when that
 station still lacks sightings (the secret is only shown once at creation),
 filling empty master-data fields of the demo club, activating the demo report
-form, and claiming / closing the demo nests.
+form, claiming / closing the demo nests, and ticking demo pool devices as
+provisioned.
 
 Usage:
     python3 generators/cloud/seed/demo_seed.py --backend http://localhost:8000
@@ -57,6 +58,8 @@ DOCS_USER_EMAIL = "docs-demo@hivora.example"
 # A fresh account with no plan chosen and no club: first login shows the
 # "How will you use Hivora?" picker (/choose-plan). Flows must never pick a plan.
 NEW_USER_EMAIL = "neu-demo@hivora.example"
+# Workshop organiser (role workshop_organizer in the demo club): mints the demo pool.
+WORKSHOP_USER_EMAIL = "werkstatt-demo@hivora.example"
 DEMO_PASSWORD = os.environ.get("DOCS_DEMO_PASSWORD", "HivoraDemo-2026!")
 ADMIN_EMAIL = os.environ.get("E2E_ADMIN_EMAIL", "admin@hivora.eu")
 ADMIN_PASSWORD = os.environ.get("E2E_ADMIN_PASSWORD", "admin")
@@ -64,6 +67,7 @@ MAILHOG_URL = os.environ.get("MAILHOG_URL", "http://localhost:8025")
 
 HOME_REGION_CODE = "DE123"  # NUTS3 Landkreis Karlsruhe
 MEMBER_ROLE_NAME = "operations_member"
+WORKSHOP_ROLE_NAME = "workshop_organizer"
 DEMO_IMAGE = Path(__file__).resolve().parent / "assets" / "demo-capture.jpg"
 
 LOCAL_HOSTS = {"localhost", "127.0.0.1"}
@@ -106,6 +110,18 @@ DEMO_FORM = {
     "widget_type": "report_form",
     "domains": ["www.demo-imkerverein.example", "localhost"],
 }
+
+# Demo workshop pool (minted once by the workshop organiser). The Wi-Fi name and
+# password are fictional; the password only exists in the NVS images of the mint
+# response, which the seed discards.
+DEMO_POOL = {
+    "count": 4,
+    "name_prefix": "Demo-Workshop",
+    "workshop_ssid": "Demo-Workshop-WLAN",
+    "workshop_pass": "Beispiel-Passwort",
+}
+# Pool devices ticked as "provisioned" (their label print/download icons show).
+DEMO_POOL_PROVISIONED = ("Demo-Workshop 1", "Demo-Workshop 2")
 
 # Fictional reporter of the demo nest reports (no real address).
 DEMO_REPORTER = {"address": "Beispielweg 7, 00000 Demostadt", "email": "melder-demo@hivora.example"}
@@ -372,7 +388,12 @@ def ensure_tenant(api: Api, admin: str, summary: dict[str, Any]) -> dict[str, An
 
 
 def ensure_member(
-    api: Api, admin: str, tenant_id: str, user: dict[str, Any], summary: dict[str, Any]
+    api: Api,
+    admin: str,
+    tenant_id: str,
+    user: dict[str, Any],
+    summary: dict[str, Any],
+    role_name: str = MEMBER_ROLE_NAME,
 ) -> None:
     email = user["email"]
     rows = items(api.call("GET", f"/admin/tenants/{tenant_id}/memberships", token=admin, query={"page_size": 100}))
@@ -381,16 +402,16 @@ def ensure_member(
             summary["existing"].append(f"membership {email}")
             return
     roles = items(api.call("GET", "/admin/tenants/roles/all", token=admin))
-    role = next((r for r in roles if r.get("name") == MEMBER_ROLE_NAME), None)
+    role = next((r for r in roles if r.get("name") == role_name), None)
     if role is None:
-        raise ApiError(f"Role {MEMBER_ROLE_NAME!r} not found")
+        raise ApiError(f"Role {role_name!r} not found")
     api.call(
         "POST",
         f"/admin/tenants/{tenant_id}/memberships/assign",
         token=admin,
         json_body={"email": email, "role_id": role["id"]},
     )
-    summary["created"].append(f"membership {email} ({MEMBER_ROLE_NAME})")
+    summary["created"].append(f"membership {email} ({role_name})")
 
 
 def list_owned_traps(api: Api, admin: str, owner_id: str) -> list[dict[str, Any]]:
@@ -670,6 +691,39 @@ def ensure_nests(
             summary["created"].append(f"status {plan.nest_status} of {plan.description}")
 
 
+# --------------------------------------------------------------------------- workshop pool
+
+
+def list_demo_pool(api: Api, token: str) -> list[dict[str, Any]]:
+    """Open (unclaimed) demo pool devices of the workshop organiser (backend scopes to own)."""
+    listing = api.call(
+        "GET",
+        "/admin/traps",
+        token=token,
+        query={"claimable": "true", "name_prefix": DEMO_POOL["name_prefix"], "page_size": 100},
+    )
+    return [t for t in items(listing) if (t.get("name") or "").startswith(DEMO_POOL["name_prefix"] + " ")]
+
+
+def ensure_workshop_pool(api: Api, token: str, summary: dict[str, Any]) -> list[dict[str, Any]]:
+    """Mint the demo pool once and tick the planned devices as provisioned.
+
+    The mint response (NVS images with the fictional Wi-Fi, PINs) is discarded.
+    """
+    pool = list_demo_pool(api, token)
+    if pool:
+        summary["existing"].append(f"workshop pool {DEMO_POOL['name_prefix']} ({len(pool)} open)")
+    else:
+        minted = api.call("POST", "/admin/traps/pool", token=token, json_body=DEMO_POOL)
+        summary["created"].append(f"workshop pool {DEMO_POOL['name_prefix']} ({len(minted)} devices)")
+        pool = list_demo_pool(api, token)
+    for trap in pool:
+        if trap.get("name") in DEMO_POOL_PROVISIONED and not trap.get("provisioned_at"):
+            api.call("PATCH", f"/my/traps/{trap['id']}", token=token, json_body={"provisioned": True})
+            summary["created"].append(f"provisioned {trap['name']}")
+    return pool
+
+
 def run(backend: str) -> dict[str, Any]:
     assert_local_backend(backend)
     api = Api(backend)
@@ -678,8 +732,10 @@ def run(backend: str) -> dict[str, Any]:
     demo_user = ensure_user(api, admin, DEMO_USER_EMAIL, summary)
     docs_user = ensure_user(api, admin, DOCS_USER_EMAIL, summary)
     ensure_user(api, admin, NEW_USER_EMAIL, summary)
+    workshop_user = ensure_user(api, admin, WORKSHOP_USER_EMAIL, summary)
     tenant = ensure_tenant(api, admin, summary)
     ensure_member(api, admin, tenant["id"], docs_user, summary)
+    ensure_member(api, admin, tenant["id"], workshop_user, summary, role_name=WORKSHOP_ROLE_NAME)
     stations = ensure_stations(api, admin, demo_user["id"], tenant["id"], summary)
     ensure_sightings(api, admin, stations, summary)
     review_sightings(api, admin, stations, summary)
@@ -688,6 +744,8 @@ def run(backend: str) -> dict[str, Any]:
     member_token = login(api, DOCS_USER_EMAIL, DEMO_PASSWORD)
     form = ensure_report_form(api, demo_token, tenant["id"], summary)
     ensure_nests(api, demo_token, member_token, tenant["id"], form, summary)
+    workshop_token = login(api, WORKSHOP_USER_EMAIL, DEMO_PASSWORD)
+    ensure_workshop_pool(api, workshop_token, summary)
     summary["tenant_id"] = tenant["id"]
     summary["demo_user_id"] = demo_user["id"]
     return summary

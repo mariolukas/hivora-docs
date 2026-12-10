@@ -31,7 +31,12 @@ def test_refuses_remote_backend():
 
 
 def test_demo_identities_use_reserved_example_domain():
-    for email in (demo_seed.DEMO_USER_EMAIL, demo_seed.DOCS_USER_EMAIL, demo_seed.NEW_USER_EMAIL):
+    for email in (
+        demo_seed.DEMO_USER_EMAIL,
+        demo_seed.DOCS_USER_EMAIL,
+        demo_seed.NEW_USER_EMAIL,
+        demo_seed.WORKSHOP_USER_EMAIL,
+    ):
         assert email.endswith("@hivora.example")
     assert demo_seed.DEMO_TENANT_NAME == "Hivora Demo-Verein"
     assert len(demo_seed.DEMO_STATIONS) == 3
@@ -93,6 +98,18 @@ def test_demo_form_and_contacts_are_fictional():
     assert all(d == "localhost" or d.endswith(".example") for d in form["domains"])
     assert demo_seed.DEMO_REPORTER["email"].endswith("@hivora.example")
     assert demo_seed.DEMO_MASTER_DATA["contact_email"].endswith("@hivora.example")
+
+
+def test_demo_workshop_pool_is_small_and_fictional():
+    pool = demo_seed.DEMO_POOL
+    assert 1 <= pool["count"] <= 10
+    assert pool["name_prefix"].startswith("Demo-")
+    assert pool["workshop_ssid"].startswith("Demo-")
+    # The backend requires >= 8 characters; the value is an obvious placeholder.
+    assert len(pool["workshop_pass"]) >= 8 and pool["workshop_pass"].startswith("Beispiel")
+    names = {f"{pool['name_prefix']} {i + 1}" for i in range(pool["count"])}
+    assert set(demo_seed.DEMO_POOL_PROVISIONED) < names
+    assert demo_seed.WORKSHOP_ROLE_NAME == "workshop_organizer"
 
 
 def _backend_reachable() -> bool:
