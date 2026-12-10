@@ -1,0 +1,390 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Hivora Team
+# This file is distributed under the same license as the Hivora package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Hivora\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-10 17:43+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: English\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../cloud/meldeformulare.md:1
+msgid ""
+"Wie legt unser Verein in der Hivora Cloud ein Meldeformular für Sichtungen "
+"und Nester an?"
+msgstr ""
+"How does our association create a report form for sightings and nests in "
+"Hivora Cloud?"
+
+#: ../../cloud/meldeformulare.md:9
+msgid "Meldeformulare in der Hivora Cloud anlegen"
+msgstr "Creating report forms in Hivora Cloud"
+
+#: ../../cloud/meldeformulare.md:11
+#, python-brace-format
+msgid ""
+"Mit einem Meldeformular melden Bürgerinnen und Bürger Sichtungen der "
+"Asiatischen Hornisse und Nestfunde direkt an Ihren Verein. Sie legen das "
+"Formular in der Hivora Cloud an und binden es auf der Webseite Ihres Vereins"
+" ein. Nestmeldungen aus dem Formular landen in der Nestliste des Vereins "
+"({doc}`/cloud/nester`)."
+msgstr ""
+"With a report form, members of the public report sightings of the Asian "
+"hornet and nest finds directly to your association. You create the form in "
+"Hivora Cloud and embed it on your association's website. Nest reports from "
+"the form end up in the association's nest list ({doc}`/cloud/nester`)."
+
+#: ../../cloud/meldeformulare.md:17
+msgid ""
+"Meldeformulare verwalten Personen mit der Rolle **Operations-Admin** eines "
+"Vereins. Andere Mitglieder sehen den Menüeintrag nicht."
+msgstr ""
+"Report forms are managed by people with the **Operations Admin** role in an "
+"association. Other members do not see the menu entry."
+
+#: ../../cloud/meldeformulare.md:20
+msgid "Die Meldeformulare eines Vereins in der Hivora Cloud"
+msgstr "An association's report forms in Hivora Cloud"
+
+#: ../../cloud/meldeformulare.md:22
+msgid ""
+"Öffnen Sie im Menü links unter **Verwaltung** den Eintrag "
+"**Meldeformulare**. Die Seite listet unter **Konfigurierte Meldeformulare** "
+"alle Formulare Ihres Vereins mit **Name**, **Status**, **Domains** und dem "
+"Zeitpunkt der letzten Änderung."
+msgstr ""
+"In the menu on the left, open **Report forms** under **Management**. Under "
+"**Configured report forms**, the page lists all forms of your association "
+"with **Name**, **Status**, **Domains** and the time of the last change."
+
+#: ../../cloud/meldeformulare.md:27
+msgid ""
+"Seite Meldeformulare in der Hivora Cloud mit dem Demo-Formular „Demo-"
+"Vereinswebsite“, Status active, zwei erlaubten Domains und den "
+"Aktionssymbolen; die Schaltfläche „Meldeformular erstellen“ ist "
+"hervorgehoben."
+msgstr ""
+"Report forms page in Hivora Cloud with the demo form “Demo-Vereinswebsite”, "
+"status active, two allowed domains and the action icons; the “Create report "
+"form” button is highlighted."
+
+#: ../../cloud/meldeformulare.md:32
+msgid "Die Symbole rechts in jeder Zeile:"
+msgstr "The icons on the right of each row:"
+
+#: ../../cloud/meldeformulare.md:34
+#, python-brace-format
+msgid ""
+"**Auge**: **Vorschau** des Formulars, siehe {doc}`/cloud/formular-"
+"einbinden`."
+msgstr ""
+"**Eye**: **Preview** of the form, see {doc}`/cloud/formular-einbinden`."
+
+#: ../../cloud/meldeformulare.md:35
+msgid "**Stift**: **Bearbeiten** öffnet alle Einstellungen des Formulars."
+msgstr "**Pencil**: **Edit** opens all settings of the form."
+
+#: ../../cloud/meldeformulare.md:36
+#, python-brace-format
+msgid ""
+"**Spitze Klammern**: **Einbetten** zeigt den Code für Ihre Webseite, siehe "
+"{doc}`/cloud/formular-einbinden`."
+msgstr ""
+"**Angle brackets**: **Embed** shows the code for your website, see "
+"{doc}`/cloud/formular-einbinden`."
+
+#: ../../cloud/meldeformulare.md:38
+msgid ""
+"**Papierkorb**: **Löschen** entfernt das Formular endgültig. Eingebundene "
+"Formulare auf Webseiten funktionieren danach nicht mehr."
+msgstr ""
+"**Bin**: **Delete** removes the form permanently. Forms embedded on websites"
+" stop working afterwards."
+
+#: ../../cloud/meldeformulare.md:41
+msgid "Ein Meldeformular in der Hivora Cloud erstellen"
+msgstr "Creating a report form in Hivora Cloud"
+
+#: ../../cloud/meldeformulare.md:43
+msgid ""
+"Klicken Sie auf der Seite **Meldeformulare** auf **Meldeformular "
+"erstellen**. Ein Assistent führt in fünf Schritten durch die Einstellungen. "
+"Mit **Weiter** kommen Sie zum nächsten Schritt, mit **Zurück** zum "
+"vorherigen."
+msgstr ""
+"On the **Report forms** page, click **Create report form**. A wizard guides "
+"you through the settings in five steps. **Next** takes you to the next step,"
+" **Back** to the previous one."
+
+#: ../../cloud/meldeformulare.md:47
+msgid "Schritt 1: Formular-Typ"
+msgstr "Step 1: Form type"
+
+#: ../../cloud/meldeformulare.md:49
+msgid ""
+"Wählen Sie **Meldeformular**. Damit melden Bürgerinnen und Bürger Sichtungen"
+" oder Nester direkt im eingebundenen Formular."
+msgstr ""
+"Choose **Reporting Form**. With it, members of the public report sightings "
+"or nests directly in the embedded form."
+
+#: ../../cloud/meldeformulare.md:52
+msgid ""
+"Assistent Meldeformular erstellen in der Hivora Cloud, Schritt 1 Formular-"
+"Typ, mit den Karten Meldeformular und Statistik-Dashboard; die Karte "
+"Meldeformular ist hervorgehoben."
+msgstr ""
+"Create report form wizard in Hivora Cloud, step 1 Form type, with the cards "
+"Reporting Form and Statistics Dashboard; the Reporting Form card is "
+"highlighted."
+
+#: ../../cloud/meldeformulare.md:57
+msgid ""
+"Der zweite Typ, **Statistik-Dashboard**, zeigt statt eines Formulars "
+"Kennzahlen zu Sichtungen und Nestern an; diese Anleitung behandelt ihn "
+"nicht."
+msgstr ""
+"The second type, **Statistics Dashboard**, shows key figures on sightings "
+"and nests instead of a form; this guide does not cover it."
+
+#: ../../cloud/meldeformulare.md:60
+msgid "Schritt 2: Allgemein"
+msgstr "Step 2: General"
+
+#: ../../cloud/meldeformulare.md:62
+msgid ""
+"**Interner Name**: ein Name, an dem Sie das Formular in der Liste erkennen, "
+"zum Beispiel „Vereinswebsite“. Pflichtfeld."
+msgstr ""
+"**Internal name**: a name by which you recognise the form in the list, for "
+"example “Club website”. Required."
+
+#: ../../cloud/meldeformulare.md:64
+msgid ""
+"**Öffentlicher Titel**: die Überschrift über dem Formular auf Ihrer "
+"Webseite."
+msgstr "**Public title**: the heading above the form on your website."
+
+#: ../../cloud/meldeformulare.md:66
+msgid "**Sprache**: die Sprache des Formulars auf der Webseite."
+msgstr "**Language**: the language of the form on the website."
+
+#: ../../cloud/meldeformulare.md:67
+msgid "**Einleitungstext**: ein kurzer Text, den das Formular oben anzeigt."
+msgstr "**Intro text**: a short text that the form shows at the top."
+
+#: ../../cloud/meldeformulare.md:69
+msgid ""
+"Assistent Meldeformular erstellen in der Hivora Cloud, Schritt 2 Allgemein, "
+"mit den Feldern Interner Name, Öffentlicher Titel, Sprache und "
+"Einleitungstext."
+msgstr ""
+"Create report form wizard in Hivora Cloud, step 2 General, with the fields "
+"Internal name, Public title, Language and Intro text."
+
+#: ../../cloud/meldeformulare.md:74
+msgid "Schritt 3: Inhalt"
+msgstr "Step 3: Content"
+
+#: ../../cloud/meldeformulare.md:76
+msgid ""
+"Legen Sie unter **Was kann gemeldet werden?** fest, was das Formular "
+"anbietet: **Hornissen-Sichtung**, **Nest-Meldung** oder beides. Mindestens "
+"eine Option ist nötig."
+msgstr ""
+"Under **What can be reported?**, choose what the form offers: **Hornet "
+"sighting**, **Nest report** or both. At least one option is required."
+
+#: ../../cloud/meldeformulare.md:79
+msgid ""
+"Lassen Sie **Standort verpflichtend** eingeschaltet, wenn jede Meldung eine "
+"Position auf der Karte haben muss."
+msgstr ""
+"Leave **Location required** switched on if every report must have a position"
+" on the map."
+
+#: ../../cloud/meldeformulare.md:82
+msgid ""
+"Assistent Meldeformular erstellen in der Hivora Cloud, Schritt 3 Inhalt, mit"
+" den angehakten Optionen Hornissen-Sichtung und Nest-Meldung und dem "
+"eingeschalteten Schalter Standort verpflichtend."
+msgstr ""
+"Create report form wizard in Hivora Cloud, step 3 Content, with the options "
+"Hornet sighting and Nest report ticked and the Location required switch on."
+
+#: ../../cloud/meldeformulare.md:87
+msgid "Schritt 4: Domains"
+msgstr "Step 4: Domains"
+
+#: ../../cloud/meldeformulare.md:89
+msgid ""
+"Tragen Sie unter **Erlaubte Domains** die Adresse der Webseite ein, auf der "
+"das Formular erscheinen soll, eine Domain pro Zeile, zum Beispiel `www.mein-"
+"imkerverein.de`. Das Formular lädt nur auf diesen Webseiten."
+msgstr ""
+"Under **Allowed domains**, enter the address of the website on which the "
+"form should appear, one domain per line, for example `www.mein-"
+"imkerverein.de`. The form only loads on these websites."
+
+#: ../../cloud/meldeformulare.md:93
+msgid ""
+"Assistent Meldeformular erstellen in der Hivora Cloud, Schritt 4 Domains, "
+"mit der erfundenen Domain www.demo-imkerverein.example im Feld Erlaubte "
+"Domains."
+msgstr ""
+"Create report form wizard in Hivora Cloud, step 4 Domains, with the "
+"fictional domain www.demo-imkerverein.example in the Allowed domains field."
+
+#: ../../cloud/meldeformulare.md:98
+msgid "Schritt 5: Design"
+msgstr "Step 5: Design"
+
+#: ../../cloud/meldeformulare.md:100
+msgid ""
+"Unter **Brand-Farben** passen Sie **Primärfarbe**, **Sekundärfarbe** und "
+"**Akzent-Hintergrund** an die Farben Ihres Vereins an. Tragen Sie einen "
+"Farbwert im Format `#RRGGBB` ein oder wählen Sie ihn über das Farbfeld. Mit "
+"**Auf Standard zurücksetzen** kehren Sie zum Hivora-Orange zurück."
+msgstr ""
+"Under **Brand colors**, adapt **Primary color**, **Secondary color** and "
+"**Accent background** to your association's colours. Enter a colour value in"
+" the format `#RRGGBB` or pick it with the colour swatch. **Reset to "
+"defaults** brings back the Hivora orange."
+
+#: ../../cloud/meldeformulare.md:105
+msgid ""
+"Assistent Meldeformular erstellen in der Hivora Cloud, Schritt 5 Design, mit"
+" den Farbfeldern Primärfarbe, Sekundärfarbe und Akzent-Hintergrund in den "
+"Standardfarben."
+msgstr ""
+"Create report form wizard in Hivora Cloud, step 5 Design, with the colour "
+"fields Primary color, Secondary color and Accent background in their default"
+" colours."
+
+#: ../../cloud/meldeformulare.md:110
+msgid ""
+"Klicken Sie zum Schluss auf **Meldeformular erstellen**. Das neue Formular "
+"erscheint in der Liste mit dem Status **Entwurf** (in der Liste als "
+"`draft`)."
+msgstr ""
+"Finally, click **Create report form**. The new form appears in the list with"
+" the status **Draft** (shown in the list as `draft`)."
+
+#: ../../cloud/meldeformulare.md:113
+msgid "Ein Meldeformular in der Hivora Cloud aktivieren"
+msgstr "Activating a report form in Hivora Cloud"
+
+#: ../../cloud/meldeformulare.md:115
+msgid "Ein Formular erscheint auf Ihrer Webseite erst, wenn es aktiv ist."
+msgstr "A form only appears on your website once it is active."
+
+#: ../../cloud/meldeformulare.md:117 ../../cloud/meldeformulare.md:140
+msgid "Klicken Sie in der Zeile des Formulars auf **Bearbeiten** (Stift)."
+msgstr "In the row of the form, click **Edit** (pencil)."
+
+#: ../../cloud/meldeformulare.md:118
+msgid "Wechseln Sie auf die Registerkarte **Allgemein**."
+msgstr "Switch to the **General** tab."
+
+#: ../../cloud/meldeformulare.md:119
+msgid ""
+"Wählen Sie im Bereich **Verwaltung** unter **Status** den Eintrag **Aktiv**."
+msgstr "In the **Management** section, choose **Active** under **Status**."
+
+#: ../../cloud/meldeformulare.md:121 ../../cloud/meldeformulare.md:144
+msgid "Klicken Sie auf **Speichern**."
+msgstr "Click **Save**."
+
+#: ../../cloud/meldeformulare.md:123
+msgid ""
+"Dialog Meldeformular bearbeiten in der Hivora Cloud, Registerkarte "
+"Allgemein, Bereich Verwaltung mit dem hervorgehobenen Auswahlfeld Status "
+"(Aktiv) und dem Einbettungsschlüssel samt Schaltfläche „Schlüssel rotieren“."
+msgstr ""
+"Edit report form dialog in Hivora Cloud, General tab, Management section "
+"with the highlighted Status select (Active) and the embed key with the "
+"“Rotate key” button."
+
+#: ../../cloud/meldeformulare.md:128
+msgid ""
+"**Aktiv** lässt sich erst wählen, wenn die Stammdaten Ihres Vereins "
+"vollständig sind. Fehlt dort etwas, zeigt die Seite **Meldeformulare** den "
+"Hinweis **Organisationsstammdaten unvollständig** mit den fehlenden Angaben."
+" Über **Stammdaten jetzt vervollständigen** kommen Sie zur Seite "
+"**Stammdaten**."
+msgstr ""
+"You can only choose **Active** once your association's master data is "
+"complete. If something is missing, the **Report forms** page shows the "
+"notice **Organization master data incomplete** with the missing details. "
+"**Complete master data now** takes you to the **Master data** page."
+
+#: ../../cloud/meldeformulare.md:133
+msgid ""
+"Die übrigen Status: **Entwurf** für ein Formular in Vorbereitung, "
+"**Deaktiviert**, um ein Formular vorübergehend abzuschalten, und "
+"**Archiviert** für ein Formular, das nicht mehr gebraucht wird. In keinem "
+"dieser Status lädt das Formular auf der Webseite."
+msgstr ""
+"The other statuses: **Draft** for a form in preparation, **Disabled** to "
+"switch a form off temporarily, and **Archived** for a form that is no longer"
+" needed. In none of these statuses does the form load on the website."
+
+#: ../../cloud/meldeformulare.md:138
+msgid "Ein Meldeformular in der Hivora Cloud ändern"
+msgstr "Changing a report form in Hivora Cloud"
+
+#: ../../cloud/meldeformulare.md:141
+msgid ""
+"Wählen Sie oben die Registerkarte: **Formular-Typ**, **Allgemein**, "
+"**Inhalt**, **Domains** oder **Design**. Sie enthalten dieselben Felder wie "
+"der Assistent."
+msgstr ""
+"Choose the tab at the top: **Form type**, **General**, **Content**, "
+"**Domains** or **Design**. They contain the same fields as the wizard."
+
+#: ../../cloud/meldeformulare.md:146
+msgid ""
+"Ein schon eingebundenes Formular lädt seine Einstellungen bei jedem Aufruf "
+"der Webseite neu aus der Hivora Cloud. Sie müssen den Code auf Ihrer "
+"Webseite deshalb nicht ändern."
+msgstr ""
+"An embedded form loads its settings from Hivora Cloud every time the website"
+" is opened. You therefore do not need to change the code on your website."
+
+#: ../../cloud/meldeformulare.md:150
+msgid ""
+"Den Einbettungsschlüssel eines Meldeformulars in der Hivora Cloud erneuern"
+msgstr "Renewing the embed key of a report form in Hivora Cloud"
+
+#: ../../cloud/meldeformulare.md:152
+msgid ""
+"Jedes Formular hat einen **Einbettungsschlüssel**, über den Ihre Webseite "
+"das Formular lädt. Sie finden ihn im Dialog **Meldeformular bearbeiten** auf"
+" der Registerkarte **Allgemein** im Bereich **Verwaltung**."
+msgstr ""
+"Every form has an **Embed key** that your website uses to load the form. You"
+" find it in the **Edit report form** dialog on the **General** tab in the "
+"**Management** section."
+
+#: ../../cloud/meldeformulare.md:156
+#, python-brace-format
+msgid ""
+"Mit **Schlüssel rotieren** erzeugen Sie sofort einen neuen Schlüssel, zum "
+"Beispiel wenn das Formular ungewollt auf fremden Seiten auftaucht. Danach "
+"funktioniert das eingebundene Formular erst wieder, wenn Sie den Code auf "
+"Ihrer Webseite durch den neuen ersetzen ({doc}`/cloud/formular-einbinden`)."
+msgstr ""
+"**Rotate key** immediately generates a new key, for example if the form "
+"unexpectedly shows up on other sites. After that, the embedded form only "
+"works again once you replace the code on your website with the new one "
+"({doc}`/cloud/formular-einbinden`)."

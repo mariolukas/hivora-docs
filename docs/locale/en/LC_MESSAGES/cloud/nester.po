@@ -1,0 +1,1012 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Hivora Team
+# This file is distributed under the same license as the Hivora package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Hivora\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-10 17:43+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: English\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../cloud/nester.md:1
+msgid ""
+"Wie bearbeitet unser Verein gemeldete Hornissennester in der Hivora Cloud?"
+msgstr ""
+"How does our association work through reported hornet nests in Hivora Cloud?"
+
+#: ../../cloud/nester.md:9
+msgid "Nestmeldungen in der Hivora Cloud bearbeiten"
+msgstr "Working on nest reports in Hivora Cloud"
+
+#: ../../cloud/nester.md:11
+msgid ""
+"In der Hivora Cloud laufen alle Nestfunde im Gebiet Ihres Vereins in einer "
+"gemeinsamen Liste zusammen: Meldungen von Bürgerinnen und Bürgern über das "
+"Meldeformular des Vereins und Nester, die Mitglieder selbst anlegen. Die "
+"Bearbeitung folgt dem Pull-Prinzip: Niemand verteilt Aufgaben, sondern wer "
+"Zeit hat, übernimmt ein Nest aus der Liste und arbeitet es bis zum Abschluss"
+" ab."
+msgstr ""
+"In Hivora Cloud, all nest finds in your association's area come together in "
+"one shared list: reports from members of the public through the "
+"association's report form and nests that members create themselves. The work"
+" follows the pull principle: nobody hands out tasks; whoever has time takes "
+"over a nest from the list and works on it until it is closed."
+
+#: ../../cloud/nester.md:17
+#, python-brace-format
+msgid ""
+"Die Nestverwaltung steht Mitgliedern eines Vereins mit den Rollen "
+"**Operations-Admin** und **Operations-Mitglied** zur Verfügung. Welche Rolle"
+" was darf, steht im Abschnitt {ref}`nester-rollen`."
+msgstr ""
+"Nest management is available to members of an association with the roles "
+"**Operations Admin** and **Operations Member**. Which role may do what is "
+"described in the section {ref}`nester-rollen`."
+
+#: ../../cloud/nester.md:21
+msgid "Die Nestliste in der Hivora Cloud"
+msgstr "The nest list in Hivora Cloud"
+
+#: ../../cloud/nester.md:23
+msgid ""
+"Öffnen Sie im Menü links **Nestmeldungen**. Die Seite **Nester** zeigt unter"
+" **Gemeldete Nester** alle Nester Ihres Vereins, zuletzt aktualisierte "
+"zuerst."
+msgstr ""
+"In the menu on the left, open **Nest reports**. Under **Reported nests**, "
+"the **Nests** page shows all nests of your association, most recently "
+"updated first."
+
+#: ../../cloud/nester.md:26
+msgid ""
+"Seite Nester in der Hivora Cloud mit vier Demo-Nestern in den Zuständen "
+"Entfernt, In Bearbeitung und Offen; beim offenen Nest ist die Schaltfläche "
+"„Übernehmen“ hervorgehoben, ein von einer anderen Person bearbeitetes Nest "
+"zeigt „Übernommen“."
+msgstr ""
+"Nests page in Hivora Cloud with four demo nests in the states Removed, In "
+"progress and Open; the “Take over” button of the open nest is highlighted, "
+"and a nest handled by another person shows “Claimed”."
+
+#: ../../cloud/nester.md:31
+msgid "Zu jedem Nest zeigt die Liste:"
+msgstr "For each nest, the list shows:"
+
+#: ../../cloud/nester.md:37
+msgid "Spalte"
+msgstr "Column"
+
+#: ../../cloud/nester.md:38 ../../cloud/nester.md:100
+#: ../../cloud/nester.md:127
+msgid "Bedeutung"
+msgstr "Meaning"
+
+#: ../../cloud/nester.md:39
+msgid "**Meldung / Nest-Details**"
+msgstr "**Report / Nest details**"
+
+#: ../../cloud/nester.md:40
+msgid ""
+"Die Fallnummer des Nests (zum Beispiel **#9204**), darunter Nesttyp und "
+"geschätzte Höhe."
+msgstr ""
+"The case number of the nest (for example **#9204**), below it the nest type "
+"and estimated height."
+
+#: ../../cloud/nester.md:42
+msgid "**Bild**"
+msgstr "**Image**"
+
+#: ../../cloud/nester.md:43
+msgid ""
+"Eine Vorschau des ersten Fotos, sofern vorhanden. Ein Klick vergrößert es."
+msgstr "A preview of the first photo, if there is one. A click enlarges it."
+
+#: ../../cloud/nester.md:44
+msgid "**Status**"
+msgstr "**Status**"
+
+#: ../../cloud/nester.md:45
+msgid ""
+"Bei offenen und laufenden Nestern der Bearbeitungsstatus, bei "
+"abgeschlossenen Nestern das Ergebnis, zum Beispiel **Entfernt**."
+msgstr ""
+"For open and ongoing nests the workflow status, for closed nests the result,"
+" for example **Removed**."
+
+#: ../../cloud/nester.md:47
+msgid "**Bearbeiter**"
+msgstr "**Assignee**"
+
+#: ../../cloud/nester.md:48
+msgid "Wer das Nest gerade bearbeitet, oder **kein Bearbeiter**."
+msgstr "Who is currently working on the nest, or **no assignee**."
+
+#: ../../cloud/nester.md:49
+msgid "**Ort/Region**"
+msgstr "**Place/Region**"
+
+#: ../../cloud/nester.md:50
+msgid "Postleitzahl und Ort beziehungsweise die Region des Fundorts."
+msgstr "Postcode and place or the region of the find."
+
+#: ../../cloud/nester.md:51
+msgid "**Aktualisiert**"
+msgstr "**Updated**"
+
+#: ../../cloud/nester.md:52
+msgid "Zeitpunkt der letzten Änderung."
+msgstr "Time of the last change."
+
+#: ../../cloud/nester.md:55
+msgid "Rechts in jeder Zeile stehen die Aktionen:"
+msgstr "The actions are on the right of each row:"
+
+#: ../../cloud/nester.md:57
+msgid ""
+"**Übernehmen** bei einem freien Nest, **Freigeben** bei einem Nest, das Sie "
+"selbst bearbeiten. Bearbeitet eine andere Person das Nest, steht dort "
+"**Übernommen**."
+msgstr ""
+"**Take over** for a free nest, **Release** for a nest you are working on "
+"yourself. If another person is working on the nest, it shows **Claimed**."
+
+#: ../../cloud/nester.md:60
+msgid ""
+"**Position auf Karte anzeigen** (Stecknadel) zeigt den Fundort auf einer "
+"Karte."
+msgstr "**Show on map** (pin) shows the location of the find on a map."
+
+#: ../../cloud/nester.md:62
+msgid "**Bearbeiten** (Stift) öffnet die Detailansicht des Nests."
+msgstr "**Edit** (pencil) opens the detail view of the nest."
+
+#: ../../cloud/nester.md:63
+msgid ""
+"**Bestätigungsmail erneut senden** erscheint bei Meldungen aus dem "
+"Meldeformular, deren E-Mail-Adresse noch nicht bestätigt ist."
+msgstr ""
+"**Resend verification mail** appears for reports from the report form whose "
+"email address has not been confirmed yet."
+
+#: ../../cloud/nester.md:65
+msgid "**Löschen** (Papierkorb) sehen nur Operations-Admins."
+msgstr "**Delete** (bin) is only shown to Operations Admins."
+
+#: ../../cloud/nester.md:67
+msgid "Nester in der Hivora Cloud filtern und suchen"
+msgstr "Filtering and searching nests in Hivora Cloud"
+
+#: ../../cloud/nester.md:69
+msgid "Klappen Sie auf der Seite **Nester** den Bereich **Filter** auf."
+msgstr "On the **Nests** page, expand the **Filters** section."
+
+#: ../../cloud/nester.md:71
+msgid ""
+"Aufgeklappter Filterbereich der Nestliste in der Hivora Cloud mit dem "
+"Suchfeld, den Auswahlfeldern Workflow und Status sowie den Kontrollkästchen "
+"„Archiv/Verworfen anzeigen“ und „Nur Hauptbereich“."
+msgstr ""
+"Expanded filter section of the nest list in Hivora Cloud with the search "
+"field, the Workflow and Status selects and the checkboxes “Show "
+"archived/discarded” and “Primary area only”."
+
+#: ../../cloud/nester.md:76
+msgid "**Suche**: sucht in Beschreibung, Referenz und Region."
+msgstr "**Search**: searches description, reference and region."
+
+#: ../../cloud/nester.md:77
+msgid ""
+"**Workflow**: zeigt nur Nester mit einem bestimmten Bearbeitungsstatus, zum "
+"Beispiel **Offen**."
+msgstr ""
+"**Workflow**: shows only nests with a particular workflow status, for "
+"example **Open**."
+
+#: ../../cloud/nester.md:79
+msgid ""
+"**Status**: zeigt nur Nester mit einem bestimmten Nest-Status, zum Beispiel "
+"**Entfernt**."
+msgstr ""
+"**Status**: shows only nests with a particular nest status, for example "
+"**Removed**."
+
+#: ../../cloud/nester.md:81
+msgid ""
+"**Archiv/Verworfen anzeigen**: blendet archivierte und verworfene Nester "
+"ein. Ohne dieses Häkchen sind sie ausgeblendet."
+msgstr ""
+"**Show archived/discarded**: shows archived and discarded nests. Without "
+"this tick they are hidden."
+
+#: ../../cloud/nester.md:83
+msgid ""
+"**Nur Hauptbereich**: blendet Nester aus, die Ihr Verein nur sieht, weil sie"
+" in einem angrenzenden Gebiet liegen. Solche Nester tragen in der Liste den "
+"Hinweis **Einzugsbereich**."
+msgstr ""
+"**Primary area only**: hides nests that your association only sees because "
+"they are in a neighbouring area. In the list, such nests carry the label "
+"**Catchment area**."
+
+#: ../../cloud/nester.md:87
+msgid ""
+"Neben den Filtern zeigt die Hivora Cloud, wie viele Nester gefunden wurden."
+msgstr "Next to the filters, Hivora Cloud shows how many nests were found."
+
+#: ../../cloud/nester.md:89
+msgid "Die zwei Status eines Nests in der Hivora Cloud"
+msgstr "The two statuses of a nest in Hivora Cloud"
+
+#: ../../cloud/nester.md:91
+msgid ""
+"Jedes Nest hat in der Hivora Cloud zwei voneinander unabhängige Status."
+msgstr "In Hivora Cloud, every nest has two independent statuses."
+
+#: ../../cloud/nester.md:93
+msgid "Der **Nest-Status** beschreibt, was mit dem Nest ist (das Ergebnis):"
+msgstr ""
+"The **nest status** describes what has happened to the nest (the result):"
+
+#: ../../cloud/nester.md:99
+msgid "Nest-Status"
+msgstr "Nest status"
+
+#: ../../cloud/nester.md:101
+msgid "**Verdacht**"
+msgstr "**Suspected**"
+
+#: ../../cloud/nester.md:102
+msgid ""
+"Ausgangszustand jeder Meldung: Das Nest ist gemeldet, das Ergebnis steht "
+"noch aus."
+msgstr ""
+"Initial state of every report: the nest has been reported, the result is "
+"still open."
+
+#: ../../cloud/nester.md:104
+msgid "**Entfernt**"
+msgstr "**Removed**"
+
+#: ../../cloud/nester.md:105
+msgid "Das Nest wurde entfernt."
+msgstr "The nest has been removed."
+
+#: ../../cloud/nester.md:106
+msgid "**Falschmeldung**"
+msgstr "**False report**"
+
+#: ../../cloud/nester.md:107
+msgid "Es war kein Nest der Asiatischen Hornisse."
+msgstr "It was not a nest of the Asian hornet."
+
+#: ../../cloud/nester.md:108
+msgid "**Nicht auffindbar**"
+msgstr "**Not found**"
+
+#: ../../cloud/nester.md:109
+msgid "Vor Ort war kein Nest (mehr) zu finden."
+msgstr "No nest could be found (any more) on site."
+
+#: ../../cloud/nester.md:110
+msgid "**Entfernung nicht gestattet**"
+msgstr "**Removal not permitted**"
+
+#: ../../cloud/nester.md:111
+msgid ""
+"Die Eigentümerin oder der Eigentümer des Grundstücks erlaubt die Entfernung "
+"nicht."
+msgstr "The owner of the property does not allow the removal."
+
+#: ../../cloud/nester.md:113
+msgid "**Auftrag anderweitig vergeben**"
+msgstr "**Assigned to another provider**"
+
+#: ../../cloud/nester.md:114
+msgid ""
+"Jemand anderes entfernt das Nest, zum Beispiel eine Firma, die die "
+"Eigentümerin oder der Eigentümer selbst beauftragt hat."
+msgstr ""
+"Someone else removes the nest, for example a company the owner has hired "
+"themselves."
+
+#: ../../cloud/nester.md:118
+msgid ""
+"Alle Werte außer **Verdacht** sind ein Ergebnis und schließen das Nest ab."
+msgstr "All values except **Suspected** are a result and close the nest."
+
+#: ../../cloud/nester.md:120
+msgid "Der **Bearbeitungsstatus** beschreibt, wie weit die Bearbeitung ist:"
+msgstr "The **workflow status** describes how far the work has progressed:"
+
+#: ../../cloud/nester.md:126
+msgid "Bearbeitungsstatus"
+msgstr "Workflow status"
+
+#: ../../cloud/nester.md:128
+msgid "**Offen**"
+msgstr "**Open**"
+
+#: ../../cloud/nester.md:129
+msgid ""
+"Niemand bearbeitet das Nest. Es wartet darauf, dass jemand es übernimmt."
+msgstr ""
+"Nobody is working on the nest. It is waiting for someone to take it over."
+
+#: ../../cloud/nester.md:130
+msgid "**In Bearbeitung**"
+msgstr "**In progress**"
+
+#: ../../cloud/nester.md:131
+msgid "Eine Person hat das Nest übernommen und arbeitet daran."
+msgstr "A person has taken over the nest and is working on it."
+
+#: ../../cloud/nester.md:132
+msgid "**Wartet auf Rückmeldung**"
+msgstr "**Awaiting response**"
+
+#: ../../cloud/nester.md:133
+msgid "Die Bearbeitung ruht, zum Beispiel bis die meldende Person zurückruft."
+msgstr "Work is paused, for example until the reporter calls back."
+
+#: ../../cloud/nester.md:134
+msgid "**Übernimmt Schädlingsbekämpfer**"
+msgstr "**Pest controller handling**"
+
+#: ../../cloud/nester.md:135
+msgid "Das Nest ist an eine Fachfirma weitergegeben."
+msgstr "The nest has been handed over to a specialist company."
+
+#: ../../cloud/nester.md:136
+msgid "**Abgeschlossen**"
+msgstr "**Done**"
+
+#: ../../cloud/nester.md:137
+msgid ""
+"Das Nest hat ein Ergebnis (Nest-Status). Die Hivora Cloud setzt diesen "
+"Status selbst."
+msgstr ""
+"The nest has a result (nest status). Hivora Cloud sets this status itself."
+
+#: ../../cloud/nester.md:141
+msgid ""
+"In der Liste steht pro Nest ein Status: bei offenen und laufenden Nestern "
+"der Bearbeitungsstatus, bei abgeschlossenen das Ergebnis. Die Detailansicht "
+"zeigt oben neben **STATUS** beide Status."
+msgstr ""
+"The list shows one status per nest: the workflow status for open and ongoing"
+" nests, the result for closed ones. The detail view shows both statuses at "
+"the top next to **STATUS**."
+
+#: ../../cloud/nester.md:145
+msgid "Ein Nest in der Hivora Cloud übernehmen"
+msgstr "Taking over a nest in Hivora Cloud"
+
+#: ../../cloud/nester.md:147
+msgid ""
+"Wer ein Nest bearbeiten will, übernimmt es zuerst. Vorher ist ein Nest für "
+"Sie schreibgeschützt; Kommentare können Sie trotzdem schreiben."
+msgstr ""
+"If you want to work on a nest, take it over first. Until then the nest is "
+"read-only for you; you can still write comments."
+
+#: ../../cloud/nester.md:150
+msgid ""
+"Suchen Sie in der Liste **Gemeldete Nester** ein Nest mit dem Status "
+"**Offen**."
+msgstr ""
+"In the **Reported nests** list, look for a nest with the status **Open**."
+
+#: ../../cloud/nester.md:152
+msgid "Klicken Sie in seiner Zeile auf **Übernehmen**."
+msgstr "Click **Take over** in its row."
+
+#: ../../cloud/nester.md:153
+msgid ""
+"Die Hivora Cloud fragt nach einem **Entfernungstermin**. Steht schon ein "
+"Termin fest, wählen Sie das Datum und klicken auf **Termin speichern**; "
+"sonst klicken Sie auf **Später**."
+msgstr ""
+"Hivora Cloud asks for a **Removal appointment**. If a date is already fixed,"
+" choose it and click **Save appointment**; otherwise click **Later**."
+
+#: ../../cloud/nester.md:157
+msgid ""
+"Das Nest steht danach auf **In Bearbeitung**, Sie sind als **Bearbeiter** "
+"eingetragen. Erst jetzt sehen Sie die Kontaktdaten der meldenden Person; "
+"vorher zeigt die Detailansicht den Hinweis **Kontaktdaten sind erst nach "
+"Übernahme der Bearbeitung sichtbar.**"
+msgstr ""
+"The nest is then **In progress** and you are entered as **Assignee**. Only "
+"now can you see the reporter's contact details; before that, the detail view"
+" shows the notice **Contact details become visible once you take over this "
+"nest.**"
+
+#: ../../cloud/nester.md:162
+msgid ""
+"Ein Nest, das eine andere Person bearbeitet, zeigt **Übernommen** und lässt "
+"sich nicht übernehmen. Nur ein Operations-Admin kann ein solches Nest an "
+"sich ziehen: Nach einem Klick auf **Übernehmen** fragt die Hivora Cloud mit "
+"**Bearbeitung übernehmen?** nach, und die bisherige Bearbeiterin oder der "
+"bisherige Bearbeiter wird benachrichtigt."
+msgstr ""
+"A nest that another person is working on shows **Claimed** and cannot be "
+"taken over. Only an Operations Admin can take such a nest over: after a "
+"click on **Take over**, Hivora Cloud asks **Take over?**, and the previous "
+"assignee is notified."
+
+#: ../../cloud/nester.md:168
+msgid ""
+"Wenn Sie ein Nest nicht weiter bearbeiten, klicken Sie in seiner Zeile auf "
+"**Freigeben**. Es steht dann wieder auf **Offen** und andere können es "
+"übernehmen."
+msgstr ""
+"If you stop working on a nest, click **Release** in its row. It is then "
+"**Open** again and others can take it over."
+
+#: ../../cloud/nester.md:172
+msgid "Ein Nest in der Hivora Cloud ansehen und bearbeiten"
+msgstr "Viewing and editing a nest in Hivora Cloud"
+
+#: ../../cloud/nester.md:174
+msgid ""
+"Klicken Sie in der Zeile eines Nests auf **Bearbeiten** (Stift). Die "
+"Detailansicht **Nest bearbeiten** öffnet mit der Registerkarte "
+"**Übersicht**."
+msgstr ""
+"Click **Edit** (pencil) in the row of a nest. The **Edit nest** detail view "
+"opens on the **Overview** tab."
+
+#: ../../cloud/nester.md:177
+msgid ""
+"Detailansicht Nest bearbeiten eines Demo-Nests in der Hivora Cloud mit den "
+"Status Verdacht und In Bearbeitung, den Registerkarten Übersicht bis Log, "
+"den Schaltflächen Route, Anrufen und Nachricht sowie den Karten Nest-Status "
+"und Bearbeitungsstatus."
+msgstr ""
+"Edit nest detail view of a demo nest in Hivora Cloud with the statuses "
+"Suspected and In progress, the tabs Overview to Log, the Route, Call and "
+"Message buttons and the Nest status and Workflow status cards."
+
+#: ../../cloud/nester.md:182
+msgid "Auf der **Übersicht** finden Sie:"
+msgstr "On the **Overview** you find:"
+
+#: ../../cloud/nester.md:184
+msgid "oben die Fallnummer, beide Status und den **Aktuellen Bearbeiter**,"
+msgstr ""
+"at the top the case number, both statuses and the **Current assignee**,"
+
+#: ../../cloud/nester.md:185
+msgid ""
+"**Route**, **Anrufen** und **Nachricht**: Navigation zum Fundort, Anruf oder"
+" E-Mail an die meldende Person. Fehlen Koordinaten oder Kontaktdaten, ist "
+"die jeweilige Schaltfläche ausgegraut,"
+msgstr ""
+"**Route**, **Call** and **Message**: navigation to the location, a call or "
+"an email to the reporter. If coordinates or contact details are missing, the"
+" respective button is greyed out,"
+
+#: ../../cloud/nester.md:188
+msgid ""
+"**Einsatzdaten & Beschreibung**, **Bilder**, **Meldekontakt**, **Nest-"
+"Standort** und **Neueste Kommentare**,"
+msgstr ""
+"**Operation data & description**, **Images**, **Reporter contact**, **Nest "
+"location** and **Recent comments**,"
+
+#: ../../cloud/nester.md:190
+msgid ""
+"rechts die Karten **Nest-Status**, **Bearbeitungsstatus** und "
+"**Entfernungstermin**, sobald Sie das Nest bearbeiten."
+msgstr ""
+"on the right the cards **Nest status**, **Workflow status** and **Removal "
+"appointment**, as soon as you are working on the nest."
+
+#: ../../cloud/nester.md:193
+msgid "Weitere Registerkarten:"
+msgstr "Further tabs:"
+
+#: ../../cloud/nester.md:199
+msgid "Registerkarte"
+msgstr "Tab"
+
+#: ../../cloud/nester.md:200
+msgid "Inhalt"
+msgstr "Content"
+
+#: ../../cloud/nester.md:201
+msgid "**Nest-Standort**"
+msgstr "**Nest location**"
+
+#: ../../cloud/nester.md:202
+msgid "Position des Nests auf der Karte."
+msgstr "Position of the nest on the map."
+
+#: ../../cloud/nester.md:203
+msgid "**Allgemein**"
+msgstr "**General**"
+
+#: ../../cloud/nester.md:204
+msgid ""
+"**Typ**, **Beschreibung** und **Geschätzte Höhe (m)**; mit **Speichern** "
+"übernehmen Sie Änderungen."
+msgstr ""
+"**Type**, **Description** and **Estimated height (m)**; **Save** applies "
+"your changes."
+
+#: ../../cloud/nester.md:206
+msgid "**Meldekontakt**"
+msgstr "**Contact**"
+
+#: ../../cloud/nester.md:207
+msgid "Adresse, E-Mail und Telefon der meldenden Person."
+msgstr "Address, email and phone of the reporter."
+
+#: ../../cloud/nester.md:208
+msgid "**Bilder**"
+msgstr "**Images**"
+
+#: ../../cloud/nester.md:209
+msgid "Fotos zum Nest ansehen und hochladen."
+msgstr "View and upload photos of the nest."
+
+#: ../../cloud/nester.md:210
+msgid "**Kommentare**"
+msgstr "**Comments**"
+
+#: ../../cloud/nester.md:211
+msgid ""
+"Beobachtungen, Absprachen und Anrufe festhalten; auf Kommentare lässt sich "
+"antworten."
+msgstr ""
+"Record observations, agreements and calls; comments can be replied to."
+
+#: ../../cloud/nester.md:213
+msgid "**Log**"
+msgstr "**Log**"
+
+#: ../../cloud/nester.md:214
+msgid ""
+"Verlauf des Nests: wer wann übernommen, freigegeben oder den Status geändert"
+" hat."
+msgstr ""
+"History of the nest: who took it over, released it or changed the status, "
+"and when."
+
+#: ../../cloud/nester.md:218
+msgid ""
+"Steht beim Meldekontakt **Keine Kontakt-Einwilligung**, hat die meldende "
+"Person einer Kontaktaufnahme nicht zugestimmt. Nehmen Sie dann nicht von "
+"sich aus Kontakt auf."
+msgstr ""
+"If the contact shows **No contact consent**, the reporter has not agreed to "
+"be contacted. In that case, do not contact them on your own initiative."
+
+#: ../../cloud/nester.md:222
+msgid "Den Bearbeitungsstatus eines Nests in der Hivora Cloud ändern"
+msgstr "Changing the workflow status of a nest in Hivora Cloud"
+
+#: ../../cloud/nester.md:224
+msgid ""
+"Den Bearbeitungsstatus ändern Sie nur bei einem Nest, das Sie selbst "
+"bearbeiten."
+msgstr ""
+"You can only change the workflow status of a nest you are working on "
+"yourself."
+
+#: ../../cloud/nester.md:227 ../../cloud/nester.md:269
+msgid "Öffnen Sie das Nest mit **Bearbeiten**."
+msgstr "Open the nest with **Edit**."
+
+#: ../../cloud/nester.md:228
+msgid ""
+"Klicken Sie auf der **Übersicht** in der Karte **Bearbeitungsstatus** auf "
+"das Auswahlfeld."
+msgstr ""
+"On the **Overview**, click the select in the **Workflow status** card."
+
+#: ../../cloud/nester.md:230
+msgid ""
+"Wählen Sie den neuen Status. Die Hivora Cloud speichert die Änderung sofort."
+msgstr "Choose the new status. Hivora Cloud saves the change immediately."
+
+#: ../../cloud/nester.md:232
+msgid ""
+"Geöffnetes Auswahlfeld Bearbeitungsstatus in der Detailansicht eines Nests "
+"in der Hivora Cloud mit den Einträgen In Bearbeitung, Wartet auf "
+"Rückmeldung, Übernimmt Schädlingsbekämpfer und Offen."
+msgstr ""
+"Open Workflow status select in the detail view of a nest in Hivora Cloud "
+"with the entries In progress, Awaiting response, Pest controller handling "
+"and Open."
+
+#: ../../cloud/nester.md:237
+msgid ""
+"**Wartet auf Rückmeldung**: wenn die Arbeit ruht, bis sich jemand meldet."
+msgstr ""
+"**Awaiting response**: when work is paused until someone gets back to you."
+
+#: ../../cloud/nester.md:238
+msgid ""
+"**Übernimmt Schädlingsbekämpfer**: wenn eine Fachfirma das Nest entfernt. "
+"Halten Sie Firma und Termin als Kommentar fest."
+msgstr ""
+"**Pest controller handling**: when a specialist company removes the nest. "
+"Record the company and the date as a comment."
+
+#: ../../cloud/nester.md:240
+msgid ""
+"**In Bearbeitung**: wenn es nach dem Warten oder nach der Fachfirma "
+"weitergeht."
+msgstr ""
+"**In progress**: when work continues after waiting or after the specialist "
+"company."
+
+#: ../../cloud/nester.md:241
+msgid "**Offen**: gibt das Nest frei, wie **Freigeben** in der Liste."
+msgstr "**Open**: releases the nest, like **Release** in the list."
+
+#: ../../cloud/nester.md:243
+msgid ""
+"Ein Entfernungstermin in der Karte **Entfernungstermin** hält das Nest für "
+"Sie reserviert. Sie können ihn bis zu 14 Tage im Voraus setzen."
+msgstr ""
+"A date in the **Removal appointment** card keeps the nest reserved for you. "
+"You can set it up to 14 days in advance."
+
+#: ../../cloud/nester.md:246
+msgid "Ein Nest in der Hivora Cloud abschließen"
+msgstr "Closing a nest in Hivora Cloud"
+
+#: ../../cloud/nester.md:248
+msgid "Sie schließen ein Nest ab, indem Sie sein Ergebnis setzen."
+msgstr "You close a nest by setting its result."
+
+#: ../../cloud/nester.md:250
+msgid "Öffnen Sie das Nest, das Sie bearbeiten, mit **Bearbeiten**."
+msgstr "Open the nest you are working on with **Edit**."
+
+#: ../../cloud/nester.md:251
+msgid ""
+"Klicken Sie auf der **Übersicht** in der Karte **Nest-Status** auf das "
+"Auswahlfeld."
+msgstr "On the **Overview**, click the select in the **Nest status** card."
+
+#: ../../cloud/nester.md:253
+msgid ""
+"Wählen Sie das Ergebnis, zum Beispiel **Entfernt**, **Falschmeldung** oder "
+"**Nicht auffindbar**. Die Hivora Cloud speichert sofort."
+msgstr ""
+"Choose the result, for example **Removed**, **False report** or **Not "
+"found**. Hivora Cloud saves immediately."
+
+#: ../../cloud/nester.md:257
+msgid ""
+"Geöffnetes Auswahlfeld Nest-Status in der Detailansicht eines Nests in der "
+"Hivora Cloud mit den Einträgen Verdacht, Entfernt, Falschmeldung, Nicht "
+"auffindbar, Entfernung nicht gestattet und Auftrag anderweitig vergeben."
+msgstr ""
+"Open Nest status select in the detail view of a nest in Hivora Cloud with "
+"the entries Suspected, Removed, False report, Not found, Removal not "
+"permitted and Assigned to another provider."
+
+#: ../../cloud/nester.md:262
+msgid ""
+"Der Bearbeitungsstatus wechselt dann auf **Abgeschlossen**. Ein "
+"abgeschlossenes Nest bleibt mit seinem Ergebnis in der Liste; es wird nicht "
+"gelöscht."
+msgstr ""
+"The workflow status then changes to **Done**. A closed nest stays in the "
+"list with its result; it is not deleted."
+
+#: ../../cloud/nester.md:265
+msgid "Ein abgeschlossenes Nest in der Hivora Cloud wieder öffnen"
+msgstr "Reopening a closed nest in Hivora Cloud"
+
+#: ../../cloud/nester.md:267
+msgid "Muss ein abgeschlossenes Nest noch einmal bearbeitet werden:"
+msgstr "If a closed nest needs to be worked on again:"
+
+#: ../../cloud/nester.md:270
+msgid "Klicken Sie in der Karte **Bearbeitungsstatus** auf **Wieder öffnen**."
+msgstr "In the **Workflow status** card, click **Reopen**."
+
+#: ../../cloud/nester.md:271
+msgid ""
+"Bestätigen Sie die Rückfrage **Dieses Nest wieder öffnen? Physischer Status "
+"und Workflow werden zurückgesetzt.**"
+msgstr ""
+"Confirm the question **Reopen this nest? Physical status and workflow are "
+"reset.**"
+
+#: ../../cloud/nester.md:274
+msgid ""
+"Detailansicht eines abgeschlossenen Demo-Nests in der Hivora Cloud mit den "
+"Status Entfernt und Abgeschlossen; die Schaltfläche „Wieder öffnen“ in der "
+"Karte Bearbeitungsstatus ist hervorgehoben."
+msgstr ""
+"Detail view of a closed demo nest in Hivora Cloud with the statuses Removed "
+"and Done; the “Reopen” button in the Workflow status card is highlighted."
+
+#: ../../cloud/nester.md:279
+msgid ""
+"Das Nest steht danach wieder auf **Verdacht** und **Offen**. Archivierte "
+"Nester lassen sich nicht wieder öffnen."
+msgstr ""
+"The nest is then **Suspected** and **Open** again. Archived nests cannot be "
+"reopened."
+
+#: ../../cloud/nester.md:282
+msgid "Ein Nest in der Hivora Cloud selbst anlegen"
+msgstr "Creating a nest yourself in Hivora Cloud"
+
+#: ../../cloud/nester.md:284
+msgid ""
+"Finden Sie selbst ein Nest oder nimmt Ihr Verein eine Meldung am Telefon "
+"entgegen, legen Sie das Nest selbst an."
+msgstr ""
+"If you find a nest yourself or your association takes a report by phone, "
+"create the nest yourself."
+
+#: ../../cloud/nester.md:287
+msgid ""
+"Klicken Sie auf der Seite **Nester** auf **Neues Nest**. Der Assistent "
+"**Nest anlegen** führt in vier Schritten durch die Angaben."
+msgstr ""
+"On the **Nests** page, click **New nest**. The **Create nest** wizard guides"
+" you through the details in four steps."
+
+#: ../../cloud/nester.md:289
+msgid ""
+"**Position setzen**: Klicken Sie auf der Karte auf den Fundort oder ziehen "
+"Sie den Marker dorthin. Alternativ suchen Sie im Feld **Ort, Gemeinde oder "
+"Region eingeben** einen Ort und wählen einen Treffer. Klicken Sie auf "
+"**Weiter**."
+msgstr ""
+"**Set position**: click the location on the map or drag the marker there. "
+"Alternatively, search for a place in the **Enter place, municipality or "
+"region** field and choose a result. Click **Next**."
+
+#: ../../cloud/nester.md:293
+msgid ""
+"**Allgemein**: Wählen Sie den **Typ**, tragen Sie eine **Beschreibung** ein "
+"(Pflichtfeld) und, falls bekannt, die **Geschätzte Höhe (m)**. Klicken Sie "
+"auf **Weiter**."
+msgstr ""
+"**General**: choose the **Type**, enter a **Description** (required) and, if"
+" known, the **Estimated height (m)**. Click **Next**."
+
+#: ../../cloud/nester.md:296
+msgid ""
+"**Meldekontakt**: Tragen Sie die Kontaktdaten der meldenden Person ein, mit "
+"**E-Mail** als Pflichtfeld. Kontakte, die Sie hier eintragen, gelten als "
+"bestätigt; die Hivora Cloud schickt keine Bestätigungsmail. Klicken Sie auf "
+"**Weiter**."
+msgstr ""
+"**Contact**: enter the reporter's contact details, with **Email** as a "
+"required field. Contacts you enter here count as confirmed; Hivora Cloud "
+"does not send a confirmation email. Click **Next**."
+
+#: ../../cloud/nester.md:300
+msgid ""
+"**Bilder**: Fügen Sie bei Bedarf Fotos hinzu und klicken Sie auf **Nest "
+"anlegen**."
+msgstr ""
+"**Images**: add photos if needed and click **Nest anlegen** (the English "
+"interface also shows this German label)."
+
+#: ../../cloud/nester.md:303
+msgid ""
+"Assistent Nest anlegen in der Hivora Cloud im Schritt 2 Allgemein mit Typ, "
+"einer Demo-Beschreibung und der geschätzten Höhe."
+msgstr ""
+"Create nest wizard in Hivora Cloud at step 2 General with type, a demo "
+"description and the estimated height."
+
+#: ../../cloud/nester.md:308
+msgid ""
+"Erkennt die Hivora Cloud in der Nähe ein Nest, das schon gemeldet ist, zeigt"
+" sie die möglichen Doppelungen. Prüfen Sie diese und legen Sie das Nest nur "
+"an, wenn es wirklich ein anderes ist. Das neue Nest steht auf **Verdacht** "
+"und **Offen** und wird wie jedes andere übernommen und bearbeitet."
+msgstr ""
+"If Hivora Cloud finds a nest nearby that has already been reported, it shows"
+" the possible duplicates. Check them and only create the nest if it really "
+"is a different one. The new nest is **Suspected** and **Open** and is taken "
+"over and worked on like any other."
+
+#: ../../cloud/nester.md:313
+msgid "Meldungen aus dem Meldeformular in der Hivora Cloud"
+msgstr "Reports from the report form in Hivora Cloud"
+
+#: ../../cloud/nester.md:315
+msgid ""
+"Meldet eine Bürgerin oder ein Bürger ein Nest über das Meldeformular Ihres "
+"Vereins, erscheint es direkt in der Liste **Gemeldete Nester** mit dem "
+"Status **Offen**. Die meldende Person erhält eine E-Mail, mit der sie ihre "
+"Adresse bestätigt. Beim Meldekontakt sehen Sie, ob das geschehen ist:"
+msgstr ""
+"When a member of the public reports a nest through your association's report"
+" form, it appears directly in the **Reported nests** list with the status "
+"**Open**. The reporter receives an email to confirm their address. The "
+"contact shows whether this has happened:"
+
+#: ../../cloud/nester.md:320
+msgid "**E-Mail verifiziert**: Die Adresse ist bestätigt."
+msgstr "**Email verified**: the address is confirmed."
+
+#: ../../cloud/nester.md:321
+msgid ""
+"**E-Mail nicht verifiziert**: Die Bestätigung steht noch aus. Behandeln Sie "
+"die Meldung mit Vorsicht. Mit **Bestätigungsmail erneut senden** in der "
+"Zeile des Nests schicken Sie die E-Mail noch einmal."
+msgstr ""
+"**Email not verified**: the confirmation is still pending. Treat the report "
+"with caution. **Resend verification mail** in the row of the nest sends the "
+"email again."
+
+#: ../../cloud/nester.md:325
+#, python-brace-format
+msgid ""
+"Wie ein Verein ein Meldeformular anlegt und auf seiner Webseite einbindet, "
+"steht unter {doc}`/cloud/meldeformulare` und {doc}`/cloud/formular-"
+"einbinden`."
+msgstr ""
+"How an association creates a report form and embeds it on its website is "
+"described in {doc}`/cloud/meldeformulare` and {doc}`/cloud/formular-"
+"einbinden`."
+
+#: ../../cloud/nester.md:328
+msgid "Automatische Freigabe in der Hivora Cloud"
+msgstr "Automatic release in Hivora Cloud"
+
+#: ../../cloud/nester.md:330
+msgid ""
+"Damit kein Nest liegen bleibt, gibt die Hivora Cloud übernommene Nester ohne"
+" Aktivität automatisch wieder frei. In der Standardeinstellung gilt:"
+msgstr ""
+"So that no nest is left lying around, Hivora Cloud automatically releases "
+"taken-over nests without activity. With the default settings:"
+
+#: ../../cloud/nester.md:333
+msgid "**In Bearbeitung**: Freigabe nach 7 Tagen ohne Aktivität."
+msgstr "**In progress**: released after 7 days without activity."
+
+#: ../../cloud/nester.md:334
+msgid ""
+"**Wartet auf Rückmeldung** und **Übernimmt Schädlingsbekämpfer**: Freigabe "
+"erst nach 14 Tagen."
+msgstr ""
+"**Awaiting response** and **Pest controller handling**: released only after "
+"14 days."
+
+#: ../../cloud/nester.md:336
+msgid ""
+"Mit einem **Entfernungstermin** bleibt das Nest bis zu diesem Termin und 3 "
+"Tage darüber hinaus bei Ihnen."
+msgstr ""
+"With a **Removal appointment**, the nest stays with you until that date and "
+"for 3 days after it."
+
+#: ../../cloud/nester.md:339
+msgid ""
+"Das freigegebene Nest steht wieder auf **Offen**. Im **Log** des Nests ist "
+"die Freigabe vermerkt."
+msgstr ""
+"The released nest is **Open** again. The release is recorded in the nest's "
+"**Log**."
+
+#: ../../cloud/nester.md:342
+msgid "E-Mail-Benachrichtigungen zu Nestern in der Hivora Cloud"
+msgstr "Email notifications about nests in Hivora Cloud"
+
+#: ../../cloud/nester.md:344
+#, python-brace-format
+msgid ""
+"Worüber die Hivora Cloud Sie per E-Mail informiert, stellen Sie in den "
+"Kontoeinstellungen auf der Registerkarte **Benachrichtigungen** im Bereich "
+"**Nest-Benachrichtigungen** ein. Für jedes Ereignis, etwa **Neue "
+"Nestmeldung**, **Neuer Kommentar** oder **Freigegeben**, wählen Sie "
+"**Sofort**, **Sammel-E-Mail** oder **Aus**. Unter **Sammel-E-Mail-Rhythmus**"
+" legen Sie fest, wie oft die Sammel-E-Mail kommt. Die Kontoeinstellungen "
+"beschreibt {doc}`/cloud/konto`."
+msgstr ""
+"What Hivora Cloud emails you about is set in the account settings on the "
+"**Notifications** tab in the **Nest notifications** section. For each event,"
+" such as **New nest report**, **New comment** or **Released**, choose "
+"**Immediately**, **Digest** or **Off**. Under **Digest frequency** you set "
+"how often the digest email is sent. The account settings are described in "
+"{doc}`/cloud/konto`."
+
+#: ../../cloud/nester.md:353
+msgid "Rollen in der Nestverwaltung der Hivora Cloud"
+msgstr "Roles in nest management in Hivora Cloud"
+
+#: ../../cloud/nester.md:359
+msgid "Aktion"
+msgstr "Action"
+
+#: ../../cloud/nester.md:360
+msgid "Operations-Mitglied"
+msgstr "Operations Member"
+
+#: ../../cloud/nester.md:361
+msgid "Operations-Admin"
+msgstr "Operations Admin"
+
+#: ../../cloud/nester.md:362
+msgid "Nester ansehen, filtern, kommentieren"
+msgstr "View, filter and comment on nests"
+
+#: ../../cloud/nester.md:363 ../../cloud/nester.md:364
+#: ../../cloud/nester.md:366 ../../cloud/nester.md:367
+#: ../../cloud/nester.md:369 ../../cloud/nester.md:370
+#: ../../cloud/nester.md:372 ../../cloud/nester.md:373
+#: ../../cloud/nester.md:376 ../../cloud/nester.md:379
+msgid "ja"
+msgstr "yes"
+
+#: ../../cloud/nester.md:365
+msgid "Nest übernehmen, freigeben, bearbeiten, Status ändern"
+msgstr "Take over, release and edit a nest, change its status"
+
+#: ../../cloud/nester.md:368
+msgid "Nest anlegen"
+msgstr "Create a nest"
+
+#: ../../cloud/nester.md:371
+msgid "Kontaktdaten der meldenden Person sehen (nach der Übernahme)"
+msgstr "See the reporter's contact details (after taking over)"
+
+#: ../../cloud/nester.md:374
+msgid "Nest übernehmen, das eine andere Person bearbeitet"
+msgstr "Take over a nest that another person is working on"
+
+#: ../../cloud/nester.md:375 ../../cloud/nester.md:378
+msgid "nein"
+msgstr "no"
+
+#: ../../cloud/nester.md:377
+msgid "Nest löschen"
+msgstr "Delete a nest"
+
+#: ../../cloud/nester.md:382
+#, python-brace-format
+msgid "Wie Rollen vergeben werden, steht unter {doc}`/cloud/verein`."
+msgstr "How roles are assigned is described in {doc}`/cloud/verein`."
+
+#: ../../cloud/nester.md:384
+msgid "Ein Nest in der Hivora Cloud löschen"
+msgstr "Deleting a nest in Hivora Cloud"
+
+#: ../../cloud/nester.md:386
+msgid ""
+"Löschen ist nur für echte Fehleinträge gedacht. Ein Nest mit einem Ergebnis "
+"wie **Falschmeldung** schließen Sie ab, statt es zu löschen."
+msgstr ""
+"Deleting is only meant for genuinely wrong entries. Close a nest with a "
+"result such as **False report** instead of deleting it."
+
+#: ../../cloud/nester.md:389
+msgid "Klicken Sie in der Zeile des Nests auf **Löschen** (Papierkorb)."
+msgstr "Click **Delete** (bin) in the row of the nest."
+
+#: ../../cloud/nester.md:390
+msgid "Bestätigen Sie die Rückfrage **Nest löschen?** mit **Nest löschen**."
+msgstr "Confirm the question **Delete nest?** with **Delete nest**."
+
+#: ../../cloud/nester.md:392
+msgid "Ein gelöschtes Nest lässt sich nicht wiederherstellen."
+msgstr "A deleted nest cannot be restored."

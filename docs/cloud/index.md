@@ -23,7 +23,9 @@ In der Hivora Cloud können Sie, je nach gewählter Nutzungsart und Rolle:
 - Kennzahlen und Verläufe zu Ihren Locktöpfen auswerten,
 - als Mitglied eines Vereins das Dashboard, die Einzelsichtungen und die
   Nestmeldungen Ihrer Region sehen,
-- als Verwalterin oder Verwalter eines Vereins Mitglieder hinzufügen.
+- als Verwalterin oder Verwalter eines Vereins Mitglieder hinzufügen,
+- als Verein gemeldete Nester bearbeiten und Meldeformulare für die eigene
+  Webseite anlegen.
 
 ## So hängen Hivora Sense, HornetLog App und Hivora Cloud zusammen
 
@@ -54,6 +56,12 @@ In der Hivora Cloud können Sie, je nach gewählter Nutzungsart und Rolle:
 - {doc}`/cloud/sichtungen`: Sichtungen Ihrer Locktöpfe ansehen und filtern,
   Einzelsichtungen im Verein.
 - {doc}`/cloud/verein`: Einen Verein anlegen, Mitglieder hinzufügen, Rollen.
+- {doc}`/cloud/nester`: Gemeldete Nester im Verein übernehmen, bearbeiten und
+  abschließen.
+- {doc}`/cloud/meldeformulare`: Ein Meldeformular für Sichtungen und Nester
+  anlegen und aktivieren.
+- {doc}`/cloud/formular-einbinden`: Ein Meldeformular auf der Webseite des
+  Vereins einbinden.
 
 Wie ein neu aufgebauter Hivora Sense Locktopf seine Software erhält und zum
 ersten Mal mit der Hivora Cloud verbunden wird, beschreibt
@@ -68,4 +76,7 @@ ueberblick
 locktoepfe
 sichtungen
 verein
+nester
+meldeformulare
+formular-einbinden
 ```
