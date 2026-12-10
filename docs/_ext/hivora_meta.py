@@ -5,11 +5,11 @@ logged as Sphinx warnings once all sources are read.
 """
 
 import datetime
+import gettext
 import re
 
 from docutils import nodes
 from sphinx.application import Sphinx
-from sphinx.locale import init as init_locale
 from sphinx.util import logging
 from sphinx.util.i18n import docname_to_domain
 
@@ -95,10 +95,20 @@ def _translate(app: Sphinx, docname: str, text: str) -> str:
     """
     if not text:
         return text
-    dirs = [app.srcdir / directory for directory in app.config.locale_dirs]
+    language = app.config.language
+    if not language:
+        return text
     domain = docname_to_domain(docname, app.config.gettext_compact)
-    catalog, has_catalog = init_locale(dirs, app.config.language, domain)
-    return catalog.gettext(text) if has_catalog else text
+    # A fresh lookup for the build language on every call: no translator is
+    # cached across languages (sphinx.locale.init caches per domain only).
+    for directory in app.config.locale_dirs:
+        catalog = gettext.translation(
+            domain, str(app.srcdir / directory), [language], fallback=True
+        )
+        translated = catalog.gettext(text)
+        if translated != text:
+            return translated
+    return text
 
 
 def _extract_summary(app: Sphinx, doctree: nodes.document, docname: str) -> None:
