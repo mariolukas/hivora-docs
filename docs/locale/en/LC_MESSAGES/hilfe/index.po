@@ -1,0 +1,41 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Hivora Team
+# This file is distributed under the same license as the Hivora package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Hivora\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-10 13:30+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: en <LL@li.org>\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../hilfe/index.md:1
+msgid "Wo finde ich Hilfe, wenn etwas nicht wie erwartet funktioniert?"
+msgstr "Where can I find help if something does not work as expected?"
+
+#: ../../hilfe/index.md:8
+msgid "Hilfe"
+msgstr "Help"
+
+#: ../../hilfe/index.md:10
+#, python-brace-format
+msgid ""
+"Hier finden Sie Hilfe, wenn etwas nicht wie erwartet funktioniert. Probleme "
+"mit dem Locktopf, der Status-LED, der Kamera oder dem WLAN behandelt die "
+"{doc}`/sense/fehlersuche`. Häufige Fragen und ein Glossar der wichtigsten "
+"Begriffe rund um Hivora werden hier ergänzt."
+msgstr ""
+"This is where you find help if something does not work as expected. Problems"
+" with the bait station, the status LED, the camera or the Wi-Fi are covered "
+"under {doc}`/sense/fehlersuche`. Frequently asked questions and a glossary "
+"of the most important Hivora terms will be added here."

@@ -1,0 +1,44 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Hivora Team
+# This file is distributed under the same license as the Hivora package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Hivora\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-10 13:30+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: en <LL@li.org>\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../cloud/index.md:1
+msgid "Was ist die Hivora Cloud und welche Anleitungen gibt es dazu?"
+msgstr "What is Hivora Cloud and which guides are available for it?"
+
+#: ../../cloud/index.md:8
+msgid "Hivora Cloud"
+msgstr "Hivora Cloud"
+
+#: ../../cloud/index.md:10
+msgid ""
+"Die Hivora Cloud auf [hivora.eu](https://hivora.eu/) ist die Web-Plattform "
+"von Hivora. Sie führt Sichtungen aus der HornetLog App und Erkennungen der "
+"Hivora Sense Locktöpfe zu einem gemeinsamen Lagebild zusammen und "
+"unterstützt die Arbeit im Team. Die Anleitungen zur Hivora Cloud – Konto "
+"anlegen, Locktöpfe verwalten, Sichtungen bearbeiten – werden derzeit "
+"überarbeitet und erscheinen hier in Kürze."
+msgstr ""
+"Hivora Cloud at [hivora.eu](https://hivora.eu/) is the Hivora web platform. "
+"It brings sightings from the HornetLog app and detections from Hivora Sense "
+"bait stations together into one shared situational picture and supports "
+"working as a team. The Hivora Cloud guides – creating an account, managing "
+"bait stations, handling sightings – are currently being revised and will "
+"appear here soon."

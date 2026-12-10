@@ -1,0 +1,43 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Hivora Team
+# This file is distributed under the same license as the Hivora package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Hivora\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-10 13:30+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: en <LL@li.org>\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../app/index.md:1
+msgid "Wofür ist die HornetLog App da und wo steht die Anleitung dazu?"
+msgstr "What is the HornetLog app for and where can I find its guide?"
+
+#: ../../app/index.md:8
+msgid "HornetLog App"
+msgstr "HornetLog app"
+
+#: ../../app/index.md:10
+#, python-brace-format
+msgid ""
+"Die HornetLog App für iPhone und Android dient zum Melden von Sichtungen der"
+" Asiatischen Hornisse und zum Abholen der Aufnahmen von Hivora Sense "
+"Locktöpfen im Feld, per WLAN oder offline. Wie Sie die App installieren und "
+"einen Locktopf damit koppeln, steht unter {doc}`/sense/software`. Eine "
+"eigene Anleitung zur HornetLog App folgt."
+msgstr ""
+"The HornetLog app for iPhone and Android lets you report sightings of the "
+"Asian hornet and collect the recordings from Hivora Sense bait stations in "
+"the field, over Wi-Fi or offline. How to install the app and pair a bait "
+"station with it is described in {doc}`/sense/software`. A dedicated guide to"
+" the HornetLog app will follow."

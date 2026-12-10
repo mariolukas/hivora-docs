@@ -7,357 +7,267 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: Hivora Sense \n"
+"Project-Id-Version: Hivora Sense\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-22 22:44+0200\n"
+"POT-Creation-Date: 2026-12-10 13:30+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language: en\n"
 "Language-Team: en <LL@li.org>\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Language: en\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.18.0\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Generated-By: Babel 2.19.0\n"
 
-#: ../../source/material.rst:2
+#: ../../sense/material.md:1
+msgid ""
+"Welches Material brauche ich für den Aufbau eines Hivora-Sense-Locktopfs?"
+msgstr "What materials do I need to build a Hivora Sense bait station?"
+
+#: ../../sense/material.md:8
 msgid "Material"
 msgstr "Material"
 
-#: ../../source/material.rst:4
+#: ../../sense/material.md:10
 msgid ""
-"Dieser Abschnitt listet auf, welches Material für den Aufbau eines "
-"Hivora-Sense-Locktopfs benötigt wird und wo es bezogen werden kann. Der "
-"Fokus liegt auf einem einfachen, nachbaubaren Aufbau mit handelsüblichen "
-"Komponenten, die nicht angelötet werden müssen."
+"Dieser Abschnitt listet auf, welches Material für den Aufbau eines Hivora-"
+"Sense-Locktopfs benötigt wird und wo es bezogen werden kann. Der Fokus liegt"
+" auf einem einfachen, nachbaubaren Aufbau mit handelsüblichen Komponenten, "
+"die nicht angelötet werden müssen."
 msgstr ""
 "This section lists the material you need to build a Hivora Sense bait "
-"station and where you can source it. The focus is on a simple, "
-"reproducible build using off-the-shelf components that do not need to be "
-"soldered."
+"station and where you can source it. The focus is on a simple, reproducible "
+"build using off-the-shelf components that do not need to be soldered."
 
-#: ../../source/material.rst:10
+#: ../../sense/material.md:15
 msgid "Benötigte Teile"
 msgstr "Required parts"
 
-#: ../../source/material.rst:12
+#: ../../sense/material.md:17
 msgid ""
 "Für einen einfachen Aufbau werden voraussichtlich folgende Komponenten "
 "benötigt:"
 msgstr "For a simple build you will likely need the following components:"
 
-#: ../../source/material.rst:16
+#: ../../sense/material.md:20
 msgid ""
 "Die angegebenen Links sind nur Beispiele. Ein Kauf bei Amazon und Seeed "
 "unterstützt das Projekt."
 msgstr ""
-"The links provided are only examples. Buying via Amazon and Seeed "
-"supports the project."
+"The links provided are only examples. Buying via Amazon and Seeed supports "
+"the project."
 
-#: ../../source/material.rst:19
+#: ../../sense/material.md:24
 msgid "Ein Behälter für den Locktopf (Urinbecher)"
 msgstr "A container for the bait station (urine cup)"
 
-#: ../../source/material.rst:21
+#: ../../sense/material.md:26
 msgid "Apotheke"
 msgstr "Pharmacy"
 
-#: ../../source/material.rst:22
-msgid "`Amazon.de <https://amzn.to/4uyTTnX>`_"
-msgstr "`Amazon.de <https://amzn.to/4uyTTnX>`_"
+#: ../../sense/material.md:27
+msgid "[Amazon.de](https://amzn.to/4uyTTnX)"
+msgstr "[Amazon.de](https://amzn.to/4uyTTnX)"
 
-#: ../../source/material.rst:24
+#: ../../sense/material.md:29
 msgid "**Seeed Studio XIAO ESP32-S3 Sense**"
 msgstr "**Seeed Studio XIAO ESP32-S3 Sense**"
 
-#: ../../source/material.rst:26
+#: ../../sense/material.md:31
 msgid ""
-"`Seeed Studio <https://www.seeedstudio.com/XIAO-"
-"ESP32S3-Sense-p-5639.html?sensecap_affiliate=ZEBpOxG&referring_service=link>`_"
+"[Seeed Studio](https://www.seeedstudio.com/XIAO-"
+"ESP32S3-Sense-p-5639.html?sensecap_affiliate=ZEBpOxG&referring_service=link)"
 " – Promo Code: TURU7V1M"
 msgstr ""
-"`Seeed Studio <https://www.seeedstudio.com/XIAO-"
-"ESP32S3-Sense-p-5639.html?sensecap_affiliate=ZEBpOxG&referring_service=link>`_"
+"[Seeed Studio](https://www.seeedstudio.com/XIAO-"
+"ESP32S3-Sense-p-5639.html?sensecap_affiliate=ZEBpOxG&referring_service=link)"
 " – Promo Code: TURU7V1M"
 
-#: ../../source/material.rst:27
-msgid "`Amazon.de <https://amzn.to/4uWFQJw>`_"
-msgstr "`Amazon.de <https://amzn.to/4uWFQJw>`_"
+#: ../../sense/material.md:32
+msgid "[Amazon.de](https://amzn.to/4uWFQJw)"
+msgstr "[Amazon.de](https://amzn.to/4uWFQJw)"
 
-#: ../../source/material.rst:28
+#: ../../sense/material.md:33
 msgid ""
-"`Reichelt "
-"<https://www.reichelt.de/de/de/shop/produkt/xiao_esp32s3_sense_wifi_bt_kamera_ov3660_ohne_header-358353>`_"
+"[Reichelt](https://www.reichelt.de/de/de/shop/produkt/xiao_esp32s3_sense_wifi_bt_kamera_ov3660_ohne_header-358353)"
 msgstr ""
-"`Reichelt "
-"<https://www.reichelt.de/de/de/shop/produkt/xiao_esp32s3_sense_wifi_bt_kamera_ov3660_ohne_header-358353>`_"
+"[Reichelt](https://www.reichelt.de/de/de/shop/produkt/xiao_esp32s3_sense_wifi_bt_kamera_ov3660_ohne_header-358353)"
 
-#: ../../source/material.rst:29
-msgid "`AliExpress <https://de.aliexpress.com/item/1005010129797593.html>`_"
-msgstr "`AliExpress <https://de.aliexpress.com/item/1005010129797593.html>`_"
+#: ../../sense/material.md:34
+msgid "[AliExpress](https://de.aliexpress.com/item/1005010129797593.html)"
+msgstr "[AliExpress](https://de.aliexpress.com/item/1005010129797593.html)"
 
-#: ../../source/material.rst:31
+#: ../../sense/material.md:36
 msgid "USB-C-Kabel"
 msgstr "USB-C cable"
 
-#: ../../source/material.rst:33 ../../source/material.rst:38
-msgid "`Amazon.de <https://amzn.to/4gdnuPU>`_"
-msgstr "`Amazon.de <https://amzn.to/4gdnuPU>`_"
+#: ../../sense/material.md:38 ../../sense/material.md:44
+msgid "[Amazon.de](https://amzn.to/4gdnuPU)"
+msgstr "[Amazon.de](https://amzn.to/4gdnuPU)"
 
-#: ../../source/material.rst:35
+#: ../../sense/material.md:40
 msgid "Stromversorgung, zum Beispiel USB-Netzteil, Powerbank oder Solarlösung"
 msgstr ""
-"Power supply, for example a USB power adapter, power bank or solar "
-"solution"
+"Power supply, for example a USB power adapter, power bank or solar solution"
 
-#: ../../source/material.rst:36
+#: ../../sense/material.md:42
 msgid "microSD-Karte"
 msgstr "microSD card"
 
-#: ../../source/material.rst:40
+#: ../../sense/material.md:46
 msgid "Gehäuse oder 3D-Druckteile"
 msgstr "Housing or 3D-printed parts"
 
-#: ../../source/material.rst:42
-msgid "`Thingiverse <https://www.thingiverse.com/thing:7349629>`_ (kostenlos)"
-msgstr "`Thingiverse <https://www.thingiverse.com/thing:7349629>`_ (free)"
+#: ../../sense/material.md:48
+msgid "[Thingiverse](https://www.thingiverse.com/thing:7349629) (kostenlos)"
+msgstr "[Thingiverse](https://www.thingiverse.com/thing:7349629) (free)"
 
-#: ../../source/material.rst:43
+#: ../../sense/material.md:49
 msgid ""
-"`Printables <https://www.printables.com/model/1714933-hivora-sense-ai-"
-"asian-hornet-bait-station>`_ (kostenlos)"
+"[Printables](https://www.printables.com/model/1714933-hivora-sense-ai-asian-"
+"hornet-bait-station) (kostenlos)"
 msgstr ""
-"`Printables <https://www.printables.com/model/1714933-hivora-sense-ai-"
-"asian-hornet-bait-station>`_ (free)"
+"[Printables](https://www.printables.com/model/1714933-hivora-sense-ai-asian-"
+"hornet-bait-station) (free)"
 
-#: ../../source/material.rst:45
+#: ../../sense/material.md:51
 msgid "optional Kabelbinder oder anderes Befestigungsmaterial"
 msgstr "optionally cable ties or other mounting hardware"
 
-#: ../../source/material.rst:49
+#: ../../sense/material.md:54
 msgid ""
 "Beim **Seeed Studio XIAO ESP32-S3 Sense** sind alle Teile (Hauptplatine, "
 "Kameraplatine, Kühlkörper, WiFi-Antenne) enthalten – mit Ausnahme der SD-"
 "Karte."
 msgstr ""
-"With the **Seeed Studio XIAO ESP32-S3 Sense**, all parts (main board, "
-"camera board, heat sink, Wi-Fi antenna) are included – with the exception"
-" of the SD card."
+"With the **Seeed Studio XIAO ESP32-S3 Sense**, all parts (main board, camera"
+" board, heat sink, Wi-Fi antenna) are included – with the exception of the "
+"SD card."
 
-#: ../../source/material.rst:54
+#: ../../sense/material.md:59
 msgid "Benötigte Werkzeuge"
 msgstr "Required tools"
 
-#: ../../source/material.rst:56
+#: ../../sense/material.md:61
 msgid "Je nach Aufbau können hilfreich sein:"
 msgstr "Depending on your build, the following may be helpful:"
 
-#: ../../source/material.rst:58
+#: ../../sense/material.md:63
 msgid "3D-Drucker oder Zugriff auf gedruckte Teile"
 msgstr "A 3D printer or access to printed parts"
 
-#: ../../source/material.rst:59
+#: ../../sense/material.md:64
 msgid "Computer mit Internetzugang und USB-C-Anschluss oder Adapter"
 msgstr "A computer with internet access and a USB-C port or adapter"
 
-#: ../../source/material.rst:60
+#: ../../sense/material.md:65
 msgid "Smartphone oder Laptop zum Testen der Verbindung"
 msgstr "A smartphone or laptop to test the connection"
 
-#: ../../source/material.rst:62
+#: ../../sense/material.md:67
 msgid ""
 "Kein 3D-Drucker? Kein Problem! In Deutschland gibt es unzählige Vereine, "
-"Maker Spaces oder andere Organisationen mit Zugang zu 3D-Druckern. Solche"
-" Orte findet man auf der Karte unter https://maker-faire.de/makerspaces/."
+"Maker Spaces oder andere Organisationen mit Zugang zu 3D-Druckern. Solche "
+"Orte findet man auf der Karte unter <https://maker-faire.de/makerspaces/>."
 msgstr ""
 "No 3D printer? No problem! In Germany there are countless clubs, maker "
-"spaces or other organizations with access to 3D printers. You can find "
-"such places on the map at https://maker-faire.de/makerspaces/."
+"spaces or other organizations with access to 3D printers. You can find such "
+"places on the map at <https://maker-faire.de/makerspaces/>."
 
-#: ../../source/material.rst:67
+#: ../../sense/material.md:71
 msgid "3D-Druck"
 msgstr "3D printing"
 
-#: ../../source/material.rst:71
+#: ../../sense/material.md:74
 msgid ""
-"Für den Außeneinsatz sind Materialien wie **PETG** oder **ASA** meist "
-"besser geeignet als PLA. PLA kann sich bei Wärme verformen und ist "
-"langfristig draußen weniger robust."
+"Für den Außeneinsatz sind Materialien wie **PETG** oder **ASA** meist besser"
+" geeignet als PLA. PLA kann sich bei Wärme verformen und ist langfristig "
+"draußen weniger robust."
 msgstr ""
-"For outdoor use, materials such as **PETG** or **ASA** are usually better"
-" suited than PLA. PLA can deform in heat and is less robust outdoors over"
-" the long term."
+"For outdoor use, materials such as **PETG** or **ASA** are usually better "
+"suited than PLA. PLA can deform in heat and is less robust outdoors over the"
+" long term."
 
-#: ../../source/material.rst:75
+#: ../../sense/material.md:78
 msgid ""
-"Außerdem sollten **helle Farben** (z. B. Weiß, Gelb, Hellgrün oder "
-"Hellgrau) gewählt werden. Schwarze Teile heizen sich in der Sonne so "
-"stark auf, dass sich Dach und Ständer verformen können und die Kamera den"
-" Docht aus dem Blick verliert."
+"Außerdem sollten **helle Farben** (z. B. Weiß, Gelb, Hellgrün oder Hellgrau)"
+" gewählt werden. Schwarze Teile heizen sich in der Sonne so stark auf, dass "
+"sich Dach und Ständer verformen können und die Kamera den Docht aus dem "
+"Blick verliert."
 msgstr ""
-"You should also choose **light colours** (e.g. white, yellow, light green"
-" or light grey). Black parts heat up so much in the sun that the roof and"
-" stand can warp and the camera loses sight of the wick."
+"You should also choose **light colours** (e.g. white, yellow, light green or"
+" light grey). Black parts heat up so much in the sun that the roof and stand"
+" can warp and the camera loses sight of the wick."
 
-#: ../../source/material.rst:82
+#: ../../sense/material.md:85
+#, python-brace-format
 msgid ""
-"Für den Ständer gibt es zwei Varianten, passend zum verbauten Kameramodul"
-" (siehe :ref:`kamera-revision`):"
+"Für den Ständer gibt es zwei Varianten, passend zum verbauten Kameramodul "
+"(siehe {ref}`kamera-revision`):"
 msgstr ""
-"There are two versions of the stand, matching the installed camera module"
-" (see :ref:`kamera-revision`):"
+"There are two versions of the stand, matching the installed camera module "
+"(see {ref}`kamera-revision`):"
 
-#: ../../source/material.rst:85
+#: ../../sense/material.md:88
 msgid "**Rev. A** (ältere Kamera OV2640): Standard-Ständer"
 msgstr "**Rev. A** (older OV2640 camera): standard stand"
 
-#: ../../source/material.rst:86
+#: ../../sense/material.md:89
 msgid ""
-"**Rev. B** (neuere Kamera OV3660): ``stand_REV_B.stl`` – etwas kürzer, "
-"damit die Kamera näher am Docht sitzt und das größere Sichtfeld "
-"ausgeglichen wird"
+"**Rev. B** (neuere Kamera OV3660): `stand_REV_B.stl` – etwas kürzer, damit "
+"die Kamera näher am Docht sitzt und das größere Sichtfeld ausgeglichen wird"
 msgstr ""
-"**Rev. B** (newer OV3660 camera): ``stand_REV_B.stl`` – slightly shorter,"
-" so the camera sits closer to the wick and compensates for the wider "
-"field of view"
+"**Rev. B** (newer OV3660 camera): `stand_REV_B.stl` – slightly shorter, so "
+"the camera sits closer to the wick and compensates for the wider field of "
+"view"
 
-#: ../../source/material.rst:89
+#: ../../sense/material.md:92
 msgid "Neu gekaufte Module sind in der Regel Rev. B."
 msgstr "Newly purchased modules are usually Rev. B."
 
-#: ../../source/material.rst:91
+#: ../../sense/material.md:95
 msgid ""
 "Ergänzend gibt es einen kleinen **Aufsteller**, da der hohe Aufbau den "
-"Schwerpunkt des Locktopfs verlagert und ein leichter Becher sonst schnell"
-" umkippt. Für Gläser mit 250 g gibt es zusätzlich einen passenden "
-"Deckelring (``Deckel_Ring_Neutralglas_250.stl``). Alle Dateien liegen bei"
-" den übrigen Druckteilen."
+"Schwerpunkt des Locktopfs verlagert und ein leichter Becher sonst schnell "
+"umkippt. Für Gläser mit 250 g gibt es zusätzlich einen passenden Deckelring "
+"(`Deckel_Ring_Neutralglas_250.stl`). Alle Dateien liegen bei den übrigen "
+"Druckteilen."
 msgstr ""
-"There is also a small **base**, because the tall assembly shifts the bait"
-" station's centre of gravity and a light cup would otherwise tip over "
-"easily. For 250 g jars there is a matching lid ring "
-"(``Deckel_Ring_Neutralglas_250.stl``). All files are included with the "
-"other printed parts."
+"There is also a small **base**, because the tall assembly shifts the bait "
+"station's centre of gravity and a light cup would otherwise tip over easily."
+" For 250 g jars there is a matching lid ring "
+"(`Deckel_Ring_Neutralglas_250.stl`). All files are included with the other "
+"printed parts."
 
-#: ../../source/material.rst:97
+#: ../../sense/material.md:101
 msgid ""
-"Ständer und Gehäuseteile müssen mit Support gedruckt werden. Beim Dach "
-"wird ein Brim von 5 mm empfohlen, um eine bessere Haftung am Druckbett zu"
-" erhalten."
+"Ständer und Gehäuseteile müssen mit Support gedruckt werden. Beim Dach wird "
+"ein Brim von 5 mm empfohlen, um eine bessere Haftung am Druckbett zu "
+"erhalten."
 msgstr ""
-"The stand and housing parts must be printed with support. For the roof, a"
-" 5 mm brim is recommended to achieve better adhesion to the print bed."
+"The stand and housing parts must be printed with support. For the roof, a 5 "
+"mm brim is recommended to achieve better adhesion to the print bed."
 
-#: ../../source/material.rst:100
+#: ../../sense/material.md:104
 msgid ""
-"Orientierungshilfe zum Ausrichten der Teile auf dem Druckbett des 3D-"
-"Druckers:"
+"Orientierungshilfe zum Ausrichten der Teile auf dem Druckbett des "
+"3D-Druckers:"
 msgstr ""
-"Orientation guide for aligning the parts on the print bed of the 3D "
-"printer:"
+"Orientation guide for aligning the parts on the print bed of the 3D printer:"
 
-#: ../../source/material.rst:102
+#: ../../sense/material.md:106
 msgid "Orientierung der Teile auf dem Druckbett"
 msgstr "Orientation of the parts on the print bed"
 
-#: ../../source/material.rst:106
+#: ../../sense/material.md:111
 msgid ""
-"Die Druckdateien stehen kostenlos auf `Thingiverse "
-"<https://www.thingiverse.com/thing:7349629>`_ und `Printables "
-"<https://www.printables.com/model/1714933-hivora-sense-ai-asian-hornet-"
-"bait-station>`_ zur Verfügung."
+"Die Druckdateien stehen kostenlos auf "
+"[Thingiverse](https://www.thingiverse.com/thing:7349629) und "
+"[Printables](https://www.printables.com/model/1714933-hivora-sense-ai-asian-"
+"hornet-bait-station) zur Verfügung."
 msgstr ""
-"The print files are available for free on `Thingiverse "
-"<https://www.thingiverse.com/thing:7349629>`_ and `Printables "
-"<https://www.printables.com/model/1714933-hivora-sense-ai-asian-hornet-"
-"bait-station>`_."
-
-#~ msgid ""
-#~ "Dieser Abschnitt listet auf, welches "
-#~ "Material für den Aufbau einer Hivora-"
-#~ "Sense-Station benötigt wird und wo "
-#~ "es bezogen werden kann."
-#~ msgstr ""
-
-#~ msgid "Benötigtes Material"
-#~ msgstr ""
-
-#~ msgid "Elektronik"
-#~ msgstr ""
-
-#~ msgid "Mikrocontroller-Board (ESP32-basiert) als AI-Edge-Recheneinheit."
-#~ msgstr ""
-
-#~ msgid "Kameramodul zur Bilderfassung an der Wick Trap."
-#~ msgstr ""
-
-#~ msgid ""
-#~ "**Wägezelle** (Load Cell) inkl. Messverstärker"
-#~ " zur Last-/Aktivitätsmessung."
-#~ msgstr ""
-
-#~ msgid "**Temperatursensor** zur Umgebungsüberwachung."
-#~ msgstr ""
-
-#~ msgid ""
-#~ "Verkabelung, Steckverbinder und Stromversorgung "
-#~ "(USB-Netzteil oder Akku)."
-#~ msgstr ""
-
-#~ msgid "Mechanik / Gehäuse"
-#~ msgstr ""
-
-#~ msgid ""
-#~ "3D-gedruckte Gehäuse- und Halteteile "
-#~ "(**PETG** oder **ASA** für den "
-#~ "Außeneinsatz)."
-#~ msgstr ""
-
-#~ msgid "Befestigungsmaterial (Schrauben, Muttern, Kabelbinder)."
-#~ msgstr ""
-
-#~ msgid "Wick Trap (Locktopf) als Basis der Station."
-#~ msgstr ""
-
-#~ msgid "Werkzeug"
-#~ msgstr ""
-
-#~ msgid "3D-Drucker (FDM) für die Gehäuseteile."
-#~ msgstr ""
-
-#~ msgid "Lötkolben und Lötzubehör für die Sensorverdrahtung."
-#~ msgstr ""
-
-#~ msgid "USB-Datenkabel für die Software-Installation."
-#~ msgstr ""
-
-#~ msgid "Wo bekomme ich das Material"
-#~ msgstr ""
-
-#~ msgid ""
-#~ "**Elektronikkomponenten**: über gängige "
-#~ "Elektronik-Distributoren (z. B. Reichelt, "
-#~ "Berrybase, AZ-Delivery) oder direkt beim"
-#~ " Hersteller."
-#~ msgstr ""
-
-#~ msgid ""
-#~ "**3D-Druckteile**: Die Druckdateien (STL/STEP)"
-#~ " werden im Projekt-Repository "
-#~ "bereitgestellt; der Druck kann selbst "
-#~ "oder über einen 3D-Druckdienst erfolgen."
-#~ msgstr ""
-
-#~ msgid "**Filament (PETG/ASA)**: über Filament-Fachhändler."
-#~ msgstr ""
-
-#~ msgid "**Wick Trap / Locktopf**: über den Imkerei-Fachhandel."
-#~ msgstr ""
-
-#~ msgid ""
-#~ "Eine konkrete Stückliste mit Bezugslinks "
-#~ "und Mengenangaben wird hier ergänzt. Die"
-#~ " exakten Bauteile hängen von der "
-#~ "gewählten Hardware-Revision ab."
-#~ msgstr ""
-
+"The print files are available for free on "
+"[Thingiverse](https://www.thingiverse.com/thing:7349629) and "
+"[Printables](https://www.printables.com/model/1714933-hivora-sense-ai-asian-"
+"hornet-bait-station)."

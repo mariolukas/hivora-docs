@@ -1,0 +1,38 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Hivora Team
+# This file is distributed under the same license as the Hivora package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Hivora\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-10 13:30+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: en <LL@li.org>\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../select/index.md:1
+msgid "Wo finde ich die Anleitungen zu Hivora Select?"
+msgstr "Where can I find the guides for Hivora Select?"
+
+#: ../../select/index.md:8
+msgid "Hivora Select"
+msgstr "Hivora Select"
+
+#: ../../select/index.md:10
+msgid ""
+"Dieser Bereich ist für die Anleitungen zu Hivora Select vorgesehen. Die "
+"Seiten zu Aufbau, Einrichtung und Betrieb von Hivora Select werden hier "
+"ergänzt, sobald sie fertig sind."
+msgstr ""
+"This section is reserved for the Hivora Select guides. Pages on building, "
+"setting up and operating Hivora Select will be added here as soon as they "
+"are ready."

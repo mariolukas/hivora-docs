@@ -2,6 +2,8 @@
 
 SPHINXOPTS    ?=
 SPHINXBUILD   ?= sphinx-build
+SPHINXINTL    ?= sphinx-intl
+PYTHON        ?= python3
 SOURCEDIR     = .
 BUILDDIR      = _build
 
@@ -14,7 +16,7 @@ SPHINXAUTOBUILD ?= sphinx-autobuild
 LIVEHOST      ?= 127.0.0.1
 LIVEPORT      ?= 8100
 
-.PHONY: help Makefile html rag gettext html-all update-po live clean
+.PHONY: help Makefile html rag gettext html-all update-po po-coverage live clean
 
 help:
 	@$(SPHINXBUILD) -M help "$(SOURCEDIR)" "$(BUILDDIR)" $(SPHINXOPTS)
@@ -32,7 +34,13 @@ gettext:
 
 # Update the .po catalogs from the German sources.
 update-po: gettext
-	sphinx-intl update -p "$(BUILDDIR)/gettext" $(foreach L,$(LANGUAGES),-l $(L))
+	$(SPHINXINTL) update -p "$(BUILDDIR)/gettext" $(foreach L,$(LANGUAGES),-l $(L))
+
+# Translated/total messages per language (non-empty, non-fuzzy msgstr).
+po-coverage:
+	@for lang in $(LANGUAGES); do \
+		echo "$$lang: $$($(PYTHON) ../tools/po_coverage.py locale/$$lang)"; \
+	done
 
 # Multilingual build: German to _build/html, every other language to _build/html/<code>.
 html-all:

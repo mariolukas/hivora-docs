@@ -7,356 +7,364 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: Hivora Sense \n"
+"Project-Id-Version: Hivora Sense\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-22 22:51+0200\n"
+"POT-Creation-Date: 2026-12-10 13:30+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language: en\n"
 "Language-Team: en <LL@li.org>\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Language: en\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.18.0\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Generated-By: Babel 2.19.0\n"
 
-#: ../../source/hardware_setup.rst:2
+#: ../../sense/montage.md:1
+msgid ""
+"Wie baue ich einen Hivora-Sense-Locktopf mechanisch und elektronisch auf?"
+msgstr ""
+"How do I assemble the mechanics and electronics of a Hivora Sense bait "
+"station?"
+
+#: ../../sense/montage.md:8
 msgid "Aufbau Hardware"
 msgstr "Hardware Assembly"
 
-#: ../../source/hardware_setup.rst:4
+#: ../../sense/montage.md:10
 msgid ""
-"Dieser Abschnitt beschreibt den mechanischen und elektronischen Aufbau "
-"des Hivora-Sense-Locktopfs. Der Aufbau besteht grob aus diesen Schritten:"
+"Dieser Abschnitt beschreibt den mechanischen und elektronischen Aufbau des "
+"Hivora-Sense-Locktopfs. Der Aufbau besteht grob aus diesen Schritten:"
 msgstr ""
-"This section describes the mechanical and electronic assembly of the "
-"Hivora Sense bait station. The build roughly consists of these steps:"
+"This section describes the mechanical and electronic assembly of the Hivora "
+"Sense bait station. The build roughly consists of these steps:"
 
-#: ../../source/hardware_setup.rst:7
+#: ../../sense/montage.md:13
 msgid "Locktopf vorbereiten"
 msgstr "Prepare the bait station"
 
-#: ../../source/hardware_setup.rst:8
+#: ../../sense/montage.md:14
 msgid "Hivora Sense Aufbau"
 msgstr "Hivora Sense assembly"
 
-#: ../../source/hardware_setup.rst:9
-msgid "Software installieren (siehe :doc:`software_installation`)"
-msgstr "Install the software (see :doc:`software_installation`)"
+#: ../../sense/montage.md:15
+#, python-brace-format
+msgid "Software installieren (siehe {doc}`/sense/software`)"
+msgstr "Install the software (see {doc}`/sense/software`)"
 
-#: ../../source/hardware_setup.rst:10
-msgid "Gerät testen (siehe :doc:`troubleshooting`)"
-msgstr "Test the device (see :doc:`troubleshooting`)"
+#: ../../sense/montage.md:16
+#, python-brace-format
+msgid "Gerät testen (siehe {doc}`/sense/fehlersuche`)"
+msgstr "Test the device (see {doc}`/sense/fehlersuche`)"
 
-#: ../../source/hardware_setup.rst:13
+#: ../../sense/montage.md:18
 msgid "1. Locktopf vorbereiten"
 msgstr "1. Prepare the bait station"
 
-#: ../../source/hardware_setup.rst:15
+#: ../../sense/montage.md:20
 msgid ""
 "Zunächst wird der Locktopf selbst vorbereitet. Im Prinzip kann jedes "
 "geeignete Gefäß dazu genutzt werden. Der Hivora-Sense-Aufbau ist "
-"standardgemäß auf die Verwendung von Urinbechern ausgelegt, so wie sie "
-"oft auch sonst verbaut werden."
+"standardgemäß auf die Verwendung von Urinbechern ausgelegt, so wie sie oft "
+"auch sonst verbaut werden."
 msgstr ""
-"First, prepare the bait station itself. In principle, any suitable vessel"
-" can be used for this. By default, the Hivora Sense build is designed for"
-" the use of urine cups, as they are often used elsewhere too."
+"First, prepare the bait station itself. In principle, any suitable vessel "
+"can be used for this. By default, the Hivora Sense build is designed for the"
+" use of urine cups, as they are often used elsewhere too."
 
-#: ../../source/hardware_setup.rst:19
+#: ../../sense/montage.md:24
 msgid ""
-"Da es bereits unzählige Aufbauanleitungen im Internet gibt, gehen wir "
-"hier nicht weiter auf den Grundaufbau ein. Eine sehr detaillierte "
-"Beschreibung zu Locktöpfen gibt es bei der Velutina Army: https"
-"://velutina-army.de/locktopf/"
+"Da es bereits unzählige Aufbauanleitungen im Internet gibt, gehen wir hier "
+"nicht weiter auf den Grundaufbau ein. Eine sehr detaillierte Beschreibung zu"
+" Locktöpfen gibt es bei der Velutina Army: <https://velutina-"
+"army.de/locktopf/>"
 msgstr ""
 "Since there are already countless build instructions on the internet, we "
 "will not go into the basic build any further here. A very detailed "
-"description of bait stations is available from the Velutina Army: https"
-"://velutina-army.de/locktopf/"
+"description of bait stations is available from the Velutina Army: "
+"<https://velutina-army.de/locktopf/>"
 
-#: ../../source/hardware_setup.rst:23
+#: ../../sense/montage.md:28
 msgid "Einige Aufbauten unter Verwendung von Urinbechern:"
 msgstr "Some builds using urine cups:"
 
-#: ../../source/hardware_setup.rst:25
+#: ../../sense/montage.md:30
 msgid ""
-"`SWR: Locktopf basteln <https://www.swr.de/swraktuell/baden-"
+"[SWR: Locktopf basteln](https://www.swr.de/swraktuell/baden-"
 "wuerttemberg/karlsruhe/asiatische-hornisse-kampf-gegen-invasion-locktopf-"
-"basteln-100.html>`_"
+"basteln-100.html)"
 msgstr ""
-"`SWR: Building a bait station <https://www.swr.de/swraktuell/baden-"
+"[SWR: Building a bait station](https://www.swr.de/swraktuell/baden-"
 "wuerttemberg/karlsruhe/asiatische-hornisse-kampf-gegen-invasion-locktopf-"
-"basteln-100.html>`_"
+"basteln-100.html)"
 
-#: ../../source/hardware_setup.rst:26
+#: ../../sense/montage.md:31
 msgid ""
-"`Velutina-Service: Effektive Ködermischungen <https://www.velutina-"
-"service.com/2024/09/02/effektive-koedermischungen-zur-"
-"hornissenueberwachung-dochttoepfe-in-aktion/>`_"
+"[Velutina-Service: Effektive Ködermischungen](https://www.velutina-"
+"service.com/2024/09/02/effektive-koedermischungen-zur-hornissenueberwachung-"
+"dochttoepfe-in-aktion/)"
 msgstr ""
-"`Velutina-Service: Effective bait mixtures <https://www.velutina-"
-"service.com/2024/09/02/effektive-koedermischungen-zur-"
-"hornissenueberwachung-dochttoepfe-in-aktion/>`_"
+"[Velutina-Service: Effective bait mixtures](https://www.velutina-"
+"service.com/2024/09/02/effektive-koedermischungen-zur-hornissenueberwachung-"
+"dochttoepfe-in-aktion/)"
 
-#: ../../source/hardware_setup.rst:28
+#: ../../sense/montage.md:33
 msgid ""
-"Hier noch eine geeignete Halterung für Rohrmontage, beispielsweise für "
-"den Balkon: https://cbrell.de/blog/vespa-velutina-locktopf-halterung/"
+"Hier noch eine geeignete Halterung für Rohrmontage, beispielsweise für den "
+"Balkon: <https://cbrell.de/blog/vespa-velutina-locktopf-halterung/>"
 msgstr ""
-"Here is also a suitable mount for pole mounting, for example on a "
-"balcony: https://cbrell.de/blog/vespa-velutina-locktopf-halterung/"
+"Here is also a suitable mount for pole mounting, for example on a balcony: "
+"<https://cbrell.de/blog/vespa-velutina-locktopf-halterung/>"
 
-#: ../../source/hardware_setup.rst:32
+#: ../../sense/montage.md:36
 msgid "2. Hivora Sense Aufbau"
 msgstr "2. Hivora Sense assembly"
 
-#: ../../source/hardware_setup.rst:34
-msgid "Das Gehäuse schützt Elektronik und Kamera vor Witterung. Wichtige Punkte:"
+#: ../../sense/montage.md:38
+msgid ""
+"Das Gehäuse schützt Elektronik und Kamera vor Witterung. Wichtige Punkte:"
 msgstr ""
-"The housing protects the electronics and camera from the weather. "
-"Important points:"
+"The housing protects the electronics and camera from the weather. Important "
+"points:"
 
-#: ../../source/hardware_setup.rst:36
+#: ../../sense/montage.md:40
 msgid "Schutz vor Regen"
 msgstr "Protection from rain"
 
-#: ../../source/hardware_setup.rst:37
+#: ../../sense/montage.md:41
 msgid "Schutz vor direkter Feuchtigkeit"
 msgstr "Protection from direct moisture"
 
-#: ../../source/hardware_setup.rst:38
+#: ../../sense/montage.md:42
 msgid "ausreichende Belüftung gegen Kondensation"
 msgstr "sufficient ventilation against condensation"
 
-#: ../../source/hardware_setup.rst:39
+#: ../../sense/montage.md:43
 msgid "stabile Befestigung"
 msgstr "stable mounting"
 
-#: ../../source/hardware_setup.rst:40
+#: ../../sense/montage.md:44
 msgid "zugänglicher USB-C-Anschluss"
 msgstr "accessible USB-C port"
 
-#: ../../source/hardware_setup.rst:41
+#: ../../sense/montage.md:45
 msgid "Sichtöffnung für die Kamera"
 msgstr "Viewing opening for the camera"
 
-#: ../../source/hardware_setup.rst:42
+#: ../../sense/montage.md:46
 msgid "Möglichkeit zur späteren Wartung"
 msgstr "Option for later maintenance"
 
-#: ../../source/hardware_setup.rst:44
+#: ../../sense/montage.md:48
 msgid "Gehäuse für Elektronik und Kamera"
 msgstr "Housing for electronics and camera"
 
-#: ../../source/hardware_setup.rst:49
+#: ../../sense/montage.md:53
 msgid "Sensor zusammenbauen"
 msgstr "Assemble the sensor"
 
-#: ../../source/hardware_setup.rst:51
+#: ../../sense/montage.md:55
 msgid ""
-"Zunächst muss der Sensor **Seeed Studio XIAO ESP32-S3 Sense** "
-"zusammengebaut werden. Alle Teile müssen bereitliegen. Alle Teile bis auf"
-" die SD-Karte sind beim Controller enthalten."
+"Zunächst muss der Sensor **Seeed Studio XIAO ESP32-S3 Sense** zusammengebaut"
+" werden. Alle Teile müssen bereitliegen. Alle Teile bis auf die SD-Karte "
+"sind beim Controller enthalten."
 msgstr ""
-"First, the **Seeed Studio XIAO ESP32-S3 Sense** sensor must be assembled."
-" Have all parts ready. All parts except the SD card are included with the"
-" controller."
+"First, the **Seeed Studio XIAO ESP32-S3 Sense** sensor must be assembled. "
+"Have all parts ready. All parts except the SD card are included with the "
+"controller."
 
-#: ../../source/hardware_setup.rst:55
+#: ../../sense/montage.md:59
 msgid "kleine Hauptplatine mit USB-C-Anschluss"
 msgstr "small main board with USB-C port"
 
-#: ../../source/hardware_setup.rst:56
+#: ../../sense/montage.md:60
 msgid "kleine Kameraplatine"
 msgstr "small camera board"
 
-#: ../../source/hardware_setup.rst:57
+#: ../../sense/montage.md:61
 msgid "Kühlkörper"
 msgstr "heat sink"
 
-#: ../../source/hardware_setup.rst:58
+#: ../../sense/montage.md:62
 msgid "WiFi-Antenne"
 msgstr "Wi-Fi antenna"
 
-#: ../../source/hardware_setup.rst:59
+#: ../../sense/montage.md:63
 msgid "SD-Karte (nicht enthalten beim Seeed Studio XIAO ESP32-S3 Sense)"
 msgstr "SD card (not included with the Seeed Studio XIAO ESP32-S3 Sense)"
 
-#: ../../source/hardware_setup.rst:61
+#: ../../sense/montage.md:65
 msgid "Seeed Studio XIAO ESP32-S3 Sense im Auslieferungszustand"
 msgstr "Seeed Studio XIAO ESP32-S3 Sense as delivered"
 
-#: ../../source/hardware_setup.rst:67
+#: ../../sense/montage.md:71
 msgid ""
 "Im Auslieferungszustand ist auf der Linse noch eine kleine Schutzfolie, "
 "diese muss natürlich vorher entfernt werden."
 msgstr ""
-"As delivered, there is still a small protective film on the lens, which "
-"of course must be removed beforehand."
+"As delivered, there is still a small protective film on the lens, which of "
+"course must be removed beforehand."
 
-#: ../../source/hardware_setup.rst:70
+#: ../../sense/montage.md:75
 msgid ""
-"Anschließend beginnt man damit, die WLAN-Antenne an die kleine "
-"Hauptplatine mit USB-C-Anschluss zu stecken. Der Anschluss befindet sich "
-"an der oberen rechten Kante der Hauptplatine (wenn die USB-C-Buchse nach "
-"unten zeigt). Mit leichtem Druck wird die Verbindung hergestellt. Die "
-"Antenne muss eine feste Verbindung haben."
+"Anschließend beginnt man damit, die WLAN-Antenne an die kleine Hauptplatine "
+"mit USB-C-Anschluss zu stecken. Der Anschluss befindet sich an der oberen "
+"rechten Kante der Hauptplatine (wenn die USB-C-Buchse nach unten zeigt). Mit"
+" leichtem Druck wird die Verbindung hergestellt. Die Antenne muss eine feste"
+" Verbindung haben."
 msgstr ""
-"Next, start by plugging the Wi-Fi antenna into the small main board with "
-"the USB-C port. The connector is located at the top right edge of the "
-"main board (when the USB-C socket is facing down). Apply light pressure "
-"to make the connection. The antenna must be firmly connected."
+"Next, start by plugging the Wi-Fi antenna into the small main board with the"
+" USB-C port. The connector is located at the top right edge of the main "
+"board (when the USB-C socket is facing down). Apply light pressure to make "
+"the connection. The antenna must be firmly connected."
 
-#: ../../source/hardware_setup.rst:76
+#: ../../sense/montage.md:81
 msgid "Einzelteile des Seeed XIAO ESP32-Sense Sets"
 msgstr "Individual parts of the Seeed XIAO ESP32-Sense set"
 
-#: ../../source/hardware_setup.rst:80
+#: ../../sense/montage.md:86
 msgid "WiFi-Antenne anbringen"
 msgstr "Attach the Wi-Fi antenna"
 
-#: ../../source/hardware_setup.rst:84
+#: ../../sense/montage.md:91
 msgid ""
 "Danach werden die kleine Hauptplatine mit USB-C-Anschluss und die "
 "Kameraplatine miteinander verbunden. Auf beiden Platinen ist dazu ein "
 "Verbinder vorgesehen. Beide Teile werden mit sanftem Druck "
-"aufeinandergesteckt. Abschließend wird die SD-Karte in den Slot unter dem"
-" Kameramodul geschoben. Die SD-Karte ragt dabei aus dem Slot heraus (es "
+"aufeinandergesteckt. Abschließend wird die SD-Karte in den Slot unter dem "
+"Kameramodul geschoben. Die SD-Karte ragt dabei aus dem Slot heraus (es "
 "handelt sich nicht um einen Slot, in welchem die SD-Karte vollständig "
 "versenkt werden kann!)."
 msgstr ""
-"After that, connect the small main board with the USB-C port and the "
-"camera board together. Both boards have a connector for this purpose. "
-"Push the two parts together with gentle pressure. Finally, slide the SD "
-"card into the slot beneath the camera module. The SD card protrudes from "
-"the slot (this is not a slot in which the SD card can be fully "
-"recessed!)."
+"After that, connect the small main board with the USB-C port and the camera "
+"board together. Both boards have a connector for this purpose. Push the two "
+"parts together with gentle pressure. Finally, slide the SD card into the "
+"slot beneath the camera module. The SD card protrudes from the slot (this is"
+" not a slot in which the SD card can be fully recessed!)."
 
-#: ../../source/hardware_setup.rst:91
+#: ../../sense/montage.md:98
 msgid "Beide PCBs miteinander verbinden"
 msgstr "Connect the two PCBs together"
 
-#: ../../source/hardware_setup.rst:95
+#: ../../sense/montage.md:103
 msgid "PCB-Stack bereit"
 msgstr "PCB stack ready"
 
-#: ../../source/hardware_setup.rst:99
+#: ../../sense/montage.md:108
 msgid "SD-Karte unter dem Kameramodul einführen"
 msgstr "Insert the SD card beneath the camera module"
 
-#: ../../source/hardware_setup.rst:104
+#: ../../sense/montage.md:113
 msgid "Kamera in das Gehäuse einbauen"
 msgstr "Install the camera into the housing"
 
-#: ../../source/hardware_setup.rst:106
+#: ../../sense/montage.md:115
 msgid ""
 "Die Kamera wird von beiden Gehäuseteilen eingefasst. Am einfachsten "
 "funktioniert das, indem man die Kamera in eines der beiden Gehäuseteile "
-"steckt. Dann führt man vorsichtig das zweite Gehäuseteil zu und verklemmt"
-" mit sanftem Druck beide Gehäuseteile miteinander. Auf der "
-"entgegengesetzten Seite des USB-C-Anschlusses befindet sich am Gehäuse "
-"eine Durchführung für die WiFi-Antenne. Zum Schluss kann der Kühlkörper "
-"an das Kameramodul geklebt werden. Hierzu kann die dafür vorgesehene "
-"Öffnung im Gehäuse verwendet werden."
+"steckt. Dann führt man vorsichtig das zweite Gehäuseteil zu und verklemmt "
+"mit sanftem Druck beide Gehäuseteile miteinander. Auf der entgegengesetzten "
+"Seite des USB-C-Anschlusses befindet sich am Gehäuse eine Durchführung für "
+"die WiFi-Antenne. Zum Schluss kann der Kühlkörper an das Kameramodul geklebt"
+" werden. Hierzu kann die dafür vorgesehene Öffnung im Gehäuse verwendet "
+"werden."
 msgstr ""
-"The camera is enclosed by both housing parts. The easiest way to do this "
-"is to place the camera into one of the two housing parts. Then carefully "
-"bring the second housing part into place and clamp both housing parts "
-"together with gentle pressure. On the side opposite the USB-C port, the "
-"housing has a pass-through for the Wi-Fi antenna. Finally, the heat sink "
-"can be glued to the camera module. You can use the opening provided in "
-"the housing for this purpose."
+"The camera is enclosed by both housing parts. The easiest way to do this is "
+"to place the camera into one of the two housing parts. Then carefully bring "
+"the second housing part into place and clamp both housing parts together "
+"with gentle pressure. On the side opposite the USB-C port, the housing has a"
+" pass-through for the Wi-Fi antenna. Finally, the heat sink can be glued to "
+"the camera module. You can use the opening provided in the housing for this "
+"purpose."
 
-#: ../../source/hardware_setup.rst:114
+#: ../../sense/montage.md:123
 msgid "XIAO Sense Board in das Gehäuse einbauen"
 msgstr "Install the XIAO Sense board into the housing"
 
-#: ../../source/hardware_setup.rst:118
+#: ../../sense/montage.md:128
 msgid "WiFi-Kabel in der Aussparung anbringen"
 msgstr "Place the Wi-Fi cable in the recess"
 
-#: ../../source/hardware_setup.rst:122
+#: ../../sense/montage.md:133
 msgid "Kühlkörper anbringen"
 msgstr "Attach the heat sink"
 
-#: ../../source/hardware_setup.rst:127
+#: ../../sense/montage.md:138
 msgid "Kamera am Ständer montieren"
 msgstr "Mount the camera on the stand"
 
-#: ../../source/hardware_setup.rst:129
+#: ../../sense/montage.md:140
 msgid ""
-"Das so zusammengebaute Kameragehäuse wird nun oben in die obere "
-"Aussparung des Ständers gedrückt. Dabei sind USB-C-Anschluss und SD-Karte"
-" nach hinten gerichtet."
+"Das so zusammengebaute Kameragehäuse wird nun oben in die obere Aussparung "
+"des Ständers gedrückt. Dabei sind USB-C-Anschluss und SD-Karte nach hinten "
+"gerichtet."
 msgstr ""
-"The assembled camera housing is now pressed into the upper recess at the "
-"top of the stand. The USB-C port and SD card face toward the rear."
+"The assembled camera housing is now pressed into the upper recess at the top"
+" of the stand. The USB-C port and SD card face toward the rear."
 
-#: ../../source/hardware_setup.rst:134
+#: ../../sense/montage.md:144
+#, python-brace-format
 msgid ""
-"Für die neueren Kameramodule (**Rev. B**, OV3660) muss der kürzere "
-"Ständer ``stand_REV_B.stl`` verwendet werden. Mit dem alten Ständer ist "
-"die Kamera zu weit vom Docht entfernt und Hornissen werden schlecht "
-"erkannt. Welche Revision verbaut ist, steht unter :ref:`kamera-revision`."
+"Für die neueren Kameramodule (**Rev. B**, OV3660) muss der kürzere Ständer "
+"`stand_REV_B.stl` verwendet werden. Mit dem alten Ständer ist die Kamera zu "
+"weit vom Docht entfernt und Hornissen werden schlecht erkannt. Welche "
+"Revision verbaut ist, steht unter {ref}`kamera-revision`."
 msgstr ""
 "For the newer camera modules (**Rev. B**, OV3660) the shorter stand "
-"``stand_REV_B.stl`` must be used. With the old stand the camera is too "
-"far from the wick and hornets are poorly detected. How to find out which "
-"revision is installed is described under :ref:`kamera-revision`."
+"`stand_REV_B.stl` must be used. With the old stand the camera is too far "
+"from the wick and hornets are poorly detected. How to find out which "
+"revision is installed is described under {ref}`kamera-revision`."
 
-#: ../../source/hardware_setup.rst:139
+#: ../../sense/montage.md:150
 msgid "Kameragehäuse in den Ständer einsetzen"
 msgstr "Insert the camera housing into the stand"
 
-#: ../../source/hardware_setup.rst:143
+#: ../../sense/montage.md:155
 msgid "USB-C-Kabel durch die Gabelung führen"
 msgstr "Route the USB-C cable through the fork"
 
-#: ../../source/hardware_setup.rst:147
+#: ../../sense/montage.md:160
 msgid ""
-"Die Kamera wird nun gegen Herausrutschen mittels des Kamera-Clips "
-"fixiert. Der Clip wird dabei von vorne über Kamera und Stativ geschoben. "
-"Die Seite mit der kleineren Aussparung am Clip zeigt dabei nach oben und "
-"umfasst den Kühlkörper der Kamera. Der Ständer kann nun mit dem Locktopf-"
+"Die Kamera wird nun gegen Herausrutschen mittels des Kamera-Clips fixiert. "
+"Der Clip wird dabei von vorne über Kamera und Stativ geschoben. Die Seite "
+"mit der kleineren Aussparung am Clip zeigt dabei nach oben und umfasst den "
+"Kühlkörper der Kamera. Der Ständer kann nun mit dem Locktopf-"
 "Befestigungsring verbunden werden. Dazu wird der Ständer in die dafür "
 "vorgesehene Nut im Locktopf-Befestigungsring geschoben."
 msgstr ""
-"The camera is now secured against slipping out using the camera clip. The"
-" clip is pushed from the front over the camera and stand. The side with "
-"the smaller recess on the clip faces upward and encloses the camera's "
-"heat sink. The stand can now be connected to the bait station mounting "
-"ring. To do so, slide the stand into the groove provided in the bait "
-"station mounting ring."
+"The camera is now secured against slipping out using the camera clip. The "
+"clip is pushed from the front over the camera and stand. The side with the "
+"smaller recess on the clip faces upward and encloses the camera's heat sink."
+" The stand can now be connected to the bait station mounting ring. To do so,"
+" slide the stand into the groove provided in the bait station mounting ring."
 
-#: ../../source/hardware_setup.rst:154
+#: ../../sense/montage.md:167
 msgid "Kamera-Clip fixieren (siehe Hinweis)"
 msgstr "Secure the camera clip (see note)"
 
-#: ../../source/hardware_setup.rst:158
+#: ../../sense/montage.md:172
 msgid "Ständer mit Befestigungsring verbinden"
 msgstr "Connect the stand to the mounting ring"
 
-#: ../../source/hardware_setup.rst:162
+#: ../../sense/montage.md:177
 msgid "Detail Befestigung"
 msgstr "Mounting detail"
 
-#: ../../source/hardware_setup.rst:168
+#: ../../sense/montage.md:183
 msgid ""
-"Das Teil mit den Aussparungen, welches über die Kamera geschoben wird, "
-"muss genau um 180° gedreht werden. Die Abbildung ist hier falsch. Die "
-"Seite mit der längeren Aussparung muss über den Kühlkörper geschoben "
-"werden."
+"Das Teil mit den Aussparungen, welches über die Kamera geschoben wird, muss "
+"genau um 180° gedreht werden. Die Abbildung ist hier falsch. Die Seite mit "
+"der längeren Aussparung muss über den Kühlkörper geschoben werden."
 msgstr ""
-"The part with the recesses that is pushed over the camera must be rotated"
-" by exactly 180°. The illustration is incorrect here. The side with the "
-"longer recess must be pushed over the heat sink."
+"The part with the recesses that is pushed over the camera must be rotated by"
+" exactly 180°. The illustration is incorrect here. The side with the longer "
+"recess must be pushed over the heat sink."
 
-#: ../../source/hardware_setup.rst:173
+#: ../../sense/montage.md:188
 msgid "USB-C-Kabel verbinden und Dach anbringen"
 msgstr "Connect the USB-C cable and attach the roof"
 
-#: ../../source/hardware_setup.rst:175
+#: ../../sense/montage.md:190
 msgid ""
 "Das USB-C-Kabel kann nun mit der Kamera verbunden werden. Dabei wird das "
 "Kabel durch die „Gabelung“ nach hinten weg am Ständer geführt."
@@ -364,66 +372,35 @@ msgstr ""
 "The USB-C cable can now be connected to the camera. The cable is routed "
 "through the \"fork\" toward the rear away from the stand."
 
-#: ../../source/hardware_setup.rst:178
+#: ../../sense/montage.md:193
 msgid "USB-C-Kabel mit der Kamera verbinden"
 msgstr "Connect the USB-C cable to the camera"
 
-#: ../../source/hardware_setup.rst:182
+#: ../../sense/montage.md:198
 msgid "Kabeldurchführung unter dem Dach"
 msgstr "Cable pass-through beneath the roof"
 
-#: ../../source/hardware_setup.rst:186
+#: ../../sense/montage.md:203
 msgid ""
-"Abschließend wird das Dach angebracht. Auch hier wieder auf die "
-"USB-C-Kabeldurchführung achten. Das Kabel kann dabei vorsichtig nach "
-"unten entlang des Ständers gehalten werden."
+"Abschließend wird das Dach angebracht. Auch hier wieder auf die USB-C-"
+"Kabeldurchführung achten. Das Kabel kann dabei vorsichtig nach unten entlang"
+" des Ständers gehalten werden."
 msgstr ""
 "Finally, attach the roof. Again, pay attention to the USB-C cable pass-"
 "through. The cable can be held carefully downward along the stand."
 
-#: ../../source/hardware_setup.rst:190
+#: ../../sense/montage.md:207
 msgid ""
-"Der Aufbau ist nun einsatzbereit und die Software kann installiert "
-"werden. Zur Stromversorgung kann ein USB-C-Ladegerät verwendet werden."
+"Der Aufbau ist nun einsatzbereit und die Software kann installiert werden. "
+"Zur Stromversorgung kann ein USB-C-Ladegerät verwendet werden."
 msgstr ""
-"The build is now ready for use and the software can be installed. A USB-C"
-" charger can be used for power supply."
+"The build is now ready for use and the software can be installed. A USB-C "
+"charger can be used for power supply."
 
-#: ../../source/hardware_setup.rst:193
+#: ../../sense/montage.md:210
 msgid "Dach anbringen"
 msgstr "Attach the roof"
 
-#: ../../source/hardware_setup.rst:197
+#: ../../sense/montage.md:215
 msgid "Fertiger Locktopf"
 msgstr "Finished bait station"
-
-#~ msgid ""
-#~ "Dieser Abschnitt beschreibt den mechanischen"
-#~ " und elektronischen Aufbau der Hivora-"
-#~ "Sense-Station."
-#~ msgstr ""
-
-#~ msgid "3D-Druck (Platzhalter)"
-#~ msgstr ""
-
-#~ msgid "Empfohlene Materialien: **PETG** oder **ASA** für Außenanwendungen."
-#~ msgstr ""
-
-#~ msgid "Platzhalter für Druckprofile (Layerhöhe, Infill, Wandstärke)."
-#~ msgstr ""
-
-#~ msgid "Platzhalter für STL/STEP-Dateien und Bauteilorientierung."
-#~ msgstr ""
-
-#~ msgid "Sensor-Assembly (Platzhalter)"
-#~ msgstr ""
-
-#~ msgid "Integration der **Wägezelle** (Scale) zur Last-/Aktivitätsmessung."
-#~ msgstr ""
-
-#~ msgid "Integration des **Temperatursensors** (Temp) zur Umgebungsüberwachung."
-#~ msgstr ""
-
-#~ msgid "Platzhalter für Verdrahtungsplan und Kalibrierungsablauf."
-#~ msgstr ""
-

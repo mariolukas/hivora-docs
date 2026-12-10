@@ -9,7 +9,9 @@ import re
 
 from docutils import nodes
 from sphinx.application import Sphinx
+from sphinx.locale import init as init_locale
 from sphinx.util import logging
+from sphinx.util.i18n import docname_to_domain
 
 logger = logging.getLogger(__name__)
 
@@ -79,7 +81,42 @@ def _take_abstract(app: Sphinx, doctree: nodes.document) -> None:
             doctree.remove(node)
     meta = app.env.metadata.get(app.env.docname)
     if meta and isinstance(meta.get("zusammenfassung"), str):
-        meta["zusammenfassung"] = plain_text(meta["zusammenfassung"])
+        meta["zusammenfassung"] = _translate(
+            app, app.env.docname, plain_text(meta["zusammenfassung"])
+        )
+
+
+def _translate(app: Sphinx, docname: str, text: str) -> str:
+    """Look ``text`` up in the page's own catalog (``<docname>.po``).
+
+    The German summary is extracted into the page's catalog by
+    ``_extract_summary``, so translators maintain it next to the page text.
+    Without a translation (or for German) the text is returned unchanged.
+    """
+    if not text:
+        return text
+    dirs = [app.srcdir / directory for directory in app.config.locale_dirs]
+    domain = docname_to_domain(docname, app.config.gettext_compact)
+    catalog, has_catalog = init_locale(dirs, app.config.language, domain)
+    return catalog.gettext(text) if has_catalog else text
+
+
+def _extract_summary(app: Sphinx, doctree: nodes.document, docname: str) -> None:
+    """Add the page summary to the page's gettext catalog (gettext builder only).
+
+    The summary is not part of the doctree (see ``_take_abstract``), so the
+    gettext builder would not see it on its own.
+    """
+    if app.builder.name != "gettext":
+        return
+    summary = app.env.metadata.get(docname, {}).get("zusammenfassung")
+    if not isinstance(summary, str) or not summary:
+        return
+    from sphinx.builders.gettext import MsgOrigin
+
+    domain = docname_to_domain(docname, app.config.gettext_compact)
+    origin = MsgOrigin(app.env.doc2path(docname), 1)
+    app.builder.catalogs[domain].add(summary, origin)
 
 
 def _check_all(app: Sphinx, env) -> list[str]:
@@ -93,4 +130,5 @@ def setup(app: Sphinx) -> dict:
     # Priority above 500: after Sphinx's MetadataCollector has filled env.metadata.
     app.connect("doctree-read", _take_abstract, priority=900)
     app.connect("env-updated", _check_all)
+    app.connect("doctree-resolved", _extract_summary)
     return {"version": "0.1", "parallel_read_safe": True}

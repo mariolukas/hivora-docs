@@ -1,0 +1,47 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Hivora Team
+# This file is distributed under the same license as the Hivora package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Hivora\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-10 13:30+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: en <LL@li.org>\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../erste-schritte/index.md:1
+msgid "Aus welchen Bausteinen besteht Hivora und womit fange ich an?"
+msgstr "What are the building blocks of Hivora and where do I start?"
+
+#: ../../erste-schritte/index.md:8
+msgid "Erste Schritte"
+msgstr "Getting started"
+
+#: ../../erste-schritte/index.md:10
+#, python-brace-format
+msgid ""
+"Hivora hilft dabei, die invasive Asiatische Hornisse (*Vespa velutina*) früh"
+" zu entdecken und ihre Nester zu finden. Dazu greifen drei Bausteine "
+"ineinander: der digitale Beobachtungs-Locktopf **Hivora Sense**, die mobile "
+"**HornetLog App** für Meldungen im Feld und die Web-Plattform **Hivora "
+"Cloud** auf [hivora.eu](https://hivora.eu/), die alle Meldungen und "
+"Erkennungen zu einem gemeinsamen Lagebild zusammenführt. Wer mit Hivora "
+"Sense beginnen möchte, startet mit der {doc}`/sense/einfuehrung`."
+msgstr ""
+"Hivora helps to detect the invasive Asian hornet (*Vespa velutina*) early "
+"and to find its nests. Three building blocks work together: the digital "
+"monitoring bait station **Hivora Sense**, the mobile **HornetLog app** for "
+"reports from the field, and the web platform **Hivora Cloud** at "
+"[hivora.eu](https://hivora.eu/), which brings all reports and detections "
+"together into one shared situational picture. If you want to get started "
+"with Hivora Sense, begin with the {doc}`/sense/einfuehrung`."
