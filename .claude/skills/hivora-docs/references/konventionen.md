@@ -17,7 +17,14 @@ Full multilingual list: `docs/hilfe/glossar.md` (currently a draft in `exclude_p
 - Cross-reference: ``{doc}`/sense/software` `` (absolute from `docs/`).
 - Admonitions: `:::{note}` / `:::{warning}` (colon fence is enabled).
 - Tables: `:::{list-table}` with `:header-rows: 1`.
-- Image with alt text: ```{image} /_assets/sense/name.png``` with options `:alt:` and `:width:`.
+- Image with alt text:
+
+  ````markdown
+  ```{image} /_assets/sense/name.png
+  :alt: What the image shows
+  :width: 45%
+  ```
+  ````
 - Heading levels: one H1 per page, H2 per self-contained section (each H2 becomes one RAG chunk), H3 for substeps.
 
 ## Frontmatter fields

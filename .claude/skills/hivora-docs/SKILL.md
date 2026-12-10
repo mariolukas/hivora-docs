@@ -1,6 +1,6 @@
 ---
 name: hivora-docs
-description: Use when changing the Hivora end-user handbook in the hivora-docs repo (docs.hivora.eu), i.e. adding or editing pages or instructions, FAQ entries, images or videos, translations (DE to EN), or regenerating Sense CAD renderings or Cloud screenshots. German triggers - Handbuch, Doku aktualisieren, Anleitung ergänzen, FAQ-Seite, Seite hinzufügen, Screenshots neu erzeugen, Renderings neu, übersetzen, Übersetzung aktualisieren, docs.hivora.eu, Read the Docs.
+description: Use when changing the Hivora end-user handbook in the hivora-docs repo (docs.hivora.eu), i.e. adding or editing pages or instructions, FAQ entries, images or videos, translations (DE to EN), or regenerating Sense CAD renderings or Cloud screenshots. German triggers - Hivora-Handbuch, Doku aktualisieren, Anleitung ergänzen, FAQ-Seite, Seite hinzufügen, Hivora-Screenshots neu erzeugen, Hivora-Renderings neu, Handbuch-Übersetzung aktualisieren, docs.hivora.eu, Read the Docs.
 ---
 
 # Hivora Documentation
@@ -27,7 +27,7 @@ tests/                      # pytest build tests
 
 ```yaml
 ---
-produkt: allgemein        # cloud | app | sense | select | allgemein (language-neutral)
+produkt: sense            # cloud | app | sense | select | allgemein (language-neutral)
 thema: FAQ                # optional keyword, language-neutral
 gilt_fuer: "Sense V1"     # optional: product/software version the page covers
 zusammenfassung: "Wie lade ich den Hivora-Sense-Locktopf?"   # one plain-text German sentence, no markup
@@ -35,7 +35,7 @@ stand: "2026-12-10"       # ISO date of the last content review, quoted
 ---
 ```
 
-Missing or invalid `produkt`, `zusammenfassung` or `stand` gives a Sphinx warning. `zusammenfassung` is translated through the page's `.po` file. Update `stand` whenever you review or change content. The frontmatter is followed by one `# Title` (H1).
+Missing or invalid `produkt`, `zusammenfassung` or `stand` gives a Sphinx warning. `zusammenfassung` is translated through the page's `.po` file. `produkt` is the product the content is about, not the folder: an FAQ about Hivora Sense under `hilfe/` has `produkt: sense`; use `allgemein` only for content spanning several products. Update `stand` whenever you review or change content. The frontmatter is followed by one `# Title` (H1).
 
 ## Writing rules
 
@@ -48,12 +48,14 @@ Missing or invalid `produkt`, `zusammenfassung` or `stand` gives a Sphinx warnin
 
 ## Add or change a page
 
-1. Read a neighbouring page in the target section for tone.
+1. Read a neighbouring page in the target section for tone. If the section has no built page (check `exclude_patterns`), read `docs/sense/fehlersuche.md`.
 2. Create `docs/<section>/<slug>.md` (lowercase, ASCII, hyphens) with the frontmatter above.
-3. **Register it in a toctree**, otherwise Sphinx warns "document isn't included in any toctree". Top-level sections are in `docs/index.md`. Subpages of a section go in a `{toctree}` in that section's `index.md` (add a `:hidden:` toctree if the index has none; `hilfe/index.md` has none yet). Also link the new page from the index text so readers find it.
-4. Build and fix every warning (next section).
-5. Translate (see Translation).
-6. Commit in English, one logical change per commit.
+3. **Register it in a toctree**, otherwise Sphinx warns "document isn't included in any toctree". Top-level sections are in `docs/index.md`. Subpages of a section go in a `{toctree}` in that section's `index.md` (add a `:hidden:` toctree if the index has none; `hilfe/index.md` has none yet). A toctree entry alone is not enough: **both** are required, the toctree entry (navigation) and a visible link in the section index text, e.g. ``{doc}`/hilfe/locktopf-laden` `` (discoverability).
+4. Unknown facts: do not guess and do not write placeholders. Leave the unverifiable statement out, keep the page correct without it, and list the open questions for Mario in your report and the commit message body (heading "Open questions"). Never commit `TODO`, `TBD` or `???` into a page.
+5. Build and fix every warning (next section).
+6. Translate (see Translation).
+7. If the page was listed in `exclude_patterns` in `docs/conf.py`, remove it from there once finished.
+8. Commit in English, one logical change per commit.
 
 ## Build, preview, check
 
@@ -66,7 +68,7 @@ make rag                   # also writes _build/html/_rag/chunks.jsonl (one chun
 cd .. && .venv/bin/pytest  # build, i18n, meta, rag tests
 ```
 
-First time: `python3 -m venv .venv && .venv/bin/pip install -r requirements-dev.txt`. The build must finish with **no warnings**. `make html` uses `-a` (full rebuild). Use absolute `SPHINXBUILD` paths, `sphinx-build` is not on PATH outside the venv.
+First time: `python3 -m venv .venv && .venv/bin/pip install -r requirements-dev.txt` (installs Sphinx and polib; without polib `make po-coverage` and pytest fail with ModuleNotFoundError). `make po-coverage` uses `.venv/bin/python` automatically. The build must finish with **no warnings**. Use absolute `SPHINXBUILD` paths, `sphinx-build` is not on PATH outside the venv.
 
 ## Translation (DE to EN)
 
@@ -76,7 +78,14 @@ make update-po SPHINXBUILD=$PWD/../.venv/bin/sphinx-build SPHINXINTL=$PWD/../.ve
 make po-coverage           # translated/total per language
 ```
 
-Then fill the empty `msgstr` entries in `docs/locale/en/LC_MESSAGES/<section>/<page>.po` (including the `zusammenfassung` entry) and run `make html-all`. Clear any `fuzzy` flag after checking the entry. Compiled `.mo` files are not committed. Use the terminology rules above. Translating is part of the change, not a follow-up.
+Resolve ambiguous German source words first (e.g. "laden" = charge a battery, not load/bait): reword the German page, then update the catalogs. New `.po` files start with empty `msgstr` and a `#, fuzzy` flag on the header entry (the first block, empty `msgid`). Then:
+
+1. Fill every empty `msgstr` in `docs/locale/en/LC_MESSAGES/<section>/<page>.po`, including the `zusammenfassung` entry.
+2. Delete the `#, fuzzy` line above the header `msgid ""` and set a real `Language-Team`/`Last-Translator`/`PO-Revision-Date` if you like. Clear `fuzzy` on any other entry after checking it.
+3. Translate any other untranslated entries in the `.po` files you touched: `tests/test_i18n.py` requires every built page to be fully translated (non-empty, non-fuzzy).
+4. Run `make html-all` and `.venv/bin/pytest`.
+
+ Compiled `.mo` files are not committed. Use the terminology rules above. Translating is part of the change, not a follow-up.
 
 ## Assets
 
@@ -84,7 +93,7 @@ Then fill the empty `msgstr` entries in `docs/locale/en/LC_MESSAGES/<section>/<p
 - Reference neutrally, without the language dir: `![Alt text](/_assets/sense/name.png)`, or `{image}` with `:alt:`/`:width:`. The EN build uses `en/<name>` and falls back to `de/<name>`.
 - Name files in lowercase with hyphens, describing content (`locktopf-laden.jpeg`).
 - Never commit real user data in screenshots (Cloud uses demo data).
-- Videos: a `youtube` directive (sphinxcontrib-youtube), `{youtube} VIDEO_ID` in a backtick fence. Only published YouTube videos, with a heading and a sentence of text around it.
+- Videos (sphinxcontrib-youtube): a fenced `{youtube}` directive with the video id on one line, e.g. a block opening with three backticks followed by `{youtube} VIDEO_ID` and closing with three backticks. Only published YouTube videos, with a heading and a sentence of text around them.
 - CAD renderings for Sense assembly: `references/cad.md`. Cloud screenshots: `references/cloud.md`.
 
 ## Common mistakes

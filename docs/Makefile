@@ -3,7 +3,8 @@
 SPHINXOPTS    ?=
 SPHINXBUILD   ?= sphinx-build
 SPHINXINTL    ?= sphinx-intl
-PYTHON        ?= python3
+# Project venv (.venv at the repo root, needs polib) if present, else python3.
+PYTHON        ?= $(if $(wildcard $(abspath ../.venv/bin/python)),$(abspath ../.venv/bin/python),python3)
 SOURCEDIR     = .
 BUILDDIR      = _build
 
