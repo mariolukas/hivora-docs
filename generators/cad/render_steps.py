@@ -1,0 +1,617 @@
+"""Render the Hivora assembly-guide images with Blender (Cycles + Freestyle).
+
+Run through run_render.sh, or directly:
+  Blender -b --factory-startup --python-exit-code 1 -P generators/cad/render_steps.py -- \
+      <parts.json> <montage.yaml> <outdir> [--preview] [--width W] [--samples N] [--only a,b]
+
+<parts.json> is an export from run_export.sh (GLBs next to it). Writes to
+<outdir>/montage/: titelbild.webp, explosion.webp, schritt-<nr:02d>.webp,
+teile/<id>.webp. Look (colours, light, cameras) lives in style.py, the
+per-image plan (shown/highlighted parts, explode offsets, guides) in
+render_plan.py. Errors (unknown part, missing GLB) go to stderr, exit code 1.
+"""
+import argparse
+import glob
+import json
+import math
+import sys
+import time
+from pathlib import Path
+
+import bmesh
+import bpy
+from mathutils import Vector
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+for sp in glob.glob(str(HERE.parents[1] / ".venv/lib/python*/site-packages")):
+    sys.path.append(sp)  # PyYAML from the repo venv
+import style  # noqa: E402
+from render_plan import output_names, plan_jobs  # noqa: E402
+
+MM = 0.001
+
+
+def fail(msg: str):
+    print(f"render_steps: error: {msg}", file=sys.stderr, flush=True)
+    sys.exit(1)
+
+
+def parse_args():
+    argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+    ap = argparse.ArgumentParser(prog="render_steps.py")
+    ap.add_argument("parts_json", type=Path)
+    ap.add_argument("montage", type=Path)
+    ap.add_argument("outdir", type=Path)
+    ap.add_argument("--preview", action="store_true", help="fast: few samples, 800 px")
+    ap.add_argument("--width", type=int, help="width of step images in px (others scale along)")
+    ap.add_argument("--samples", type=int, help="Cycles samples")
+    ap.add_argument("--only", help="comma-separated image names, e.g. titelbild,schritt-07,teile/dach")
+    return ap.parse_args(argv)
+
+
+def load_inputs(args):
+    try:
+        import yaml  # noqa: F401
+    except ImportError:
+        fail("PyYAML not importable (create the repo .venv: python -m venv .venv && .venv/bin/pip install pyyaml)")
+    from montage import load_montage
+    if not args.parts_json.is_file():
+        fail(f"parts.json not found: {args.parts_json}")
+    parts = json.loads(args.parts_json.read_text(encoding="utf-8"))
+    for p in parts:
+        glb = args.parts_json.parent / p["glb"]
+        if not glb.is_file():
+            fail(f"part '{p['id']}': GLB missing: {glb}")
+    try:
+        steps = load_montage(args.montage, parts)
+    except (ValueError, OSError) as e:
+        fail(f"{args.montage}: {e}")
+    return parts, steps
+
+
+# --- colours & materials --------------------------------------------------------------
+
+def linear(hex_color: str) -> tuple[float, float, float, float]:
+    h = hex_color.lstrip("#")
+    out = []
+    for i in (0, 2, 4):
+        c = int(h[i:i + 2], 16) / 255
+        out.append(c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4)
+    return (*out, 1.0)
+
+
+def material(name: str, hex_color: str, roughness: float) -> bpy.types.Material:
+    mat = bpy.data.materials.new(name)
+    if mat.node_tree is None:
+        mat.use_nodes = True
+    bsdf = next(n for n in mat.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
+    bsdf.inputs["Base Color"].default_value = linear(hex_color)
+    bsdf.inputs["Roughness"].default_value = roughness
+    mat.diffuse_color = linear(hex_color)
+    return mat
+
+
+# --- scene ---------------------------------------------------------------------------------
+
+def set_enum(obj, prop: str, wanted: list[str]):
+    """Assign the first of `wanted` that this Blender accepts; return it."""
+    for value in wanted:
+        try:
+            setattr(obj, prop, value)
+            return value
+        except (TypeError, ValueError):
+            continue
+    fail(f"none of {wanted} accepted for {type(obj).__name__}.{prop}")
+
+
+def setup_render(scene, samples: int):
+    set_enum(scene.render, "engine", ["CYCLES"])
+    cyc = scene.cycles
+    cyc.samples = samples
+    cyc.seed = 0
+    cyc.use_adaptive_sampling = True
+    cyc.use_denoising = True
+    try:
+        cyc.denoiser = "OPENIMAGEDENOISE"
+    except TypeError:
+        pass
+    cyc.max_bounces = 6
+    device = "CPU"
+    try:
+        prefs = bpy.context.preferences.addons["cycles"].preferences
+        for kind in ("METAL", "OPTIX", "CUDA", "HIP", "ONEAPI"):
+            try:
+                prefs.compute_device_type = kind
+            except TypeError:
+                continue
+            prefs.get_devices()
+            gpus = [d for d in prefs.devices if d.type == kind]
+            if gpus:
+                for d in prefs.devices:
+                    d.use = d.type == kind
+                cyc.device = "GPU"
+                device = kind
+                break
+    except Exception as e:  # no GPU support in this build: stay on CPU
+        print(f"[render] GPU setup skipped: {e}")
+    print(f"[render] Cycles on {device}, {samples} samples")
+    scene.render.film_transparent = False
+    set_enum(scene.view_settings, "view_transform", ["Standard"])
+    try:
+        scene.view_settings.look = "None"
+    except TypeError:
+        pass
+    img = scene.render.image_settings
+    set_enum(img, "file_format", ["WEBP"])
+    img.color_mode = "RGB"
+    img.quality = style.WEBP_QUALITY
+    scene.render.resolution_percentage = 100
+
+
+def setup_world(scene):
+    world = bpy.data.worlds.new("hivora")
+    scene.world = world
+    if world.node_tree is None:
+        world.use_nodes = True
+    nt = world.node_tree
+    nt.nodes.clear()
+    out = nt.nodes.new("ShaderNodeOutputWorld")
+    mix = nt.nodes.new("ShaderNodeMixShader")
+    path = nt.nodes.new("ShaderNodeLightPath")
+    fill = nt.nodes.new("ShaderNodeBackground")
+    fill.inputs["Color"].default_value = (1, 1, 1, 1)
+    fill.inputs["Strength"].default_value = style.WORLD_FILL
+    bg = nt.nodes.new("ShaderNodeBackground")
+    bg.inputs["Color"].default_value = linear(style.BACKGROUND)
+    bg.inputs["Strength"].default_value = 1.0
+    nt.links.new(path.outputs["Is Camera Ray"], mix.inputs[0])
+    nt.links.new(fill.outputs[0], mix.inputs[1])
+    nt.links.new(bg.outputs[0], mix.inputs[2])
+    nt.links.new(mix.outputs[0], out.inputs["Surface"])
+
+    sun = bpy.data.objects.new("sun", bpy.data.lights.new("sun", "SUN"))
+    sun.data.energy = style.SUN_STRENGTH
+    sun.data.angle = math.radians(style.SUN_ANGLE_DEG)
+    sun.rotation_euler = Vector(style.SUN_DIRECTION).normalized().to_track_quat("-Z", "Y").to_euler()
+    scene.collection.objects.link(sun)
+
+
+def setup_freestyle(scene, helpers):
+    scene.render.use_freestyle = True
+    scene.render.line_thickness_mode = "ABSOLUTE"
+    fs = scene.view_layers[0].freestyle_settings
+    fs.crease_angle = math.radians(style.CREASE_ANGLE_DEG)
+    ls = fs.linesets[0] if len(fs.linesets) else fs.linesets.new("outline")
+    ls.select_by_visibility = True
+    ls.visibility = "VISIBLE"
+    ls.select_by_edge_types = True
+    ls.select_silhouette = True
+    ls.select_border = True
+    ls.select_crease = True
+    ls.select_by_collection = True
+    ls.collection = helpers
+    ls.collection_negation = "EXCLUSIVE"
+    lst = ls.linestyle or bpy.data.linestyles.new("outline")
+    ls.linestyle = lst
+    lst.color = linear(style.OUTLINE)[:3]
+    lst.thickness = 1.0
+    lst.thickness_position = "CENTER"
+    lst.chaining = "PLAIN"
+
+
+def import_parts(parts, base: Path) -> dict:
+    objs = {}
+    for p in parts:
+        before = set(bpy.data.objects)
+        bpy.ops.import_scene.gltf(filepath=str(base / p["glb"]))
+        new = [o for o in bpy.data.objects if o not in before]
+        meshes = [o for o in new if o.type == "MESH"]
+        if len(meshes) != 1:
+            fail(f"part '{p['id']}': expected one mesh in {p['glb']}, got {len(meshes)}")
+        obj = meshes[0]
+        for o in new:
+            if o is not obj:
+                bpy.data.objects.remove(o)
+        obj.name = p["id"]
+        obj.parent = None
+        obj.location = (0, 0, 0)  # GLB is in world coordinates already
+        mesh = obj.data
+        mesh.shade_smooth()
+        if hasattr(mesh, "set_sharp_from_angle"):
+            mesh.set_sharp_from_angle(angle=math.radians(35))
+        mesh.materials.clear()
+        mesh.materials.append(None)
+        objs[p["id"]] = obj
+    return objs
+
+
+# --- helper geometry -------------------------------------------------------------------------
+
+def new_object(name, mesh, collection, mat):
+    obj = bpy.data.objects.new(name, mesh)
+    collection.objects.link(obj)
+    if mat is not None:
+        mesh.materials.append(mat)
+    return obj
+
+
+def bm_to_object(name, bm, collection, mat):
+    mesh = bpy.data.meshes.new(name)
+    bm.to_mesh(mesh)
+    bm.free()
+    mesh.shade_smooth()
+    if hasattr(mesh, "set_sharp_from_angle"):
+        mesh.set_sharp_from_angle(angle=math.radians(40))
+    return new_object(name, mesh, collection, mat)
+
+
+def add_rod(bm, a: Vector, b: Vector, r1: float, r2: float, segments=12):
+    axis = b - a
+    rot = Vector((0, 0, 1)).rotation_difference(axis.normalized()).to_matrix().to_4x4()
+    m = rot.copy()
+    m.translation = (a + b) / 2
+    bmesh.ops.create_cone(bm, cap_ends=True, segments=segments, radius1=r1, radius2=r2,
+                          depth=axis.length, matrix=m)
+
+
+def add_box(bm, lo: Vector, hi: Vector, bevel=0.0):
+    geom = bmesh.ops.create_cube(bm, size=1.0)
+    verts = geom["verts"]
+    size = hi - lo
+    ctr = (hi + lo) / 2
+    for v in verts:
+        v.co = Vector((v.co.x * size.x, v.co.y * size.y, v.co.z * size.z)) + ctr
+    if bevel > 0:
+        edges = list({e for v in verts for e in v.link_edges})
+        bmesh.ops.bevel(bm, geom=edges, offset=bevel, segments=3, affect="EDGES", profile=0.5)
+
+
+def place_guide(scene, guide, objs, shown, highlight, vd):
+    """Move the plan's centre-line guide to the camera-facing edge of the lead part.
+
+    The line starts at the lead part's leading face and runs back along the travel
+    direction to the first mounted part in its way (ray cast or bounding box), at
+    most the full travel. Returns (start, end) in m.
+    """
+    start, end = Vector(guide.start) * MM, Vector(guide.end) * MM
+    if guide.lead is None or (end - start).length < 1e-6:
+        return start, end
+    r = (start - end).normalized()
+    w = vd - r * vd.dot(r)
+    if w.length > 1e-3:
+        w.normalize()
+        corners = world_corners(objs[guide.lead])
+        lo = Vector([min(c[i] for c in corners) for i in range(3)])
+        hi = Vector([max(c[i] for c in corners) for i in range(3)])
+        half = sum(abs(w[i]) * (hi[i] - lo[i]) / 2 for i in range(3))
+        start = start + w * half * 0.92
+    # end: full travel, or the top (along r) of a mounted part's box the line runs into
+    u = r.orthogonal().normalized()
+    v = r.cross(u)
+    end_proj = start.dot(r) - guide.travel * MM
+    for pid in shown:
+        if pid in highlight:
+            continue
+        cs = world_corners(objs[pid])
+        if (min(c.dot(u) for c in cs) <= start.dot(u) <= max(c.dot(u) for c in cs)
+                and min(c.dot(v) for c in cs) <= start.dot(v) <= max(c.dot(v) for c in cs)):
+            top = max(c.dot(r) for c in cs)
+            if top < start.dot(r):
+                end_proj = max(end_proj, top)
+    end = start - r * (start.dot(r) - end_proj)
+    depsgraph = bpy.context.evaluated_depsgraph_get()
+    hit, loc, _n, _i, hit_obj, _m = scene.ray_cast(depsgraph, start - r * 1e-4, -r,
+                                                   distance=(start - end).length)
+    if hit and hit_obj is not None and hit_obj.name not in highlight:
+        end = loc
+    return start, end
+
+
+def build_guide(start, end, span_mm, collection, mat):
+    """Dashed line from start to end (m) plus a cone arrow head at the end."""
+    span = span_mm * MM
+    length = (end - start).length
+    if length < 0.002:  # shorter than 2 mm: no guide
+        return None
+    direction = (end - start).normalized()
+    head_len = min(span * 0.035, length * 0.6)
+    radius = span * 0.0028
+    dash, gap = span * 0.018, span * 0.011
+    bm = bmesh.new()
+    shaft_end = end - direction * head_len
+    pos = 0.0
+    shaft = (shaft_end - start).length
+    while pos < shaft - 1e-6:
+        a = start + direction * pos
+        b = start + direction * min(pos + dash, shaft)
+        add_rod(bm, a, b, radius, radius, 10)
+        pos += dash + gap
+    add_rod(bm, shaft_end, end, span * 0.012, 0.0, 16)
+    obj = bm_to_object("guide", bm, collection, mat)
+    obj.visible_shadow = False
+    return obj
+
+
+def build_usb(spec, offset_mm, ground_mm, collection, mat):
+    """USB-C plug + cable: plug in the port, cable back through the stand's notch, down, away."""
+    off = Vector(offset_mm)
+    m = Vector(spec["mount_point"]) + off
+    bx, by, bz = spec["plug_body"]
+    tx, ty, tz = spec["tongue"]
+    bm = bmesh.new()
+    add_box(bm, (m + Vector((-bx / 2, 0, -bz / 2))) * MM, (m + Vector((bx / 2, by, bz / 2))) * MM,
+            bevel=min(bx, bz) * 0.3 * MM)
+    add_box(bm, (m + Vector((-tx / 2, -ty, -tz / 2))) * MM, (m + Vector((tx / 2, 0.05, tz / 2))) * MM,
+            bevel=tz * 0.35 * MM)
+    plug = bm_to_object("usb_c_kabel_plug", bm, collection, mat)
+
+    rad = spec["cable_radius"]
+    pts = [Vector(p) + off for p in spec["path"]]
+    last = pts[-1]
+    if last.z > ground_mm + 3 * rad + 10:
+        pts += [Vector((last.x, last.y + 0.5, ground_mm + rad + 9)),
+                Vector((last.x, last.y + 7, ground_mm + rad)),
+                Vector((last.x, last.y + 7 + spec["floor_run_mm"], ground_mm + rad))]
+    curve = bpy.data.curves.new("usb_c_kabel_curve", "CURVE")
+    curve.dimensions = "3D"
+    curve.bevel_depth = rad * MM
+    curve.bevel_resolution = 4
+    curve.use_fill_caps = True
+    spline = curve.splines.new("BEZIER")
+    spline.bezier_points.add(len(pts) - 1)
+    for bp, p in zip(spline.bezier_points, pts):
+        bp.co = p * MM
+        bp.handle_left_type = bp.handle_right_type = "AUTO"
+    tmp = bpy.data.objects.new("usb_c_kabel_tmp", curve)
+    collection.objects.link(tmp)
+    bpy.context.view_layer.update()
+    mesh = bpy.data.meshes.new_from_object(tmp.evaluated_get(bpy.context.evaluated_depsgraph_get()))
+    bpy.data.objects.remove(tmp)
+    bpy.data.curves.remove(curve)
+    mesh.shade_smooth()
+    cable = new_object("usb_c_kabel_cable", mesh, collection, mat)
+    corners = [m + Vector((sx * bx / 2, y, sz * bz / 2)) for sx in (-1, 1) for sz in (-1, 1)
+               for y in (-ty, by)]
+    frame = corners + pts[:spec["path_frame_points"]]
+    return [plug, cable], frame
+
+
+def build_kabelbinder(spec, offset_mm, collection, mat):
+    """Thin band around the Deckelring with a lock head and a short tail."""
+    off = Vector(offset_mm)
+    r0, t = spec["radius_in"], spec["thickness"]
+    z0, z1 = spec["z"]
+    n = 128
+    bm = bmesh.new()
+    rings = []
+    for (r, z) in ((r0, z0), (r0 + t, z0), (r0 + t, z1), (r0, z1)):
+        rings.append([bm.verts.new((Vector((r * math.cos(2 * math.pi * i / n),
+                                            r * math.sin(2 * math.pi * i / n), z)) + off) * MM)
+                      for i in range(n)])
+    for k in range(4):
+        a, b = rings[k], rings[(k + 1) % 4]
+        for i in range(n):
+            j = (i + 1) % n
+            bm.faces.new((a[i], a[j], b[j], b[i]))
+    az = math.radians(spec["head_azimuth_deg"])
+    hw, hd, hh = spec["head"]
+    radial = Vector((math.cos(az), math.sin(az), 0))
+    tangent = Vector((-math.sin(az), math.cos(az), 0))
+    zc = (z0 + z1) / 2
+    head_c = Vector((0, 0, zc)) + radial * (r0 + t + hd / 2 - 0.3) + off
+    tail_c = head_c + tangent * (hw / 2 + spec["tail_mm"] / 2) + radial * (hd / 2 - t / 2 - 0.3)
+    for ctr, (w, d, h), bevel in ((head_c, (hw, hd, hh), 0.6), (tail_c, (spec["tail_mm"], t, z1 - z0), 0.0)):
+        geom = bmesh.ops.create_cube(bm, size=1.0)
+        verts = geom["verts"]
+        for v in verts:
+            local = tangent * (v.co.x * w) + radial * (v.co.y * d) + Vector((0, 0, v.co.z * h))
+            v.co = (ctr + local) * MM
+        if bevel:
+            edges = list({e for v in verts for e in v.link_edges})
+            bmesh.ops.bevel(bm, geom=edges, offset=bevel * MM, segments=2, affect="EDGES", profile=0.5)
+    obj = bm_to_object("kabelbinder", bm, collection, mat)
+    frame = [Vector(c) for c in ((obj.matrix_world @ Vector(b)) / MM for b in obj.bound_box)]
+    return [obj], frame
+
+
+# --- camera -------------------------------------------------------------------------------------
+
+def view_dir(az_deg: float, el_deg: float) -> Vector:
+    az, el = math.radians(az_deg), math.radians(el_deg)
+    return Vector((math.sin(az) * math.cos(el), -math.cos(az) * math.cos(el), math.sin(el))).normalized()
+
+
+def world_corners(obj) -> list[Vector]:
+    return [obj.matrix_world @ Vector(c) for c in obj.bound_box]
+
+
+def visible_fraction(scene, obj, vd: Vector, max_samples=250) -> float:
+    depsgraph = bpy.context.evaluated_depsgraph_get()
+    verts = obj.data.vertices
+    step = max(1, len(verts) // max_samples)
+    mw = obj.matrix_world
+    seen = total = 0
+    for i in range(0, len(verts), step):
+        p = mw @ verts[i].co
+        hit, _loc, _n, _idx, hit_obj, _m = scene.ray_cast(depsgraph, p + vd * 3.0, -vd, distance=3.0 + 2e-4)
+        total += 1
+        if hit and hit_obj is not None and hit_obj.name == obj.name:
+            seen += 1
+    return seen / total if total else 1.0
+
+
+def choose_view(scene, job, targets, ground, helpers_objs):
+    """Fixed view, or the first preset candidate that shows `targets` (nearly) best
+    (mean visible fraction of their vertices, ray cast)."""
+    if job.view is not None:
+        return tuple(job.view)
+    candidates = style.KAMERA_PRESETS[job.family]
+    if not targets:
+        return candidates[0]
+    hidden = [o for o in [ground, *helpers_objs] if o is not None]
+    for o in hidden:
+        o.hide_viewport = True
+    bpy.context.view_layer.update()
+    scores = []
+    for az, el in candidates:
+        vd = view_dir(az, el)
+        fr = [visible_fraction(scene, o, vd) for o in targets]
+        scores.append(sum(fr) / len(fr))
+    for o in hidden:
+        o.hide_viewport = False
+    best = max(scores)
+    for (az, el), s in zip(candidates, scores):
+        if s >= best - 0.05:
+            print(f"[render]   view ({az}, {el}): visible {s:.2f} (best {best:.2f})")
+            return az, el
+    return candidates[0]
+
+
+def frame_camera(cam, scene, points, az, el, width, height):
+    vd = view_dir(az, el)
+    lo = Vector([min(p[i] for p in points) for i in range(3)])
+    hi = Vector([max(p[i] for p in points) for i in range(3)])
+    center = (lo + hi) / 2
+    cam.location = center + vd * 2.0
+    cam.rotation_euler = (-vd).to_track_quat("-Z", "Y").to_euler()
+    bpy.context.view_layer.update()
+    inv = cam.matrix_world.inverted()
+    loc = [inv @ p for p in points]
+    xs, ys = [p.x for p in loc], [p.y for p in loc]
+    cx, cy = (min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2
+    rot = cam.matrix_world.to_3x3()
+    cam.location = cam.location + rot @ Vector((cx, cy, 0))
+    span_x, span_y = max(xs) - min(xs), max(ys) - min(ys)
+    # ortho_scale spans the longer image side (sensor fit AUTO)
+    if width >= height:
+        scale = max(span_x, span_y * width / height)
+    else:
+        scale = max(span_x * height / width, span_y)
+    cam.data.ortho_scale = scale * style.FRAME_MARGIN
+    cam.data.clip_start = 0.01
+    cam.data.clip_end = 5.0
+    scene.render.resolution_x, scene.render.resolution_y = width, height
+
+
+# --- main ---------------------------------------------------------------------------------------
+
+def main():
+    args = parse_args()
+    parts, steps = load_inputs(args)
+    quality = style.PREVIEW if args.preview else style.FINAL
+    width = args.width or quality["width"]
+    samples = args.samples or quality["samples"]
+    jobs = plan_jobs(steps, parts)
+    names = output_names(steps, parts)
+    if args.only:
+        wanted = [t.strip() for t in args.only.split(",") if t.strip()]
+        jobs = [j for j in jobs if any(j.name == t or j.name.endswith(f"/{t}.webp") for t in wanted)]
+        if not jobs:
+            fail(f"--only {args.only!r} matches no image")
+    out_root = args.outdir
+    (out_root / "montage" / "teile").mkdir(parents=True, exist_ok=True)
+    if not args.only:  # full run: drop images that are no longer produced
+        keep = {out_root / n for n in names}
+        for pattern in ("montage/*.webp", "montage/teile/*.webp"):
+            for f in out_root.glob(pattern):
+                if f not in keep:
+                    f.unlink()
+                    print(f"[render] removed stale {f}")
+
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    scene = bpy.context.scene
+    setup_render(scene, samples)
+    setup_world(scene)
+    helpers = bpy.data.collections.new("helpers")
+    scene.collection.children.link(helpers)
+    standin_coll = bpy.data.collections.new("standins")
+    scene.collection.children.link(standin_coll)
+    setup_freestyle(scene, helpers)
+    objs = import_parts(parts, args.parts_json.parent)
+    mats = {
+        "accent": material("accent", style.ACCENT, style.ROUGHNESS_ACCENT),
+        "neutral": material("neutral", style.NEUTRAL, style.ROUGHNESS_NEUTRAL),
+        "guide": material("guide", style.GUIDE, 0.6),
+    }
+    cam = bpy.data.objects.new("camera", bpy.data.cameras.new("camera"))
+    cam.data.type = "ORTHO"
+    scene.collection.objects.link(cam)
+    scene.camera = cam
+    ground = None
+    if style.SHADOW_CATCHER:
+        bm = bmesh.new()
+        bmesh.ops.create_grid(bm, x_segments=1, y_segments=1, size=5.0)
+        ground = bm_to_object("ground", bm, helpers, None)
+        ground.is_shadow_catcher = True
+
+    for job in jobs:
+        t0 = time.time()
+        # clear per-job helper geometry
+        for o in list(standin_coll.objects) + [o for o in helpers.objects if o is not ground]:
+            mesh = o.data
+            bpy.data.objects.remove(o)
+            if mesh is not None and mesh.users == 0:
+                bpy.data.meshes.remove(mesh)
+        for pid, obj in objs.items():
+            shown = pid in job.shown
+            obj.hide_render = obj.hide_viewport = not shown
+            obj.location = Vector(job.offsets.get(pid, (0, 0, 0))) * MM
+            obj.data.materials[0] = mats["accent" if pid in job.highlight else "neutral"]
+        bpy.context.view_layer.update()
+
+        part_pts = {pid: world_corners(objs[pid]) for pid in job.shown}
+        all_pts = [p for pts in part_pts.values() for p in pts]
+        ground_mm = min(p.z for p in all_pts) / MM
+        span_mm = (Vector([max(p[i] for p in all_pts) for i in range(3)])
+                   - Vector([min(p[i] for p in all_pts) for i in range(3)])).length / MM
+
+        standin_objs, standin_pts, targets = [], {}, [objs[p] for p in sorted(job.highlight)]
+        for kind, si in job.standins.items():
+            spec = style.STANDINS[kind]
+            mat = mats["accent" if si.highlight else "neutral"]
+            if kind == "usb_c_kabel":
+                new, frame = build_usb(spec, si.offset, ground_mm, standin_coll, mat)
+            elif kind == "kabelbinder":
+                new, frame = build_kabelbinder(spec, si.offset, standin_coll, mat)
+            else:
+                continue
+            standin_objs += new
+            standin_pts[kind] = [p * MM for p in frame]
+            if si.highlight:
+                targets += new
+        bpy.context.view_layer.update()
+        az, el = choose_view(scene, job, targets, ground, [])
+        guide_obj = None
+        if job.guide is not None:
+            if ground is not None:
+                ground.hide_viewport = True
+                bpy.context.view_layer.update()
+            start, end = place_guide(scene, job.guide, objs, job.shown, job.highlight, view_dir(az, el))
+            guide_obj = build_guide(start, end, span_mm, helpers, mats["guide"])
+        if ground is not None:
+            ground.location = (0, 0, ground_mm * MM - 1e-5)
+            ground.hide_render = ground.hide_viewport = el < 0  # camera below the floor
+        if job.focus:
+            frame_pts = [p for f in job.focus for p in (part_pts.get(f) or standin_pts.get(f) or [])]
+        else:
+            frame_pts = all_pts + [p for pts in standin_pts.values() for p in pts]
+        if guide_obj is not None:
+            frame_pts += world_corners(guide_obj)
+        base_w, base_h = style.SIZES[job.kind]
+        w = max(16, round(base_w * width / style.FINAL["width"]))
+        h = max(16, round(base_h * width / style.FINAL["width"]))
+        frame_camera(cam, scene, frame_pts, az, el, w, h)
+        scene.render.line_thickness = max(0.5, style.OUTLINE_PX_AT_1600 * w / 1600)
+
+        target = out_root / job.name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        scene.render.filepath = str(target)
+        bpy.ops.render.render(write_still=True)
+        if not target.is_file():
+            fail(f"{job.name}: Blender wrote no file")
+        print(f"[render] {job.name} {w}x{h} view=({az}, {el}) {time.time() - t0:.1f}s", flush=True)
+
+
+if __name__ == "__main__":
+    main()

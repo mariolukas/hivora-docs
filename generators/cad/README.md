@@ -1,7 +1,7 @@
 # CAD export (FreeCAD → glTF)
 
 First step of the handbook image pipeline: FreeCAD assembly → one GLB per part
-+ `parts.json` → Blender renders (`generators/render/`, later) driven by
++ `parts.json` → Blender renders (`render_steps.py`, see below) driven by
 `montage.yaml`.
 
 ## Run
@@ -99,3 +99,26 @@ FreeCAD frame (Z up); `bewegt` moves pre-assembled parts as a unit and
 /Applications/Blender.app/Contents/MacOS/Blender -b -P generators/cad/preview_steps.py -- \
   generators/cad/out/sense generators/cad/sense/montage.yaml generators/cad/out/preview
 ```
+
+## Renders (Blender → `docs/_assets/sense/de/montage/`)
+
+```sh
+generators/cad/run_render.sh generators/cad/out/sense/parts.json \
+  generators/cad/sense/montage.yaml docs/_assets/sense/de            # final: Cycles 1600 px, 64 samples
+generators/cad/run_render.sh … --preview                             # 800 px, 16 samples
+generators/cad/run_render.sh … --only titelbild,schritt-07,teile/dach  # subset
+```
+
+- `BLENDER` – Blender binary, default the macOS `Blender.app`, then `PATH` (tested with 5.2).
+- Output: `montage/titelbild.webp`, `montage/explosion.webp`,
+  `montage/schritt-<nr:02d>.webp`, `montage/teile/<id>.webp`. A full run (no
+  `--only`) deletes images in those places that are no longer produced.
+- `render_plan.py` (pure Python, tested) decides per image what is shown,
+  highlighted (Hivora accent = `neu` ∪ `bewegt`) and offset along `richtung`;
+  `style.py` holds colours, light, sizes, camera presets and per-step overrides;
+  `render_steps.py` runs inside Blender.
+- Purchased items (`kaufteile`) that are not in the CAD (USB-C cable, cable tie)
+  are drawn as simple procedural stand-ins; their placement is documented in
+  `style.STANDINS`.
+- Errors (unknown part id in `montage.yaml`, missing GLB) go to stderr with the
+  id, exit code 1. Tests render everything once at 160 px (`tests/test_render.py`).
