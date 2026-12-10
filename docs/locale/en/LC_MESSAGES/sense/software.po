@@ -256,7 +256,7 @@ msgid ""
 "Blinkmuster bedeuten, steht unter {ref}`status-led`."
 msgstr ""
 "After the restart, the small LED on the camera module blinks slowly – the "
-"device has opened its own WiFi network and is ready. What the other blink "
+"device has opened its own Wi-Fi network and is ready. What the other blink "
 "patterns mean is described under {ref}`status-led`."
 
 #: ../../sense/software.md:132 ../../sense/software.md:143

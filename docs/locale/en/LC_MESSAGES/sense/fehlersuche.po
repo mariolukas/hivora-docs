@@ -50,7 +50,7 @@ msgid ""
 msgstr ""
 "The bait station shows its state through a small LED on the camera module. "
 "That way you can tell whether everything is fine without a computer and "
-"without the app – a glance at the trap is enough."
+"without the app – a glance at the bait station is enough."
 
 #: ../../sense/fehlersuche.md:25
 msgid "Was die LED macht"
@@ -94,7 +94,7 @@ msgid ""
 "Locktopf wirklich auslöst."
 msgstr ""
 "Nothing. Handy when aligning the camera: you can see straight away whether "
-"the trap really triggers."
+"the bait station really triggers."
 
 #: ../../sense/fehlersuche.md:36
 msgid "**Langsames Blinken** (gemächlich, etwa im Sekundentakt)"
@@ -105,7 +105,7 @@ msgid ""
 "Der Locktopf hat sein eigenes WLAN geöffnet. In diesem Zustand kann man sich"
 " mit ihm verbinden, um ihn einzurichten oder Bilder abzuholen."
 msgstr ""
-"The bait station has opened its own WiFi network. In this state you can "
+"The bait station has opened its own Wi-Fi network. In this state you can "
 "connect to it to set it up or to collect images."
 
 #: ../../sense/fehlersuche.md:39
@@ -113,7 +113,7 @@ msgid ""
 "Nichts, wenn der Locktopf gerade eingerichtet wird. Das eigene WLAN wird bei"
 " jedem Start automatisch geöffnet."
 msgstr ""
-"Nothing, if the trap is being set up right now. The trap's own WiFi is "
+"Nothing, as long as the bait station is being set up. Its own Wi-Fi is "
 "opened automatically on every start."
 
 #: ../../sense/fehlersuche.md:41
@@ -130,7 +130,7 @@ msgstr ""
 
 #: ../../sense/fehlersuche.md:44
 msgid "Nichts. Am nächsten Morgen wacht der Locktopf von selbst wieder auf."
-msgstr "Nothing. The trap wakes up again by itself the next morning."
+msgstr "Nothing. The bait station wakes up again by itself the next morning."
 
 #: ../../sense/fehlersuche.md:45
 msgid "**Schnelles, hektisches Dauerblinken**"
@@ -141,8 +141,8 @@ msgid ""
 "Störung beim Start – der Locktopf konnte zum Beispiel die Kamera nicht in "
 "Betrieb nehmen. In diesem Zustand wird **nicht** überwacht."
 msgstr ""
-"A fault during start-up – for example, the trap could not bring the camera "
-"into operation. In this state it does **not** monitor."
+"A fault during start-up – for example, the device could not bring the camera"
+" into operation. In this state it does **not** monitor."
 
 #: ../../sense/fehlersuche.md:48
 #, python-brace-format
@@ -268,9 +268,9 @@ msgid ""
 " getrennt. Beim Wiedereinschalten verhält sich der Locktopf wie nach einem "
 "Neustart."
 msgstr ""
-"Switches the radio off completely: the trap's own Wi-Fi is closed and the "
-"connection to the home network is dropped. When switched back on, the bait "
-"station behaves as it does after a restart."
+"Switches the radio off completely: the bait station's own Wi-Fi is closed "
+"and the connection to the home network is dropped. When switched back on, "
+"the bait station behaves as it does after a restart."
 
 #: ../../sense/fehlersuche.md:104
 msgid "`b`"
@@ -589,7 +589,8 @@ msgstr ""
 #: ../../sense/fehlersuche.md:200
 msgid "**WiFi-Verbindung instabil**: Festen Sitz der WLAN-Antenne prüfen."
 msgstr ""
-"**WiFi connection unstable**: Check that the Wi-Fi antenna is firmly seated."
+"**Wi-Fi connection unstable**: Check that the Wi-Fi antenna is firmly "
+"seated."
 
 #: ../../sense/fehlersuche.md:201
 msgid ""

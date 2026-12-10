@@ -64,7 +64,7 @@ msgid ""
 "der Aktivität am Locktopf rund um die Uhr erkennt."
 msgstr ""
 "**Hivora Sense** – the digital observation bait station with local edge AI "
-"that detects activity at the trap around the clock."
+"that detects activity at the bait station around the clock."
 
 #: ../../index.md:21
 msgid ""
@@ -72,7 +72,7 @@ msgid ""
 " der Aufnahmen der Locktöpfe im Feld."
 msgstr ""
 "**HornetLog app** – the mobile app for reporting sightings and retrieving "
-"the traps' recordings in the field."
+"the bait stations' recordings in the field."
 
 #: ../../index.md:23
 msgid ""

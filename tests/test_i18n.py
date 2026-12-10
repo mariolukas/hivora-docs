@@ -2,6 +2,7 @@
 
 import json
 import pickle
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -133,3 +134,24 @@ def test_en_summary_translated(en_build):
     with open(en_build / ".doctrees" / "environment.pickle", "rb") as f:
         env = pickle.load(f)
     assert env.metadata["sense/montage"]["zusammenfassung"] == pages["sense/montage"]
+
+
+# Product wording: Hivora Sense is an observation device, never a "trap";
+# Wi-Fi is spelled with a hyphen.
+FORBIDDEN_EN = {
+    re.compile(r"\btrap", re.IGNORECASE): "use 'bait station' or 'device'",
+    re.compile(r"\bWiFi\b"): "use 'Wi-Fi'",
+}
+
+
+def test_built_catalogs_use_product_wording(gettext_dir):
+    hits = []
+    for pot_path in sorted(gettext_dir.rglob("*.pot")):
+        rel = pot_path.relative_to(gettext_dir).with_suffix(".po")
+        for entry in polib.pofile(str(EN_MESSAGES / rel)):
+            if entry.obsolete:
+                continue
+            for pattern, hint in FORBIDDEN_EN.items():
+                if pattern.search(entry.msgstr):
+                    hits.append(f"{rel}: {hint}: {entry.msgstr[:80]!r}")
+    assert hits == [], "\n".join(hits)
