@@ -6,3 +6,4 @@ generators/**/out/
 node_modules/
 .superpowers/
 .DS_Store
+*.mo

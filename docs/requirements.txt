@@ -1,4 +1,6 @@
-sphinx
-sphinx-rtd-theme
+sphinx>=8
+myst-parser
+shibuya
+sphinxcontrib-youtube
 sphinx-intl
 sphinx-autobuild

@@ -1,16 +1,16 @@
-# Minimal Sphinx Makefile
+# Sphinx Makefile for the Hivora handbook.
 
 SPHINXOPTS    ?=
 SPHINXBUILD   ?= sphinx-build
 SOURCEDIR     = .
 BUILDDIR      = _build
 
-# Sprachen fuer den mehrsprachigen Build: DE (Quelle, Wurzel) + Uebersetzungen.
+# Translations built in addition to the German source (root of the output).
 LANGUAGES     = en
 
-# Live-Preview: Standard Deutsch, andere Sprache via ``make live L=en``.
+# Live preview: German by default, other languages via ``make live L=en``.
 SPHINXAUTOBUILD ?= sphinx-autobuild
-# Port 8000 ist im Dev-Stack vom hivora-backend belegt -> 8100 als Default.
+# Port 8000 is taken by hivora-backend in the dev stack -> default 8100.
 LIVEHOST      ?= 127.0.0.1
 LIVEPORT      ?= 8100
 
@@ -25,11 +25,11 @@ html:
 gettext:
 	@$(SPHINXBUILD) -b gettext "$(SOURCEDIR)" "$(BUILDDIR)/gettext" $(SPHINXOPTS)
 
-# .po-Kataloge aus den Quelltexten aktualisieren.
+# Update the .po catalogs from the German sources.
 update-po: gettext
 	sphinx-intl update -p "$(BUILDDIR)/gettext" $(foreach L,$(LANGUAGES),-l $(L))
 
-# Mehrsprachiger Build: DE nach _build/html, jede weitere Sprache nach _build/html/<code>.
+# Multilingual build: German to _build/html, every other language to _build/html/<code>.
 html-all:
 	@$(SPHINXBUILD) -a -b html "$(SOURCEDIR)" "$(BUILDDIR)/html" $(SPHINXOPTS)
 	@for lang in $(LANGUAGES); do \
@@ -37,11 +37,10 @@ html-all:
 		$(SPHINXBUILD) -a -b html -D language=$$lang "$(SOURCEDIR)" "$(BUILDDIR)/html/$$lang" $(SPHINXOPTS); \
 	done
 
-# Live-Vorschau mit automatischem Rebuild + Browser-Reload.
-# Standard: Deutsch. Andere Sprache: ``make live L=en`` (benoetigt uebersetzte .po).
-# DOCS_BASE_PATH="" -> Umschalter-Links wurzelrelativ statt /hivora-sense/.
+# Live preview with automatic rebuild and browser reload.
+# Default: German. Other language: ``make live L=en``.
 live:
-	DOCS_BASE_PATH="" $(SPHINXAUTOBUILD) \
+	$(SPHINXAUTOBUILD) \
 		-a \
 		$(if $(L),-D language=$(L)) \
 		--host $(LIVEHOST) --port $(LIVEPORT) --open-browser \

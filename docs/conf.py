@@ -1,78 +1,71 @@
-import os
+"""Sphinx configuration for the Hivora handbook (docs.hivora.eu)."""
+
+import sys
 from datetime import datetime
+from pathlib import Path
+
+# Project-local Sphinx extensions live in _ext/.
+sys.path.insert(0, str(Path(__file__).parent / "_ext"))
 
 project = "Hivora"
 author = "Hivora Team"
 copyright = f"{datetime.now().year}, {author}"
 
 extensions = [
+    "myst_parser",
     "sphinx.ext.autosectionlabel",
-    "sphinx.ext.githubpages",
+    "sphinxcontrib.youtube",
+    "hivora_assets",
 ]
 
-templates_path = ["_templates"]
+# Section labels are prefixed with the page ("sense/montage:Title") so equal
+# headings on different pages do not clash.
+autosectionlabel_prefix_document = True
 
-# Cloud- und HornetLog-Kapitel sind vorerst aus der Menuestruktur genommen.
-# Die Quelldateien bleiben erhalten und werden nur nicht gebaut; zum
-# Reaktivieren hier austragen und die Toctrees in ``index.rst`` ergaenzen.
+# -- MyST ---------------------------------------------------------------------
+myst_enable_extensions = ["colon_fence", "deflist", "attrs_inline", "attrs_block"]
+myst_heading_anchors = 3
+
+source_suffix = {".md": "markdown"}
+
+# Drafts are kept in the repo but not built yet: the cloud pages go live in
+# a later step, the app page waits for the HornetLog documentation, the
+# configuration page and glossary are still placeholders.
 exclude_patterns = [
     "_build",
+    "_assets",
     "locale",
-    "README_DOCS.md",
-    "configuration.rst",
-    "terminology.rst",
-    "cloud_introduction.rst",
-    "cloud_account.rst",
-    "cloud_locktoepfe.rst",
-    "cloud_sichtungen.rst",
-    "cloud_hornetlog.rst",
+    "sense/konfiguration.md",
+    "hilfe/glossar.md",
+    "cloud/einfuehrung.md",
+    "cloud/konto.md",
+    "cloud/locktoepfe.md",
+    "cloud/sichtungen.md",
+    "app/hornetlog.md",
 ]
 
-# Quellsprache; wird beim Build pro Sprache via ``-D language=<code>``
-# (bzw. durch Read the Docs) überschrieben.
+# -- Internationalisation -----------------------------------------------------
+# German is the source language; other languages are built with
+# ``-D language=<code>`` (Read the Docs sets it per project).
 language = "de"
 locale_dirs = ["locale/"]
 gettext_compact = False
 
-# Sprachabhängige Bilder: Referenzen im Quelltext bleiben neutral
-# (``_static/aufbauanleitung/bild.png``) und werden je Sprache aus dem
-# passenden Unterordner geladen – ``.../de/bild.png`` bzw. ``.../en/bild.png``.
-# Fehlt eine Sprachvariante, greift Sphinx auf die neutrale Referenz zurück.
+# Language-dependent images: pages reference ``/_assets/<product>/foo.png``,
+# Sphinx loads ``/_assets/<product>/<language>/foo.png``. If that variant is
+# missing, the hivora_assets extension falls back to the German one.
 figure_language_filename = "{path}{language}/{basename}{ext}"
 
-html_theme = "sphinx_rtd_theme"
+# -- HTML output (Shibuya) ----------------------------------------------------
+html_theme = "shibuya"
+html_title = "Hivora"
 html_static_path = ["_static"]
-html_css_files = ["hivora-cloud-theme.css", "pygments-dark.css"]
-html_js_files = ["js/hivora-theme.js"]
-
-# Wortmarke wie im Frontend-Header: Logo plus Schriftzug "Hivora".
+html_css_files = ["hivora-shibuya.css"]
 html_logo = "_static/hivora-logo.svg"
 html_favicon = "_static/hivora-logo.svg"
 
-# ``style_nav_header_background`` ist hier bewusst nicht gesetzt: die Option
-# schreibt eine feste Farbe als Inline-Style in den Sidebar-Kopf und liesse
-# sich im Dunkelmodus nicht mehr ueberschreiben. Die Farbe kommt aus
-# _static/hivora-cloud-theme.css.
 html_theme_options = {
-    "logo_only": False,
-    "collapse_navigation": False,
-    "navigation_depth": 3,
-    "sticky_navigation": True,
-    "prev_next_buttons_location": "bottom",
-}
-
-# Verfügbare Sprachen für den eigenen Umschalter (GitHub Pages).
-# DE liegt im Wurzelverzeichnis, weitere Sprachen im Unterordner ``<code>/``.
-languages = [
-    ("Deutsch", ""),
-    ("English", "en"),
-]
-
-# Basispfad der GitHub-Pages-Seite (Projektseite -> "/<repo>").
-# Lokal per ``DOCS_BASE_PATH=""`` überschreibbar. Auf Read the Docs wird der
-# Umschalter ausgeblendet (RTD liefert ein eigenes Sprach-Flyout).
-html_context = {
-    "languages": languages,
-    "base_path": os.environ.get("DOCS_BASE_PATH", "/hivora-sense"),
-    "current_language": language,
+    "accent_color": "amber",  # fine-tuned to the Hivora amber in hivora-shibuya.css
+    "color_mode": "auto",
+    "show_ai_links": False,
 }

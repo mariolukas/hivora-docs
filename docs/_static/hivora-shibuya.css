@@ -1,0 +1,189 @@
+/*
+ * Hivora theme for Shibuya
+ * ------------------------
+ * Maps the look of the hivora-cloud frontend (shadcn/Tailwind tokens from
+ * hivora-frontend/src/index.css) onto Shibuya's CSS variables:
+ *
+ *   Font     Inter (self-hosted, no Google Fonts CDN -> GDPR-friendly)
+ *   Primary  #f5930a  hsl(35 92% 50%)  "Deep Amber"
+ *
+ * Shibuya runs with accent_color = "amber" (see conf.py); the Radix amber
+ * scale is shifted towards the Hivora primary here. Light/dark mode comes
+ * from Shibuya itself (html.light / html.dark).
+ */
+
+/* -- Inter, self-hosted ------------------------------------------------- */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url("fonts/inter-latin-400-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url("fonts/inter-latin-500-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url("fonts/inter-latin-600-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url("fonts/inter-latin-700-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url("fonts/inter-latin-ext-400-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+    U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+    U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url("fonts/inter-latin-ext-500-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+    U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+    U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url("fonts/inter-latin-ext-600-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+    U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+    U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url("fonts/inter-latin-ext-700-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+    U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+    U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* -- Fonts -------------------------------------------------------------- */
+:root {
+  --sy-f-text: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+  --sy-f-heading: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+}
+
+/* -- Accent: Hivora amber ----------------------------------------------- */
+/* :root[...] outranks Shibuya's [data-accent-color=amber] selector. */
+:root[data-accent-color="amber"] {
+  --hivora-primary: #f5930a;
+  --accent-9: #f5930a;          /* primary */
+  --accent-10: #dc8409;         /* primary hover (bg-primary/90) */
+  --accent-11: #92400e;         /* text on a primary tint */
+  --accent-contrast: #ffffff;
+  /* Plain links need more contrast on white than the primary itself. */
+  --sy-c-link: #b45309;
+  --sy-c-link-hover: #92400e;
+}
+
+:root.dark[data-accent-color="amber"] {
+  --accent-9: #f5930a;
+  --accent-10: #f7a833;
+  --accent-11: #fcd34d;
+  --accent-contrast: #0f172a;
+  --sy-c-link: #f7a833;
+  --sy-c-link-hover: #fcd34d;
+}
+
+/* -- Header wordmark: logo plus "Hivora", as in the frontend header ----- */
+/* Shibuya hides the project name once a logo is set. */
+.sy-head-brand img + strong {
+  display: inline;
+  margin-left: 0.5rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+/* -- App store cards (sense/software.md, raw HTML) ----------------------- */
+.store-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3.5rem;
+  justify-content: center;
+  margin: 1.6em 0;
+}
+
+.store-card {
+  width: 240px;
+  border: 1px solid var(--sy-c-border);
+  border-radius: 0.75rem;
+  overflow: hidden;
+  background: var(--sy-c-background);
+  box-shadow: 0 1px 2px 0 rgba(2, 8, 23, 0.05);
+}
+
+.store-card__title {
+  background: var(--sy-c-surface);
+  color: var(--sy-c-heading);
+  border-bottom: 1px solid var(--sy-c-border);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  text-align: center;
+  padding: 12px 16px;
+}
+
+.store-card__body {
+  padding: 22px 0;
+  text-align: center;
+}
+
+.store-card__badge,
+.store-card__qr {
+  display: block;
+  width: 180px;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 0;
+}
+
+.store-card__badge {
+  margin-bottom: 18px;
+}
+
+.store-card a {
+  border-bottom: none;
+}

@@ -1,72 +1,103 @@
-# Documentation Workflow
+# Hivora documentation
 
-Diese Dokumentation basiert auf Sphinx mit **deutscher Quellsprache** und
-**englischer Übersetzung** via gettext. Deutsch ist die Quellsprache (die
-`.rst`-Dateien), Englisch wird über Übersetzungskataloge (`.po`) gepflegt.
+End-user handbook for Hivora (Hivora Sense, HornetLog App, Hivora Cloud,
+Hivora Select), published on Read the Docs at <https://docs.hivora.eu>.
 
-## Lokaler HTML-Build
+Built with Sphinx, MyST Markdown and the Shibuya theme. **German is the source
+language** (the `.md` pages); English is maintained through gettext catalogs
+(`.po`).
 
-Nur Deutsch:
+## Layout
+
+```
+docs/
+├── conf.py, Makefile, requirements.txt
+├── index.md
+├── erste-schritte/  sense/  cloud/  app/  select/  hilfe/   # pages (German)
+├── _assets/<product>/<language>/   # images per product and language
+├── _static/                        # theme CSS, fonts, logo, store badges
+├── _ext/                           # project Sphinx extensions
+└── locale/en/LC_MESSAGES/          # English translations
+tests/                              # build tests (pytest)
+```
+
+Draft pages that are not built yet are listed in `exclude_patterns` in
+`docs/conf.py`.
+
+## Setup
+
+```bash
+python3 -m venv .venv
+.venv/bin/pip install -r requirements-dev.txt
+```
+
+## Build
 
 ```bash
 cd docs
-make html          # -> _build/html/index.html
+make html        # German only  -> _build/html/index.html
+make html-all    # German at the root, English under en/
 ```
 
-Alle Sprachen (Deutsch im Wurzelverzeichnis, Englisch unter `en/`):
+## Live preview
+
+Rebuilds on every change and reloads the browser:
 
 ```bash
 cd docs
-make html-all      # -> _build/html/index.html und _build/html/en/index.html
+make live        # German, http://127.0.0.1:8100
+make live L=en   # English preview
 ```
 
-## Live-Vorschau (Watcher)
+Options: `make live LIVEPORT=9000 LIVEHOST=0.0.0.0`. The watcher also observes
+`locale/`, so translation changes show up live.
 
-Baut bei jeder Änderung automatisch neu und lädt den Browser-Tab neu:
+## Images
+
+Reference images language-neutrally, relative to the source root:
+
+```markdown
+![Alt text describing the image](/_assets/sense/foo.png)
+```
+
+Sphinx loads `/_assets/sense/<language>/foo.png`. If the variant for the build
+language is missing, `docs/_ext/hivora_assets.py` falls back to the German one
+(`de/`). Language-neutral images therefore only need to exist in `de/`.
+
+## Videos
+
+YouTube videos are embedded with
+[`sphinxcontrib-youtube`](https://sphinxcontrib-youtube.readthedocs.io/):
+
+````markdown
+```{youtube} VIDEO_ID
+```
+````
+
+## Translations
+
+After changing German pages, update the catalogs:
 
 ```bash
 cd docs
-make live            # Deutsch, öffnet http://127.0.0.1:8000
-make live L=en       # englische Vorschau (benötigt übersetzte .po)
+make update-po   # = make gettext + sphinx-intl update -l en
 ```
 
-Optionen: `make live LIVEPORT=9000 LIVEHOST=0.0.0.0`. Der Watcher beobachtet
-`source/` **und** `locale/`, d. h. auch Übersetzungsänderungen werden live
-sichtbar (in der jeweils gebauten Sprache).
+Then translate the `msgstr` entries in `docs/locale/en/LC_MESSAGES/**/*.po` and
+rebuild with `make html-all`. `.mo` files are compiled by Sphinx during the
+build and are not committed.
 
-## Sprachumschalter
+`docs/locale/_alt/` holds the catalogs of the former reStructuredText pages
+(old page names) as a reference for merging translations.
 
-Der Sprachumschalter in der Seitenleiste verlinkt absolut auf
-`/hivora-sense/...` (GitHub-Pages-Projektpfad). Für eine lokale Vorschau ohne
-diesen Präfix:
+## Tests
 
 ```bash
-DOCS_BASE_PATH="" make html-all
+.venv/bin/pytest
 ```
-
-## Übersetzungsdateien aktualisieren
-
-Nach Änderungen an den deutschen `.rst`-Quellen die Kataloge aktualisieren:
-
-```bash
-cd docs
-make update-po     # = make gettext + sphinx-intl update -l en
-```
-
-Danach in `docs/locale/en/LC_MESSAGES/*.po` die `msgstr`-Felder übersetzen und
-mit `make html-all` neu bauen.
-
-Hinweise:
-
-- Die Locale-Struktur liegt unter `docs/locale/`.
-- Weitere Sprachen: in `docs/Makefile` die Variable `LANGUAGES` erweitern
-  (z. B. `LANGUAGES = en fr`).
 
 ## Deployment
 
-- **GitHub Pages** (`.github/workflows/docs.yml`): baut via `make html-all`
-  Deutsch + Englisch und deployt beide (DE unter `/`, EN unter `/en/`).
-- **Read the Docs** (`.readthedocs.yaml`): Mehrsprachigkeit über getrennte
-  RTD-Projekte je Sprache (Hauptprojekt Deutsch + Übersetzungsprojekt
-  Englisch, im Dashboard verknüpft). RTD liefert ein eigenes Sprach-Flyout;
-  der eingebaute Umschalter wird auf RTD automatisch ausgeblendet.
+Read the Docs (`.readthedocs.yaml`): one main project (German) plus a
+translation project (English), linked in the RTD dashboard. RTD sets the
+language per project and provides the language flyout.
