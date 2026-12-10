@@ -2,7 +2,7 @@
 
 SPHINXOPTS    ?=
 SPHINXBUILD   ?= sphinx-build
-SOURCEDIR     = source
+SOURCEDIR     = .
 BUILDDIR      = _build
 
 # Sprachen fuer den mehrsprachigen Build: DE (Quelle, Wurzel) + Uebersetzungen.

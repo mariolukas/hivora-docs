@@ -16,6 +16,9 @@ templates_path = ["_templates"]
 # Die Quelldateien bleiben erhalten und werden nur nicht gebaut; zum
 # Reaktivieren hier austragen und die Toctrees in ``index.rst`` ergaenzen.
 exclude_patterns = [
+    "_build",
+    "locale",
+    "README_DOCS.md",
     "configuration.rst",
     "terminology.rst",
     "cloud_introduction.rst",
@@ -28,7 +31,7 @@ exclude_patterns = [
 # Quellsprache; wird beim Build pro Sprache via ``-D language=<code>``
 # (bzw. durch Read the Docs) überschrieben.
 language = "de"
-locale_dirs = ["../locale/"]
+locale_dirs = ["locale/"]
 gettext_compact = False
 
 # Sprachabhängige Bilder: Referenzen im Quelltext bleiben neutral

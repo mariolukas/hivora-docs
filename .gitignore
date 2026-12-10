@@ -1,0 +1,8 @@
+docs/_build/
+.venv/
+__pycache__/
+.pytest_cache/
+generators/**/out/
+node_modules/
+.superpowers/
+.DS_Store
