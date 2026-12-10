@@ -91,3 +91,27 @@ def test_reference_parts_json_matches_export(parts):
 def test_ids_stable_across_runs(parts, tmp_path):
     second = run_export(tmp_path / "sense")
     assert [p["id"] for p in second] == [p["id"] for p in parts]
+
+
+def test_stale_output_is_removed(tmp_path):
+    outdir = tmp_path / "sense"
+    (outdir / "parts").mkdir(parents=True)
+    stray = outdir / "parts" / "old_renamed_part.glb"
+    stray.write_bytes(b"ghost")
+    keep = outdir / "notes.txt"  # files outside parts/ that are not ours stay
+    keep.write_text("x")
+    run_export(outdir)
+    assert not stray.exists()
+    assert keep.exists()
+    assert (outdir / "parts" / "standfuss.glb").is_file()
+
+
+def test_missing_cad_root_gives_clear_error(tmp_path):
+    import os
+    import subprocess
+    from conftest import RUN_EXPORT, ASSEMBLY
+    env = dict(os.environ, HIVORA_CAD_ROOT=str(tmp_path / "nope"))
+    proc = subprocess.run([str(RUN_EXPORT), ASSEMBLY, str(tmp_path / "o")],
+                          env=env, capture_output=True, text=True)
+    assert proc.returncode != 0
+    assert "HIVORA_CAD_ROOT" in proc.stderr and "not found" in proc.stderr

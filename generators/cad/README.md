@@ -28,6 +28,10 @@ out/sense/parts.json
 out/sense/parts/<id>.glb
 ```
 
+Before each run the script deletes its own previous output in `<outdir>`
+(`parts.json` and `parts/*.glb`), so renamed or removed parts never leave stale
+GLBs behind; other files in `<outdir>` are left alone.
+
 The reference `sense/parts.json` is committed; refresh it by copying a fresh
 export over it when the CAD model changes (a test compares the two).
 
@@ -48,14 +52,14 @@ A JSON list, one object per part, in assembly tree order:
 
 | key | type | meaning |
 | --- | --- | --- |
-| `id` | str | stable ASCII slug of the linked body's label: text in parentheses dropped, umlauts → ae/oe/ue/ss, lower case, `_` separators; long slugs shortened via `ID_ALIASES` in `export_assembly.py` (e.g. `deckelring_standard` → `deckelring`). Duplicate instances get `_2`, `_3`, … |
+| `id` | str | stable ASCII slug of the linked body's label: text in parentheses dropped, umlauts → ae/oe/ue/ss, lower case, `_` separators; long slugs shortened via `ID_ALIASES` in `export_assembly.py` (e.g. `deckelring_standard` → `deckelring`). If two *different* bodies produce the same id, the export fails with an error naming both labels and files (rename a body or add an alias). |
 | `label` | str | label of the linked body in FreeCAD (German, as in the CAD) |
 | `datei` | str | source `.FCStd`, relative to `HIVORA_CAD_ROOT` |
 | `glb` | str | GLB file, relative to the directory of `parts.json` |
 | `placement` | 4×4 float, row-major | global placement of the part's local frame in the assembly (mm), i.e. assembly placement × link placement |
 | `bbox_mm` | [x, y, z] | size of the tight world bounding box in mm |
 | `bbox_world_mm` | {`min`: [x,y,z], `max`: [x,y,z]} | tight world bounding box in mm |
-| `anzahl` | int | how many visible links in the assembly use the same body |
+| `anzahl` | int | how many visible links in the assembly use this body. A body linked several times is exported **once** (GLB and `placement` of its first link in tree order) with `anzahl` = number of links. |
 
 ### Coordinate convention (important for rendering)
 
@@ -66,8 +70,10 @@ A JSON list, one object per part, in assembly tree order:
   FreeCAD coordinates (verified with Blender 5.2: imported bboxes match
   `bbox_world_mm` to < 0.05 mm). Nothing has to be applied.
 - `placement` is informational (exploded views, step directions): the mesh does
-  **not** need it applied. To get a part's mesh in its local frame, apply the
-  inverse of `placement` (after converting meters to mm).
+  **not** need it applied. To get a part's mesh in its local frame, first undo
+  the axis swap and units — glTF (gx, gy, gz) m → FreeCAD (x, y, z) =
+  (gx, −gz, gy) × 1000 mm (in Blender this swap is already done by the
+  importer) — then apply the inverse of `placement`.
 - GLBs carry positions and indices only (no normals); use smooth-by-angle
   shading in the renderer. Each GLB has one neutral grey material named after
   the part id; colors are assigned by the renderer.

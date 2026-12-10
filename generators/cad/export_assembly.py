@@ -49,6 +49,36 @@ def part_id(label: str) -> str:
     return ID_ALIASES.get(slug, slug)
 
 
+class IdCollisionError(RuntimeError):
+    """Two different bodies map to the same part id."""
+
+
+def group_instances(instances):
+    """Group link instances by body and assign ids.
+
+    instances: list of (body_key, body_label, source_file) in assembly order.
+    Returns one dict per distinct body, in order of first appearance:
+    {"id", "label", "datei", "anzahl", "first"} ("first" = index into instances).
+    Raises IdCollisionError if two different bodies get the same id.
+    """
+    groups, by_key, by_id = [], {}, {}
+    for i, (key, label, src) in enumerate(instances):
+        if key in by_key:
+            by_key[key]["anzahl"] += 1
+            continue
+        pid = part_id(label)
+        if pid in by_id:
+            other = by_id[pid]
+            raise IdCollisionError(
+                "part id %r is produced by two different bodies: %r (%s) and %r (%s); "
+                "rename one body or add an entry to ID_ALIASES"
+                % (pid, other["label"], other["datei"], label, src))
+        group = {"id": pid, "label": label, "datei": src, "anzahl": 1, "first": i}
+        groups.append(group)
+        by_key[key] = by_id[pid] = group
+    return groups
+
+
 def write_glb(path: str, name: str, points, facets) -> None:
     """Write a single-mesh GLB (positions float32, indices uint32)."""
     pos = b"".join(struct.pack("<3f", *p) for p in points)
@@ -148,25 +178,27 @@ def main():
     asm_placement = asm.Placement
 
     links = [o for o in asm.Group if o.TypeId == "App::Link"]
-    usage = {}
+    visible = []
     for link in links:
-        if link.Visibility and link.LinkedObject is not None:
-            key = (link.LinkedObject.Document.Name, link.LinkedObject.Name)
-            usage[key] = usage.get(key, 0) + 1
-
-    parts, seen = [], set()
-    for link in links:
-        target = link.LinkedObject
-        if not link.Visibility or target is None:
+        if not link.Visibility or link.LinkedObject is None:
             _log("skip hidden/broken link %s" % link.Name)
             continue
-        pid = part_id(target.Label)
-        if pid in seen:  # duplicate instance of the same body
-            n = 2
-            while "%s_%d" % (pid, n) in seen:
-                n += 1
-            pid = "%s_%d" % (pid, n)
-        seen.add(pid)
+        visible.append(link)
+
+    def _src(obj):
+        return os.path.relpath(os.path.realpath(obj.Document.FileName), cad_root).replace(os.sep, "/")
+
+    groups = group_instances([
+        ((l.LinkedObject.Document.Name, l.LinkedObject.Name), l.LinkedObject.Label, _src(l.LinkedObject))
+        for l in visible])
+
+    parts = []
+    for group in groups:
+        # Same body linked several times: exported once (first instance's
+        # placement), "anzahl" carries the count.
+        link = visible[group["first"]]
+        target = link.LinkedObject
+        pid = group["id"]
 
         # getShape(asm, "<link>.", transform=True) already includes asm.Placement
         placement = asm_placement.multiply(link.Placement)
@@ -199,7 +231,7 @@ def main():
         glb_rel = "parts/%s.glb" % pid
         write_glb(os.path.join(outdir, glb_rel), pid, pts_m, facets)
 
-        src = os.path.relpath(os.path.realpath(target.Document.FileName), cad_root).replace(os.sep, "/")
+        src = group["datei"]
         bbw = _bbox(wb)
         parts.append({
             "id": pid,
@@ -209,7 +241,7 @@ def main():
             "placement": _matrix_rows(placement),
             "bbox_mm": [round(wb.XLength, 3), round(wb.YLength, 3), round(wb.ZLength, 3)],
             "bbox_world_mm": bbw,
-            "anzahl": usage[(target.Document.Name, target.Name)],
+            "anzahl": group["anzahl"],
         })
         _log("%-22s z %8.2f .. %8.2f  %6d tris  %s" % (pid, wb.ZMin, wb.ZMax, len(facets), src))
 

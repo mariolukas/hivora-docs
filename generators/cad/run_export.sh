@@ -21,6 +21,10 @@ fi
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 repo_root="$(cd "$here/../.." && pwd)"
 cad_root="${HIVORA_CAD_ROOT:-$repo_root/../hivora-sense/3D_Files}"
+if [[ ! -d "$cad_root" ]]; then
+  echo "CAD root not found: $cad_root (set HIVORA_CAD_ROOT)" >&2
+  exit 2
+fi
 cad_root="$(cd "$cad_root" && pwd)"
 
 freecadcmd="${FREECADCMD:-/Applications/FreeCAD.app/Contents/Resources/bin/freecadcmd}"
@@ -46,6 +50,16 @@ fi
 
 mkdir -p "$2"
 outdir="$(cd "$2" && pwd)"
+if [[ "$outdir" = "/" || "$outdir" = "$HOME" ]]; then
+  echo "refusing to use $outdir as output directory" >&2
+  exit 2
+fi
+# Remove our own previous output so renamed/removed parts leave no stale GLBs.
+# Only parts.json, parts/*.glb and the status marker are touched.
+rm -f "$outdir/parts.json" "$outdir/.export_ok"
+if [[ -d "$outdir/parts" ]]; then
+  find "$outdir/parts" -maxdepth 1 -type f -name '*.glb' -delete
+fi
 
 work="$(mktemp -d "${TMPDIR:-/tmp}/hivora-cad.XXXXXX")"
 trap 'rm -rf "$work"' EXIT
