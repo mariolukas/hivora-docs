@@ -4,11 +4,14 @@
  *   startSession(page, lang, user?)  guard + prepare + (login) + UI language
  *   settle(page)                     wait until data is loaded and toasts are gone
  *   expectShots(lang, names, since)  assert the flow (re)wrote every listed image
+ *   serveFixture(file, values)       serve an HTML fixture on localhost (embed demo page)
  */
 import { expect, type Page } from '@playwright/test'
-import { existsSync, statSync } from 'node:fs'
+import { existsSync, readFileSync, statSync } from 'node:fs'
 import http from 'node:http'
+import type { AddressInfo } from 'node:net'
 import path from 'node:path'
+import { fileURLToPath } from 'node:url'
 
 import { assetRoot, preparePage, setUiLanguage, type DocsLang } from '../lib/capture'
 import { loginViaForm } from '../lib/e2e-helpers'
@@ -29,6 +32,9 @@ export const USERS = {
 } as const
 
 export const LANGS: DocsLang[] = ['de', 'en']
+
+/** HTML fixtures served by serveFixture(). */
+const FIXTURES = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../fixtures')
 
 /** Local MinIO (docker-compose maps it to :9000). */
 const LOCAL_MEDIA = process.env.DOCS_MEDIA_URL ?? 'http://127.0.0.1:9000'
@@ -120,4 +126,31 @@ export function mainArea(page: Page) {
 /** The innermost settings card (shadcn Card) that contains `inner`. */
 export function cardOf(page: Page, inner: ReturnType<Page['locator']>) {
     return page.locator('main div.rounded-lg.border.bg-card').filter({ has: inner }).last()
+}
+
+/**
+ * Serve one HTML fixture (generators/cloud/fixtures/<file>) on localhost with
+ * the given {{PLACEHOLDER}} replacements, e.g. a fictional club website with an
+ * embed snippet copied from the Hivora Cloud. Close it with `close()`.
+ */
+export async function serveFixture(
+    file: string,
+    replacements: Record<string, string>,
+): Promise<{ url: string; close: () => Promise<void> }> {
+    let html = readFileSync(path.join(FIXTURES, file), 'utf8')
+    for (const [key, value] of Object.entries(replacements)) {
+        const token = `{{${key}}}`
+        if (!html.includes(token)) throw new Error(`Fixture ${file} has no ${token}`)
+        html = html.split(token).join(value)
+    }
+    const server = http.createServer((_req, res) => {
+        res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' })
+        res.end(html)
+    })
+    await new Promise<void>((resolve) => server.listen(0, 'localhost', () => resolve()))
+    const { port } = server.address() as AddressInfo
+    return {
+        url: `http://localhost:${port}/`,
+        close: () => new Promise<void>((resolve) => server.close(() => resolve())),
+    }
 }

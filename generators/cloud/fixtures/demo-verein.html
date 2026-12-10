@@ -1,0 +1,47 @@
+<!doctype html>
+<!--
+  Fictional club website for the handbook screenshot "formular-einbinden-webseite"
+  (docs/cloud/formular-einbinden.md). Served on localhost by
+  flows/formular-einbinden.spec.ts, which fills in the page language (de|en)
+  and the embed snippet exactly as copied from the Hivora Cloud "Embed report
+  form" dialog (placeholders LANG and SNIPPET in double curly braces below).
+  No real club, no real branding.
+-->
+<html lang="{{LANG}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Demo-Imkerverein</title>
+  <style>
+    body { margin: 0; font-family: Georgia, "Times New Roman", serif; background: #f6f3ea; color: #2f2a1f; }
+    header { background: #3f5a3a; color: #fdfbf4; padding: 18px 40px; display: flex; align-items: center; gap: 14px; }
+    header .logo { width: 34px; height: 34px; border-radius: 50%; background: #e2b33c; }
+    header h1 { font-size: 24px; margin: 0; font-weight: normal; }
+    nav { background: #e9e2cf; padding: 10px 40px; font-family: Arial, sans-serif; font-size: 14px; }
+    nav span { margin-right: 22px; color: #4a4434; }
+    main { max-width: 860px; margin: 0 auto; padding: 28px 40px 60px; }
+    main h2 { font-size: 26px; margin: 0 0 10px; }
+    main p { font-family: Arial, sans-serif; font-size: 15px; line-height: 1.5; margin: 0 0 22px; }
+    [data-lang] { display: none; }
+    html[lang="de"] [data-lang="de"], html[lang="en"] [data-lang="en"] { display: block; }
+    html[lang="de"] span[data-lang="de"], html[lang="en"] span[data-lang="en"] { display: inline; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo"></div>
+    <h1>Demo-Imkerverein</h1>
+  </header>
+  <nav>
+    <span data-lang="de">Start</span><span data-lang="de">Verein</span><span data-lang="de">Termine</span><span data-lang="de">Asiatische Hornisse</span>
+    <span data-lang="en">Home</span><span data-lang="en">Club</span><span data-lang="en">Events</span><span data-lang="en">Asian hornet</span>
+  </nav>
+  <main>
+    <h2 data-lang="de">Asiatische Hornisse melden</h2>
+    <h2 data-lang="en">Report an Asian hornet</h2>
+    <p data-lang="de">Sie haben eine Asiatische Hornisse oder ein Nest gesehen? Melden Sie es hier direkt an unseren Verein.</p>
+    <p data-lang="en">Have you seen an Asian hornet or a nest? Report it to our club right here.</p>
+    {{SNIPPET}}
+  </main>
+</body>
+</html>

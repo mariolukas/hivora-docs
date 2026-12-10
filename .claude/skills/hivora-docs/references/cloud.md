@@ -1,6 +1,6 @@
 # Cloud screenshots (Hivora Cloud)
 
-Guides live in `docs/cloud/{index,konto,ueberblick,locktoepfe,sichtungen,verein}.md`.
+Guides live in `docs/cloud/{index,konto,ueberblick,locktoepfe,sichtungen,verein,nester,meldeformulare,formular-einbinden}.md`.
 Their screenshots are produced by Playwright flows in `generators/cloud/` and
 written to `docs/_assets/cloud/{de,en}/<name>.webp`. Pages reference them
 neutrally (`/_assets/cloud/<name>.webp`); the EN build picks `en/`.
@@ -24,13 +24,30 @@ neutrally (`/_assets/cloud/<name>.webp`); the EN build picks `en/`.
   with 10 sightings), `docs-demo@hivora.example` (plain club member),
   `neu-demo@hivora.example` (new account, no plan chosen: first login shows the
   plan picker; flows must never pick a plan for it).
+  The demo club also has fictional master data, the active report form
+  `Demo-Vereinswebsite` (domains `www.demo-imkerverein.example`, `localhost`) and
+  four nests `Demo-Nest A..D`: A open and unclaimed (citizen report through the
+  form, e-mail not verified), B in progress by demo, C in progress by docs-demo,
+  D removed (done). The nest list does not show descriptions; flows find the rows
+  by their reverse-geocoded place (Walzbachtal, 76356 Berghausen, 75045
+  Jöhlingen, 76327 Berghausen).
 - Capture settings: 1440x900, light theme, deviceScaleFactor 1, cookie banner
   suppressed, OTP reminder bar hidden for the shot (`hideMfaBanner`, default on).
 - Sighting images are presigned MinIO URLs on the backend's
   `S3_EXTERNAL_ENDPOINT_URL`. On a dev machine that is often a stale LAN IP;
   `flows/support.ts` serves such `:9000` requests from the local MinIO.
 - Not capturable locally: the map (`/live-map`), because the backend map proxy
-  has no tile upstream (style request returns 502).
+  has no tile upstream (style request returns 502). The same applies to every
+  embedded map (nest dialog, create wizard step 1, widget location step): crop
+  shots above them.
+- The local nginx frontend on :5173 does not proxy `/api`, so the one-line
+  widget snippet (API address derived from the script URL) does not load
+  locally. `flows/formular-einbinden.spec.ts` embeds the "Erweitert" snippet,
+  which names the API address, into `fixtures/demo-verein.html` (fictional club
+  site, served on localhost by `serveFixture()`).
+- While a Radix select is open, the surrounding dialog is `aria-hidden`:
+  `getByRole('dialog')` no longer matches. Clip with
+  `page.locator('[role="dialog"]')` instead.
 
 ## Flow scripts
 
@@ -45,6 +62,9 @@ One spec per guide in `generators/cloud/flows/`, each looping over `de` and `en`
 | `locktoepfe.spec.ts` | demo | `locktoepfe-liste`, `locktoepfe-hinzufuegen`, `locktoepfe-uebernehmen`, `locktoepfe-anpassen`, `locktoepfe-offline-betrieb`, `locktoepfe-statistik` |
 | `sichtungen.spec.ts` | demo, docs-demo | `sichtungen-liste`, `sichtungen-bild`, `sichtungen-einzelsichtungen` |
 | `verein.spec.ts` | demo | `verein-mitglieder`, `verein-mitglied-hinzufuegen` |
+| `nester.spec.ts` | docs-demo, demo | `nester-liste`, `nester-filter`, `nester-uebersicht`, `nester-neststatus`, `nester-bearbeitungsstatus`, `nester-abgeschlossen`, `nester-anlegen` |
+| `meldeformulare.spec.ts` | demo | `meldeformulare-liste`, `-typ`, `-allgemein`, `-inhalt`, `-domains`, `-design`, `-status` |
+| `formular-einbinden.spec.ts` | demo | `formular-einbinden-dialog`, `formular-einbinden-vorschau`, `formular-einbinden-webseite` |
 
 Building blocks:
 
@@ -58,6 +78,8 @@ Building blocks:
   admin `demo`, whose sidebar shows a platform section that the guides do not
   document; use `clip: dialog` for dialogs. `shot()` fails on a visible error toast.
 - `expectShots(lang, names, since)` at the end of each test.
+- `serveFixture(file, values)`: serves `fixtures/<file>` on localhost with
+  `{{KEY}}` placeholders filled in; `close()` it in a `finally`.
 - Flows never change data: forms are filled but not sent, dialogs are cancelled.
 
 ## Re-recording
