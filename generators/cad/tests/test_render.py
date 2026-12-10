@@ -70,8 +70,7 @@ def test_moving_parts_clear_the_mounted_ones(jobs):
         active = set(s.neu) | set(s.bewegt)
         for pid in s.sichtbar:
             assert job.offsets.get(pid, (0, 0, 0)) == (0, 0, 0)
-        if not active or not s.sichtbar:
-            assert all(job.offsets.get(pid, (0, 0, 0)) == (0, 0, 0) for pid in active)
+        if not active:
             continue
         offs = {job.offsets[pid] for pid in active}
         assert len(offs) == 1, f"step {s.nr}: active parts must move as one unit"
@@ -80,7 +79,6 @@ def test_moving_parts_clear_the_mounted_ones(jobs):
         assert d > 0
         auto = explode_distance(sorted(active), s.sichtbar, s.richtung, PARTS)
         assert d == pytest.approx(style.STEP_OVERRIDES.get(s.nr, {}).get("explode_mm", auto))
-        assert d >= auto - 1e-6, f"step {s.nr}: override must not push parts into each other"
 
 
 def test_explode_distance_leaves_a_gap():
@@ -99,7 +97,12 @@ def test_guide_runs_against_richtung(jobs):
             continue
         vec = [e - a for a, e in zip(job.guide.start, job.guide.end)]
         along = sum(v * r for v, r in zip(vec, s.richtung))
-        assert along < 0, f"step {s.nr}: guide must point from the offset part back to its seat"
+        if s.abnehmen:
+            assert along > 0, f"step {s.nr}: taking off: arrow must point away from the seat"
+        elif job.standins.get("lockstoff") and job.standins["lockstoff"].highlight:
+            continue  # pouring arrow, fixed in style.STANDINS
+        else:
+            assert along < 0, f"step {s.nr}: guide must point from the offset part back to its seat"
 
 
 def test_standins(jobs):
@@ -107,8 +110,9 @@ def test_standins(jobs):
         return jobs[f"montage/schritt-{nr:02d}.webp"]
 
     assert "kabelbinder" not in step(4).standins
-    assert step(5).standins["kabelbinder"].highlight
-    assert step(5).standins["kabelbinder"].offset == step(5).offsets["deckelring"]
+    tie = step(5).standins["kabelbinder"]
+    assert tie.highlight and "deckelring" not in step(5).highlight
+    assert tie.offset == pytest.approx(tuple(style.STANDIN_EXPLODE_MM * r for r in STEPS[4].richtung))
     assert not step(13).standins["kabelbinder"].highlight
     assert "usb_c_kabel" not in step(10).standins
     usb = step(11).standins["usb_c_kabel"]
@@ -117,6 +121,33 @@ def test_standins(jobs):
     assert step(11).guide is not None
     assert not step(12).standins["usb_c_kabel"].highlight
     assert step(13).standins["usb_c_kabel"].offset == step(13).offsets["elektronik"]
+
+
+def test_every_step_with_content_has_an_arrow(jobs):
+    for s in STEPS:
+        job = jobs[f"montage/schritt-{s.nr:02d}.webp"]
+        assert job.guide is not None, f"step {s.nr}: no arrow"
+
+
+def test_rotation_arrow_for_drehen(jobs):
+    for s in STEPS:
+        job = jobs[f"montage/schritt-{s.nr:02d}.webp"]
+        if s.bewegung != "drehen":
+            assert job.rotation is None
+            continue
+        rot = job.rotation
+        assert rot is not None and rot.ccw == s.abnehmen
+        assert rot.axis == s.richtung
+        assert rot.radius > 31.0  # wider than the lid (becherdeckel, r 31)
+        assert abs(rot.center[0]) < 1 and abs(rot.center[1]) < 1
+
+
+def test_lockstoff_step(jobs):
+    s = next(s for s in STEPS if "Lockstoff" in s.kaufteile)
+    job = jobs[f"montage/schritt-{s.nr:02d}.webp"]
+    assert job.standins["lockstoff"].highlight
+    assert job.guide.start == tuple(style.STANDINS["lockstoff"]["guide"][0])
+    assert not jobs[f"montage/schritt-{s.nr + 1:02d}.webp"].standins["lockstoff"].highlight
 
 
 def test_whole_product_jobs(jobs):

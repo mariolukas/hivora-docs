@@ -10,7 +10,7 @@ sits at +Y).
 ACCENT = "#f5930a"        # Hivora accent, docs/_static/hivora-shibuya.css --accent-9
 NEUTRAL = "#d9d6cf"       # already mounted parts: light warm grey, matte
 BACKGROUND = "#f6f5f1"    # image background (light, matches the docs page)
-GUIDE = "#55534e"         # explode guide line + arrow head
+GUIDE = "#2b2a27"         # movement arrows (bold, near-black)
 OUTLINE = "#3a3936"       # Freestyle contour lines
 
 ROUGHNESS_NEUTRAL = 0.65
@@ -67,9 +67,13 @@ STEP_OVERRIDES = {
     # Roof: lift it well clear of the camera, look from lower, and point the
     # guide at the fork of the stand it clips onto.
     12: {"view": (30, 12), "explode_mm": 45.0, "guide_axis": "staender"},
+    # Lower the lid unit only partly: the wick then already dips into the cup.
+    17: {"explode_mm": 40.0},
+    # Bait: look into the cup from above the front so liquid, bottle and arrow show.
+    16: {"view": (30, 50)},
     # The dome hides the camera housing from above: look from slightly below
     # the roof rim so the housing under it stays visible.
-    13: {"view": (55, -10)},
+    13: {"view": (-20, -15)},
 }
 
 # --- explode distance -----------------------------------------------------------------
@@ -81,8 +85,21 @@ GAP_MIN_MM = 12.0
 GAP_MAX_MM = 35.0
 STANDIN_EXPLODE_MM = 10.0              # purchased item that is the step's only content
 
+# --- arrows ------------------------------------------------------------------------------
+# Straight arrow: solid shaft + cone head from the offset part to its seat.
+# Sizes are fractions of the diagonal of the shown parts' bounding box.
+ARROW_SHAFT = 0.0065                   # shaft radius
+ARROW_HEAD_RADIUS = 0.022
+ARROW_HEAD_LENGTH = 0.06
+# Rotation arrow (bewegung: drehen): arc around the screw axis of the first part in
+# SCREW_PARTS that moves, just below its offset position, facing the camera.
+SCREW_PARTS = ["becherdeckel"]
+ROTATION_BELOW_MM = 4.0
+ROTATION_CLEARANCE_MM = 9.0            # arc radius = part half width + this
+ROTATION_SPAN_DEG = 150.0
+
 # --- whole-product views ---------------------------------------------------------------
-TITELBILD = {"view": (-32, 18), "highlight": ["dach"]}
+TITELBILD = {"view": (-20, -15), "highlight": []}
 EXPLOSION = {
     "view": (-35, 22),
     # offset of every part from its mounted position (mm)
@@ -135,7 +152,23 @@ STANDINS = {
         "thickness": 1.15,
         "z": (68.4, 72.0),
         "head_azimuth_deg": -50.0,
+        # step 5 arrow: lock head lifted along richtung, arrow down to its seat
+        "mount_point": (23.91, -28.50, 66.7),
+        "insert_mm": 0.0,
         "head": (6.0, 4.6, 7.0),               # tangential, radial, z
         "tail_mm": 10.0,
+    },
+    "lockstoff": {
+        "kaufteil": "Lockstoff",
+        "anchor": "becher",
+        # liquid inside the cup (inner radius 23.0 at z 5 .. 26.8 at z 48), always
+        # shown once filled; the bottle only in the filling step, tilted over the cup
+        "liquid": {"z": (5.0, 48.0), "radius": (22.8, 26.6)},
+        "bottle_base": (-58.0, 0.0, 125.0),
+        "bottle_mouth": (-16.0, 0.0, 92.0),
+        "bottle_radius": 14.0,
+        "neck_radius": 5.0,
+        "neck_mm": 12.0,
+        "guide": [(-10.0, 0.0, 84.0), (-2.0, 0.0, 54.0)],
     },
 }

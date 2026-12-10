@@ -90,22 +90,41 @@ POT = {"standfuss", "becher", "docht", "becherdeckel", "deckelring"}
 STAND_UNIT = {"staender", "kameragehaeuse_rechts", "elektronik", "kameragehaeuse_links", "dach"}
 
 
-def test_stand_unit_built_separately_and_docked_last(steps):
+def test_stand_unit_built_separately_and_docked(steps):
     # camera + roof are built onto the stand away from the pot ...
     for step in steps:
         if set(step.neu) & STAND_UNIT:
             assert not set(step.sichtbar) & POT, f"step {step.nr} shows the pot"
-    # ... and the finished stand unit goes into the holder on the Deckelring last
-    last = steps[-1]
-    assert last.neu == [] and set(last.bewegt) == STAND_UNIT and set(last.sichtbar) == POT
     order = {pid: s.nr for s in steps for pid in s.neu}
     assert order["staender"] > order["kameragehaeuse_links"]
-    assert order["dach"] == len(steps) - 1
+    # ... and the finished stand unit goes into the holder on the Deckelring
+    dock = next(s for s in steps if set(s.bewegt) == STAND_UNIT)
+    assert dock.neu == [] and dock.nr > order["dach"]
+    assert set(dock.sichtbar) == POT - {"docht"}
+
+
+def test_bait_and_wick_come_last(steps):
+    order = {pid: s.nr for s in steps for pid in s.neu}
+    dock = next(s.nr for s in steps if set(s.bewegt) == STAND_UNIT)
+    lid_unit = STAND_UNIT | {"becherdeckel", "deckelring"}
+    off, wick, bait, on = steps[dock:dock + 4]
+    assert off.abnehmen and off.bewegung == "drehen" and set(off.bewegt) == lid_unit
+    assert set(off.sichtbar) == {"standfuss", "becher"}
+    assert wick.neu == ["docht"] and order["docht"] == wick.nr
+    assert bait.kaufteile == ["Lockstoff"] and set(bait.sichtbar) == {"standfuss", "becher"}
+    assert not on.abnehmen and on.bewegung == "drehen" and set(on.bewegt) == lid_unit | {"docht"}
+    assert on is steps[-1]
+
+
+def test_moving_steps_say_how(steps):
+    for s in steps:
+        if s.sichtbar and (s.neu or s.bewegt or s.kaufteile) and s.kaufteile != ["Lockstoff"]:
+            assert s.bewegung in ("stecken", "schieben", "drehen"), f"step {s.nr}"
 
 
 def test_purchased_parts(steps):
-    ring = next(s for s in steps if "deckelring" in s.neu)
-    assert ring.kaufteile == ["Kabelbinder"]
+    tie = next(s for s in steps if "Kabelbinder" in s.kaufteile)
+    assert tie.neu == [] and "deckelring" in tie.sichtbar
     assert any(s.kaufteile == ["USB-C-Kabel"] for s in steps)
 
 
@@ -238,3 +257,22 @@ def test_kaufteile_rejects_blank_names(tmp_path):
     text = mini(step2()).replace("    sichtbar: [standfuss]\n", "    sichtbar: [standfuss]\n    kaufteile: ['   ']\n")
     with pytest.raises(ValueError, match="kaufteile"):
         load_montage(write(tmp_path, text), MINI_PARTS)
+
+
+def test_bewegung_values(tmp_path):
+    assert load_montage(write(tmp_path, mini(step2())), MINI_PARTS)[1].bewegung is None
+    for value in ("stecken", "schieben", "drehen"):
+        text = mini(step2()).replace("    kamera: front_iso\n    hinweis: Becher rein",
+                                     f"    bewegung: {value}\n    kamera: front_iso\n    hinweis: Becher rein")
+        assert load_montage(write(tmp_path, text), MINI_PARTS)[1].bewegung == value
+    text = mini(step2()).replace("    hinweis: Becher rein", "    bewegung: werfen\n    hinweis: Becher rein")
+    with pytest.raises(ValueError, match="bewegung"):
+        load_montage(write(tmp_path, text), MINI_PARTS)
+
+
+def test_abnehmen_flag(tmp_path):
+    assert load_montage(write(tmp_path, mini(step2())), MINI_PARTS)[1].abnehmen is False
+    text = mini(step2()).replace("    hinweis: Becher rein", "    abnehmen: true\n    hinweis: Becher rein")
+    assert load_montage(write(tmp_path, text), MINI_PARTS)[1].abnehmen is True
+    with pytest.raises(ValueError, match="abnehmen"):
+        load_montage(write(tmp_path, text.replace("abnehmen: true", "abnehmen: ja")), MINI_PARTS)

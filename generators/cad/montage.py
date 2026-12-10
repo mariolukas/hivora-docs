@@ -13,6 +13,7 @@ from pathlib import Path
 import yaml
 
 KAMERAS = ("front_iso", "top", "side")
+BEWEGUNGEN = ("stecken", "schieben", "drehen")
 _DETAIL = re.compile(r"^detail_(.+)$")
 
 
@@ -27,6 +28,8 @@ class Step:
     hinweis: str
     bewegt: list[str] = field(default_factory=list)
     kaufteile: list[str] = field(default_factory=list)
+    bewegung: str | None = None   # stecken | schieben | drehen (arrow style)
+    abnehmen: bool = False        # the step takes parts off (arrows reversed)
 
 
 def _ids(raw, key: str, nr) -> list[str]:
@@ -56,7 +59,7 @@ def load_montage(path: str | Path, parts: list[dict]) -> list[Step]:
     """Read `path` and check it against `parts` (the parts.json list).
 
     Raises ValueError (naming the offending part id / field) when the file is
-    malformed, a step uses an unknown part, lists a part twice, shows or moves a
+    malformed, a step uses an unknown part, an unknown bewegung, lists a part twice, shows or moves a
     part that is not mounted yet, mounts a part twice, or has a bad camera,
     direction or numbering.
     """
@@ -106,6 +109,12 @@ def load_montage(path: str | Path, parts: list[dict]) -> list[Step]:
                 raise ValueError(f"step {nr}: kamera '{kamera}' names a part not shown in this step")
         elif kamera not in KAMERAS:
             raise ValueError(f"step {nr}: kamera must be one of {KAMERAS} or detail_<part>, got {kamera!r}")
+        bewegung = raw.get("bewegung")
+        if bewegung is not None and bewegung not in BEWEGUNGEN:
+            raise ValueError(f"step {nr}: bewegung must be one of {BEWEGUNGEN}, got {bewegung!r}")
+        abnehmen = raw.get("abnehmen", False)
+        if not isinstance(abnehmen, bool):
+            raise ValueError(f"step {nr}: abnehmen must be true or false, got {abnehmen!r}")
         titel = _text(raw.get("titel"), "titel", nr)
         hinweis = _text(raw.get("hinweis"), "hinweis", nr)
         mounted.update(neu)
@@ -113,5 +122,6 @@ def load_montage(path: str | Path, parts: list[dict]) -> list[Step]:
             nr=nr, titel=titel, neu=neu, sichtbar=sichtbar,
             richtung=_richtung(raw.get("richtung"), nr), kamera=kamera,
             hinweis=hinweis, bewegt=bewegt, kaufteile=kaufteile,
+            bewegung=bewegung, abnehmen=abnehmen,
         ))
     return steps

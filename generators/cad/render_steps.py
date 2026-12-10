@@ -20,7 +20,7 @@ from pathlib import Path
 
 import bmesh
 import bpy
-from mathutils import Vector
+from mathutils import Matrix, Vector
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -278,6 +278,17 @@ def place_guide(scene, guide, objs, shown, highlight, vd):
     if guide.lead is None or (end - start).length < 1e-6:
         return start, end
     r = (start - end).normalized()
+    if guide.beside:  # to the side of the part (screen horizontal), not in front of it
+        w = r.cross(vd)
+        corners = world_corners(objs[guide.lead])
+        lo = Vector([min(c[i] for c in corners) for i in range(3)])
+        hi = Vector([max(c[i] for c in corners) for i in range(3)])
+        if w.length > 1e-3:
+            w.normalize()
+            half = sum(abs(w[i]) * (hi[i] - lo[i]) / 2 for i in range(3))
+            shift = w * (half + 0.15 * (hi - lo).length)
+            return start + shift, end + shift
+        return start, end
     w = vd - r * vd.dot(r)
     if w.length > 1e-3:
         w.normalize()
@@ -309,28 +320,79 @@ def place_guide(scene, guide, objs, shown, highlight, vd):
 
 
 def build_guide(start, end, span_mm, collection, mat):
-    """Dashed line from start to end (m) plus a cone arrow head at the end."""
+    """Bold arrow from start to end (m): solid shaft and a cone head at the end."""
     span = span_mm * MM
     length = (end - start).length
-    if length < 0.002:  # shorter than 2 mm: no guide
+    if length < 0.002:  # shorter than 2 mm: no arrow
         return None
     direction = (end - start).normalized()
-    head_len = min(span * 0.035, length * 0.6)
-    radius = span * 0.0028
-    dash, gap = span * 0.018, span * 0.011
+    head_len = min(span * style.ARROW_HEAD_LENGTH, length * 0.6)
+    head_r = min(span * style.ARROW_HEAD_RADIUS, head_len * 0.45)
     bm = bmesh.new()
     shaft_end = end - direction * head_len
-    pos = 0.0
-    shaft = (shaft_end - start).length
-    while pos < shaft - 1e-6:
-        a = start + direction * pos
-        b = start + direction * min(pos + dash, shaft)
-        add_rod(bm, a, b, radius, radius, 10)
-        pos += dash + gap
-    add_rod(bm, shaft_end, end, span * 0.012, 0.0, 16)
+    if (shaft_end - start).length > 1e-5:
+        add_rod(bm, start, shaft_end + direction * 1e-4, span * style.ARROW_SHAFT, span * style.ARROW_SHAFT, 16)
+    add_rod(bm, shaft_end, end, head_r, 0.0, 24)
     obj = bm_to_object("guide", bm, collection, mat)
     obj.visible_shadow = False
     return obj
+
+
+def build_rotation(rot, span_mm, vd, collection, mat):
+    """Bold arc around the screw axis on the camera side, cone head in the turning sense."""
+    span = span_mm * MM
+    center = Vector(rot.center) * MM
+    axis = Vector(rot.axis).normalized()
+    u = axis.orthogonal().normalized()
+    v = axis.cross(u)  # u -> v is counter-clockwise around axis
+    face = vd - axis * vd.dot(axis)
+    phi_c = math.atan2(face.dot(v), face.dot(u)) if face.length > 1e-6 else 0.0
+    half = math.radians(style.ROTATION_SPAN_DEG) / 2
+    a0, a1 = (phi_c - half, phi_c + half) if rot.ccw else (phi_c + half, phi_c - half)
+    radius = rot.radius * MM
+
+    def point(phi):
+        return center + (u * math.cos(phi) + v * math.sin(phi)) * radius
+
+    head_len = span * style.ARROW_HEAD_LENGTH
+    head_ang = head_len / radius
+    shaft_end = a1 - math.copysign(head_ang, a1 - a0)
+    n = 40
+    bm = bmesh.new()
+    pts = [point(a0 + (shaft_end - a0) * i / n) for i in range(n + 1)]
+    r = span * style.ARROW_SHAFT
+    for p, q in zip(pts, pts[1:]):
+        add_rod(bm, p, q, r, r, 12)
+        bmesh.ops.create_uvsphere(bm, u_segments=12, v_segments=6, radius=r,
+                                  matrix=Matrix.Translation(q))  # smooth joints
+    tip = point(a1)
+    add_rod(bm, pts[-1], tip, min(span * style.ARROW_HEAD_RADIUS, head_len * 0.45), 0.0, 24)
+    obj = bm_to_object("rotation", bm, collection, mat)
+    obj.visible_shadow = False
+    return obj
+
+
+def build_lockstoff(spec, highlight, collection, mat):
+    """Liquid in the cup (always) and, in the filling step, a tilted bottle over it."""
+    lz0, lz1 = spec["liquid"]["z"]
+    lr0, lr1 = spec["liquid"]["radius"]
+    bm = bmesh.new()
+    add_rod(bm, Vector((0, 0, lz0)) * MM, Vector((0, 0, lz1)) * MM, lr0 * MM, lr1 * MM, 64)
+    new = [bm_to_object("lockstoff_liquid", bm, collection, mat)]
+    frame = []
+    if highlight:
+        base, mouth = Vector(spec["bottle_base"]), Vector(spec["bottle_mouth"])
+        axis = (mouth - base).normalized()
+        neck_start = mouth - axis * spec["neck_mm"]
+        shoulder = neck_start - axis * spec["bottle_radius"] * 0.6
+        bm = bmesh.new()
+        add_rod(bm, base * MM, shoulder * MM, spec["bottle_radius"] * MM, spec["bottle_radius"] * MM, 48)
+        add_rod(bm, shoulder * MM, neck_start * MM, spec["bottle_radius"] * MM, spec["neck_radius"] * MM, 48)
+        add_rod(bm, neck_start * MM, mouth * MM, spec["neck_radius"] * MM, spec["neck_radius"] * MM, 32)
+        new.append(bm_to_object("lockstoff_bottle", bm, collection, mat))
+        rad = Vector((0, 0, spec["bottle_radius"]))
+        frame = [base + rad, base - rad, mouth + rad, mouth - rad]
+    return new, frame
 
 
 def build_usb(spec, offset_mm, ground_mm, collection, mat):
@@ -562,7 +624,10 @@ def main():
 
         part_pts = {pid: world_corners(objs[pid]) for pid in job.shown}
         all_pts = [p for pts in part_pts.values() for p in pts]
-        ground_mm = min(p.z for p in all_pts) / MM
+        # floor below everything, also below the mounted position of offset parts
+        # (arrows of parts being put down end there)
+        mounted_low = min(min(c[2] for c in objs[pid].bound_box) for pid in job.shown)
+        ground_mm = min(min(p.z for p in all_pts), mounted_low) / MM
         span_mm = (Vector([max(p[i] for p in all_pts) for i in range(3)])
                    - Vector([min(p[i] for p in all_pts) for i in range(3)])).length / MM
 
@@ -574,6 +639,8 @@ def main():
                 new, frame = build_usb(spec, si.offset, ground_mm, standin_coll, mat)
             elif kind == "kabelbinder":
                 new, frame = build_kabelbinder(spec, si.offset, standin_coll, mat)
+            elif kind == "lockstoff":
+                new, frame = build_lockstoff(spec, si.highlight, standin_coll, mat)
             else:
                 continue
             standin_objs += new
@@ -587,8 +654,16 @@ def main():
             if ground is not None:
                 ground.hide_viewport = True
                 bpy.context.view_layer.update()
-            start, end = place_guide(scene, job.guide, objs, job.shown, job.highlight, view_dir(az, el))
+            g = job.guide
+            if g.reverse:  # place as if mounting, then flip the arrow
+                g = type(g)(start=g.end, end=g.start, lead=g.lead, travel=g.travel, beside=g.beside)
+            start, end = place_guide(scene, g, objs, job.shown, job.highlight, view_dir(az, el))
+            if job.guide.reverse:
+                start, end = end, start
             guide_obj = build_guide(start, end, span_mm, helpers, mats["guide"])
+        rot_obj = None
+        if job.rotation is not None:
+            rot_obj = build_rotation(job.rotation, span_mm, view_dir(az, el), helpers, mats["guide"])
         if ground is not None:
             ground.location = (0, 0, ground_mm * MM - 1e-5)
             ground.hide_render = ground.hide_viewport = el < 0  # camera below the floor
@@ -596,8 +671,9 @@ def main():
             frame_pts = [p for f in job.focus for p in (part_pts.get(f) or standin_pts.get(f) or [])]
         else:
             frame_pts = all_pts + [p for pts in standin_pts.values() for p in pts]
-        if guide_obj is not None:
-            frame_pts += world_corners(guide_obj)
+        for extra in (guide_obj, rot_obj):
+            if extra is not None:
+                frame_pts += world_corners(extra)
         base_w, base_h = style.SIZES[job.kind]
         w = max(16, round(base_w * width / style.FINAL["width"]))
         h = max(16, round(base_h * width / style.FINAL["width"]))
