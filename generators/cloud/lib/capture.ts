@@ -107,6 +107,11 @@ export interface ShotOptions {
      * demo users have OTP off, so the bar would sit on every shot. Default true.
      */
     hideMfaBanner?: boolean
+    /**
+     * Elements made invisible (visibility: hidden, layout kept) for the shot
+     * only, e.g. the "API vunknown" line in the sidebar footer of the local stack.
+     */
+    hide?: Locator[]
 }
 
 // DashboardLayout.tsx renders the OTP reminder as a bar right below the header
@@ -162,6 +167,17 @@ export async function shot(page: Page, name: string, opts: ShotOptions): Promise
     const hideBanner = opts.hideMfaBanner ?? true
     if (hideBanner) await page.evaluate(MFA_BANNER_HIDE)
 
+    for (const loc of opts.hide ?? []) {
+        if ((await loc.count()) === 0) throw new Error(`Element to hide for "${name}" not found: ${loc}`)
+        await loc.evaluateAll((nodes) =>
+            nodes.forEach((n) => {
+                const el = n as HTMLElement
+                el.setAttribute('data-docs-invisible', el.style.visibility)
+                el.style.visibility = 'hidden'
+            }),
+        )
+    }
+
     let overlayAdded = false
     if (opts.highlight) {
         await opts.highlight.scrollIntoViewIfNeeded()
@@ -213,5 +229,13 @@ export async function shot(page: Page, name: string, opts: ShotOptions): Promise
             await page.evaluate(() => document.querySelectorAll('[data-docs-highlight]').forEach((n) => n.remove()))
         }
         if (hideBanner) await page.evaluate(MFA_BANNER_RESTORE)
+        if (opts.hide?.length) {
+            await page.evaluate(() =>
+                document.querySelectorAll<HTMLElement>('[data-docs-invisible]').forEach((n) => {
+                    n.style.visibility = n.getAttribute('data-docs-invisible') ?? ''
+                    n.removeAttribute('data-docs-invisible')
+                }),
+            )
+        }
     }
 }

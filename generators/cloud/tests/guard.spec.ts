@@ -18,7 +18,7 @@ import { preparePage, shot } from '../lib/capture'
 const DEMO_PAGE = `<!doctype html><html><body style="margin:0">
 <header style="height:60px">Header</header>
 <div class="border-b" id="mfa" style="height:40px;background:#ff0000">Not protected <a href="/account/settings/security">Enable now</a></div>
-<main id="main" style="padding:20px"><h1>Demo</h1><button id="b">Button</button></main>
+<main id="main" style="padding:20px"><h1>Demo</h1><button id="b">Button</button><div id="secret" style="width:80px;height:80px;background:#0000ff"></div></main>
 </body></html>`
 
 async function startFakeBackend(tenantNames: string[]): Promise<{ url: string; server: Server }> {
@@ -140,6 +140,35 @@ test('shot hides the OTP reminder and clips to a region', async ({ page }) => {
         const meta = await sharp(path.join(outRoot, 'de', 'clipped.webp')).metadata()
         expect(meta.height).toBeLessThan(300)
         await expect(page.locator('#mfa')).toBeVisible()
+    } finally {
+        delete process.env.DOCS_CLOUD_ASSET_ROOT
+        rmSync(outRoot, { recursive: true, force: true })
+        server.close()
+    }
+})
+
+test('shot hides listed elements for the shot only', async ({ page }) => {
+    const { url, server } = await startFakeBackend([DEMO_TENANT_NAME])
+    const outRoot = mkdtempSync(path.join(tmpdir(), 'hivora-shot-'))
+    process.env.DOCS_CLOUD_ASSET_ROOT = outRoot
+    try {
+        await assertDocsEnvironment('http://localhost:5173', url)
+        await preparePage(page)
+        await page.goto(`${url}/page`)
+        const box = await page.locator('#secret').boundingBox()
+        if (!box) throw new Error('fixture element not visible')
+        await shot(page, 'hidden', { lang: 'de', hide: [page.locator('#secret')] })
+        const { data, info } = await sharp(path.join(outRoot, 'de', 'hidden.webp'))
+            .raw()
+            .toBuffer({ resolveWithObject: true })
+        const x = Math.round(box.x + box.width / 2)
+        const y = Math.round(box.y + box.height / 2)
+        const i = (y * info.width + x) * info.channels
+        // The blue box is gone from the image ...
+        expect(data[i + 2] > 200 && data[i] < 60).toBe(false)
+        // ... and visible again afterwards.
+        await expect(page.locator('#secret')).toBeVisible()
+        expect(await page.locator('[data-docs-invisible]').count()).toBe(0)
     } finally {
         delete process.env.DOCS_CLOUD_ASSET_ROOT
         rmSync(outRoot, { recursive: true, force: true })

@@ -1,6 +1,6 @@
 # Cloud screenshots (Hivora Cloud)
 
-Guides live in `docs/cloud/{index,konto,ueberblick,locktoepfe,sichtungen,verein,nester,meldeformulare,formular-einbinden}.md`.
+Guides live in `docs/cloud/{index,konto,ueberblick,locktoepfe,sichtungen,verein,nester,meldeformulare,formular-einbinden,workshop-locktoepfe}.md`.
 Their screenshots are produced by Playwright flows in `generators/cloud/` and
 written to `docs/_assets/cloud/{de,en}/<name>.webp`. Pages reference them
 neutrally (`/_assets/cloud/<name>.webp`); the EN build picks `en/`.
@@ -23,7 +23,10 @@ neutrally (`/_assets/cloud/<name>.webp`); the EN build picks `en/`.
   `demo@hivora.example` (admin of club "Hivora Demo-Verein", owns Demo Sense 1-3
   with 10 sightings), `docs-demo@hivora.example` (plain club member),
   `neu-demo@hivora.example` (new account, no plan chosen: first login shows the
-  plan picker; flows must never pick a plan for it).
+  plan picker; flows must never pick a plan for it),
+  `werkstatt-demo@hivora.example` (role `workshop_organizer` in the demo club;
+  minted the open workshop pool `Demo-Workshop 1..4` with the fictional Wi-Fi
+  `Demo-Workshop-WLAN` / `Beispiel-Passwort`; 1 and 2 are ticked "provisioniert").
   The demo club also has fictional master data, the active report form
   `Demo-Vereinswebsite` (domains `www.demo-imkerverein.example`, `localhost`) and
   four nests `Demo-Nest A..D`: A open and unclaimed (citizen report through the
@@ -65,6 +68,7 @@ One spec per guide in `generators/cloud/flows/`, each looping over `de` and `en`
 | `nester.spec.ts` | docs-demo, demo | `nester-liste`, `nester-filter`, `nester-uebersicht`, `nester-neststatus`, `nester-bearbeitungsstatus`, `nester-abgeschlossen`, `nester-anlegen` |
 | `meldeformulare.spec.ts` | demo | `meldeformulare-liste`, `-typ`, `-allgemein`, `-inhalt`, `-domains`, `-design`, `-status` |
 | `formular-einbinden.spec.ts` | demo | `formular-einbinden-dialog`, `formular-einbinden-vorschau`, `formular-einbinden-webseite` |
+| `workshop-locktoepfe.spec.ts` | werkstatt-demo, anonymous | `workshop-pool-menue`, `-minten`, `-flashen`, `-liste`, `-filter`, `workshop-uebernehmen`; de only: `workshop-etikett-dymo`, `workshop-etiketten-a4` (rendered from the exported label PDFs) |
 
 Building blocks:
 
@@ -78,9 +82,22 @@ Building blocks:
   admin `demo`, whose sidebar shows a platform section that the guides do not
   document; use `clip: dialog` for dialogs. `shot()` fails on a visible error toast.
 - `expectShots(lang, names, since)` at the end of each test.
+- `shot(..., { hide: [locator] })` makes elements invisible for the shot only
+  (e.g. the "API vunknown" line of the local stack: `aside p` with
+  `/^API\sv/`, the space is a `&nbsp;`). It fails if a locator matches nothing.
+- `pdfPageToWebp(pdf, name, opts)` (`lib/pdf.ts`) renders one page of a PDF
+  downloaded through the UI (labels) with Ghostscript (`gs` must be installed;
+  headless Chromium cannot render PDFs), optionally cropped in mm and framed.
 - `serveFixture(file, values)`: serves `fixtures/<file>` on localhost with
   `{{KEY}}` placeholders filled in; `close()` it in a `finally`.
 - Flows never change data: forms are filled but not sent, dialogs are cancelled.
+- `page.request` shares cookies with the page: logging in through it logs the
+  page in too. For API lookups in a flow that must stay logged out (the claim
+  page auto-claims as soon as a session exists) use the separate `request`
+  fixture, and block `**/api/v1/my/traps/claim` in such flows.
+- No USB hardware and no firmware in the local stack: the flash dialog shows
+  "Installation starten" disabled there, so `workshop-pool-flashen` is cropped
+  above the dialog footer. Never start a flash from a flow.
 
 ## Re-recording
 

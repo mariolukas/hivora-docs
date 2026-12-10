@@ -29,6 +29,8 @@ export const USERS = {
     member: 'docs-demo@hivora.example',
     /** New account without a chosen plan: first login shows the plan picker. */
     fresh: 'neu-demo@hivora.example',
+    /** Workshop organiser (role workshop_organizer), minted the pool Demo-Workshop 1-4. */
+    workshop: 'werkstatt-demo@hivora.example',
 } as const
 
 export const LANGS: DocsLang[] = ['de', 'en']
