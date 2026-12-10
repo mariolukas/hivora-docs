@@ -227,3 +227,14 @@ def test_kaufteile(tmp_path):
     assert load_montage(write(tmp_path, text), MINI_PARTS)[2].kaufteile == ["USB-C-Kabel"]
     with pytest.raises(ValueError, match="kaufteile"):
         load_montage(write(tmp_path, text.replace("[USB-C-Kabel]", "[3]")), MINI_PARTS)
+
+
+def test_yaml_syntax_error_raises_value_error(tmp_path):
+    with pytest.raises(ValueError, match="invalid YAML"):
+        load_montage(write(tmp_path, "produkt: [unclosed\n"), MINI_PARTS)
+
+
+def test_kaufteile_rejects_blank_names(tmp_path):
+    text = mini(step2()).replace("    sichtbar: [standfuss]\n", "    sichtbar: [standfuss]\n    kaufteile: ['   ']\n")
+    with pytest.raises(ValueError, match="kaufteile"):
+        load_montage(write(tmp_path, text), MINI_PARTS)

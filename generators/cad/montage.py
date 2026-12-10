@@ -32,7 +32,7 @@ class Step:
 def _ids(raw, key: str, nr) -> list[str]:
     if raw is None:
         return []
-    if not isinstance(raw, list) or not all(isinstance(x, str) and x for x in raw):
+    if not isinstance(raw, list) or not all(isinstance(x, str) and x.strip() for x in raw):
         raise ValueError(f"step {nr}: {key} must be a list of names, got {raw!r}")
     return list(raw)
 
@@ -61,7 +61,10 @@ def load_montage(path: str | Path, parts: list[dict]) -> list[Step]:
     direction or numbering.
     """
     known = {p["id"] for p in parts}
-    data = yaml.safe_load(Path(path).read_text(encoding="utf-8"))
+    try:
+        data = yaml.safe_load(Path(path).read_text(encoding="utf-8"))
+    except yaml.YAMLError as e:
+        raise ValueError(f"{path}: invalid YAML: {e}") from e
     raw_steps = data.get("schritte") if isinstance(data, dict) else None
     if not isinstance(raw_steps, list) or not raw_steps:
         raise ValueError(f"{path}: no 'schritte' list")
