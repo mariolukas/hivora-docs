@@ -299,3 +299,19 @@ def test_rerender_same_filenames(export_dir, render_dir, tmp_path):
     assert proc.returncode == 0, proc.stderr[-4000:]
     assert rendered(outdir) == before == sorted(output_names(STEPS, PARTS))
     assert not stale.exists()
+
+
+def test_lockstoff_liquid_spec():
+    spec = style.STANDINS["lockstoff"]
+    prof = spec["liquid"]["profile"]
+    zs, rs = [z for z, _ in prof], [r for _, r in prof]
+    assert zs == sorted(zs) and rs == sorted(rs)
+    # stays inside the cup's inner wall (23.0 @ z 10, 24.7 @ z 30, 26.8 @ z 48)
+    inner = {10.0: 23.0, 30.0: 24.7, 48.0: 26.8}
+    for z, r in prof:
+        if z in inner:
+            assert r < inner[z]
+    t0, t1 = spec["stream_taper"]
+    assert t0 > t1 > 0  # thicker at the spout
+    assert spec["stream"][-1][2] == pytest.approx(zs[-1], abs=1.0)  # ends at the surface
+    assert style.LIQUID["ior"] == pytest.approx(1.34) and style.LIQUID["density"] > 0

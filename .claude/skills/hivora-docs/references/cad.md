@@ -123,8 +123,18 @@ All values are in `generators/cad/style.py`.
     through the fork of the stand.
   - Cable tie around the ring. It runs through the opening between the ring
     wall and the holder at the back.
-  - Lockstoff. Liquid in the cup, plus a plain PET bottle and a stream in a
-    neutral tint.
+  - Lockstoff (1:1:1 Schwarzbier, sweet white wine, raspberry syrup). Liquid
+    in the cup, following the measured inner wall, with a meniscus. In step 16
+    there is also a plain, translucent PET bottle and a stream.
+  - The liquid material (`style.LIQUID`): Principled with transmission 1,
+    IOR 1.34, roughness 0.05, plus Volume Absorption (dark reddish brown,
+    density 55 per m). The thin stream looks lighter and the full cup deeper.
+  - The stream is one bezier curve with bevel, taper and a slight wobble, with
+    ripple rings at the surface.
+  - Liquid objects are in the `helpers` collection, so they get no Freestyle
+    outlines.
+  - In the filling step, a small area light above the cup makes the colour
+    read.
 
 ## Re-rendering and publishing
 

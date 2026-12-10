@@ -97,6 +97,30 @@ def material(name: str, hex_color: str, roughness: float, transmission: float = 
     return mat
 
 
+def liquid_material(name: str, spec: dict) -> bpy.types.Material:
+    """Clear liquid: Principled with full transmission + volume absorption, so thin
+    parts (the stream) look light and the filled cup looks deep."""
+    mat = bpy.data.materials.new(name)
+    if mat.node_tree is None:
+        mat.use_nodes = True
+    nt = mat.node_tree
+    bsdf = next(n for n in nt.nodes if n.type == "BSDF_PRINCIPLED")
+    out = next(n for n in nt.nodes if n.type == "OUTPUT_MATERIAL")
+    bsdf.inputs["Base Color"].default_value = linear(spec["tint"])
+    bsdf.inputs["Roughness"].default_value = spec["roughness"]
+    bsdf.inputs["IOR"].default_value = spec["ior"]
+    for key in ("Transmission Weight", "Transmission"):
+        if key in bsdf.inputs:
+            bsdf.inputs[key].default_value = 1.0
+            break
+    vol = nt.nodes.new("ShaderNodeVolumeAbsorption")
+    vol.inputs["Color"].default_value = linear(spec["absorption"])
+    vol.inputs["Density"].default_value = spec["density"]
+    nt.links.new(vol.outputs[0], out.inputs["Volume"])
+    mat.diffuse_color = linear(spec["absorption"])
+    return mat
+
+
 # --- scene ---------------------------------------------------------------------------------
 
 def set_enum(obj, prop: str, wanted: list[str]):
@@ -121,7 +145,11 @@ def setup_render(scene, samples: int):
         cyc.denoiser = "OPENIMAGEDENOISE"
     except TypeError:
         pass
-    cyc.max_bounces = 6
+    cyc.max_bounces = 12
+    for attr, value in (("transmission_bounces", 12), ("transparent_max_bounces", 12),
+                        ("volume_bounces", 2), ("glossy_bounces", 6), ("diffuse_bounces", 4)):
+        if hasattr(cyc, attr):
+            setattr(cyc, attr, value)
     device = "CPU"
     try:
         prefs = bpy.context.preferences.addons["cycles"].preferences
@@ -384,15 +412,113 @@ def build_rotation(rot, span_mm, vd, collection, mat):
     return obj
 
 
-def build_lockstoff(spec, highlight, offset_mm, collection, liquid_mat, bottle_mat):
+def stream_points(spec, off: Vector) -> list[Vector]:
+    """Centre line of the pour: from the spout, falling and drifting towards the
+    cup centre, with a slight sideways wobble (deterministic)."""
+    p0, p1 = Vector(spec["stream"][0]) + off, Vector(spec["stream"][-1]) + off
+    n = spec["stream_points"]
+    pts = []
+    for i in range(n):
+        t = i / (n - 1)
+        x = p0.x + (p1.x - p0.x) * math.sqrt(t)          # leaves the spout with some speed
+        z = p0.z + (p1.z - p0.z) * t
+        y = p0.y + spec["stream_wobble_mm"] * math.sin(3 * math.pi * t) * (1 - t)
+        pts.append(Vector((x, y, z)))
+    return pts
+
+
+def build_stream(pts, spec, helpers, mat):
+    """One smooth tapering tube (bezier + bevel + per-point radius), subdivided and
+    shaded smooth, with ripple rings where it meets the surface. In `helpers`: no
+    Freestyle lines."""
+    rad = spec["stream_radius"]
+    curve = bpy.data.curves.new("lockstoff_stream_curve", "CURVE")
+    curve.dimensions = "3D"
+    curve.bevel_depth = rad * MM
+    curve.bevel_resolution = 8
+    curve.resolution_u = 32
+    curve.use_fill_caps = True
+    spline = curve.splines.new("BEZIER")
+    spline.bezier_points.add(len(pts) - 1)
+    t0, t1 = spec["stream_taper"]
+    for i, (bp, p) in enumerate(zip(spline.bezier_points, pts)):
+        bp.co = p * MM
+        bp.handle_left_type = bp.handle_right_type = "AUTO"
+        t = i / (len(pts) - 1)
+        bp.radius = t0 + (t1 - t0) * (t ** 0.7)
+    tmp = bpy.data.objects.new("lockstoff_stream_tmp", curve)
+    helpers.objects.link(tmp)
+    bpy.context.view_layer.update()
+    mesh = bpy.data.meshes.new_from_object(tmp.evaluated_get(bpy.context.evaluated_depsgraph_get()))
+    bpy.data.objects.remove(tmp)
+    bpy.data.curves.remove(curve)
+    bm = bmesh.new()
+    bm.from_mesh(mesh)
+    bpy.data.meshes.remove(mesh)
+    surface = pts[-1]
+    for ring_r, tube_r in spec["ripples"]:
+        add_torus(bm, surface + Vector((0, 0, 0.15)), ring_r, tube_r)
+    obj = bm_to_object("lockstoff_stream", bm, helpers, mat)
+    for poly in obj.data.polygons:
+        poly.use_smooth = True
+    return obj
+
+
+def add_torus(bm, center: Vector, ring_r: float, tube_r: float, seg=64, tube_seg=10):
+    """Flat ring lying in the XY plane (mm in, written in m)."""
+    loops = []
+    for i in range(seg):
+        a = 2 * math.pi * i / seg
+        loop = []
+        for j in range(tube_seg):
+            b = 2 * math.pi * j / tube_seg
+            r = ring_r + tube_r * math.cos(b)
+            p = center + Vector((r * math.cos(a), r * math.sin(a), tube_r * math.sin(b)))
+            loop.append(bm.verts.new(p * MM))
+        loops.append(loop)
+    for i in range(seg):
+        a, b = loops[i], loops[(i + 1) % seg]
+        for j in range(tube_seg):
+            k = (j + 1) % tube_seg
+            bm.faces.new((a[j], b[j], b[k], a[k]))
+
+
+def build_fill(spec, off: Vector, helpers, mat):
+    """Liquid body in the cup: a frustum whose top has a meniscus (rises at the wall)."""
+    profile = spec["liquid"]["profile"]
+    lz0, lz1 = profile[0][0], profile[-1][0]
+    lr1 = profile[-1][1]
+    rise, width = spec["meniscus_mm"]
+    n = 96
+    rings = ([(r, z) for z, r in profile[:-1]]
+             + [(lr1, lz1 + rise), (lr1 - width, lz1 + rise * 0.25), (lr1 - 2.5 * width, lz1)])
+    bm = bmesh.new()
+    loops = []
+    for r, z in rings:
+        loops.append([bm.verts.new((Vector((r * math.cos(2 * math.pi * i / n), r * math.sin(2 * math.pi * i / n), z))
+                                     + off) * MM) for i in range(n)])
+    for a, b in zip(loops, loops[1:]):
+        for i in range(n):
+            j = (i + 1) % n
+            bm.faces.new((a[i], a[j], b[j], b[i]))
+    top = bm.verts.new((Vector((0, 0, lz1)) + off) * MM)
+    bottom = bm.verts.new((Vector((0, 0, lz0)) + off) * MM)
+    for i in range(n):
+        j = (i + 1) % n
+        bm.faces.new((loops[-1][i], loops[-1][j], top))
+        bm.faces.new((loops[0][j], loops[0][i], bottom))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    obj = bm_to_object("lockstoff_liquid", bm, helpers, mat)
+    for poly in obj.data.polygons:
+        poly.use_smooth = True
+    return obj
+
+
+def build_lockstoff(spec, highlight, offset_mm, collection, liquid_mat, bottle_mat, helpers):
     """Self-mixed bait: liquid in the cup (always); in the filling step also a plain
     PET bottle pouring from the upper left (mostly outside the frame) and a stream."""
     off = Vector(offset_mm)
-    lz0, lz1 = spec["liquid"]["z"]
-    lr0, lr1 = spec["liquid"]["radius"]
-    bm = bmesh.new()
-    add_rod(bm, (Vector((0, 0, lz0)) + off) * MM, (Vector((0, 0, lz1)) + off) * MM, lr0 * MM, lr1 * MM, 64)
-    new = [bm_to_object("lockstoff_liquid", bm, collection, liquid_mat)]
+    new = [build_fill(spec, off, helpers, liquid_mat)]
     frame = []
     if highlight:
         mouth = Vector(spec["bottle_mouth"]) + off
@@ -407,12 +533,17 @@ def build_lockstoff(spec, highlight, offset_mm, collection, liquid_mat, bottle_m
         add_rod(bm, neck_end * MM, shoulder_end * MM, rn * MM, rb * MM, 64)
         add_rod(bm, shoulder_end * MM, body_end * MM, rb * MM, rb * MM, 64)
         new.append(bm_to_object("lockstoff_bottle", bm, collection, bottle_mat))
-        pts = [Vector(p) + off for p in spec["stream"]]
-        bm = bmesh.new()
-        rad = spec["stream_radius"]
-        for i, (a, b) in enumerate(zip(pts, pts[1:])):
-            add_rod(bm, a * MM, b * MM, rad * MM * (1 - 0.15 * i), rad * MM * (1 - 0.15 * (i + 1)), 16)
-        new.append(bm_to_object("lockstoff_stream", bm, collection, liquid_mat))
+        pts = stream_points(spec, off)
+        lamp = bpy.data.lights.new("lockstoff_light", "AREA")
+        lamp.size = spec["cup_light"]["size_mm"] * MM
+        lamp.energy = spec["cup_light"]["watts"]
+        light = bpy.data.objects.new("lockstoff_light", lamp)
+        light.location = (Vector(spec["cup_light"]["at"]) + off) * MM
+        helpers.objects.link(light)
+        new.append(light)
+        # one smooth tapering tube (curve with per-point radius), plus ripple rings
+        # where it meets the surface; both without Freestyle lines (helpers)
+        new.append(build_stream(pts, spec, helpers, liquid_mat))
         side = Vector((0, 0, rn + 3))
         frame = [mouth + side, mouth - side, neck_end + side, neck_end - side] + pts
     return new, frame
@@ -635,7 +766,7 @@ def main():
         "accent": material("accent", style.ACCENT, style.ROUGHNESS_ACCENT),
         "neutral": material("neutral", style.NEUTRAL, style.ROUGHNESS_NEUTRAL),
         "guide": material("guide", style.GUIDE, 0.6),
-        "liquid": material("liquid", style.LIQUID, 0.25),
+        "liquid": liquid_material("liquid", style.LIQUID),
         "bottle": material("bottle", style.BOTTLE, 0.12, transmission=0.85),
     }
     cam = bpy.data.objects.new("camera", bpy.data.cameras.new("camera"))
@@ -653,10 +784,13 @@ def main():
         t0 = time.time()
         # clear per-job helper geometry
         for o in list(standin_coll.objects) + [o for o in helpers.objects if o is not ground]:
-            mesh = o.data
+            data = o.data
             bpy.data.objects.remove(o)
-            if mesh is not None and mesh.users == 0:
-                bpy.data.meshes.remove(mesh)
+            if data is not None and data.users == 0:
+                if isinstance(data, bpy.types.Mesh):
+                    bpy.data.meshes.remove(data)
+                elif isinstance(data, bpy.types.Light):
+                    bpy.data.lights.remove(data)
         for pid, obj in objs.items():
             shown = pid in job.shown
             obj.hide_render = obj.hide_viewport = not shown
@@ -683,7 +817,7 @@ def main():
                 new, frame = build_kabelbinder(spec, si.offset, standin_coll, mat)
             elif kind == "lockstoff":
                 new, frame = build_lockstoff(spec, si.highlight, si.offset, standin_coll,
-                                             mats["liquid"], mats["bottle"])
+                                             mats["liquid"], mats["bottle"], helpers)
             else:
                 continue
             standin_objs += new

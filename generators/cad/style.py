@@ -12,7 +12,10 @@ NEUTRAL = "#d9d6cf"       # already mounted parts: light warm grey, matte
 BACKGROUND = "#f6f5f1"    # image background (light, matches the docs page)
 GUIDE = "#2b2a27"         # movement arrows (bold, near-black)
 OUTLINE = "#3a3936"       # Freestyle contour lines
-LIQUID = "#e6c88a"        # Lockstoff: subtle warm tint (not the accent)
+# Lockstoff (Schwarzbier + sweet white wine + raspberry syrup): clear liquid with
+# volume absorption, dark reddish brown; thin stream lighter, full cup deeper.
+LIQUID = {"tint": "#f3d9cf", "absorption": "#a8401f", "density": 55.0,  # density per m
+          "ior": 1.34, "roughness": 0.05}
 BOTTLE = "#e4e6e3"        # PET bottle: clear-ish neutral plastic
 
 ROUGHNESS_NEUTRAL = 0.65
@@ -70,12 +73,15 @@ FRAME_MARGIN = 1.12                    # 1.0 = parts touch the image border
 _CUP_TURN = {"highlight": ["becher"], "explode_mm": 40.0, "seat": ["becherdeckel"]}
 STEP_OVERRIDES = {
     # Wick: the lid is in the hand (neutral), only the wick moves (from below).
-    3: {"active": ["docht"]},
+    # Seen from slightly below, so the slot on the underside and the arrow beside
+    # the wick (pointing up to the lid) are not hidden by the lid.
+    3: {"active": ["docht"], "explode_mm": 50.0, "guide_xy": (10.0, 0.0), "view": (35, -18)},
     # Cup (in the foot) is turned into the held lid: the cup is the highlighted
     # part; foot + cup are drawn 40 mm low, the wick already hangs into the cup.
     4: dict(_CUP_TURN),
-    # Cable tie: from the back right, so the rear opening of the holder shows.
-    6: {"view": (125, 28)},
+    # Cable tie: from straight behind, so the strap shows going into the holder
+    # opening on one side and coming out on the other.
+    6: {"view": (180, 12)},
     # Camera housing straight above the dovetail groove of the stand
     # (groove at x 0, y 8.4..8.8, top z 137.9); side view shows the gap.
     11: {"guide_xy": (0.0, 8.6), "view": (70, 12)},
@@ -153,8 +159,10 @@ TEIL = {"family": "front_iso"}
 #     back the ring wall is open between the wall (r 31) and the dovetail block of
 #     the holder (y 34.3, |x| < ~6): the band runs through that opening at r 31.6.
 #     Lock head at azimuth -50 deg (front right).
-#   Lockstoff: self-mixed bait, not a product. Liquid in the cup (inner radius
-#     23.0 at z 5 .. 26.8 at z 48), a plain PET bottle pouring from the upper left.
+#   Lockstoff: self-mixed bait (1:1:1 Schwarzbier, sweet white wine, raspberry
+#     syrup), not a product. Liquid in the cup (inner radius 23.0 at z 5 .. 26.8
+#     at z 48), a plain PET bottle pouring from the upper left, one smooth tapering
+#     stream with ripple rings at the surface (no outlines).
 STANDINS = {
     "usb_c_kabel": {
         "kaufteil": "USB-C-Kabel",
@@ -190,7 +198,10 @@ STANDINS = {
         "material": "Lockstoff",
         "anchor": "becher",
         "static": True,                        # no explode, no arrow (the stream shows it)
-        "liquid": {"z": (5.0, 48.0), "radius": (22.8, 26.6)},
+        # liquid body: (z, radius) mm, 0.4 mm inside the measured inner wall of the cup
+        # (23.0 @ z 10, 23.6 @ 20, 24.7 @ 30, 26.8 @ 48), so it never cuts the wall
+        "liquid": {"profile": [(5.0, 22.5), (10.0, 22.6), (20.0, 23.2), (30.0, 24.3),
+                               (40.0, 25.5), (48.0, 26.4)]},
         "bottle_mouth": (-12.0, 0.0, 100.0),
         "bottle_dir": (-0.82, 0.0, 0.57),      # from the mouth into the bottle (tilted 35 deg)
         "bottle_radius": 32.0,
@@ -198,7 +209,14 @@ STANDINS = {
         "shoulder_mm": 30.0,
         "neck_radius": 13.0,
         "neck_mm": 16.0,
-        "stream": [(-10.0, 0.0, 97.0), (-7.0, 0.0, 82.0), (-4.0, 0.0, 64.0), (-2.5, 0.0, 48.5)],
-        "stream_radius": 2.6,
+        "stream": [(-10.0, 0.0, 97.0), (-2.5, 0.0, 48.6)],  # spout .. surface (mm)
+        "stream_points": 9,
+        "stream_wobble_mm": 0.35,
+        "stream_radius": 2.8,
+        "stream_taper": (1.2, 0.5),            # radius factor at the spout .. at the surface
+        "ripples": [(4.2, 0.5), (8.5, 0.3)],  # (ring radius, tube radius) mm
+        "meniscus_mm": (0.6, 1.2),             # rise at the wall, width
+        # small area light above the cup so the liquid colour reads (filling step only)
+        "cup_light": {"at": (0.0, -10.0, 170.0), "size_mm": 90.0, "watts": 0.12},
     },
 }
