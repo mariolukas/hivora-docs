@@ -1,0 +1,31 @@
+# Conventions (details)
+
+## Terminology
+
+| German | English | Note |
+|---|---|---|
+| Locktopf / Hivora Sense | bait station / Hivora Sense device | observation device, never "Falle"/"trap" |
+| WLAN | Wi-Fi | |
+| Sichtung | sighting | |
+| HornetLog App | HornetLog app | |
+| Asiatische Hornisse | Asian hornet (*Vespa velutina*) | |
+
+Full multilingual list: `docs/hilfe/glossar.md` (currently a draft in `exclude_patterns`; the table is still the reference).
+
+## MyST syntax used here
+
+- Cross-reference: ``{doc}`/sense/software` `` (absolute from `docs/`).
+- Admonitions: `:::{note}` / `:::{warning}` (colon fence is enabled).
+- Tables: `:::{list-table}` with `:header-rows: 1`.
+- Image with alt text: ```{image} /_assets/sense/name.png``` with options `:alt:` and `:width:`.
+- Heading levels: one H1 per page, H2 per self-contained section (each H2 becomes one RAG chunk), H3 for substeps.
+
+## Frontmatter fields
+
+| Field | Required | Translated | Value |
+|---|---|---|---|
+| produkt | yes | no | cloud, app, sense, select, allgemein |
+| zusammenfassung | yes | yes (via .po) | one plain German sentence |
+| stand | yes | no | ISO date of last content review |
+| thema | no | no | keyword |
+| gilt_fuer | no | no | product/software version |
