@@ -1,3 +1,10 @@
+---
+produkt: allgemein
+thema: Überblick
+zusammenfassung: "Was ist Hivora und wo finde ich die passende Anleitung?"
+stand: "2026-11-09"
+---
+
 # Hivora Dokumentation
 
 ```{image} /_assets/allgemein/overview.png

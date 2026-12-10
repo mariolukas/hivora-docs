@@ -1,3 +1,10 @@
+---
+produkt: sense
+thema: Software-Installation
+zusammenfassung: "Wie installiere ich die Firmware und koppele den Locktopf mit der HornetLog App?"
+stand: "2026-11-09"
+---
+
 # Installation Software
 
 Die Firmware-Bereitstellung erfolgt über einen browserbasierten Cloud-Installer

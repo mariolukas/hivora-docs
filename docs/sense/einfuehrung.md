@@ -1,3 +1,10 @@
+---
+produkt: sense
+thema: Einführung
+zusammenfassung: "Was ist Hivora Sense und wie erkennt der Locktopf Hornissen?"
+stand: "2026-11-09"
+---
+
 # Einführung
 
 ```{image} /_assets/sense/01-hivora-sense-blue-print.jpeg

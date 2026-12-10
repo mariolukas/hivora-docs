@@ -1,3 +1,10 @@
+---
+produkt: sense
+thema: Fehlersuche
+zusammenfassung: "Was tue ich, wenn der Hivora-Sense-Locktopf nicht wie erwartet funktioniert?"
+stand: "2026-11-09"
+---
+
 # Problembehebung
 
 Dieser Abschnitt fasst häufige Probleme und Lösungsansätze rund um Aufbau,

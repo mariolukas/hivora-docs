@@ -1,3 +1,10 @@
+---
+produkt: app
+thema: HornetLog
+zusammenfassung: "Wofür ist die HornetLog App da und wo steht die Anleitung dazu?"
+stand: "2026-12-10"
+---
+
 # HornetLog App
 
 Die HornetLog App für iPhone und Android dient zum Melden von Sichtungen der

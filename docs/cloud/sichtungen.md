@@ -1,3 +1,10 @@
+---
+produkt: cloud
+thema: Sichtungen
+zusammenfassung: "Wie sehe ich Sichtungen und Statistiken meiner Locktöpfe in der Hivora Cloud?"
+stand: "2026-07-13"
+---
+
 # Sichtungen und Statistik
 
 Sobald deine Locktöpfe Aktivität erkennen, laufen die Erkennungen in Hivora

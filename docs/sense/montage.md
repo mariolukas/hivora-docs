@@ -1,3 +1,10 @@
+---
+produkt: sense
+thema: Aufbau
+zusammenfassung: "Wie baue ich einen Hivora-Sense-Locktopf mechanisch und elektronisch auf?"
+stand: "2026-11-09"
+---
+
 # Aufbau Hardware
 
 Dieser Abschnitt beschreibt den mechanischen und elektronischen Aufbau des

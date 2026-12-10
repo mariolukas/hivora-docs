@@ -1,3 +1,10 @@
+---
+produkt: cloud
+thema: Locktöpfe verwalten
+zusammenfassung: "Wie füge ich Locktöpfe in der Hivora Cloud hinzu, ändere und entferne sie?"
+stand: "2026-07-13"
+---
+
 # Locktöpfe verwalten
 
 Unter **Meine Locktöpfe** verwaltest du alle Hivora Sense Locktöpfe, die mit

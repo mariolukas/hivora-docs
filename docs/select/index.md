@@ -1,3 +1,10 @@
+---
+produkt: select
+thema: Hivora Select
+zusammenfassung: "Wo finde ich die Anleitungen zu Hivora Select?"
+stand: "2026-12-10"
+---
+
 # Hivora Select
 
 Dieser Bereich ist für die Anleitungen zu Hivora Select vorgesehen. Die Seiten

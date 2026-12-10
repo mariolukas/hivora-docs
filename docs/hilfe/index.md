@@ -1,3 +1,10 @@
+---
+produkt: allgemein
+thema: Hilfe
+zusammenfassung: "Wo finde ich Hilfe, wenn etwas nicht wie erwartet funktioniert?"
+stand: "2026-12-10"
+---
+
 # Hilfe
 
 Hier finden Sie Hilfe, wenn etwas nicht wie erwartet funktioniert. Probleme mit

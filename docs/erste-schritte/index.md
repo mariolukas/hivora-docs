@@ -1,3 +1,10 @@
+---
+produkt: allgemein
+thema: Einstieg
+zusammenfassung: "Aus welchen Bausteinen besteht Hivora und womit fange ich an?"
+stand: "2026-12-10"
+---
+
 # Erste Schritte
 
 Hivora hilft dabei, die invasive Asiatische Hornisse (*Vespa velutina*) früh zu

@@ -1,3 +1,10 @@
+---
+produkt: sense
+thema: Material
+zusammenfassung: "Welches Material brauche ich für den Aufbau eines Hivora-Sense-Locktopfs?"
+stand: "2026-11-09"
+---
+
 # Material
 
 Dieser Abschnitt listet auf, welches Material für den Aufbau eines

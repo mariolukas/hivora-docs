@@ -1,3 +1,10 @@
+---
+produkt: cloud
+thema: Einführung
+zusammenfassung: "Was kann die Hivora Cloud und wie hängt sie mit Sense und HornetLog zusammen?"
+stand: "2026-07-13"
+---
+
 # Hivora Cloud – Einführung
 
 **Hivora Cloud** ist die Web-Plattform des Hivora-Systems. Sie ist unter

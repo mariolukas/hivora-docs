@@ -1,3 +1,10 @@
+---
+produkt: cloud
+thema: Konto
+zusammenfassung: "Wie lege ich ein Hivora-Cloud-Konto an und welche Pläne gibt es?"
+stand: "2026-07-13"
+---
+
 # Konto und Pläne
 
 Um Hivora Cloud zu nutzen, brauchst du ein Konto auf

@@ -1,3 +1,10 @@
+---
+produkt: cloud
+thema: Hivora Cloud
+zusammenfassung: "Was ist die Hivora Cloud und welche Anleitungen gibt es dazu?"
+stand: "2026-12-10"
+---
+
 # Hivora Cloud
 
 Die Hivora Cloud auf [hivora.eu](https://hivora.eu/) ist die Web-Plattform von

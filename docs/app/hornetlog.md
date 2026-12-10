@@ -1,3 +1,10 @@
+---
+produkt: app
+thema: HornetLog
+zusammenfassung: "Wie melde ich Sichtungen mit HornetLog und hole Aufnahmen vom Locktopf ab?"
+stand: "2026-07-13"
+---
+
 # HornetLog App
 
 **HornetLog** ist die mobile App im Hivora-System. Sie hat zwei Aufgaben: Sie

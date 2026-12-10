@@ -16,6 +16,7 @@ extensions = [
     "sphinx.ext.autosectionlabel",
     "sphinxcontrib.youtube",
     "hivora_assets",
+    "hivora_meta",
 ]
 
 # Section labels are prefixed with the page ("sense/montage:Title") so equal
