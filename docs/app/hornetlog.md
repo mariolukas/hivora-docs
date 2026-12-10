@@ -33,7 +33,7 @@ Verfolgen und Verwalten von Meldungen meldest du dich an.
 ## Feldmodus für Hivora Sense
 
 Neben dem Melden ist HornetLog das Bindeglied zwischen den Locktöpfen und
-{doc}`Hivora Cloud </cloud/einfuehrung>`. Im Feld koppelt die App die
+{doc}`Hivora Cloud </cloud/index>`. Im Feld koppelt die App die
 Hivora Sense Locktöpfe und synchronisiert deren Aufnahmen:
 
 - **per WLAN**, wenn das Gerät im Netz erreichbar ist, oder
