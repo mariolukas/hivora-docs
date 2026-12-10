@@ -86,3 +86,15 @@ A JSON list, one object per part, in assembly tree order:
 
 The tests run the export once per session (≈2 s) and skip with a message when
 `freecadcmd` or the CAD sources are missing.
+
+## Assembly order (`<produkt>/montage.yaml`)
+
+`sense/montage.yaml` defines the guide steps (schema in its header comment);
+`montage.py` loads and validates it (`load_montage(path, parts) -> list[Step]`,
+tested by `tests/test_montage.py`). `richtung` is the explode direction in the
+FreeCAD frame (Z up). Throwaway review previews (Workbench, one PNG per step):
+
+```sh
+/Applications/Blender.app/Contents/MacOS/Blender -b -P generators/cad/preview_steps.py -- \
+  generators/cad/out/sense generators/cad/sense/montage.yaml generators/cad/out/preview
+```

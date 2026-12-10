@@ -1,0 +1,115 @@
+# Assembly order of the Hivora Sense (end-user guide, IKEA-style render steps).
+# DRAFT - to be reviewed by Mario before renders are made (plan task 8).
+#
+# Schema (validated by generators/cad/montage.py, tests in tests/test_montage.py):
+#   produkt   product slug
+#   schritte  list of steps, nr = 1, 2, 3, ... in order
+#     nr        step number
+#     titel     German step title
+#     neu       part ids (parts.json) mounted in this step; every part exactly once
+#     sichtbar  part ids already mounted and shown (neutral); must have been `neu` earlier
+#     bewegt    optional: already mounted parts that move as a pre-assembled unit in this
+#               step (e.g. the closed camera housing); highlighted like `neu`
+#     richtung  unit vector of the EXPLODE direction: the new/moved parts are drawn offset
+#               along it and travel against it into their final position.
+#               Coordinates are the FreeCAD assembly frame: Z up, X/Y horizontal,
+#               the stand sits at +Y (back), the camera front points to -Y.
+#     kamera    front_iso | top | side | detail_<part id> (front_iso framed on that part)
+#     hinweis   short German bullet for the page text
+#
+# The camera electronics (XIAO board, camera module, Wi-Fi antenna, SD card, heatsink)
+# are prepared in the PHOTO section of the guide; `elektronik` appears here once, when
+# the prepared electronics are laid into the right housing half (step 8).
+produkt: sense
+schritte:
+  # --- Locktopf -------------------------------------------------------------
+  - nr: 1
+    titel: Standfuß aufstellen
+    neu: [standfuss]
+    sichtbar: []
+    richtung: [0, 0, 1]
+    kamera: front_iso
+    hinweis: Standfuß auf eine ebene Fläche stellen.
+
+  - nr: 2
+    titel: Becher in den Standfuß setzen
+    neu: [becher]
+    sichtbar: [standfuss]
+    richtung: [0, 0, 1]
+    kamera: front_iso
+    hinweis: Becher von oben bis zum Anschlag in die Aufnahme des Standfußes drücken.
+
+  - nr: 3
+    titel: Köder einfüllen und Docht einsetzen
+    neu: [docht]
+    sichtbar: [standfuss, becher]
+    richtung: [0, 0, 1]
+    kamera: front_iso
+    hinweis: Köder einfüllen, dann den Docht senkrecht bis auf den Becherboden stellen.
+
+  - nr: 4
+    titel: Becherdeckel aufschrauben
+    neu: [becherdeckel]
+    sichtbar: [standfuss, becher, docht]
+    richtung: [0, 0, 1]
+    kamera: front_iso
+    hinweis: Deckel über den Docht führen (Docht durch den Schlitz) und zuschrauben. Der Docht ragt etwa 8 mm heraus.
+
+  - nr: 5
+    titel: Deckelring aufsetzen
+    neu: [deckelring]
+    sichtbar: [standfuss, becher, docht, becherdeckel]
+    richtung: [0, 0, 1]
+    kamera: front_iso
+    hinweis: Ring von oben über den Deckel schieben, bis der Kragen auf dem Deckel aufliegt. Der Halter für den Ständer zeigt nach hinten.
+
+  - nr: 6
+    titel: Ständer einsetzen
+    neu: [staender]
+    sichtbar: [standfuss, becher, docht, becherdeckel, deckelring]
+    richtung: [0, 0, 1]
+    kamera: side
+    hinweis: Ständer mit dem Fuß von oben in den Halter am Deckelring schieben, bis er aufsitzt.
+
+  # --- Kameragehäuse (Elektronik vorher im Fotoabschnitt vorbereitet) ------
+  - nr: 7
+    titel: Rechte Gehäusehälfte bereitlegen
+    neu: [kameragehaeuse_rechts]
+    sichtbar: []
+    richtung: [0, 0, 1]
+    kamera: side
+    hinweis: Rechte Gehäusehälfte (die mit dem Antennenclip) bereitlegen, Innenseite nach oben.
+
+  - nr: 8
+    titel: Elektronik einlegen
+    neu: [elektronik]
+    sichtbar: [kameragehaeuse_rechts]
+    richtung: [1, 0, 0]
+    kamera: front_iso
+    hinweis: Vorbereitete Elektronik einlegen, Objektiv in die Öffnung unten, USB-C nach hinten. Antennenkabel von oben in den Antennenclip drücken.
+
+  - nr: 9
+    titel: Gehäuse schließen
+    neu: [kameragehaeuse_links]
+    sichtbar: [kameragehaeuse_rechts, elektronik]
+    richtung: [1, 0, 0]
+    kamera: front_iso
+    hinweis: Linke Hälfte seitlich ansetzen und andrücken, bis die Federzunge oben einrastet. Kein Kabel einklemmen.
+
+  # --- Endmontage -----------------------------------------------------------
+  - nr: 10
+    titel: Kamera in den Ständer schieben
+    neu: []
+    bewegt: [kameragehaeuse_rechts, elektronik, kameragehaeuse_links]
+    sichtbar: [standfuss, becher, docht, becherdeckel, deckelring, staender]
+    richtung: [0, 0, 1]
+    kamera: detail_staender
+    hinweis: USB-C-Kabel einstecken. Gehäuse mit dem Schwalbenschwanz von oben in die Nut am Ständer schieben, bis die Rastnase einrastet. Das Objektiv zeigt nach unten auf den Docht.
+
+  - nr: 11
+    titel: Dach aufsetzen
+    neu: [dach]
+    sichtbar: [standfuss, becher, docht, becherdeckel, deckelring, staender, kameragehaeuse_rechts, elektronik, kameragehaeuse_links]
+    richtung: [0, 0, 1]
+    kamera: front_iso
+    hinweis: USB-C-Kabel nach hinten durch die Gabel führen. Dach von oben auf die Gabel des Ständers drücken, das Kabel liegt in der Kabeltasche des Dachs.
