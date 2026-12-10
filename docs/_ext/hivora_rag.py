@@ -16,6 +16,7 @@ import json
 from pathlib import Path
 
 from docutils import nodes
+from sphinx import addnodes
 from sphinx.application import Sphinx
 from sphinx.util import logging
 
@@ -27,14 +28,20 @@ SKIPPED = (
     nodes.target,
     nodes.substitution_definition,
     nodes.raw,
+    addnodes.toctree,
 )
+
+
+def _is_toctree_wrapper(node: nodes.Node) -> bool:
+    """The resolved doctree wraps a (visible) toctree in a compound node."""
+    return isinstance(node, nodes.compound) and "toctree-wrapper" in node.get("classes", [])
 
 
 def _text(node: nodes.Node) -> str:
     """Plain text of a node, image alt texts included, headings included."""
     if isinstance(node, nodes.Text):
         return node.astext()
-    if isinstance(node, SKIPPED):
+    if isinstance(node, SKIPPED) or _is_toctree_wrapper(node):
         return ""
     if isinstance(node, nodes.image):
         return node.get("alt", "")

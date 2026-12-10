@@ -126,6 +126,23 @@ def test_doc_link_text_not_path_in_chunk(tmp_path):
     assert "ziel." not in links["text"].replace("Zielseite", "")
 
 
+def test_visible_toctree_titles_not_in_chunk(tmp_path):
+    # A visible toctree resolves to a bullet list of child page titles; the
+    # navigation must not leak into the section text.
+    chunks, _ = build(
+        tmp_path,
+        {
+            "index.md": "# Seite\n\n## Inhalt\n\nEinleitung.\n\n"
+            "```{toctree}\n:caption: Navigation\nkind.md\n```\n",
+            "kind.md": "# Kindseite Titelmarker\n\nText.\n",
+        },
+    )
+    inhalt = next(c for c in chunks if c["abschnitt"] == "Inhalt")
+    assert "Einleitung." in inhalt["text"]
+    assert "Titelmarker" not in inhalt["text"]
+    assert "Navigation" not in inhalt["text"]
+
+
 def test_raw_html_excluded_from_chunk(tmp_path):
     chunks, _ = build(
         tmp_path,
