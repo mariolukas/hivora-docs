@@ -12,6 +12,8 @@ NEUTRAL = "#d9d6cf"       # already mounted parts: light warm grey, matte
 BACKGROUND = "#f6f5f1"    # image background (light, matches the docs page)
 GUIDE = "#2b2a27"         # movement arrows (bold, near-black)
 OUTLINE = "#3a3936"       # Freestyle contour lines
+LIQUID = "#e6c88a"        # Lockstoff: subtle warm tint (not the accent)
+BOTTLE = "#e4e6e3"        # PET bottle: clear-ish neutral plastic
 
 ROUGHNESS_NEUTRAL = 0.65
 ROUGHNESS_ACCENT = 0.5
@@ -58,22 +60,40 @@ FRAME_MARGIN = 1.12                    # 1.0 = parts touch the image border
 #   view  (az, el) fixed view instead of the preset search
 #   focus ids (parts or stand-ins) to frame on instead of all shown parts
 #   explode_mm  fixed explode distance
+#   active  subset of neu/bewegt that moves (the rest of them is shown neutral, in place)
+#   highlight  ids drawn in the accent instead of the moving parts
+#   seat  ids the arrow may end at (default: every shown, not moving part)
 #   guide_axis  part id: guide runs through its centre down to its top
 #               (instead of the camera-facing edge of the moving part)
+#   guide_xy  (x, y) mm: guide at this fixed spot, from the moving part to the
+#             first part it meets (e.g. straight into a groove)
+_CUP_TURN = {"highlight": ["becher"], "explode_mm": 40.0, "seat": ["becherdeckel"]}
 STEP_OVERRIDES = {
-    # USB-C: frame on the camera head and the plug, not on the whole stand.
-    11: {"focus": ["kameragehaeuse_rechts", "kameragehaeuse_links", "elektronik",
-                   "usb_c_kabel"], "view": (125, 22)},
+    # Wick: the lid is in the hand (neutral), only the wick moves (from below).
+    3: {"active": ["docht"]},
+    # Cup (in the foot) is turned into the held lid: the cup is the highlighted
+    # part; foot + cup are drawn 40 mm low, the wick already hangs into the cup.
+    4: dict(_CUP_TURN),
+    # Cable tie: from the back right, so the rear opening of the holder shows.
+    6: {"view": (125, 28)},
+    # Camera housing straight above the dovetail groove of the stand
+    # (groove at x 0, y 8.4..8.8, top z 137.9); side view shows the gap.
+    11: {"guide_xy": (0.0, 8.6), "view": (70, 12)},
+    # USB-C: close-up of the camera back: upper oval port = USB-C, the flat slot
+    # below it is the SD card.
+    12: {"focus": ["kameragehaeuse_rechts", "kameragehaeuse_links", "usb_c_kabel"],
+         "view": (118, 16)},
     # Roof: lift it well clear of the camera, look from lower, and point the
     # guide at the fork of the stand it clips onto.
-    12: {"view": (30, 12), "explode_mm": 45.0, "guide_axis": "staender"},
-    # Lower the lid unit only partly: the wick then already dips into the cup.
-    17: {"explode_mm": 40.0},
-    # Bait: look into the cup from above the front so liquid, bottle and arrow show.
-    16: {"view": (30, 50)},
+    13: {"view": (30, 12), "explode_mm": 45.0, "guide_axis": "staender"},
     # The dome hides the camera housing from above: look from slightly below
     # the roof rim so the housing under it stays visible.
-    13: {"view": (-20, -15)},
+    14: {"view": (-20, -15)},
+    15: dict(_CUP_TURN),
+    # Bait: look into the cup from above the front; the bottle comes in from the
+    # upper left and is cut off by the frame (only the neck counts for framing).
+    16: {"view": (30, 50), "focus": ["standfuss", "becher", "lockstoff"]},
+    17: dict(_CUP_TURN),
 }
 
 # --- explode distance -----------------------------------------------------------------
@@ -91,22 +111,23 @@ STANDIN_EXPLODE_MM = 10.0              # purchased item that is the step's only 
 ARROW_SHAFT = 0.0065                   # shaft radius
 ARROW_HEAD_RADIUS = 0.022
 ARROW_HEAD_LENGTH = 0.06
-# Rotation arrow (bewegung: drehen): arc around the screw axis of the first part in
-# SCREW_PARTS that moves, just below its offset position, facing the camera.
-SCREW_PARTS = ["becherdeckel"]
-ROTATION_BELOW_MM = 4.0
-ROTATION_CLEARANCE_MM = 9.0            # arc radius = part half width + this
+# Rotation arrow (bewegung: drehen): the CUP is turned (the lid is held). Arc around
+# the cup just below its rim, on the camera side. Convention, seen from ABOVE: the
+# cup turns clockwise to come off (= counter-clockwise seen from below, from its
+# bottom, as the user holds it) and counter-clockwise to go back in (right-hand thread).
+ROTATION = {"part": "becher", "below_top_mm": 10.0, "clearance_mm": 9.0,
+            "unscrew_ccw_from_above": False}
 ROTATION_SPAN_DEG = 150.0
 
 # --- whole-product views ---------------------------------------------------------------
 TITELBILD = {"view": (-20, -15), "highlight": []}
 EXPLOSION = {
     "view": (-35, 22),
+    "exclude": ["docht"],   # Mario: explosion drawing without the wick
     # offset of every part from its mounted position (mm)
     "offsets": {
         "standfuss": (0, 0, 0),
         "becher": (0, 0, 28),
-        "docht": (-42, 0, 22),
         "becherdeckel": (0, 0, 46),
         "deckelring": (0, 0, 62),
         "staender": (0, 10, 82),
@@ -121,27 +142,33 @@ TEIL = {"family": "front_iso"}
 # --- purchased-part stand-ins ---------------------------------------------------------
 # Not in the CAD model; simple procedural shapes in the renderer. Placement
 # assumptions (mm, mounted position) are taken from the CAD geometry:
-#   USB-C: port centre on the back of the XIAO (elektronik, y = 7.1,
-#     z 138.1..139.8, x -5.2..5.9); the plug body rests on the housing back
-#     (y = 8.6); the cable runs back through the U-notch at the top of the stand
+#   USB-C: the receptacle of the XIAO (elektronik) is the oval at the UPPER back:
+#     x -4.43..4.51, z 142.17..145.38, front at y 5.53; the flat slot below it
+#     (z 138.1..139.8, y 7.1) is the SD card. The plug body rests on the housing
+#     back (y = 8.6); the cable runs back through the U-notch on top of the stand
 #     (notch floor z = 140.3, y 28.7..36.6), then down behind the stand (y = 46)
 #     and away along the floor.
 #   Kabelbinder: band around the outside of the Deckelring (outer radius 34.0,
-#     ring z 65..75) at z 68.4..72.0, below the three eyelets (z 73..75);
-#     lock head at azimuth -50 deg (front right).
+#     ring z 65..75) at z 68.4..72.0, below the three eyelets (z 73..75). At the
+#     back the ring wall is open between the wall (r 31) and the dovetail block of
+#     the holder (y 34.3, |x| < ~6): the band runs through that opening at r 31.6.
+#     Lock head at azimuth -50 deg (front right).
+#   Lockstoff: self-mixed bait, not a product. Liquid in the cup (inner radius
+#     23.0 at z 5 .. 26.8 at z 48), a plain PET bottle pouring from the upper left.
 STANDINS = {
     "usb_c_kabel": {
         "kaufteil": "USB-C-Kabel",
         "anchor": "elektronik",
-        "mount_point": (0.35, 8.6, 138.96),    # plug body touches the housing back here
+        "mount_point": (0.04, 8.6, 143.78),    # plug body touches the housing back here
         "plug_body": (12.2, 13.0, 6.8),        # x, length along +y, z
         "tongue": (8.4, 4.0, 2.6),             # metal tongue, sticks out of the body (-y)
         "insert_mm": 4.0,                      # = tongue length; explode guide ends at the port
         "cable_radius": 1.8,
         # cable centre line after the plug body (mounted position, mm); the last
         # point is followed by a drop to the floor and a run along it (+y).
-        "path": [(0.35, 21.6, 138.96), (0.35, 28.5, 141.6), (0.35, 33.0, 142.3),
-                 (0.35, 39.0, 142.2), (0.35, 45.0, 138.0), (0.35, 46.0, 125.0)],
+        "explode_mm": 8.0,                     # plug pulled back; clears the stand's fork
+        "path": [(0.04, 21.6, 143.78), (0.04, 27.5, 142.8), (0.04, 33.0, 142.2),
+                 (0.04, 39.0, 142.2), (0.04, 45.0, 138.0), (0.04, 46.0, 125.0)],
         "path_frame_points": 4,                # first N path points count for framing
         "floor_run_mm": 30.0,
     },
@@ -152,23 +179,26 @@ STANDINS = {
         "thickness": 1.15,
         "z": (68.4, 72.0),
         "head_azimuth_deg": -50.0,
-        # step 5 arrow: lock head lifted along richtung, arrow down to its seat
-        "mount_point": (23.91, -28.50, 66.7),
-        "insert_mm": 0.0,
+        # band shown in place; at the back it dips through the holder opening
+        "back_opening": {"azimuth_deg": 90.0, "radius_in": 31.6, "flat_deg": 9.0, "ramp_deg": 16.0},
+        # threading arrow along the band, outside it, into the opening (+x side)
+        "guide": [(27.6, 27.6, 70.2), (6.83, 35.14, 70.2)],
         "head": (6.0, 4.6, 7.0),               # tangential, radial, z
         "tail_mm": 10.0,
     },
     "lockstoff": {
-        "kaufteil": "Lockstoff",
+        "material": "Lockstoff",
         "anchor": "becher",
-        # liquid inside the cup (inner radius 23.0 at z 5 .. 26.8 at z 48), always
-        # shown once filled; the bottle only in the filling step, tilted over the cup
+        "static": True,                        # no explode, no arrow (the stream shows it)
         "liquid": {"z": (5.0, 48.0), "radius": (22.8, 26.6)},
-        "bottle_base": (-58.0, 0.0, 125.0),
-        "bottle_mouth": (-16.0, 0.0, 92.0),
-        "bottle_radius": 14.0,
-        "neck_radius": 5.0,
-        "neck_mm": 12.0,
-        "guide": [(-10.0, 0.0, 84.0), (-2.0, 0.0, 54.0)],
+        "bottle_mouth": (-12.0, 0.0, 100.0),
+        "bottle_dir": (-0.82, 0.0, 0.57),      # from the mouth into the bottle (tilted 35 deg)
+        "bottle_radius": 32.0,
+        "body_mm": 150.0,
+        "shoulder_mm": 30.0,
+        "neck_radius": 13.0,
+        "neck_mm": 16.0,
+        "stream": [(-10.0, 0.0, 97.0), (-7.0, 0.0, 82.0), (-4.0, 0.0, 64.0), (-2.5, 0.0, 48.5)],
+        "stream_radius": 2.6,
     },
 }

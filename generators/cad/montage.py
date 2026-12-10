@@ -28,6 +28,7 @@ class Step:
     hinweis: str
     bewegt: list[str] = field(default_factory=list)
     kaufteile: list[str] = field(default_factory=list)
+    material: list[str] = field(default_factory=list)   # self-made, e.g. Lockstoff
     bewegung: str | None = None   # stecken | schieben | drehen (arrow style)
     abnehmen: bool = False        # the step takes parts off (arrows reversed)
 
@@ -84,11 +85,12 @@ def load_montage(path: str | Path, parts: list[dict]) -> list[Step]:
         sichtbar = _ids(raw.get("sichtbar"), "sichtbar", nr)
         bewegt = _ids(raw.get("bewegt"), "bewegt", nr)
         kaufteile = _ids(raw.get("kaufteile"), "kaufteile", nr)
+        material = _ids(raw.get("material"), "material", nr)
         for pid in neu + sichtbar + bewegt:
             if pid not in known:
                 raise ValueError(f"step {nr}: unknown part id '{pid}' (not in parts.json)")
-        if not (neu or bewegt or kaufteile):
-            raise ValueError(f"step {nr}: neu, bewegt or kaufteile must name at least one item")
+        if not (neu or bewegt or kaufteile or material):
+            raise ValueError(f"step {nr}: neu, bewegt, kaufteile or material must name at least one item")
         in_step = neu + sichtbar + bewegt
         for pid in in_step:
             if in_step.count(pid) > 1:
@@ -122,6 +124,6 @@ def load_montage(path: str | Path, parts: list[dict]) -> list[Step]:
             nr=nr, titel=titel, neu=neu, sichtbar=sichtbar,
             richtung=_richtung(raw.get("richtung"), nr), kamera=kamera,
             hinweis=hinweis, bewegt=bewegt, kaufteile=kaufteile,
-            bewegung=bewegung, abnehmen=abnehmen,
+            bewegung=bewegung, abnehmen=abnehmen, material=material,
         ))
     return steps

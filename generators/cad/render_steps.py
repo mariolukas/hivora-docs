@@ -81,13 +81,18 @@ def linear(hex_color: str) -> tuple[float, float, float, float]:
     return (*out, 1.0)
 
 
-def material(name: str, hex_color: str, roughness: float) -> bpy.types.Material:
+def material(name: str, hex_color: str, roughness: float, transmission: float = 0.0) -> bpy.types.Material:
     mat = bpy.data.materials.new(name)
     if mat.node_tree is None:
         mat.use_nodes = True
     bsdf = next(n for n in mat.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
     bsdf.inputs["Base Color"].default_value = linear(hex_color)
     bsdf.inputs["Roughness"].default_value = roughness
+    if transmission:
+        for key in ("Transmission Weight", "Transmission"):
+            if key in bsdf.inputs:
+                bsdf.inputs[key].default_value = transmission
+                break
     mat.diffuse_color = linear(hex_color)
     return mat
 
@@ -276,6 +281,13 @@ def place_guide(scene, guide, objs, shown, highlight, vd):
     """
     start, end = Vector(guide.start) * MM, Vector(guide.end) * MM
     if guide.lead is None or (end - start).length < 1e-6:
+        if guide.clip and (end - start).length > 1e-6:  # fixed spot: stop at the first part
+            d = (end - start).normalized()
+            depsgraph = bpy.context.evaluated_depsgraph_get()
+            hit, loc, _n, _i, hit_obj, _m = scene.ray_cast(depsgraph, start + d * 1e-4, d,
+                                                           distance=(end - start).length)
+            if hit and hit_obj is not None and hit_obj.name not in highlight:
+                end = loc
         return start, end
     r = (start - end).normalized()
     if guide.beside:  # to the side of the part (screen horizontal), not in front of it
@@ -372,26 +384,37 @@ def build_rotation(rot, span_mm, vd, collection, mat):
     return obj
 
 
-def build_lockstoff(spec, highlight, collection, mat):
-    """Liquid in the cup (always) and, in the filling step, a tilted bottle over it."""
+def build_lockstoff(spec, highlight, offset_mm, collection, liquid_mat, bottle_mat):
+    """Self-mixed bait: liquid in the cup (always); in the filling step also a plain
+    PET bottle pouring from the upper left (mostly outside the frame) and a stream."""
+    off = Vector(offset_mm)
     lz0, lz1 = spec["liquid"]["z"]
     lr0, lr1 = spec["liquid"]["radius"]
     bm = bmesh.new()
-    add_rod(bm, Vector((0, 0, lz0)) * MM, Vector((0, 0, lz1)) * MM, lr0 * MM, lr1 * MM, 64)
-    new = [bm_to_object("lockstoff_liquid", bm, collection, mat)]
+    add_rod(bm, (Vector((0, 0, lz0)) + off) * MM, (Vector((0, 0, lz1)) + off) * MM, lr0 * MM, lr1 * MM, 64)
+    new = [bm_to_object("lockstoff_liquid", bm, collection, liquid_mat)]
     frame = []
     if highlight:
-        base, mouth = Vector(spec["bottle_base"]), Vector(spec["bottle_mouth"])
-        axis = (mouth - base).normalized()
-        neck_start = mouth - axis * spec["neck_mm"]
-        shoulder = neck_start - axis * spec["bottle_radius"] * 0.6
+        mouth = Vector(spec["bottle_mouth"]) + off
+        axis = Vector(spec["bottle_dir"]).normalized()
+        neck_end = mouth + axis * spec["neck_mm"]
+        shoulder_end = neck_end + axis * spec["shoulder_mm"]
+        body_end = shoulder_end + axis * spec["body_mm"]
+        rb, rn = spec["bottle_radius"], spec["neck_radius"]
         bm = bmesh.new()
-        add_rod(bm, base * MM, shoulder * MM, spec["bottle_radius"] * MM, spec["bottle_radius"] * MM, 48)
-        add_rod(bm, shoulder * MM, neck_start * MM, spec["bottle_radius"] * MM, spec["neck_radius"] * MM, 48)
-        add_rod(bm, neck_start * MM, mouth * MM, spec["neck_radius"] * MM, spec["neck_radius"] * MM, 32)
-        new.append(bm_to_object("lockstoff_bottle", bm, collection, mat))
-        rad = Vector((0, 0, spec["bottle_radius"]))
-        frame = [base + rad, base - rad, mouth + rad, mouth - rad]
+        add_rod(bm, mouth * MM, neck_end * MM, rn * MM, rn * MM, 48)
+        add_rod(bm, (mouth + axis * 2.5) * MM, (mouth + axis * 5.0) * MM, (rn + 2.2) * MM, (rn + 2.2) * MM, 48)
+        add_rod(bm, neck_end * MM, shoulder_end * MM, rn * MM, rb * MM, 64)
+        add_rod(bm, shoulder_end * MM, body_end * MM, rb * MM, rb * MM, 64)
+        new.append(bm_to_object("lockstoff_bottle", bm, collection, bottle_mat))
+        pts = [Vector(p) + off for p in spec["stream"]]
+        bm = bmesh.new()
+        rad = spec["stream_radius"]
+        for i, (a, b) in enumerate(zip(pts, pts[1:])):
+            add_rod(bm, a * MM, b * MM, rad * MM * (1 - 0.15 * i), rad * MM * (1 - 0.15 * (i + 1)), 16)
+        new.append(bm_to_object("lockstoff_stream", bm, collection, liquid_mat))
+        side = Vector((0, 0, rn + 3))
+        frame = [mouth + side, mouth - side, neck_end + side, neck_end - side] + pts
     return new, frame
 
 
@@ -444,13 +467,30 @@ def build_kabelbinder(spec, offset_mm, collection, mat):
     off = Vector(offset_mm)
     r0, t = spec["radius_in"], spec["thickness"]
     z0, z1 = spec["z"]
-    n = 128
+    n = 360
+    back = spec.get("back_opening")
+
+    def radius_at(phi):  # inner radius; dips through the opening at the holder
+        if not back:
+            return r0
+        dev = abs((math.degrees(phi) - back["azimuth_deg"] + 180) % 360 - 180)
+        if dev <= back["flat_deg"]:
+            return back["radius_in"]
+        if dev >= back["ramp_deg"]:
+            return r0
+        k = (dev - back["flat_deg"]) / (back["ramp_deg"] - back["flat_deg"])
+        k = k * k * (3 - 2 * k)
+        return back["radius_in"] + (r0 - back["radius_in"]) * k
+
     bm = bmesh.new()
     rings = []
-    for (r, z) in ((r0, z0), (r0 + t, z0), (r0 + t, z1), (r0, z1)):
-        rings.append([bm.verts.new((Vector((r * math.cos(2 * math.pi * i / n),
-                                            r * math.sin(2 * math.pi * i / n), z)) + off) * MM)
-                      for i in range(n)])
+    for (dr, z) in ((0, z0), (t, z0), (t, z1), (0, z1)):
+        ring = []
+        for i in range(n):
+            phi = 2 * math.pi * i / n
+            r = radius_at(phi) + dr
+            ring.append(bm.verts.new((Vector((r * math.cos(phi), r * math.sin(phi), z)) + off) * MM))
+        rings.append(ring)
     for k in range(4):
         a, b = rings[k], rings[(k + 1) % 4]
         for i in range(n):
@@ -595,6 +635,8 @@ def main():
         "accent": material("accent", style.ACCENT, style.ROUGHNESS_ACCENT),
         "neutral": material("neutral", style.NEUTRAL, style.ROUGHNESS_NEUTRAL),
         "guide": material("guide", style.GUIDE, 0.6),
+        "liquid": material("liquid", style.LIQUID, 0.25),
+        "bottle": material("bottle", style.BOTTLE, 0.12, transmission=0.85),
     }
     cam = bpy.data.objects.new("camera", bpy.data.cameras.new("camera"))
     cam.data.type = "ORTHO"
@@ -640,7 +682,8 @@ def main():
             elif kind == "kabelbinder":
                 new, frame = build_kabelbinder(spec, si.offset, standin_coll, mat)
             elif kind == "lockstoff":
-                new, frame = build_lockstoff(spec, si.highlight, standin_coll, mat)
+                new, frame = build_lockstoff(spec, si.highlight, si.offset, standin_coll,
+                                             mats["liquid"], mats["bottle"])
             else:
                 continue
             standin_objs += new

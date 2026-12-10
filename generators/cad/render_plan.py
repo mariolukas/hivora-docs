@@ -32,14 +32,16 @@ class Guide:
     travel: float = 0.0       # explode distance (mm): how far the lead part moves
     reverse: bool = False     # start/end swapped (taking parts off)
     beside: bool = False      # part is put down: arrow beside it, down to its seat
+    seats: list[str] = field(default_factory=list)  # only these parts end the guide
+    clip: bool = False        # fixed position: end where the line first hits a mounted part
 
 
 @dataclass
 class Rotation:
-    center: Vec          # point on the screw axis at the height of the arc (mm)
-    axis: Vec            # unit vector (richtung)
+    center: Vec          # point on the turning axis at the height of the arc (mm)
+    axis: Vec            # unit vector, (0, 0, 1)
     radius: float        # mm
-    ccw: bool            # counter-clockwise around `axis` (seen from its tip): unscrewing
+    ccw: bool            # counter-clockwise seen from above (from the tip of `axis`)
 
 
 @dataclass
@@ -153,12 +155,13 @@ def explode_distance(active, neutrals, richtung, parts) -> float:
     return overlap + gap
 
 
-def _guide(active, neutrals, richtung, parts, d) -> Guide:
+def _guide(active, neutrals, richtung, parts, d, seat_parts=None) -> Guide:
     """Line from the leading face of the offset unit back to where it seats."""
     geo = _Geo(parts, richtung)
+    seats = seat_parts or neutrals
 
     def seat_of(a):
-        return max([geo.along(n)[1] for n in neutrals if geo.footprint_overlap(a, n)] + [geo.along(a)[0]])
+        return max([geo.along(n)[1] for n in seats if geo.footprint_overlap(a, n)] + [geo.along(a)[0]])
 
     # leading part = the one entering first; with a short (overridden) explode
     # distance it may still overlap its seat, then take the next part that is clear
@@ -173,17 +176,25 @@ def _guide(active, neutrals, richtung, parts, d) -> Guide:
         return Guide(start=_add(base, _scale(richtung, mid)), end=_add(base, _scale(richtung, lmin)),
                      lead=lead, travel=mid - lmin, beside=True)
     return Guide(start=_add(base, _scale(richtung, lmin + d)), end=_add(base, _scale(richtung, seat)), lead=lead,
-                 travel=d)
+                 travel=d, seats=list(seat_parts or []))
 
 
 # --- jobs -----------------------------------------------------------------------------
 
+def _intro(spec, steps):
+    """Step number that introduces a stand-in (purchased part or self-made material)."""
+    for s in steps:
+        if spec.get("kaufteil") in s.kaufteile or spec.get("material") in s.material:
+            return s.nr
+    return None
+
+
 def _standins_for_step(step, steps, offsets) -> dict[str, StandIn]:
-    """Purchased-item stand-ins shown in `step` (introduced now or earlier)."""
+    """Stand-ins shown in `step` (introduced now or earlier, anchor part shown)."""
     out = {}
     shown = set(step.neu) | set(step.bewegt) | set(step.sichtbar)
     for kind, spec in style.STANDINS.items():
-        intro = next((s.nr for s in steps if spec["kaufteil"] in s.kaufteile), None)
+        intro = _intro(spec, steps)
         if intro is None or intro > step.nr or spec["anchor"] not in shown:
             continue
         out[kind] = StandIn(highlight=intro == step.nr, offset=offsets.get(spec["anchor"], ZERO))
@@ -191,17 +202,20 @@ def _standins_for_step(step, steps, offsets) -> dict[str, StandIn]:
 
 
 def _step_job(step, steps, parts) -> Job:
-    active = list(dict.fromkeys(step.neu + step.bewegt))
+    joined = list(dict.fromkeys(step.neu + step.bewegt))
     override = style.STEP_OVERRIDES.get(step.nr, {})
+    active = [p for p in joined if p in override["active"]] if "active" in override else joined
+    neutrals = list(dict.fromkeys(step.sichtbar + [p for p in joined if p not in active]))
     d = override.get("explode_mm")
     if d is None:
-        d = explode_distance(active, step.sichtbar, step.richtung, parts)
+        # parts that are only put down (no bewegung) stay where they are, no arrow
+        d = explode_distance(active, neutrals, step.richtung, parts) if step.bewegung else 0.0
     offset = _scale(step.richtung, d) if active else ZERO
-    offsets = {pid: (offset if pid in active else ZERO) for pid in active + step.sichtbar}
+    offsets = {pid: (offset if pid in active else ZERO) for pid in joined + step.sichtbar}
     standins = _standins_for_step(step, steps, offsets)
     guide = rotation = None
-    if active and d > 0:
-        guide = _guide(active, step.sichtbar, step.richtung, parts, d)
+    if active and d > 0 and step.bewegung:
+        guide = _guide(active, neutrals, step.richtung, parts, d, override.get("seat"))
         axis = override.get("guide_axis")
         if axis:  # fixed guide: through the centre of `axis` down to its top
             geo = _Geo(parts, step.richtung)
@@ -210,64 +224,69 @@ def _step_job(step, steps, parts) -> Job:
             lead_min = _dot(guide.start, step.richtung) - d
             guide = Guide(start=_add(base, _scale(step.richtung, lead_min + d)),
                           end=_add(base, _scale(step.richtung, geo.along(axis)[1])))
+        xy = override.get("guide_xy")
+        if xy:  # fixed guide at (x, y): from the lead part's leading face to the first part below
+            lead_min = _dot(guide.start, step.richtung) - d
+            base = (float(xy[0]), float(xy[1]), 0.0)
+            guide = Guide(start=_add(base, _scale(step.richtung, lead_min + d)),
+                          end=_add(base, _scale(step.richtung, lead_min)), clip=True)
         if step.bewegung == "drehen":
-            rotation = _rotation(active, step.richtung, parts, d, step.abnehmen)
-    elif not active:
-        # purchased item is the only content
+            rotation = _rotation(offsets, parts, step.abnehmen)
+    elif not joined:
+        # purchased item / material is the only content
         for kind, si in standins.items():
-            if not si.highlight:
-                continue
             spec = style.STANDINS[kind]
-            if "guide" in spec:  # fixed arrow, the item stays where it is (e.g. pouring)
+            if not si.highlight or spec.get("static"):
+                continue
+            if "guide" in spec:  # fixed arrow, the item is shown in place
                 start, end = spec["guide"]
                 guide = Guide(start=tuple(start), end=tuple(end))
                 continue
-            si.offset = _scale(step.richtung, style.STANDIN_EXPLODE_MM)
+            dist = spec.get("explode_mm", style.STANDIN_EXPLODE_MM)
+            si.offset = _scale(step.richtung, dist)
             mount = spec["mount_point"]
-            guide = Guide(
-                start=_add(mount, _scale(step.richtung, style.STANDIN_EXPLODE_MM - spec["insert_mm"])),
-                end=mount)
+            guide = Guide(start=_add(mount, _scale(step.richtung, dist - spec["insert_mm"])), end=mount)
     if guide is not None and step.abnehmen:  # taking off: arrow points away from the seat
         guide = Guide(start=guide.end, end=guide.start, lead=guide.lead, travel=guide.travel,
-                      reverse=True)
+                      reverse=True, seats=guide.seats, clip=guide.clip)
     family, focus = step.kamera, None
     if step.kamera.startswith("detail_"):
         family = "front_iso"
         focus = list(dict.fromkeys([step.kamera[len("detail_"):], *active,
                                     *(k for k, si in standins.items() if si.highlight)]))
     focus = override.get("focus", focus)
+    highlight = set(override.get("highlight", active))
     return Job(name=step_name(step.nr), kind="schritt",
-               shown=list(dict.fromkeys(active + step.sichtbar)), highlight=set(active),
+               shown=list(dict.fromkeys(joined + step.sichtbar)), highlight=highlight,
                offsets=offsets, standins=standins, guide=guide, family=family,
                view=override.get("view"), focus=focus, nr=step.nr, rotation=rotation)
 
 
-def _rotation(active, richtung, parts, d, unscrew) -> Rotation:
-    """Arc around the screw axis of the screwing part, just below its offset position."""
-    geo = _Geo(parts, richtung)
-    screw = next((p for p in style.SCREW_PARTS if p in active), None)
-    if screw is None:
-        screw = min(active, key=lambda a: (geo.along(a)[0], a))
-    c = geo.center(screw)
-    base = _add(c, _scale(richtung, -_dot(c, richtung)))
-    corners = _corners(geo.box[screw])
-    half = max((_range(corners, geo.u)[1] - _range(corners, geo.u)[0]),
-               (_range(corners, geo.v)[1] - _range(corners, geo.v)[0])) / 2
-    height = geo.along(screw)[0] + d - style.ROTATION_BELOW_MM
-    return Rotation(center=_add(base, _scale(richtung, height)), axis=tuple(richtung),
-                    radius=half + style.ROTATION_CLEARANCE_MM, ccw=unscrew)
+def _rotation(offsets, parts, unscrew) -> Rotation:
+    """Arc around the turned part (the cup) near its thread, on its current (offset) position."""
+    spec = style.ROTATION
+    box = next(p for p in parts if p["id"] == spec["part"])["bbox_world_mm"]
+    off = offsets.get(spec["part"], ZERO)
+    lo, hi = box["min"], box["max"]
+    center = ((lo[0] + hi[0]) / 2 + off[0], (lo[1] + hi[1]) / 2 + off[1],
+              hi[2] - spec["below_top_mm"] + off[2])
+    half = max(hi[0] - lo[0], hi[1] - lo[1]) / 2
+    ccw = spec["unscrew_ccw_from_above"] if unscrew else not spec["unscrew_ccw_from_above"]
+    return Rotation(center=center, axis=(0.0, 0.0, 1.0), radius=half + spec["clearance_mm"], ccw=ccw)
 
 
 def plan_jobs(steps, parts) -> list[Job]:
     ids = [p["id"] for p in parts]
     all_standins = {k: StandIn(highlight=False) for k, spec in style.STANDINS.items()
-                    if any(spec["kaufteil"] in s.kaufteile for s in steps)}
+                    if _intro(spec, steps) is not None}
+    exploded = [pid for pid in ids if pid not in style.EXPLOSION.get("exclude", [])]
     jobs = [
         Job(name=f"{OUT_DIR}/titelbild.webp", kind="titelbild", shown=list(ids),
             highlight=set(style.TITELBILD["highlight"]) & set(ids),
             standins=dict(all_standins), view=tuple(style.TITELBILD["view"])),
-        Job(name=f"{OUT_DIR}/explosion.webp", kind="explosion", shown=list(ids), highlight=set(),
-            offsets={pid: tuple(float(x) for x in style.EXPLOSION["offsets"].get(pid, ZERO)) for pid in ids},
+        Job(name=f"{OUT_DIR}/explosion.webp", kind="explosion", shown=exploded, highlight=set(),
+            offsets={pid: tuple(float(x) for x in style.EXPLOSION["offsets"].get(pid, ZERO))
+                     for pid in exploded},
             view=tuple(style.EXPLOSION["view"])),
     ]
     jobs += [_step_job(s, steps, parts) for s in steps]

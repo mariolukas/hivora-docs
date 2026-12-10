@@ -1,5 +1,6 @@
 # Assembly order of the Hivora Sense (end-user guide, IKEA-style render steps).
-# Reviewed by Mario; bait and wick moved to the end (task 9 review).
+# Reviewed by Mario (task 9 reviews): wick goes through the lid before the lid goes on;
+# bait is filled at the very end by turning the cup out of the lid and back in.
 #
 # Schema (validated by generators/cad/montage.py, tests in tests/test_montage.py):
 #   produkt   product slug
@@ -13,27 +14,29 @@
 #               step (e.g. the closed camera housing, the finished stand unit);
 #               highlighted like `neu`
 #     kaufteile optional: purchased items used in this step that are not CAD parts
-#               (German names, e.g. Kabelbinder); the renderer does not show them
+#               (German names, e.g. Kabelbinder); drawn as simple stand-ins
+#     material  optional: self-made materials used in this step (e.g. Lockstoff, mixed
+#               by the user after its own guide); drawn as a neutral stand-in
 #     richtung  unit vector of the EXPLODE direction: the new/moved parts are drawn offset
 #               along it and travel against it into their final position.
 #               Coordinates are the FreeCAD assembly frame: Z up, X/Y horizontal,
 #               the stand sits at +Y (back), the camera front points to -Y.
 #     bewegung  optional: stecken | schieben | drehen - how the part goes on; the renderer
-#               draws a bold straight arrow (stecken/schieben) or a rotation arrow around
-#               the screw axis (drehen) in addition to the straight one
-#     abnehmen  optional, true: the step takes parts OFF (arrow points away from the seat,
-#               drehen turns counter-clockwise seen from above)
+#               draws a bold straight arrow (stecken/schieben), plus a rotation arrow
+#               around the cup (drehen). Omitted: the part is just put down, no arrow.
+#     abnehmen  optional, true: the step takes parts OFF (arrow points away from the
+#               seat, the rotation arrow turns the unscrewing way)
 #     kamera    front_iso | top | side | detail_<part id> (front_iso framed on that part;
 #               the part must be in neu, bewegt or sichtbar of the same step)
 #     hinweis   short German bullet for the page text
 #
 # The camera electronics (XIAO board, camera module, Wi-Fi antenna, SD card, heatsink)
 # are prepared in the PHOTO section of the guide; `elektronik` appears here once, when
-# the prepared electronics are laid into the right housing half (step 7).
+# the prepared electronics are laid into the right housing half.
 # Camera and roof are built onto the stand away from the pot (sichtbar shows only that
 # sub-assembly); the finished stand unit goes into the holder on the Deckelring.
-# Bait and wick come last: the lid (with ring and stand unit) is unscrewed, the wick
-# pushed through the lid slot, the bait filled into the cup and the lid screwed back on.
+# The cup is screwed into the lid by turning the cup (in the stand foot); the lid,
+# ring and stand unit are held still.
 produkt: sense
 schritte:
   # --- Locktopf -------------------------------------------------------------
@@ -55,35 +58,45 @@ schritte:
     hinweis: Becher von oben bis zum Anschlag in die Aufnahme des Standfußes drücken.
 
   - nr: 3
-    titel: Becherdeckel aufschrauben
-    neu: [becherdeckel]
-    sichtbar: [standfuss, becher]
-    richtung: [0, 0, 1]
-    bewegung: drehen
-    kamera: front_iso
-    hinweis: Deckel auf den Becher setzen und zuschrauben.
+    titel: Docht durch den Deckelschlitz stecken
+    neu: [becherdeckel, docht]
+    sichtbar: []
+    richtung: [0, 0, -1]
+    bewegung: stecken
+    kamera: detail_becherdeckel
+    hinweis: Deckel in die Hand nehmen und den Docht von unten durch den Schlitz schieben, bis er oben etwa 8 mm herausragt.
 
   - nr: 4
+    titel: Becher in den Deckel eindrehen
+    neu: []
+    bewegt: [standfuss, becher]
+    sichtbar: [becherdeckel, docht]
+    richtung: [0, 0, -1]
+    bewegung: drehen
+    kamera: front_iso
+    hinweis: Deckel mit dem Docht nach unten auf den Becher setzen und den Becher im Standfuß in den Deckel eindrehen. Der Docht hängt in den Becher.
+
+  - nr: 5
     titel: Deckelring aufstecken
     neu: [deckelring]
-    sichtbar: [standfuss, becher, becherdeckel]
+    sichtbar: [standfuss, becher, becherdeckel, docht]
     richtung: [0, 0, 1]
     bewegung: stecken
     kamera: front_iso
     hinweis: Ring von oben auf den Deckel stecken, der Halter für den Ständer zeigt nach hinten.
 
-  - nr: 5
+  - nr: 6
     titel: Deckelring mit Kabelbinder fixieren
     neu: []
     kaufteile: [Kabelbinder]
-    sichtbar: [standfuss, becher, becherdeckel, deckelring]
+    sichtbar: [standfuss, becher, becherdeckel, docht, deckelring]
     richtung: [0, 0, 1]
     bewegung: stecken
     kamera: detail_deckelring
-    hinweis: Kabelbinder außen um den Ring legen und festziehen, das Ende abschneiden.
+    hinweis: Kabelbinder hinten durch die Öffnung am Halter des Rings fädeln, außen um den Ring legen und festziehen. Das Ende abschneiden.
 
   # --- Kameragehäuse (Elektronik vorher im Fotoabschnitt vorbereitet) ------
-  - nr: 6
+  - nr: 7
     titel: Rechte Gehäusehälfte bereitlegen
     neu: [kameragehaeuse_rechts]
     sichtbar: []
@@ -91,7 +104,7 @@ schritte:
     kamera: side
     hinweis: Rechte Gehäusehälfte (die mit dem Antennenclip) bereitlegen, Innenseite nach oben.
 
-  - nr: 7
+  - nr: 8
     titel: Elektronik einlegen
     neu: [elektronik]
     sichtbar: [kameragehaeuse_rechts]
@@ -100,7 +113,7 @@ schritte:
     kamera: front_iso
     hinweis: Vorbereitete Elektronik einlegen, Objektiv in die Öffnung unten, USB-C nach hinten. Die flache Antenne von oben in den Antennenclip am Gehäuse drücken.
 
-  - nr: 8
+  - nr: 9
     titel: Gehäuse schließen
     neu: [kameragehaeuse_links]
     sichtbar: [kameragehaeuse_rechts, elektronik]
@@ -110,7 +123,7 @@ schritte:
     hinweis: Linke Hälfte seitlich ansetzen und andrücken, bis die Federzunge oben einrastet. Kein Kabel einklemmen.
 
   # --- Ständer mit Kamera und Dach (ohne Locktopf) -------------------------
-  - nr: 9
+  - nr: 10
     titel: Ständer bereitlegen
     neu: [staender]
     sichtbar: []
@@ -118,7 +131,7 @@ schritte:
     kamera: side
     hinweis: Ständer bereitlegen, die Gabel zeigt nach oben.
 
-  - nr: 10
+  - nr: 11
     titel: Kamera in den Ständer schieben
     neu: []
     bewegt: [kameragehaeuse_rechts, elektronik, kameragehaeuse_links]
@@ -128,7 +141,7 @@ schritte:
     kamera: detail_staender
     hinweis: Gehäuse mit dem Schwalbenschwanz von oben in die Nut am Ständer schieben, bis die Rastnase einrastet. Das Objektiv zeigt nach unten.
 
-  - nr: 11
+  - nr: 12
     titel: USB-C-Kabel einstecken
     neu: []
     kaufteile: [USB-C-Kabel]
@@ -136,9 +149,9 @@ schritte:
     richtung: [0, 1, 0]
     bewegung: stecken
     kamera: side
-    hinweis: USB-C-Kabel hinten in die Kamera stecken und nach hinten durch die Gabel des Ständers führen.
+    hinweis: USB-C-Kabel hinten oben in die USB-C-Buchse der Kamera stecken (nicht in den flachen SD-Kartenschlitz darunter) und nach hinten durch die Gabel des Ständers führen.
 
-  - nr: 12
+  - nr: 13
     titel: Dach aufsetzen
     neu: [dach]
     sichtbar: [staender, kameragehaeuse_rechts, elektronik, kameragehaeuse_links]
@@ -148,52 +161,43 @@ schritte:
     hinweis: Dach von oben auf die Gabel des Ständers drücken. Das Kabel liegt dabei in der Kabeltasche des Dachs.
 
   # --- Ständer an den Locktopf ------------------------------------------------
-  - nr: 13
+  - nr: 14
     titel: Ständer in den Deckelring stecken
     neu: []
     bewegt: [staender, kameragehaeuse_rechts, elektronik, kameragehaeuse_links, dach]
-    sichtbar: [standfuss, becher, becherdeckel, deckelring]
+    sichtbar: [standfuss, becher, becherdeckel, docht, deckelring]
     richtung: [0, 0, 1]
     bewegung: schieben
     kamera: side
     hinweis: Ständer mit Kamera und Dach von oben in den Halter am Deckelring schieben, bis er aufsitzt. Kabel nach unten am Ständer entlang führen.
 
-  # --- Docht und Lockstoff (zum Schluss) ------------------------------------
-  - nr: 14
-    titel: Deckel abdrehen
+  # --- Lockstoff (zum Schluss) ------------------------------------------------
+  - nr: 15
+    titel: Becher abdrehen
     neu: []
-    bewegt: [becherdeckel, deckelring, staender, kameragehaeuse_rechts, elektronik, kameragehaeuse_links, dach]
-    sichtbar: [standfuss, becher]
-    richtung: [0, 0, 1]
+    bewegt: [standfuss, becher]
+    sichtbar: [becherdeckel, deckelring, staender, kameragehaeuse_rechts, elektronik, kameragehaeuse_links, dach, docht]
+    richtung: [0, 0, -1]
     bewegung: drehen
     abnehmen: true
     kamera: front_iso
-    hinweis: Deckel samt Ring, Ständer und Kamera vom Becher abschrauben. Der Becher bleibt im Standfuß.
-
-  - nr: 15
-    titel: Docht durch den Deckelschlitz stecken
-    neu: [docht]
-    sichtbar: [becherdeckel, deckelring, staender, kameragehaeuse_rechts, elektronik, kameragehaeuse_links, dach]
-    richtung: [0, 0, -1]
-    bewegung: stecken
-    kamera: detail_becherdeckel
-    hinweis: Docht von unten durch den Schlitz im Deckel schieben, bis er oben etwa 8 mm herausragt.
+    hinweis: Deckel mit Ring und Ständer festhalten und den Becher gegen den Uhrzeigersinn (von unten gesehen) aus dem Deckel drehen. Der Docht bleibt im Deckel.
 
   - nr: 16
     titel: Lockstoff einfüllen
     neu: []
-    kaufteile: [Lockstoff]
+    material: [Lockstoff]
     sichtbar: [standfuss, becher]
     richtung: [0, 0, 1]
-    kamera: top
-    hinweis: Lockstoff in den Becher füllen.
+    kamera: front_iso
+    hinweis: Den Lockstoff selbst nach seiner eigenen Anleitung anmischen und in den Becher füllen.
 
   - nr: 17
-    titel: Deckel wieder aufdrehen
+    titel: Becher wieder eindrehen
     neu: []
-    bewegt: [becherdeckel, deckelring, staender, kameragehaeuse_rechts, elektronik, kameragehaeuse_links, dach, docht]
-    sichtbar: [standfuss, becher]
-    richtung: [0, 0, 1]
+    bewegt: [standfuss, becher]
+    sichtbar: [becherdeckel, deckelring, staender, kameragehaeuse_rechts, elektronik, kameragehaeuse_links, dach, docht]
+    richtung: [0, 0, -1]
     bewegung: drehen
     kamera: front_iso
-    hinweis: Deckel mit dem Docht voran in den Becher führen und zuschrauben. Der Docht steht im Lockstoff.
+    hinweis: Becher im Uhrzeigersinn (von unten gesehen) wieder in den Deckel drehen. Der Docht taucht in den Lockstoff.

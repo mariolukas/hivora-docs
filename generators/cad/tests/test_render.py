@@ -57,27 +57,45 @@ def test_plan_has_a_job_per_output(jobs):
     assert sorted(jobs) == sorted(output_names(STEPS, PARTS))
 
 
+def active_of(s):
+    joined = list(dict.fromkeys(s.neu + s.bewegt))
+    only = style.STEP_OVERRIDES.get(s.nr, {}).get("active")
+    return [p for p in joined if only is None or p in only]
+
+
 def test_step_highlight_and_shown(jobs):
     for s in STEPS:
         job = jobs[f"montage/schritt-{s.nr:02d}.webp"]
-        assert job.highlight == set(s.neu) | set(s.bewegt)
+        expected = style.STEP_OVERRIDES.get(s.nr, {}).get("highlight", active_of(s))
+        assert job.highlight == set(expected)
         assert set(job.shown) == set(s.neu) | set(s.bewegt) | set(s.sichtbar)
+
+
+def test_cup_is_the_turned_part(jobs):
+    for s in STEPS:
+        if s.bewegung == "drehen":
+            assert jobs[f"montage/schritt-{s.nr:02d}.webp"].highlight == {"becher"}
 
 
 def test_moving_parts_clear_the_mounted_ones(jobs):
     for s in STEPS:
         job = jobs[f"montage/schritt-{s.nr:02d}.webp"]
-        active = set(s.neu) | set(s.bewegt)
-        for pid in s.sichtbar:
-            assert job.offsets.get(pid, (0, 0, 0)) == (0, 0, 0)
+        active = active_of(s)
+        for pid in set(s.neu) | set(s.bewegt) | set(s.sichtbar):
+            if pid not in active:
+                assert job.offsets.get(pid, (0, 0, 0)) == (0, 0, 0)
         if not active:
             continue
         offs = {job.offsets[pid] for pid in active}
         assert len(offs) == 1, f"step {s.nr}: active parts must move as one unit"
         off = offs.pop()
         d = sum(o * r for o, r in zip(off, s.richtung))
+        if s.bewegung is None:  # just put down: stays in place
+            assert d == 0, f"step {s.nr}"
+            continue
+        neutrals = [p for p in list(s.sichtbar) + s.neu + s.bewegt if p not in active]
+        auto = explode_distance(sorted(active), neutrals, s.richtung, PARTS)
         assert d > 0
-        auto = explode_distance(sorted(active), s.sichtbar, s.richtung, PARTS)
         assert d == pytest.approx(style.STEP_OVERRIDES.get(s.nr, {}).get("explode_mm", auto))
 
 
@@ -93,60 +111,75 @@ def test_explode_distance_leaves_a_gap():
 def test_guide_runs_against_richtung(jobs):
     for s in STEPS:
         job = jobs[f"montage/schritt-{s.nr:02d}.webp"]
-        if job.guide is None:
-            continue
+        if job.guide is None or not (s.neu or s.bewegt):
+            continue  # stand-in arrows (cable tie threading) are fixed in style.STANDINS
         vec = [e - a for a, e in zip(job.guide.start, job.guide.end)]
         along = sum(v * r for v, r in zip(vec, s.richtung))
         if s.abnehmen:
             assert along > 0, f"step {s.nr}: taking off: arrow must point away from the seat"
-        elif job.standins.get("lockstoff") and job.standins["lockstoff"].highlight:
-            continue  # pouring arrow, fixed in style.STANDINS
         else:
             assert along < 0, f"step {s.nr}: guide must point from the offset part back to its seat"
+
+
+def step_nr(pred):
+    return next(s.nr for s in STEPS if pred(s))
 
 
 def test_standins(jobs):
     def step(nr):
         return jobs[f"montage/schritt-{nr:02d}.webp"]
 
-    assert "kabelbinder" not in step(4).standins
-    tie = step(5).standins["kabelbinder"]
-    assert tie.highlight and "deckelring" not in step(5).highlight
-    assert tie.offset == pytest.approx(tuple(style.STANDIN_EXPLODE_MM * r for r in STEPS[4].richtung))
-    assert not step(13).standins["kabelbinder"].highlight
-    assert "usb_c_kabel" not in step(10).standins
-    usb = step(11).standins["usb_c_kabel"]
+    tie_nr = step_nr(lambda s: "Kabelbinder" in s.kaufteile)
+    assert "kabelbinder" not in step(tie_nr - 1).standins
+    tie = step(tie_nr).standins["kabelbinder"]
+    assert tie.highlight and "deckelring" not in step(tie_nr).highlight
+    assert tie.offset == (0, 0, 0)  # shown in place, threaded through the holder opening
+    assert step(tie_nr).guide.start == tuple(style.STANDINS["kabelbinder"]["guide"][0])
+    dock = step_nr(lambda s: "staender" in s.bewegt)
+    assert not step(dock).standins["kabelbinder"].highlight
+    usb_nr = step_nr(lambda s: "USB-C-Kabel" in s.kaufteile)
+    assert "usb_c_kabel" not in step(usb_nr - 1).standins
+    usb = step(usb_nr).standins["usb_c_kabel"]
     assert usb.highlight
-    assert usb.offset == pytest.approx(tuple(style.STANDIN_EXPLODE_MM * r for r in STEPS[10].richtung))
-    assert step(11).guide is not None
-    assert not step(12).standins["usb_c_kabel"].highlight
-    assert step(13).standins["usb_c_kabel"].offset == step(13).offsets["elektronik"]
+    dist = style.STANDINS["usb_c_kabel"]["explode_mm"]
+    assert usb.offset == pytest.approx(tuple(dist * r for r in STEPS[usb_nr - 1].richtung))
+    guide = step(usb_nr).guide
+    assert guide.end == style.STANDINS["usb_c_kabel"]["mount_point"]
+    assert 142.17 < guide.end[2] < 145.38  # the USB-C receptacle, above the SD slot (z < 140)
+    assert not step(usb_nr + 1).standins["usb_c_kabel"].highlight
+    assert step(dock).standins["usb_c_kabel"].offset == step(dock).offsets["elektronik"]
 
 
-def test_every_step_with_content_has_an_arrow(jobs):
+def test_arrows_only_for_joining_steps(jobs):
     for s in STEPS:
         job = jobs[f"montage/schritt-{s.nr:02d}.webp"]
-        assert job.guide is not None, f"step {s.nr}: no arrow"
+        if s.bewegung in ("stecken", "schieben", "drehen"):
+            assert job.guide is not None, f"step {s.nr}: no arrow"
+        else:
+            assert job.guide is None and job.rotation is None, f"step {s.nr}: unexpected arrow"
 
 
-def test_rotation_arrow_for_drehen(jobs):
+def test_rotation_arrow_goes_around_the_cup(jobs):
+    cup = next(p for p in PARTS if p["id"] == "becher")["bbox_world_mm"]
     for s in STEPS:
         job = jobs[f"montage/schritt-{s.nr:02d}.webp"]
         if s.bewegung != "drehen":
             assert job.rotation is None
             continue
         rot = job.rotation
-        assert rot is not None and rot.ccw == s.abnehmen
-        assert rot.axis == s.richtung
-        assert rot.radius > 31.0  # wider than the lid (becherdeckel, r 31)
+        unscrew_ccw = style.ROTATION["unscrew_ccw_from_above"]
+        assert rot.ccw == (unscrew_ccw if s.abnehmen else not unscrew_ccw)
+        assert rot.axis == (0.0, 0.0, 1.0)
+        assert rot.radius > 29.7  # wider than the cup
         assert abs(rot.center[0]) < 1 and abs(rot.center[1]) < 1
+        off = job.offsets["becher"]
+        assert cup["min"][2] + off[2] < rot.center[2] < cup["max"][2] + off[2]
 
 
 def test_lockstoff_step(jobs):
-    s = next(s for s in STEPS if "Lockstoff" in s.kaufteile)
+    s = next(s for s in STEPS if "Lockstoff" in s.material)
     job = jobs[f"montage/schritt-{s.nr:02d}.webp"]
-    assert job.standins["lockstoff"].highlight
-    assert job.guide.start == tuple(style.STANDINS["lockstoff"]["guide"][0])
+    assert job.standins["lockstoff"].highlight and job.guide is None
     assert not jobs[f"montage/schritt-{s.nr + 1:02d}.webp"].standins["lockstoff"].highlight
 
 
@@ -155,7 +188,7 @@ def test_whole_product_jobs(jobs):
     assert set(titel.shown) == {p["id"] for p in PARTS}
     assert titel.highlight == set(style.TITELBILD["highlight"])
     expl = jobs["montage/explosion.webp"]
-    assert set(expl.shown) == {p["id"] for p in PARTS}
+    assert set(expl.shown) == {p["id"] for p in PARTS} - {"docht"}
     for p in PARTS:
         teil = jobs[f"montage/teile/{p['id']}.webp"]
         assert teil.shown == [p["id"]]
@@ -238,11 +271,12 @@ def test_images_are_not_blank(render_dir):
 
 def test_missing_part_aborts_with_name(export_dir, tmp_path):
     bad = tmp_path / "montage.yaml"
-    bad.write_text(MONTAGE.read_text(encoding="utf-8").replace("neu: [docht]", "neu: [docht_fehlt]"),
+    assert "neu: [staender]" in MONTAGE.read_text(encoding="utf-8")
+    bad.write_text(MONTAGE.read_text(encoding="utf-8").replace("neu: [staender]", "neu: [staender_fehlt]"),
                    encoding="utf-8")
     proc = run_render(export_dir / "parts.json", bad, tmp_path / "out", *TEST_ARGS)
     assert proc.returncode != 0
-    assert "docht_fehlt" in proc.stderr
+    assert "staender_fehlt" in proc.stderr
     assert not list((tmp_path / "out").rglob("*.webp"))
 
 
