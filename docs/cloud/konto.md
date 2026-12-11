@@ -3,30 +3,30 @@ produkt: cloud
 thema: Konto
 gilt_fuer: "Hivora Cloud 1.80.1"
 zusammenfassung: "Wie lege ich ein Konto in der Hivora Cloud an, melde mich an und passe meine Kontoeinstellungen an?"
-stand: "2026-12-10"
+stand: "2026-12-11"
 ---
 
 # Konto anlegen und anmelden
 
-Für die Hivora Cloud auf [hivora.eu](https://hivora.eu/) brauchen Sie ein
+Für die Hivora Cloud auf [hivora.eu](https://hivora.eu/) brauchst du ein
 Konto. Diese Seite beschreibt die Registrierung, die Anmeldung, die Wahl der
 Nutzungsart bei der ersten Anmeldung und die Kontoeinstellungen.
 
 ## Konto in der Hivora Cloud registrieren
 
-1. Öffnen Sie [hivora.eu](https://hivora.eu/) und wählen Sie auf der
+1. Öffne [hivora.eu](https://hivora.eu/) und wähle auf der
    Anmeldeseite unter **Noch kein Konto?** den Link **Registrieren**.
-2. Tragen Sie **Vorname**, **Nachname** und Ihre **E-Mail**-Adresse ein.
-3. Wählen Sie ein **Passwort** und geben Sie es unter **Passwort wiederholen**
+2. Trag **Vorname**, **Nachname** und deine **E-Mail**-Adresse ein.
+3. Wähle ein **Passwort** und gib es unter **Passwort wiederholen**
    ein zweites Mal ein. Das Passwort muss mindestens 12 und höchstens 128
    Zeichen lang sein und mindestens eine Zahl und ein Sonderzeichen enthalten.
    Unter dem Feld werden die erfüllten Regeln grün angezeigt.
-4. Wählen Sie unter **Ich bin** aus, zu welcher Gruppe Sie gehören, zum Beispiel
+4. Wähle unter **Ich bin** aus, zu welcher Gruppe du gehörst, zum Beispiel
    **Imker/in** oder **Hobby / Privatperson**.
-5. Bestätigen Sie, dass Sie die Datenschutzerklärung gelesen haben und
-   akzeptieren. Den Hivora-Newsletter können Sie zusätzlich abonnieren; das ist
+5. Bestätige, dass du die Datenschutzerklärung gelesen hast und
+   akzeptierst. Den Hivora-Newsletter kannst du zusätzlich abonnieren; das ist
    freiwillig.
-6. Klicken Sie auf **Konto erstellen**.
+6. Klick auf **Konto erstellen**.
 
 ```{image} /_assets/cloud/konto-registrieren.webp
 :alt: Registrierungsformular der Hivora Cloud mit Vorname, Nachname, E-Mail, Passwort, Passwort wiederholen, Auswahl „Ich bin“ und Zustimmung zur Datenschutzerklärung; die Schaltfläche „Konto erstellen“ ist hervorgehoben.
@@ -34,36 +34,36 @@ Nutzungsart bei der ersten Anmeldung und die Kontoeinstellungen.
 ```
 
 Die Hivora Cloud zeigt danach **Registrierung fast abgeschlossen** und schickt
-eine Verifizierungs-E-Mail an Ihre Adresse. Klicken Sie auf den Link in dieser
-E-Mail, um das Konto zu bestätigen. Erst danach können Sie sich anmelden. Ist
-keine E-Mail angekommen, sehen Sie auch im Spam-Ordner nach. Wenn Sie sich mit
-dem noch nicht bestätigten Konto anmelden wollen, schickt die Hivora Cloud die
+eine Verifizierungs-E-Mail an deine Adresse. Klick auf den Link in dieser
+E-Mail, um das Konto zu bestätigen. Erst danach kannst du dich anmelden. Ist
+keine E-Mail angekommen, sieh auch im Spam-Ordner nach. Wenn du dich mit
+dem noch nicht bestätigten Konto anmelden willst, schickt die Hivora Cloud die
 Verifizierungs-E-Mail erneut.
 
 ## In der Hivora Cloud anmelden
 
-1. Öffnen Sie [hivora.eu](https://hivora.eu/) und gehen Sie zur Anmeldung.
-2. Geben Sie Ihre **E-Mail**-Adresse und Ihr **Passwort** ein.
-3. Klicken Sie auf **Anmelden**.
+1. Öffne [hivora.eu](https://hivora.eu/) und geh zur Anmeldung.
+2. Gib deine **E-Mail**-Adresse und dein **Passwort** ein.
+3. Klick auf **Anmelden**.
 
 ```{image} /_assets/cloud/konto-anmelden.webp
 :alt: Anmeldeseite der Hivora Cloud „Willkommen zurück“ mit den Feldern E-Mail und Passwort; die Schaltfläche „Anmelden“ ist hervorgehoben, darunter „Mit Passkey anmelden“ und der Link „Registrieren“.
 :width: 100%
 ```
 
-Haben Sie den Einmalcode (OTP) für Ihr Konto eingeschaltet, schickt die Hivora
-Cloud nach dem Passwort einen Code per E-Mail. Tragen Sie ihn unter
-**Verifizierungscode** ein und klicken Sie auf **Verifizieren und anmelden**.
-Wenn Sie das Kästchen zum Merken des Geräts anhaken, fragt die Hivora Cloud auf
+Hast du den Einmalcode (OTP) für dein Konto eingeschaltet, schickt die Hivora
+Cloud nach dem Passwort einen Code per E-Mail. Trag ihn unter
+**Verifizierungscode** ein und klick auf **Verifizieren und anmelden**.
+Wenn du das Kästchen zum Merken des Geräts anhaken, fragt die Hivora Cloud auf
 diesem Gerät 30 Tage lang keinen Code mehr ab.
 
 ## Passwort für die Hivora Cloud vergessen
 
-1. Klicken Sie auf der Anmeldeseite neben dem Passwortfeld auf
+1. Klick auf der Anmeldeseite neben dem Passwortfeld auf
    **Passwort vergessen**.
-2. Geben Sie Ihre E-Mail-Adresse ein und klicken Sie auf
+2. Gib deine E-Mail-Adresse ein und klick auf
    **Link zum Zurücksetzen senden**.
-3. Öffnen Sie den Link in der E-Mail und legen Sie ein neues Passwort fest.
+3. Öffne den Link in der E-Mail und leg ein neues Passwort fest.
 
 ## Nutzungsart bei der ersten Anmeldung wählen
 
@@ -91,9 +91,9 @@ Bei der ersten Anmeldung mit einem neuen Konto fragt die Hivora Cloud
     mit einem Onboarding.
 :::
 
-Die aktuellen Preise und Aktionen stehen auf den Karten selbst. Klicken Sie
+Die aktuellen Preise und Aktionen stehen auf den Karten selbst. Klick
 unter der passenden Karte auf die Schaltfläche, zum Beispiel
-**Mit Beobachter fortfahren**. Laut Hinweis auf der Seite können Sie später
+**Mit Beobachter fortfahren**. Laut Hinweis auf der Seite kannst du später
 wechseln.
 
 ```{image} /_assets/cloud/konto-nutzung-waehlen.webp
@@ -101,25 +101,25 @@ wechseln.
 :width: 100%
 ```
 
-Ihren aktuellen persönlichen Plan sehen Sie später jederzeit im Benutzermenü
+Deinen aktuellen persönlichen Plan siehst du später jederzeit im Benutzermenü
 oben rechts unter **Pläne & Lizenzen**. Dort steht unter
 **Mein persönlicher Plan** zum Beispiel **Beobachter** mit der Schaltfläche
 **Unterstützer werden**, und unter **Meine Organisationen** die Vereine, in
-denen Sie Mitglied sind.
+denen du Mitglied bist.
 
 ## Kontoeinstellungen der Hivora Cloud öffnen
 
-Klicken Sie oben rechts auf Ihre E-Mail-Adresse und wählen Sie
+Klick oben rechts auf deine E-Mail-Adresse und wähle
 **Kontoeinstellungen**. Die Einstellungen haben vier Reiter: **Profil**,
 **Sicherheit**, **Präferenzen** und **Benachrichtigungen**.
 
-Unter **Profil** pflegen Sie **Vorname**, **Nachname** und optional eine
+Unter **Profil** pflegst du **Vorname**, **Nachname** und optional eine
 **Telefonnummer** im internationalen Format (zum Beispiel +4930123456). Name und
-Telefonnummer sehen die Organisationen, in denen Sie Mitglied sind. Die
+Telefonnummer sehen die Organisationen, in denen du Mitglied bist. Die
 E-Mail-Adresse lässt sich hier nicht ändern. Unter **Bevorzugtes Gebiet**
-können Sie ein Verwaltungsgebiet suchen und auswählen, das die Hivora Cloud als
-Standardfilter für Statistiken, Sichtungen und Karten verwendet. Speichern Sie
-Ihre Änderungen mit **Speichern**.
+kannst du ein Verwaltungsgebiet suchen und auswählen, das die Hivora Cloud als
+Standardfilter für Statistiken, Sichtungen und Karten verwendet. Speichere
+deine Änderungen mit **Speichern**.
 
 ```{image} /_assets/cloud/konto-einstellungen.webp
 :alt: Kontoeinstellungen der Hivora Cloud, Reiter Profil, mit den Feldern Vorname, Nachname, E-Mail, Telefonnummer und dem Abschnitt Bevorzugtes Gebiet.
@@ -128,15 +128,15 @@ Ihre Änderungen mit **Speichern**.
 
 ## Passwort und Einmalcode (OTP) in der Hivora Cloud einstellen
 
-Im Reiter **Sicherheit** der Kontoeinstellungen ändern Sie Ihr Passwort: Geben
-Sie das **Aktuelle Passwort** ein, dann zweimal das neue Passwort, und klicken
-Sie auf **Speichern**.
+Im Reiter **Sicherheit** der Kontoeinstellungen änderst du dein Passwort: Gib
+das **Aktuelle Passwort** ein, dann zweimal das neue Passwort, und klick
+auf **Speichern**.
 
-Im Abschnitt **OTP** desselben Reiters schalten Sie den Einmalcode ein. Ist der
+Im Abschnitt **OTP** desselben Reiters schaltest du den Einmalcode ein. Ist der
 Schalter an, verlangt jede Anmeldung zusätzlich einen Code, den die Hivora Cloud
 per E-Mail schickt. Zum Ausschalten schickt die Hivora Cloud ebenfalls einen
-Code per E-Mail, den Sie zur Bestätigung eingeben. Darunter listet die Hivora
-Cloud die Geräte, die Sie bei der Anmeldung für 30 Tage gemerkt haben.
+Code per E-Mail, den du zur Bestätigung eingibst. Darunter listet die Hivora
+Cloud die Geräte, die du bei der Anmeldung für 30 Tage gemerkt hast.
 
 ```{image} /_assets/cloud/konto-sicherheit.webp
 :alt: Abschnitt OTP in den Kontoeinstellungen der Hivora Cloud mit dem hervorgehobenen Schalter für den Einmalcode bei der Anmeldung und der leeren Liste der gemerkten Geräte.
@@ -144,16 +144,16 @@ Cloud die Geräte, die Sie bei der Anmeldung für 30 Tage gemerkt haben.
 ```
 
 Solange der Einmalcode ausgeschaltet ist, zeigt die Hivora Cloud oben auf jeder
-Seite einen gelben Hinweis, dass Ihr Konto noch nicht durch
+Seite einen gelben Hinweis, dass dein Konto noch nicht durch
 Zwei-Faktor-Authentifizierung geschützt ist. Der Link **Jetzt aktivieren**
 führt direkt zu diesem Abschnitt.
 
 ## Sprache der Hivora Cloud ändern
 
-Im Reiter **Präferenzen** der Kontoeinstellungen wählen Sie unter
+Im Reiter **Präferenzen** der Kontoeinstellungen wählst du unter
 **Bevorzugte Sprache** die Sprache der Oberfläche: Deutsch, Englisch,
 Französisch, Spanisch oder Italienisch. Die Hivora Cloud speichert die Auswahl
-sofort und stellt die Oberfläche gleich um. Die Sprache gehört zu Ihrem Konto
+sofort und stellt die Oberfläche gleich um. Die Sprache gehört zu deinem Konto
 und gilt bei jeder Anmeldung.
 
 ```{image} /_assets/cloud/konto-sprache.webp
@@ -161,5 +161,5 @@ und gilt bei jeder Anmeldung.
 :width: 100%
 ```
 
-Im selben Reiter können Sie den Hivora-Newsletter mit **Abonnieren** bestellen.
-Abbestellen können Sie ihn über den Link am Ende jeder Newsletter-E-Mail.
+Im selben Reiter kannst du den Hivora-Newsletter mit **Abonnieren** bestellen.
+Abbestellen kannst du ihn über den Link am Ende jeder Newsletter-E-Mail.

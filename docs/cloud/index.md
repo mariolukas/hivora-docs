@@ -3,7 +3,7 @@ produkt: cloud
 thema: Hivora Cloud
 gilt_fuer: "Hivora Cloud 1.80.1"
 zusammenfassung: "Was ist die Hivora Cloud und welche Anleitungen gibt es dazu?"
-stand: "2026-12-10"
+stand: "2026-12-11"
 ---
 
 # Hivora Cloud
@@ -16,13 +16,13 @@ Sichtungen und Nestmeldungen ihrer Region.
 
 ## Wofür die Hivora Cloud da ist
 
-In der Hivora Cloud können Sie, je nach gewählter Nutzungsart und Rolle:
+In der Hivora Cloud kannst du, je nach gewählter Nutzungsart und Rolle:
 
-- Ihre Hivora Sense Locktöpfe anlegen, übernehmen und verwalten,
-- die Sichtungen Ihrer Locktöpfe mit Bild, Zeitpunkt und Koordinaten ansehen,
-- Kennzahlen und Verläufe zu Ihren Locktöpfen auswerten,
+- deine Hivora Sense Locktöpfe anlegen, übernehmen und verwalten,
+- die Sichtungen deiner Locktöpfe mit Bild, Zeitpunkt und Koordinaten ansehen,
+- Kennzahlen und Verläufe zu deinen Locktöpfen auswerten,
 - als Mitglied eines Vereins das Dashboard, die Einzelsichtungen und die
-  Nestmeldungen Ihrer Region sehen,
+  Nestmeldungen deiner Region sehen,
 - als Verwalterin oder Verwalter eines Vereins Mitglieder hinzufügen,
 - als Verein gemeldete Nester bearbeiten und Meldeformulare für die eigene
   Webseite anlegen,
@@ -55,7 +55,7 @@ In der Hivora Cloud können Sie, je nach gewählter Nutzungsart und Rolle:
 - {doc}`/cloud/ueberblick`: Aufbau der Oberfläche, Dashboard und Benutzermenü.
 - {doc}`/cloud/locktoepfe`: Hivora Sense Locktöpfe hinzufügen, übernehmen,
   anpassen und entfernen, Locktopf-Statistik.
-- {doc}`/cloud/sichtungen`: Sichtungen Ihrer Locktöpfe ansehen und filtern,
+- {doc}`/cloud/sichtungen`: Sichtungen deiner Locktöpfe ansehen und filtern,
   Einzelsichtungen im Verein.
 - {doc}`/cloud/verein`: Einen Verein anlegen, Mitglieder hinzufügen, Rollen.
 - {doc}`/cloud/nester`: Gemeldete Nester im Verein übernehmen, bearbeiten und

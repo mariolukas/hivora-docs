@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Hivora Sense\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 02:31+0100\n"
+"POT-Creation-Date: 2026-12-11 09:03+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: en <LL@li.org>\n"
@@ -105,7 +105,7 @@ msgstr ""
 msgid ""
 "**Hivora Sense** ergänzt den Locktopf um eine kleine Kamera mit "
 "**automatischer Erkennung**. Anstatt stundenlang selbst vor dem Topf zu "
-"sitzen und auf die Hornisse zu warten, übernimmt die Technik das für Sie:"
+"sitzen und auf die Hornisse zu warten, übernimmt die Technik das für dich:"
 msgstr ""
 "**Hivora Sense** extends the bait station with a small camera featuring "
 "**automatic detection**. Instead of sitting in front of the station for "
@@ -129,9 +129,9 @@ msgstr ""
 
 #: ../../sense/einfuehrung.md:46
 msgid ""
-"**Überwachung rund um die Uhr:** Sie erfahren genau, wie oft und zu welchen "
-"Zeiten die Hornissen den Topf anfliegen – auch wenn Sie gerade nicht vor Ort"
-" sind."
+"**Überwachung rund um die Uhr:** Du erfährst genau, wie oft und zu welchen "
+"Zeiten die Hornissen den Topf anfliegen – auch wenn du gerade nicht vor Ort "
+"bist."
 msgstr ""
 "**Round-the-clock monitoring:** You find out exactly how often and at what "
 "times the hornets visit the station – even when you are not on site."
@@ -166,12 +166,12 @@ msgstr "The build follows these pages:"
 
 #: ../../sense/einfuehrung.md:63
 #, python-brace-format
-msgid "{doc}`/sense/material`: Was Sie drucken und kaufen müssen."
+msgid "{doc}`/sense/material`: Was du drucken und kaufen musst."
 msgstr "{doc}`/sense/material`: what you need to print and buy."
 
 #: ../../sense/einfuehrung.md:64
 #, python-brace-format
-msgid "{doc}`/sense/3d-druck`: Wie Sie die Teile drucken."
+msgid "{doc}`/sense/3d-druck`: Wie du die Teile druckst."
 msgstr "{doc}`/sense/3d-druck`: how to print the parts."
 
 #: ../../sense/einfuehrung.md:65
@@ -201,7 +201,7 @@ msgstr "{doc}`/sense/software`: install the firmware and set up Hivora Sense."
 
 #: ../../sense/einfuehrung.md:71
 #, python-brace-format
-msgid "Hilfe bei Problemen finden Sie unter {doc}`/sense/fehlersuche`."
+msgid "Hilfe bei Problemen findest du unter {doc}`/sense/fehlersuche`."
 msgstr "Help with problems is available under {doc}`/sense/fehlersuche`."
 
 #: ../../sense/einfuehrung.md:73

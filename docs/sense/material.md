@@ -8,13 +8,13 @@ stand: "2026-12-11"
 
 # Material und Stückliste
 
-Diese Seite listet alles auf, was Sie für den Aufbau eines Hivora Sense
-brauchen: die Druckteile, die Kaufteile und das Werkzeug. Gelötet wird nichts.
+Diese Seite listet alles auf, was du für den Aufbau eines Hivora Sense
+brauchst: die Druckteile, die Kaufteile und das Werkzeug. Gelötet wird nichts.
 
 ## Druckteile von Hivora Sense
 
-Diese Teile drucken Sie selbst oder lassen sie drucken. Wie Sie sie auf dem
-Druckbett ausrichten, steht unter {doc}`/sense/3d-druck`.
+Diese Teile druckst du selbst oder lässt sie drucken. Wie du sie auf dem
+Druckbett ausrichtest, steht unter {doc}`/sense/3d-druck`.
 
 :::{list-table}
 :header-rows: 1
@@ -55,12 +55,12 @@ Druckbett ausrichten, steht unter {doc}`/sense/3d-druck`.
   - 1
 :::
 
-Drucken Sie die Gehäusehälften mit `_Kuehl` im Dateinamen. Sie haben oben eine
-Öffnung, durch die Sie den Kühlkörper der Kamera auf die XIAO-Platine kleben.
+Drucke die Gehäusehälften mit `_Kuehl` im Dateinamen. Sie haben oben eine
+Öffnung, durch die du den Kühlkörper der Kamera auf die XIAO-Platine klebst.
 Die Dateien ohne `_Kuehl` (`Kameragehaeuse_links_liegend_Drucklage.stl` und
 `Kameragehaeuse_rechts_liegend_Drucklage.stl`) sind eine Alternative mit einer
 kleineren Öffnung oben. Die Montageanleitung zeigt die Ausführung mit `_Kuehl`.
-Drucken Sie beide Hälften aus derselben Ausführung.
+Drucke beide Hälften aus derselben Ausführung.
 
 ## Kaufteile für Hivora Sense
 
@@ -102,7 +102,7 @@ Bezugsquellen für den **Seeed Studio XIAO ESP32-S3 Sense**:
 - [Reichelt](https://www.reichelt.de/de/de/shop/produkt/xiao_esp32s3_sense_wifi_bt_kamera_ov3660_ohne_header-358353)
 - [AliExpress](https://de.aliexpress.com/item/1005010129797593.html)
 
-Außerdem brauchen Sie:
+Außerdem brauchst du:
 
 - **microSD-Karte** für die Aufnahmen, zum Beispiel bei
   [Amazon.de](https://amzn.to/4gdnuPU). Sie ist beim XIAO ESP32-S3 Sense nicht
@@ -115,7 +115,7 @@ Außerdem brauchen Sie:
 
 ## Selbst gemacht: Lockstoff für Hivora Sense
 
-Den Lockstoff mischen Sie selbst an. Zutaten und Mischung stehen unter
+Den Lockstoff mischst du selbst an. Zutaten und Mischung stehen unter
 {doc}`/sense/lockstoff`.
 
 ## Werkzeug für den Aufbau von Hivora Sense
@@ -127,5 +127,5 @@ Den Lockstoff mischen Sie selbst an. Zutaten und Mischung stehen unter
 - Smartphone oder Laptop zum Testen der Verbindung
 
 Kein 3D-Drucker? In Deutschland gibt es viele Vereine, Maker Spaces und andere
-Orte mit Zugang zu 3D-Druckern. Solche Orte finden Sie auf der Karte unter
+Orte mit Zugang zu 3D-Druckern. Solche Orte findest du auf der Karte unter
 <https://maker-faire.de/makerspaces/>.

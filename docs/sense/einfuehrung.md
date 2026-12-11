@@ -37,15 +37,15 @@ Dochttopf grundsätzlich funktioniert, beschreibt die
 
 **Hivora Sense** ergänzt den Locktopf um eine kleine Kamera mit
 **automatischer Erkennung**. Anstatt stundenlang selbst vor dem Topf zu sitzen
-und auf die Hornisse zu warten, übernimmt die Technik das für Sie:
+und auf die Hornisse zu warten, übernimmt die Technik das für dich:
 
 - **Automatische Erkennung:** Die Kamera schaut von oben auf den Docht und
   erkennt per KI-Modell automatisch, ob eine Asiatische Hornisse zu sehen ist.
 - **Digitale Dokumentation:** Sobald eine Asiatische Hornisse landet, wird ein
   Foto gemacht und die Sichtung mit Zeitstempel gespeichert.
-- **Überwachung rund um die Uhr:** Sie erfahren genau, wie oft und zu welchen
-  Zeiten die Hornissen den Topf anfliegen – auch wenn Sie gerade nicht vor Ort
-  sind.
+- **Überwachung rund um die Uhr:** Du erfährst genau, wie oft und zu welchen
+  Zeiten die Hornissen den Topf anfliegen – auch wenn du gerade nicht vor Ort
+  bist.
 
 Hivora Sense ist ein reines Beobachtungsgerät: Die Tiere nehmen am Docht
 Lockstoff auf und
@@ -60,15 +60,15 @@ XIAO ESP32-S3 Sense. Gelötet wird nichts.
 
 Der Aufbau folgt diesen Seiten:
 
-1. {doc}`/sense/material`: Was Sie drucken und kaufen müssen.
-2. {doc}`/sense/3d-druck`: Wie Sie die Teile drucken.
+1. {doc}`/sense/material`: Was du drucken und kaufen musst.
+2. {doc}`/sense/3d-druck`: Wie du die Teile druckst.
 3. {doc}`/sense/kamera-vorbereiten`: Antenne, Platinen und SD-Karte der Kamera
    zusammenstecken.
 4. {doc}`/sense/montage`: Hivora Sense Schritt für Schritt zusammenbauen.
 5. {doc}`/sense/lockstoff`: Den Lockstoff anmischen und einfüllen.
 6. {doc}`/sense/software`: Firmware installieren und Hivora Sense einrichten.
 
-Hilfe bei Problemen finden Sie unter {doc}`/sense/fehlersuche`.
+Hilfe bei Problemen findest du unter {doc}`/sense/fehlersuche`.
 
 ## Grenzen der aktuellen Ausbaustufe von Hivora Sense
 

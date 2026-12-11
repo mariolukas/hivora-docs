@@ -3,12 +3,12 @@ produkt: sense
 thema: FAQ
 gilt_fuer: "Hivora Sense (Variante Rastung liegend)"
 zusammenfassung: "Was sind häufige Fragen zum Aufbau und Betrieb von Hivora Sense?"
-stand: "2026-12-10"
+stand: "2026-12-11"
 ---
 
 # Häufige Fragen zu Hivora Sense
 
-Hier finden Sie kurze Antworten auf häufige Fragen zu Hivora Sense. Ausführliche
+Hier findest du kurze Antworten auf häufige Fragen zu Hivora Sense. Ausführliche
 Hilfe bei Problemen steht unter {doc}`/sense/fehlersuche`.
 
 ## Fängt Hivora Sense Hornissen?
@@ -26,13 +26,13 @@ werden gesteckt, gedreht oder mit einem Kabelbinder fixiert (siehe
 
 ## Brauche ich einen eigenen 3D-Drucker für Hivora Sense?
 
-Nein. Viele Vereine und Maker Spaces haben 3D-Drucker. Solche Orte finden Sie
+Nein. Viele Vereine und Maker Spaces haben 3D-Drucker. Solche Orte findest du
 auf der Karte unter <https://maker-faire.de/makerspaces/>. Welche Teile gedruckt
 werden, steht unter {doc}`/sense/material`.
 
 ## Welchen Lockstoff verwende ich für Hivora Sense?
 
-Den Lockstoff mischen Sie selbst aus hochprozentigem Schwarzbier, lieblichem
+Den Lockstoff mischst du selbst aus hochprozentigem Schwarzbier, lieblichem
 Weißwein und Himbeersirup zu gleichen Teilen. Die Anleitung steht unter
 {doc}`/sense/lockstoff`.
 
@@ -50,13 +50,13 @@ Fehler. Details stehen unter {doc}`/sense/fehlersuche`.
 
 ## Funktioniert Hivora Sense ohne WLAN?
 
-Ja. Ohne WLAN speichert Hivora Sense die Bilder auf der SD-Karte. Sie holen sie
+Ja. Ohne WLAN speichert Hivora Sense die Bilder auf der SD-Karte. Du holst sie
 mit der HornetLog App per Bluetooth ab oder über die Galerie im eigenen WLAN des
 Locktopfs. Die Einrichtung beschreibt {doc}`/sense/software`.
 
 ## Wie lange läuft Hivora Sense mit einer Powerbank?
 
 Mit einer Powerbank mit 20.000 mAh läuft Hivora Sense erfahrungsgemäß bis zu
-fünf Tage. Wählen Sie in den Einstellungen den Ruhezustand „Peripherie aus“,
+fünf Tage. Wähle in den Einstellungen den Ruhezustand „Peripherie aus“,
 damit sich die Powerbank nicht abschaltet. Mehr dazu unter
 {doc}`/sense/fehlersuche`.

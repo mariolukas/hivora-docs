@@ -52,9 +52,9 @@ ein Blick auf den Locktopf genügt.
 
 :::{note}
 Die LED sitzt auf der Platine des Kameramoduls im Kameragehäuse. Ihr Licht
-sehen Sie durch die drei Lichtschlitze seitlich am Kameragehäuse, unter dem
+siehst du durch die drei Lichtschlitze seitlich am Kameragehäuse, unter dem
 Dach. Solche Lichtschlitze gibt es auf beiden Seiten des Gehäuses. Das Licht
-ist schwach: Schauen Sie von nahem und von schräg unten unter das Dach.
+ist schwach: Schau von nahem und von schräg unten unter das Dach.
 
 ```{image} /_assets/sense/montage/led-fenster.webp
 :alt: Rendering von schräg unten unter das Dach von Hivora Sense: ein oranger Pfeil zeigt auf die drei kleinen waagerechten Lichtschlitze seitlich am Kameragehäuse, durch die das Licht der LED zu sehen ist
@@ -161,8 +161,8 @@ Nach der ersten Inbetriebnahme sollte regelmäßig geprüft werden:
 - Ist das Gehäuse dicht?
 - Muss die Kamera neu ausgerichtet werden?
 
-Erfahrungen aus dem Außeneinsatz sind besonders wertvoll. Wenn Sie etwas
-beobachten, teilen Sie es gerne im [Hivora Community Forum](https://hivora.discourse.group/).
+Erfahrungen aus dem Außeneinsatz sind besonders wertvoll. Wenn du etwas
+beobachtest, teile es gerne im [Hivora Community Forum](https://hivora.discourse.group/).
 
 ## Software-Installation
 

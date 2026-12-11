@@ -43,7 +43,7 @@ Missing or invalid `produkt`, `zusammenfassung` or `stand` gives a Sphinx warnin
 - One page = one task or topic. Instructions are numbered steps, one action each.
 - Every image has meaningful alt text describing what it shows (the RAG agent sees only text).
 - Facts about hornets, devices, numbers only from verified sources (repo code, firmware, datasheets, Mario's confirmation). If unsure, ask or leave it out. Never invent specs.
-- Address the reader with "Sie"; match the tone of existing pages (read one in the same section first).
+- Address the reader informally with lowercase "du"/"dein" (never "Sie"/"Ihr"), imperatives in the short form ("Steck", "Dreh", "Öffne", "Prüfe", "Wähle"); match the tone of existing pages (read one in the same section first). Quoted UI labels stay exactly as the UI shows them.
 - Terminology: Hivora Sense / Locktopf is an observation device, **never a trap ("Falle")**. English: "bait station", "Wi-Fi" (German: WLAN). A pytest guard fails on "trap" in EN catalogs. See `docs/hilfe/glossar.md` and `references/konventionen.md`.
 
 ## Add or change a page

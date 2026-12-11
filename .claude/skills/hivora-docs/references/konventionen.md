@@ -12,6 +12,10 @@
 
 Full multilingual list: `docs/hilfe/glossar.md` (currently a draft in `exclude_patterns`; the table is still the reference).
 
+## Form of address
+
+German pages address the reader informally with "du", always lowercase ("du", "dein", "dir", "dich"), never "Sie"/"Ihr"/"Ihnen". Use the short imperative where natural German allows it: "Steck", "Schieb", "Dreh", "Leg", "Klick"; keep the -e where the short form sounds wrong: "Öffne", "Prüfe", "Wähle", "Bestätige". Frontmatter `zusammenfassung` questions stay in the first person ("Wie bereite ich …?"). UI labels quoted in „…“ or bold must match the real Hivora Cloud/App text, even if the UI itself uses "Sie". English translations simply use "you".
+
 ## MyST syntax used here
 
 - Cross-reference: ``{doc}`/sense/software` `` (absolute from `docs/`).

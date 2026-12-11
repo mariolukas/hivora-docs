@@ -3,7 +3,7 @@ produkt: sense
 thema: Software-Installation
 gilt_fuer: "Hivora Sense (Variante Rastung liegend)"
 zusammenfassung: "Wie installiere ich die Firmware und koppele den Locktopf mit der HornetLog App?"
-stand: "2026-12-10"
+stand: "2026-12-11"
 ---
 
 # Installation Software
@@ -97,7 +97,7 @@ nicht mehr. Daten auf der SD-Karte bleiben unberührt.
 ```
 
 Es öffnet sich ein Browserfenster, das anzeigt, dass die Webseite Zugriff auf den
-USB-Anschluss anfordert. Wählen Sie in dem angezeigten Kasten die USB-Verbindung
+USB-Anschluss anfordert. Wähle in dem angezeigten Kasten die USB-Verbindung
 des Controllers aus. In der Regel ist dies, wie im Bild zu sehen, ein Eintrag wie
 „usbmodem3101“.
 
@@ -107,7 +107,7 @@ vom Computer getrennt werden. Danach sollte nur noch das Kameramodul übrig
 bleiben.
 :::
 
-Anschließend klicken Sie auf „Verbinden“. Die Übertragung der Software beginnt,
+Anschließend klickst du auf „Verbinden“. Die Übertragung der Software beginnt,
 und die Software wird auf dem Kameramodul installiert. Dieser Vorgang kann einen
 Moment dauern.
 
@@ -119,7 +119,7 @@ Moment dauern.
 Nach der Installation kann das Fenster über die Schaltfläche „Schließen“
 geschlossen werden.
 
-Anschließend muss das Kameramodul einmal vom Strom getrennt werden. Ziehen Sie
+Anschließend muss das Kameramodul einmal vom Strom getrennt werden. Zieh
 dazu den USB-C-Stecker aus dem Computer. Nach ein paar Sekunden kann der Stecker
 wieder eingesteckt werden. Das Kameramodul startet nun neu und lädt die eben
 übertragene Software.
@@ -164,9 +164,9 @@ erforderlich. Ältere Versionen unterstützen Locktöpfe noch nicht. Bei
 Installationen ab dem 26.06.2026 ist Version 1.3.0 bereits installiert.
 :::
 
-Installieren Sie nun die App auf Ihrem Smartphone. Sie finden die App unter dem
+Installiere nun die App auf deinem Smartphone. Du findest die App unter dem
 Namen „HornetLog“ im Apple App Store und bei Google Play. Am schnellsten geht es,
-indem Sie den passenden QR-Code mit der Kamera Ihres Smartphones scannen:
+indem du den passenden QR-Code mit der Kamera deines Smartphones scannst:
 
 ```{raw} html
 <div class="store-grid">
@@ -195,7 +195,7 @@ indem Sie den passenden QR-Code mit der Kamera Ihres Smartphones scannen:
 </div>
 ```
 
-Nachdem die App installiert und geöffnet wurde, wechseln Sie in der unteren
+Nachdem die App installiert und geöffnet wurde, wechselst du in der unteren
 Navigationsleiste in den Bereich „Mehr“.
 
 ```{image} /_assets/sense/31-whatsapp-image-2026-06-24-at-21-53-27.jpeg
@@ -203,7 +203,7 @@ Navigationsleiste in den Bereich „Mehr“.
 :width: 35%
 ```
 
-Dort finden Sie den Punkt „Meine Hivora Sense Locktöpfe“. Wählen Sie diesen Punkt
+Dort findest du den Punkt „Meine Hivora Sense Locktöpfe“. Wähle diesen Punkt
 aus. Die App wechselt nun zur Übersichtsseite der Locktöpfe.
 
 Über das „+“-Icon unten rechts kann ein neuer Locktopf hinzugefügt werden. Nach
@@ -216,15 +216,15 @@ oder die Geräte-ID und PIN direkt eingegeben werden können.
 ```
 
 Besonders unkompliziert und ohne Tippfehler geht es über den QR-Code weiter.
-Tippen Sie dazu auf „QR-Code scannen“. Anschließend wird die Kamera des
+Tippe dazu auf „QR-Code scannen“. Anschließend wird die Kamera des
 Smartphones geöffnet.
 
 Nun muss im noch geöffneten Dialog im hivora.eu-Account der QR-Code mit der App
 gescannt werden. Anschließend erscheint der Locktopf automatisch in der Liste der
 Locktöpfe in der App.
 
-Sollten Sie bereits voreilig auf „Einrichtung abschließen“ geklickt haben, können
-Sie den Dialog mit dem QR-Code jederzeit über das Stift-Symbol wieder öffnen.
+Solltest du bereits voreilig auf „Einrichtung abschließen“ geklickt haben, kannst
+du den Dialog mit dem QR-Code jederzeit über das Stift-Symbol wieder öffnen.
 
 ```{image} /_assets/sense/33-bildschirmfoto-2026-06-24-um-22-04-03.png
 :alt: Dialog über das Stift-Symbol erneut öffnen
@@ -238,7 +238,7 @@ Ab jetzt kann man den Locktopf jederzeit über die App synchronisieren.
 :width: 35%
 ```
 
-Zum Synchronisieren tippen Sie auf die Schaltfläche „Sync“. Dabei werden folgende
+Zum Synchronisieren tippst du auf die Schaltfläche „Sync“. Dabei werden folgende
 Daten synchronisiert:
 
 - alle Bilder von der SD-Karte des Locktopfs in die App
@@ -250,7 +250,7 @@ anschließend in die Cloud synchronisiert. Dort können später jederzeit die
 eigenen Statistiken angesehen werden.
 
 :::{note}
-Die Verbindung zum Locktopf wird über Bluetooth hergestellt. Sie müssen sich
+Die Verbindung zum Locktopf wird über Bluetooth hergestellt. Du musst dich
 daher in unmittelbarer Nähe zum Locktopf befinden. Ein blaues Banner in der
 Locktopf-Kachel zeigt an, welcher Locktopf aktuell in Reichweite ist.
 :::
@@ -261,7 +261,7 @@ Das Kameramodul öffnet bei jedem Start automatisch ein eigenes kleines WLAN. Da
 gilt zum Beispiel, wenn der Strom getrennt und anschließend wieder verbunden
 wird. Dieses WLAN trägt den Namen des Locktopfs.
 
-Um die erweiterten Einstellungen zu erreichen, folgen Sie einfach den Schritten
+Um die erweiterten Einstellungen zu erreichen, folge einfach den Schritten
 im Abschnitt „Im lokalen WLAN“.
 
 ```{image} /_assets/sense/35-bildschirmfoto-2026-06-24-um-22-13-08.png
@@ -269,7 +269,7 @@ im Abschnitt „Im lokalen WLAN“.
 :width: 100%
 ```
 
-Sollten Sie sich zuvor anders entschieden haben, können Sie die Anleitung zur
+Solltest du dich zuvor anders entschieden haben, kannst du die Anleitung zur
 Einrichtung jederzeit über das kleine Stift-Symbol erneut aufrufen. Dort findet
 man die Anweisungen unter „WLAN-Betrieb“.
 
@@ -286,8 +286,8 @@ leer.
 Für den Offline-Betrieb ist die Konfiguration an dieser Stelle abgeschlossen. Ab
 sofort steht der smarte Locktopf zur Verfügung.
 
-Wenn Sie die Sichtungen des Locktopfs im Betrieb ohne Internetverbindung
-kontrollieren möchten, müssen Sie sich in der Nähe des Locktopfs, zum Beispiel mit
+Wenn du die Sichtungen des Locktopfs im Betrieb ohne Internetverbindung
+kontrollieren möchtest, musst du dich in der Nähe des Locktopfs, zum Beispiel mit
 einem Smartphone, mit dem WLAN des Kameramoduls verbinden. Die Bilder können
 anschließend über den Download-Button heruntergeladen werden.
 
@@ -309,8 +309,8 @@ App eine Alarmierungszone am Standort des Locktopfs eingerichtet wurde.
 :width: 60%
 ```
 
-Zum Verbinden mit dem heimischen WLAN wählen Sie aus der Liste einfach das
-gewünschte WLAN aus und geben das dazugehörige Passwort ein.
+Zum Verbinden mit dem heimischen WLAN wählst du aus der Liste einfach das
+gewünschte WLAN aus und gibst das dazugehörige Passwort ein.
 
 Nach dem Speichern wird das Hivora Sense Kameramodul neu gestartet. Anschließend
 sollte auch der verwendete Computer wieder mit dem regulären WLAN mit

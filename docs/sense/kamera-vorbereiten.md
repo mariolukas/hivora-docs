@@ -8,14 +8,14 @@ stand: "2026-12-11"
 
 # Kamera vorbereiten
 
-Bevor die Kamera in das Gehäuse von Hivora Sense kommt, stecken Sie die
-Elektronik des **Seeed Studio XIAO ESP32-S3 Sense** zusammen. Dafür brauchen Sie
+Bevor die Kamera in das Gehäuse von Hivora Sense kommt, steckst du die
+Elektronik des **Seeed Studio XIAO ESP32-S3 Sense** zusammen. Dafür brauchst du
 kein Werkzeug und keinen Lötkolben. Danach geht es weiter mit der
 {doc}`/sense/montage`.
 
 ## Teile der Kamera bereitlegen
 
-Legen Sie alle Teile des XIAO ESP32-S3 Sense bereit. Bis auf die microSD-Karte
+Leg alle Teile des XIAO ESP32-S3 Sense bereit. Bis auf die microSD-Karte
 sind alle Teile im Lieferumfang:
 
 - kleine Hauptplatine mit USB-C-Buchse
@@ -32,7 +32,7 @@ sind alle Teile im Lieferumfang:
 ## Schutzfolie von der Kameralinse entfernen
 
 Im Auslieferungszustand klebt auf der Linse der Kamera eine kleine Schutzfolie.
-Ziehen Sie diese Folie ab. Mit Folie bleibt das Bild von Hivora Sense unscharf.
+Zieh diese Folie ab. Mit Folie bleibt das Bild von Hivora Sense unscharf.
 
 ```{image} /_assets/sense/kamera/schutzfolie-auf-der-linse.jpeg
 :alt: Kameraplatine des XIAO ESP32-S3 Sense in der Verpackung, ein Pfeil zeigt auf die grüne Schutzfolie an der Kameralinse
@@ -41,10 +41,10 @@ Ziehen Sie diese Folie ab. Mit Folie bleibt das Bild von Hivora Sense unscharf.
 
 ## WLAN-Antenne an die Hauptplatine stecken
 
-1. Legen Sie die Hauptplatine so hin, dass die USB-C-Buchse nach unten zeigt.
-2. Setzen Sie den runden Stecker der WLAN-Antenne auf den Anschluss an der
+1. Leg die Hauptplatine so hin, dass die USB-C-Buchse nach unten zeigt.
+2. Setz den runden Stecker der WLAN-Antenne auf den Anschluss an der
    oberen rechten Ecke der Hauptplatine.
-3. Drücken Sie den Stecker mit leichtem Druck auf, bis er fest sitzt.
+3. Drück den Stecker mit leichtem Druck auf, bis er fest sitzt.
 
 ```{image} /_assets/sense/kamera/wlan-antenne-anstecken.jpeg
 :alt: Hauptplatine des XIAO ESP32-S3 Sense mit USB-C-Buchse unten, ein Pfeil zeigt auf den Antennenstecker oben rechts
@@ -53,7 +53,7 @@ Ziehen Sie diese Folie ab. Mit Folie bleibt das Bild von Hivora Sense unscharf.
 
 ## Hauptplatine und Kameraplatine zusammenstecken
 
-Hauptplatine und Kameraplatine haben je einen Steckverbinder. Stecken Sie beide
+Hauptplatine und Kameraplatine haben je einen Steckverbinder. Steck beide
 Platinen mit sanftem Druck aufeinander, bis sie fest verbunden sind.
 
 ```{image} /_assets/sense/kamera/platinen-zusammenstecken.jpeg
@@ -68,7 +68,7 @@ Platinen mit sanftem Druck aufeinander, bis sie fest verbunden sind.
 
 ## microSD-Karte einstecken
 
-Schieben Sie die microSD-Karte in den Slot unter der Kamera. Die Karte ragt
+Schieb die microSD-Karte in den Slot unter der Kamera. Die Karte ragt
 danach sichtbar aus dem Slot heraus. Der Slot ist nicht dafür gemacht, die Karte
 ganz zu versenken.
 
@@ -79,10 +79,10 @@ ganz zu versenken.
 
 ## Kühlkörper beiseitelegen
 
-Kleben Sie den Kühlkörper jetzt noch nicht auf. Legen Sie ihn beiseite. Sie
-kleben ihn erst auf, wenn das Kameragehäuse geschlossen ist: von oben durch die
+Kleb den Kühlkörper jetzt noch nicht auf. Leg ihn beiseite. Du
+klebst ihn erst auf, wenn das Kameragehäuse geschlossen ist: von oben durch die
 Öffnung im Gehäuse auf die XIAO-Platine. Das beschreibt die
 {doc}`/sense/montage` unter {ref}`montage-kuehlkoerper`.
 
-Die vorbereitete Elektronik legen Sie danach in die rechte Gehäusehälfte. Das
+Die vorbereitete Elektronik legst du danach in die rechte Gehäusehälfte. Das
 beschreibt die {doc}`/sense/montage` ab dem Schritt „Elektronik einlegen“.

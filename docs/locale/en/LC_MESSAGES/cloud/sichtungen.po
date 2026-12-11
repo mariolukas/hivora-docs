@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Hivora\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-10 15:20+0100\n"
+"POT-Creation-Date: 2026-12-11 09:03+0100\n"
 "PO-Revision-Date: 2026-12-10 15:00+0100\n"
 "Last-Translator: Hivora Team\n"
 "Language-Team: en\n"
@@ -33,8 +33,8 @@ msgstr "View sightings in Hivora Cloud"
 #: ../../cloud/sichtungen.md:11
 msgid ""
 "Erkennt ein Hivora Sense Locktopf eine Asiatische Hornisse, landet die "
-"Sichtung in der Hivora Cloud. Ihre eigenen Locktöpfe sehen Sie unter "
-"**Locktopf-Sichtungen**. Als Mitglied eines Vereins sehen Sie außerdem unter"
+"Sichtung in der Hivora Cloud. Deine eigenen Locktöpfe siehst du unter "
+"**Locktopf-Sichtungen**. Als Mitglied eines Vereins siehst du außerdem unter"
 " **Einzelsichtungen** alle Sichtungen im Gebiet des Vereins."
 msgstr ""
 "When a Hivora Sense bait station detects an Asian hornet, the sighting ends "
@@ -43,14 +43,14 @@ msgstr ""
 "sightings in the association's area under **Individual sightings**."
 
 #: ../../cloud/sichtungen.md:16
-msgid "Die Sichtungen Ihrer Locktöpfe in der Hivora Cloud"
+msgid "Die Sichtungen deiner Locktöpfe in der Hivora Cloud"
 msgstr "The sightings of your bait stations in Hivora Cloud"
 
 #: ../../cloud/sichtungen.md:18
 msgid ""
-"Öffnen Sie im Menü links **Locktopf-Sichtungen**. Die Seite **Meine "
-"Locktopf-Sichtungen** listet die Sichtungen Ihrer Hivora Sense Locktöpfe, "
-"die neueste zuerst. Zu jeder Sichtung zeigt die Liste:"
+"Öffne im Menü links **Locktopf-Sichtungen**. Die Seite **Meine Locktopf-"
+"Sichtungen** listet die Sichtungen deiner Hivora Sense Locktöpfe, die "
+"neueste zuerst. Zu jeder Sichtung zeigt die Liste:"
 msgstr ""
 "In the menu on the left, open **Station Sightings**. The **My Station "
 "Sightings** page lists the sightings of your Hivora Sense bait stations, "
@@ -103,7 +103,7 @@ msgstr "Name and device ID of the bait station that reported the sighting."
 #: ../../cloud/sichtungen.md:39
 msgid ""
 "Mit einem Klick auf die Spaltenköpfe **Gemeldet am** und **Konfidenz** "
-"ändern Sie die Sortierung."
+"änderst du die Sortierung."
 msgstr ""
 "Click the column headers **Reported At** and **Confidence** to change the "
 "sort order."
@@ -142,9 +142,9 @@ msgstr ""
 #: ../../cloud/sichtungen.md:54
 #, python-brace-format
 msgid ""
-"Als **Beobachter** sehen Sie von jedem Locktopf nur die letzte Sichtung des "
-"Tages. Als **Unterstützer** sehen Sie alle Sichtungen. Wie Sie Ihren Plan "
-"wechseln, steht unter {doc}`/cloud/konto`."
+"Als **Beobachter** siehst du von jedem Locktopf nur die letzte Sichtung des "
+"Tages. Als **Unterstützer** siehst du alle Sichtungen. Wie du deinen Plan "
+"wechselst, steht unter {doc}`/cloud/konto`."
 msgstr ""
 "On the **Observer** plan you see only the latest sighting of the day from "
 "each bait station. As a **Supporter** you see every sighting. How to change "
@@ -156,8 +156,8 @@ msgstr "Filter sightings in Hivora Cloud"
 
 #: ../../cloud/sichtungen.md:60
 msgid ""
-"Klappen Sie auf der Seite **Meine Locktopf-Sichtungen** den Bereich "
-"**Filter** auf. Dort grenzen Sie die Liste ein:"
+"Klapp auf der Seite **Meine Locktopf-Sichtungen** den Bereich **Filter** "
+"auf. Dort grenzt du die Liste ein:"
 msgstr ""
 "On the **My Station Sightings** page, expand the **Filters** section. There "
 "you narrow down the list:"
@@ -176,9 +176,9 @@ msgstr ""
 
 #: ../../cloud/sichtungen.md:67
 msgid ""
-"Mit **Filter löschen** setzen Sie die Auswahl zurück, mit **Aktualisieren** "
-"laden Sie die Liste neu. Aus der Liste **Meine Locktöpfe** kommen Sie über "
-"das Augen-Symbol eines Locktopfs direkt zu dessen Sichtungen."
+"Mit **Filter löschen** setzt du die Auswahl zurück, mit **Aktualisieren** "
+"lädst du die Liste neu. Aus der Liste **Meine Locktöpfe** kommst du über das"
+" Augen-Symbol eines Locktopfs direkt zu dessen Sichtungen."
 msgstr ""
 "**Clear filters** resets the selection, **Refresh** reloads the list. From "
 "the **My Bait Stations** list, the eye icon of a bait station takes you "
@@ -189,7 +189,7 @@ msgid "Ein Sichtungsbild in der Hivora Cloud ansehen"
 msgstr "View a sighting image in Hivora Cloud"
 
 #: ../../cloud/sichtungen.md:73
-msgid "Klicken Sie in der Liste auf das Augen-Symbol **Bild ansehen**."
+msgid "Klick in der Liste auf das Augen-Symbol **Bild ansehen**."
 msgstr "In the list, click the eye icon **View image**."
 
 #: ../../cloud/sichtungen.md:74
@@ -202,14 +202,14 @@ msgstr ""
 
 #: ../../cloud/sichtungen.md:76
 msgid ""
-"Mit den Pfeilen oben rechts blättern Sie zur vorherigen und nächsten "
-"Sichtung. Mit Plus und Minus zoomen Sie in das Bild."
+"Mit den Pfeilen oben rechts blätterst du zur vorherigen und nächsten "
+"Sichtung. Mit Plus und Minus zoomst du in das Bild."
 msgstr ""
 "Use the arrows at the top right to go to the previous and next sighting. Use"
 " plus and minus to zoom into the image."
 
 #: ../../cloud/sichtungen.md:78
-msgid "Schließen Sie den Dialog mit dem Kreuz oben rechts."
+msgid "Schließ den Dialog mit dem Kreuz oben rechts."
 msgstr "Close the dialog with the cross at the top right."
 
 #: ../../cloud/sichtungen.md:80
@@ -228,7 +228,7 @@ msgstr "Individual sightings of an association in Hivora Cloud"
 
 #: ../../cloud/sichtungen.md:87
 msgid ""
-"Als Mitglied eines Vereins öffnen Sie im Menü links **Einzelsichtungen**. "
+"Als Mitglied eines Vereins öffnest du im Menü links **Einzelsichtungen**. "
 "Die Seite **Sichtungen** zeigt alle gemeldeten Sichtungen im Gebiet des "
 "Vereins, also nicht nur die von Locktöpfen, sondern zum Beispiel auch "
 "Meldungen aus der HornetLog App und aus Meldeformularen."
@@ -240,7 +240,7 @@ msgstr ""
 
 #: ../../cloud/sichtungen.md:92
 msgid ""
-"Oben rechts wählen Sie den Zeitraum, zum Beispiel **Letzte 30 Tage**. "
+"Oben rechts wählst du den Zeitraum, zum Beispiel **Letzte 30 Tage**. "
 "**Exportieren** lädt die angezeigte Liste als CSV-Datei herunter."
 msgstr ""
 "At the top right you choose the period, for example **Last 30 days**. "
@@ -248,7 +248,7 @@ msgstr ""
 
 #: ../../cloud/sichtungen.md:94
 msgid ""
-"Unter **Filter** grenzen Sie nach Gebiet, **Quelle**, **Art**, Zeitraum, "
+"Unter **Filter** grenzt du nach Gebiet, **Quelle**, **Art**, Zeitraum, "
 "**Status** und **Moderation** ein."
 msgstr ""
 "Under **Filters** you narrow down by area, **Source**, **Species**, period, "
@@ -266,8 +266,8 @@ msgstr ""
 
 #: ../../cloud/sichtungen.md:100
 msgid ""
-"Welche Aktionen Sie bei einer Sichtung ausführen können, etwa moderieren "
-"oder löschen, hängt von Ihrer Rolle im Verein ab."
+"Welche Aktionen du bei einer Sichtung ausführen kannst, etwa moderieren oder"
+" löschen, hängt von deiner Rolle im Verein ab."
 msgstr ""
 "Which actions you can take on a sighting, such as moderating or deleting it,"
 " depends on your role in the association."

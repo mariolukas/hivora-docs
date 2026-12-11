@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Hivora\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-10 17:43+0100\n"
+"POT-Creation-Date: 2026-12-11 09:03+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: English\n"
@@ -30,7 +30,7 @@ msgstr "Working on nest reports in Hivora Cloud"
 
 #: ../../cloud/nester.md:11
 msgid ""
-"In der Hivora Cloud laufen alle Nestfunde im Gebiet Ihres Vereins in einer "
+"In der Hivora Cloud laufen alle Nestfunde im Gebiet deines Vereins in einer "
 "gemeinsamen Liste zusammen: Meldungen von Bürgerinnen und Bürgern über das "
 "Meldeformular des Vereins und Nester, die Mitglieder selbst anlegen. Die "
 "Bearbeitung folgt dem Pull-Prinzip: Niemand verteilt Aufgaben, sondern wer "
@@ -60,8 +60,8 @@ msgstr "The nest list in Hivora Cloud"
 
 #: ../../cloud/nester.md:23
 msgid ""
-"Öffnen Sie im Menü links **Nestmeldungen**. Die Seite **Nester** zeigt unter"
-" **Gemeldete Nester** alle Nester Ihres Vereins, zuletzt aktualisierte "
+"Öffne im Menü links **Nestmeldungen**. Die Seite **Nester** zeigt unter "
+"**Gemeldete Nester** alle Nester deines Vereins, zuletzt aktualisierte "
 "zuerst."
 msgstr ""
 "In the menu on the left, open **Nest reports**. Under **Reported nests**, "
@@ -155,8 +155,8 @@ msgstr "The actions are on the right of each row:"
 
 #: ../../cloud/nester.md:57
 msgid ""
-"**Übernehmen** bei einem freien Nest, **Freigeben** bei einem Nest, das Sie "
-"selbst bearbeiten. Bearbeitet eine andere Person das Nest, steht dort "
+"**Übernehmen** bei einem freien Nest, **Freigeben** bei einem Nest, das du "
+"selbst bearbeitest. Bearbeitet eine andere Person das Nest, steht dort "
 "**Übernommen**."
 msgstr ""
 "**Take over** for a free nest, **Release** for a nest you are working on "
@@ -189,7 +189,7 @@ msgid "Nester in der Hivora Cloud filtern und suchen"
 msgstr "Filtering and searching nests in Hivora Cloud"
 
 #: ../../cloud/nester.md:69
-msgid "Klappen Sie auf der Seite **Nester** den Bereich **Filter** auf."
+msgid "Klapp auf der Seite **Nester** den Bereich **Filter** auf."
 msgstr "On the **Nests** page, expand the **Filters** section."
 
 #: ../../cloud/nester.md:71
@@ -232,9 +232,9 @@ msgstr ""
 
 #: ../../cloud/nester.md:83
 msgid ""
-"**Nur Hauptbereich**: blendet Nester aus, die Ihr Verein nur sieht, weil sie"
-" in einem angrenzenden Gebiet liegen. Solche Nester tragen in der Liste den "
-"Hinweis **Einzugsbereich**."
+"**Nur Hauptbereich**: blendet Nester aus, die dein Verein nur sieht, weil "
+"sie in einem angrenzenden Gebiet liegen. Solche Nester tragen in der Liste "
+"den Hinweis **Einzugsbereich**."
 msgstr ""
 "**Primary area only**: hides nests that your association only sees because "
 "they are in a neighbouring area. In the list, such nests carry the label "
@@ -396,35 +396,34 @@ msgstr "Taking over a nest in Hivora Cloud"
 #: ../../cloud/nester.md:147
 msgid ""
 "Wer ein Nest bearbeiten will, übernimmt es zuerst. Vorher ist ein Nest für "
-"Sie schreibgeschützt; Kommentare können Sie trotzdem schreiben."
+"dich schreibgeschützt; Kommentare kannst du trotzdem schreiben."
 msgstr ""
 "If you want to work on a nest, take it over first. Until then the nest is "
 "read-only for you; you can still write comments."
 
 #: ../../cloud/nester.md:150
 msgid ""
-"Suchen Sie in der Liste **Gemeldete Nester** ein Nest mit dem Status "
-"**Offen**."
+"Such in der Liste **Gemeldete Nester** ein Nest mit dem Status **Offen**."
 msgstr ""
 "In the **Reported nests** list, look for a nest with the status **Open**."
 
 #: ../../cloud/nester.md:152
-msgid "Klicken Sie in seiner Zeile auf **Übernehmen**."
+msgid "Klick in seiner Zeile auf **Übernehmen**."
 msgstr "Click **Take over** in its row."
 
 #: ../../cloud/nester.md:153
 msgid ""
 "Die Hivora Cloud fragt nach einem **Entfernungstermin**. Steht schon ein "
-"Termin fest, wählen Sie das Datum und klicken auf **Termin speichern**; "
-"sonst klicken Sie auf **Später**."
+"Termin fest, wähle das Datum und klick auf **Termin speichern**; sonst klick"
+" auf **Später**."
 msgstr ""
 "Hivora Cloud asks for a **Removal appointment**. If a date is already fixed,"
 " choose it and click **Save appointment**; otherwise click **Later**."
 
 #: ../../cloud/nester.md:157
 msgid ""
-"Das Nest steht danach auf **In Bearbeitung**, Sie sind als **Bearbeiter** "
-"eingetragen. Erst jetzt sehen Sie die Kontaktdaten der meldenden Person; "
+"Das Nest steht danach auf **In Bearbeitung**, du bist als **Bearbeiter** "
+"eingetragen. Erst jetzt siehst du die Kontaktdaten der meldenden Person; "
 "vorher zeigt die Detailansicht den Hinweis **Kontaktdaten sind erst nach "
 "Übernahme der Bearbeitung sichtbar.**"
 msgstr ""
@@ -448,7 +447,7 @@ msgstr ""
 
 #: ../../cloud/nester.md:168
 msgid ""
-"Wenn Sie ein Nest nicht weiter bearbeiten, klicken Sie in seiner Zeile auf "
+"Wenn du ein Nest nicht weiter bearbeitest, klick in seiner Zeile auf "
 "**Freigeben**. Es steht dann wieder auf **Offen** und andere können es "
 "übernehmen."
 msgstr ""
@@ -461,9 +460,8 @@ msgstr "Viewing and editing a nest in Hivora Cloud"
 
 #: ../../cloud/nester.md:174
 msgid ""
-"Klicken Sie in der Zeile eines Nests auf **Bearbeiten** (Stift). Die "
-"Detailansicht **Nest bearbeiten** öffnet mit der Registerkarte "
-"**Übersicht**."
+"Klick in der Zeile eines Nests auf **Bearbeiten** (Stift). Die Detailansicht"
+" **Nest bearbeiten** öffnet mit der Registerkarte **Übersicht**."
 msgstr ""
 "Click **Edit** (pencil) in the row of a nest. The **Edit nest** detail view "
 "opens on the **Overview** tab."
@@ -480,7 +478,7 @@ msgstr ""
 "Message buttons and the Nest status and Workflow status cards."
 
 #: ../../cloud/nester.md:182
-msgid "Auf der **Übersicht** finden Sie:"
+msgid "Auf der **Übersicht** findest du:"
 msgstr "On the **Overview** you find:"
 
 #: ../../cloud/nester.md:184
@@ -509,7 +507,7 @@ msgstr ""
 #: ../../cloud/nester.md:190
 msgid ""
 "rechts die Karten **Nest-Status**, **Bearbeitungsstatus** und "
-"**Entfernungstermin**, sobald Sie das Nest bearbeiten."
+"**Entfernungstermin**, sobald du das Nest bearbeitest."
 msgstr ""
 "on the right the cards **Nest status**, **Workflow status** and **Removal "
 "appointment**, as soon as you are working on the nest."
@@ -541,7 +539,7 @@ msgstr "**General**"
 #: ../../cloud/nester.md:204
 msgid ""
 "**Typ**, **Beschreibung** und **Geschätzte Höhe (m)**; mit **Speichern** "
-"übernehmen Sie Änderungen."
+"übernimmst du Änderungen."
 msgstr ""
 "**Type**, **Description** and **Estimated height (m)**; **Save** applies "
 "your changes."
@@ -588,8 +586,8 @@ msgstr ""
 #: ../../cloud/nester.md:218
 msgid ""
 "Steht beim Meldekontakt **Keine Kontakt-Einwilligung**, hat die meldende "
-"Person einer Kontaktaufnahme nicht zugestimmt. Nehmen Sie dann nicht von "
-"sich aus Kontakt auf."
+"Person einer Kontaktaufnahme nicht zugestimmt. Nimm dann nicht von dir aus "
+"Kontakt auf."
 msgstr ""
 "If the contact shows **No contact consent**, the reporter has not agreed to "
 "be contacted. In that case, do not contact them on your own initiative."
@@ -600,26 +598,26 @@ msgstr "Changing the workflow status of a nest in Hivora Cloud"
 
 #: ../../cloud/nester.md:224
 msgid ""
-"Den Bearbeitungsstatus ändern Sie nur bei einem Nest, das Sie selbst "
-"bearbeiten."
+"Den Bearbeitungsstatus änderst du nur bei einem Nest, das du selbst "
+"bearbeitest."
 msgstr ""
 "You can only change the workflow status of a nest you are working on "
 "yourself."
 
 #: ../../cloud/nester.md:227 ../../cloud/nester.md:269
-msgid "Öffnen Sie das Nest mit **Bearbeiten**."
+msgid "Öffne das Nest mit **Bearbeiten**."
 msgstr "Open the nest with **Edit**."
 
 #: ../../cloud/nester.md:228
 msgid ""
-"Klicken Sie auf der **Übersicht** in der Karte **Bearbeitungsstatus** auf "
-"das Auswahlfeld."
+"Klick auf der **Übersicht** in der Karte **Bearbeitungsstatus** auf das "
+"Auswahlfeld."
 msgstr ""
 "On the **Overview**, click the select in the **Workflow status** card."
 
 #: ../../cloud/nester.md:230
 msgid ""
-"Wählen Sie den neuen Status. Die Hivora Cloud speichert die Änderung sofort."
+"Wähle den neuen Status. Die Hivora Cloud speichert die Änderung sofort."
 msgstr "Choose the new status. Hivora Cloud saves the change immediately."
 
 #: ../../cloud/nester.md:232
@@ -641,7 +639,7 @@ msgstr ""
 #: ../../cloud/nester.md:238
 msgid ""
 "**Übernimmt Schädlingsbekämpfer**: wenn eine Fachfirma das Nest entfernt. "
-"Halten Sie Firma und Termin als Kommentar fest."
+"Halte Firma und Termin als Kommentar fest."
 msgstr ""
 "**Pest controller handling**: when a specialist company removes the nest. "
 "Record the company and the date as a comment."
@@ -661,7 +659,7 @@ msgstr "**Open**: releases the nest, like **Release** in the list."
 #: ../../cloud/nester.md:243
 msgid ""
 "Ein Entfernungstermin in der Karte **Entfernungstermin** hält das Nest für "
-"Sie reserviert. Sie können ihn bis zu 14 Tage im Voraus setzen."
+"dich reserviert. Du kannst ihn bis zu 14 Tage im Voraus setzen."
 msgstr ""
 "A date in the **Removal appointment** card keeps the nest reserved for you. "
 "You can set it up to 14 days in advance."
@@ -671,22 +669,22 @@ msgid "Ein Nest in der Hivora Cloud abschließen"
 msgstr "Closing a nest in Hivora Cloud"
 
 #: ../../cloud/nester.md:248
-msgid "Sie schließen ein Nest ab, indem Sie sein Ergebnis setzen."
+msgid "Du schließt ein Nest ab, indem du sein Ergebnis setzt."
 msgstr "You close a nest by setting its result."
 
 #: ../../cloud/nester.md:250
-msgid "Öffnen Sie das Nest, das Sie bearbeiten, mit **Bearbeiten**."
+msgid "Öffne das Nest, das du bearbeitest, mit **Bearbeiten**."
 msgstr "Open the nest you are working on with **Edit**."
 
 #: ../../cloud/nester.md:251
 msgid ""
-"Klicken Sie auf der **Übersicht** in der Karte **Nest-Status** auf das "
+"Klick auf der **Übersicht** in der Karte **Nest-Status** auf das "
 "Auswahlfeld."
 msgstr "On the **Overview**, click the select in the **Nest status** card."
 
 #: ../../cloud/nester.md:253
 msgid ""
-"Wählen Sie das Ergebnis, zum Beispiel **Entfernt**, **Falschmeldung** oder "
+"Wähle das Ergebnis, zum Beispiel **Entfernt**, **Falschmeldung** oder "
 "**Nicht auffindbar**. Die Hivora Cloud speichert sofort."
 msgstr ""
 "Choose the result, for example **Removed**, **False report** or **Not "
@@ -720,13 +718,13 @@ msgid "Muss ein abgeschlossenes Nest noch einmal bearbeitet werden:"
 msgstr "If a closed nest needs to be worked on again:"
 
 #: ../../cloud/nester.md:270
-msgid "Klicken Sie in der Karte **Bearbeitungsstatus** auf **Wieder öffnen**."
+msgid "Klick in der Karte **Bearbeitungsstatus** auf **Wieder öffnen**."
 msgstr "In the **Workflow status** card, click **Reopen**."
 
 #: ../../cloud/nester.md:271
 msgid ""
-"Bestätigen Sie die Rückfrage **Dieses Nest wieder öffnen? Physischer Status "
-"und Workflow werden zurückgesetzt.**"
+"Bestätige die Rückfrage **Dieses Nest wieder öffnen? Physischer Status und "
+"Workflow werden zurückgesetzt.**"
 msgstr ""
 "Confirm the question **Reopen this nest? Physical status and workflow are "
 "reset.**"
@@ -754,26 +752,25 @@ msgstr "Creating a nest yourself in Hivora Cloud"
 
 #: ../../cloud/nester.md:284
 msgid ""
-"Finden Sie selbst ein Nest oder nimmt Ihr Verein eine Meldung am Telefon "
-"entgegen, legen Sie das Nest selbst an."
+"Findest du selbst ein Nest oder nimmt dein Verein eine Meldung am Telefon "
+"entgegen, legst du das Nest selbst an."
 msgstr ""
 "If you find a nest yourself or your association takes a report by phone, "
 "create the nest yourself."
 
 #: ../../cloud/nester.md:287
 msgid ""
-"Klicken Sie auf der Seite **Nester** auf **Neues Nest**. Der Assistent "
-"**Nest anlegen** führt in vier Schritten durch die Angaben."
+"Klick auf der Seite **Nester** auf **Neues Nest**. Der Assistent **Nest "
+"anlegen** führt in vier Schritten durch die Angaben."
 msgstr ""
 "On the **Nests** page, click **New nest**. The **Create nest** wizard guides"
 " you through the details in four steps."
 
 #: ../../cloud/nester.md:289
 msgid ""
-"**Position setzen**: Klicken Sie auf der Karte auf den Fundort oder ziehen "
-"Sie den Marker dorthin. Alternativ suchen Sie im Feld **Ort, Gemeinde oder "
-"Region eingeben** einen Ort und wählen einen Treffer. Klicken Sie auf "
-"**Weiter**."
+"**Position setzen**: Klick auf der Karte auf den Fundort oder zieh den "
+"Marker dorthin. Alternativ suchst du im Feld **Ort, Gemeinde oder Region "
+"eingeben** einen Ort und wählst einen Treffer. Klick auf **Weiter**."
 msgstr ""
 "**Set position**: click the location on the map or drag the marker there. "
 "Alternatively, search for a place in the **Enter place, municipality or "
@@ -781,18 +778,18 @@ msgstr ""
 
 #: ../../cloud/nester.md:293
 msgid ""
-"**Allgemein**: Wählen Sie den **Typ**, tragen Sie eine **Beschreibung** ein "
-"(Pflichtfeld) und, falls bekannt, die **Geschätzte Höhe (m)**. Klicken Sie "
-"auf **Weiter**."
+"**Allgemein**: Wähle den **Typ**, trag eine **Beschreibung** ein "
+"(Pflichtfeld) und, falls bekannt, die **Geschätzte Höhe (m)**. Klick auf "
+"**Weiter**."
 msgstr ""
 "**General**: choose the **Type**, enter a **Description** (required) and, if"
 " known, the **Estimated height (m)**. Click **Next**."
 
 #: ../../cloud/nester.md:296
 msgid ""
-"**Meldekontakt**: Tragen Sie die Kontaktdaten der meldenden Person ein, mit "
-"**E-Mail** als Pflichtfeld. Kontakte, die Sie hier eintragen, gelten als "
-"bestätigt; die Hivora Cloud schickt keine Bestätigungsmail. Klicken Sie auf "
+"**Meldekontakt**: Trag die Kontaktdaten der meldenden Person ein, mit "
+"**E-Mail** als Pflichtfeld. Kontakte, die du hier einträgst, gelten als "
+"bestätigt; die Hivora Cloud schickt keine Bestätigungsmail. Klick auf "
 "**Weiter**."
 msgstr ""
 "**Contact**: enter the reporter's contact details, with **Email** as a "
@@ -801,8 +798,7 @@ msgstr ""
 
 #: ../../cloud/nester.md:300
 msgid ""
-"**Bilder**: Fügen Sie bei Bedarf Fotos hinzu und klicken Sie auf **Nest "
-"anlegen**."
+"**Bilder**: Füge bei Bedarf Fotos hinzu und klick auf **Nest anlegen**."
 msgstr ""
 "**Images**: add photos if needed and click **Nest anlegen** (the English "
 "interface also shows this German label)."
@@ -818,9 +814,9 @@ msgstr ""
 #: ../../cloud/nester.md:308
 msgid ""
 "Erkennt die Hivora Cloud in der Nähe ein Nest, das schon gemeldet ist, zeigt"
-" sie die möglichen Doppelungen. Prüfen Sie diese und legen Sie das Nest nur "
-"an, wenn es wirklich ein anderes ist. Das neue Nest steht auf **Verdacht** "
-"und **Offen** und wird wie jedes andere übernommen und bearbeitet."
+" sie die möglichen Doppelungen. Prüfe diese und leg das Nest nur an, wenn es"
+" wirklich ein anderes ist. Das neue Nest steht auf **Verdacht** und "
+"**Offen** und wird wie jedes andere übernommen und bearbeitet."
 msgstr ""
 "If Hivora Cloud finds a nest nearby that has already been reported, it shows"
 " the possible duplicates. Check them and only create the nest if it really "
@@ -833,10 +829,10 @@ msgstr "Reports from the report form in Hivora Cloud"
 
 #: ../../cloud/nester.md:315
 msgid ""
-"Meldet eine Bürgerin oder ein Bürger ein Nest über das Meldeformular Ihres "
+"Meldet eine Bürgerin oder ein Bürger ein Nest über das Meldeformular deines "
 "Vereins, erscheint es direkt in der Liste **Gemeldete Nester** mit dem "
 "Status **Offen**. Die meldende Person erhält eine E-Mail, mit der sie ihre "
-"Adresse bestätigt. Beim Meldekontakt sehen Sie, ob das geschehen ist:"
+"Adresse bestätigt. Beim Meldekontakt siehst du, ob das geschehen ist:"
 msgstr ""
 "When a member of the public reports a nest through your association's report"
 " form, it appears directly in the **Reported nests** list with the status "
@@ -849,9 +845,9 @@ msgstr "**Email verified**: the address is confirmed."
 
 #: ../../cloud/nester.md:321
 msgid ""
-"**E-Mail nicht verifiziert**: Die Bestätigung steht noch aus. Behandeln Sie "
-"die Meldung mit Vorsicht. Mit **Bestätigungsmail erneut senden** in der "
-"Zeile des Nests schicken Sie die E-Mail noch einmal."
+"**E-Mail nicht verifiziert**: Die Bestätigung steht noch aus. Behandle die "
+"Meldung mit Vorsicht. Mit **Bestätigungsmail erneut senden** in der Zeile "
+"des Nests schickst du die E-Mail noch einmal."
 msgstr ""
 "**Email not verified**: the confirmation is still pending. Treat the report "
 "with caution. **Resend verification mail** in the row of the nest sends the "
@@ -895,7 +891,7 @@ msgstr ""
 #: ../../cloud/nester.md:336
 msgid ""
 "Mit einem **Entfernungstermin** bleibt das Nest bis zu diesem Termin und 3 "
-"Tage darüber hinaus bei Ihnen."
+"Tage darüber hinaus bei dir."
 msgstr ""
 "With a **Removal appointment**, the nest stays with you until that date and "
 "for 3 days after it."
@@ -915,12 +911,12 @@ msgstr "Email notifications about nests in Hivora Cloud"
 #: ../../cloud/nester.md:344
 #, python-brace-format
 msgid ""
-"Worüber die Hivora Cloud Sie per E-Mail informiert, stellen Sie in den "
+"Worüber die Hivora Cloud dich per E-Mail informiert, stellst du in den "
 "Kontoeinstellungen auf der Registerkarte **Benachrichtigungen** im Bereich "
 "**Nest-Benachrichtigungen** ein. Für jedes Ereignis, etwa **Neue "
-"Nestmeldung**, **Neuer Kommentar** oder **Freigegeben**, wählen Sie "
+"Nestmeldung**, **Neuer Kommentar** oder **Freigegeben**, wählst du "
 "**Sofort**, **Sammel-E-Mail** oder **Aus**. Unter **Sammel-E-Mail-Rhythmus**"
-" legen Sie fest, wie oft die Sammel-E-Mail kommt. Die Kontoeinstellungen "
+" legst du fest, wie oft die Sammel-E-Mail kommt. Die Kontoeinstellungen "
 "beschreibt {doc}`/cloud/konto`."
 msgstr ""
 "What Hivora Cloud emails you about is set in the account settings on the "
@@ -994,17 +990,17 @@ msgstr "Deleting a nest in Hivora Cloud"
 #: ../../cloud/nester.md:386
 msgid ""
 "Löschen ist nur für echte Fehleinträge gedacht. Ein Nest mit einem Ergebnis "
-"wie **Falschmeldung** schließen Sie ab, statt es zu löschen."
+"wie **Falschmeldung** schließt du ab, statt es zu löschen."
 msgstr ""
 "Deleting is only meant for genuinely wrong entries. Close a nest with a "
 "result such as **False report** instead of deleting it."
 
 #: ../../cloud/nester.md:389
-msgid "Klicken Sie in der Zeile des Nests auf **Löschen** (Papierkorb)."
+msgid "Klick in der Zeile des Nests auf **Löschen** (Papierkorb)."
 msgstr "Click **Delete** (bin) in the row of the nest."
 
 #: ../../cloud/nester.md:390
-msgid "Bestätigen Sie die Rückfrage **Nest löschen?** mit **Nest löschen**."
+msgid "Bestätige die Rückfrage **Nest löschen?** mit **Nest löschen**."
 msgstr "Confirm the question **Delete nest?** with **Delete nest**."
 
 #: ../../cloud/nester.md:392

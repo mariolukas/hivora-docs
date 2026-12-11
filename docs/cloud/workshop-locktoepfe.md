@@ -3,15 +3,15 @@ produkt: cloud
 thema: Workshop-Pool
 gilt_fuer: "Hivora Cloud 1.80.1"
 zusammenfassung: "Wie bereite ich in der Hivora Cloud Hivora Sense Locktöpfe für einen Workshop vor und wie übernehmen die Teilnehmenden sie?"
-stand: "2026-12-10"
+stand: "2026-12-11"
 ---
 
 # Locktöpfe für einen Workshop vorbereiten
 
-Wenn Ihr Verein einen Bau-Workshop für Hivora Sense Locktöpfe veranstaltet,
-bereiten Sie die Kameramodule in der Hivora Cloud vorab in einem
-**Workshop-Pool** vor: Sie legen die Locktöpfe an, übertragen die Software auf
-die Kameramodule und drucken für jeden Locktopf einen Aufkleber. Die
+Wenn dein Verein einen Bau-Workshop für Hivora Sense Locktöpfe veranstaltet,
+bereitest du die Kameramodule in der Hivora Cloud vorab in einem
+**Workshop-Pool** vor: Du legst die Locktöpfe an, überträgst die Software auf
+die Kameramodule und druckst für jeden Locktopf einen Aufkleber. Die
 Teilnehmenden übernehmen ihren Locktopf später mit dem QR-Code auf dem
 Aufkleber in ihr eigenes Konto.
 
@@ -33,7 +33,7 @@ und eine PIN.
 
 ## Wer in der Hivora Cloud einen Workshop-Pool anlegen darf
 
-Den Menüpunkt **Locktopf Pools** sehen Sie in der Hivora Cloud mit einer dieser
+Den Menüpunkt **Locktopf Pools** siehst du in der Hivora Cloud mit einer dieser
 Rollen:
 
 :::{list-table}
@@ -57,7 +57,7 @@ Jede Person sieht in der Pool-Liste nur die Pool-Locktöpfe, die sie selbst
 angelegt hat. Wie Rollen im Verein funktionieren, beschreibt
 {doc}`/cloud/verein`.
 
-Sie finden den Workshop-Pool im Menü links unter **Plattform-Administration**
+Du findest den Workshop-Pool im Menü links unter **Plattform-Administration**
 und **Infrastruktur** als **Locktopf Pools**. Die Seite heißt
 **Workshop-Pool vorbereiten**.
 
@@ -68,22 +68,22 @@ und **Infrastruktur** als **Locktopf Pools**. Die Seite heißt
 
 ## Einen Workshop-Pool in der Hivora Cloud anlegen
 
-Halten Sie die Kameramodule und ein USB-Datenkabel bereit, bevor Sie den Pool
-anlegen: Die Daten zum Übertragen auf die Kameramodule zeigt die Hivora Cloud
+Halte die Kameramodule und ein USB-Datenkabel bereit, bevor du den Pool
+anlegst: Die Daten zum Übertragen auf die Kameramodule zeigt die Hivora Cloud
 nur direkt nach dem Anlegen an (siehe nächster Abschnitt).
 
-1. Öffnen Sie im Menü links **Locktopf Pools**.
-2. Tragen Sie unter **Pool minten** bei **Anzahl** ein, wie viele Locktöpfe Sie
-   anlegen möchten (1 bis 200).
-3. Tragen Sie bei Bedarf ein **Namenspräfix (optional)** ein, zum Beispiel den
+1. Öffne im Menü links **Locktopf Pools**.
+2. Trag unter **Pool minten** bei **Anzahl** ein, wie viele Locktöpfe du
+   anlegen möchtest (1 bis 200).
+3. Trag bei Bedarf ein **Namenspräfix (optional)** ein, zum Beispiel den
    Namen des Workshops. Die Locktöpfe heißen dann „Präfix 1“, „Präfix 2“ und so
    weiter. Ohne Präfix bekommen sie keinen Namen, nur ihre Geräte-ID.
-4. Optional: Tragen Sie bei **Workshop-WLAN SSID (optional)** den Namen eines
+4. Optional: Trag bei **Workshop-WLAN SSID (optional)** den Namen eines
    WLANs am Workshop-Ort ein und bei **Workshop-WLAN Passwort** sein Passwort
    (mindestens 8 Zeichen). Die Locktöpfe verbinden sich nach dem Start dann
    sofort mit diesem WLAN, ohne dass jemand vor Ort ihre Einrichtungsseite
    öffnen muss.
-5. Klicken Sie auf **Pool minten**.
+5. Klick auf **Pool minten**.
 
 ```{image} /_assets/cloud/workshop-pool-minten.webp
 :alt: Bereich „Pool minten“ der Hivora Cloud mit den Feldern Anzahl (4), Namenspräfix (Demo-Workshop), Workshop-WLAN SSID (Demo-Workshop-WLAN) und Workshop-WLAN Passwort mit einem Beispielwert; die Schaltfläche „Pool minten“ ist hervorgehoben.
@@ -110,25 +110,25 @@ Es gibt zwei Wege:
   **Frisch geminted**. Dabei kommen die beim Anlegen erzeugten
   Geräte-Einstellungen auf das Kameramodul, einschließlich des Workshop-WLANs.
   Die PIN bleibt die beim Anlegen erzeugte. Die Liste **Frisch geminted**
-  verschwindet, sobald Sie die Seite verlassen oder neu laden.
+  verschwindet, sobald du die Seite verlässt oder neu lädst.
 - **Später** mit **Programmieren** in der Liste **Pool-Geräte (offen)**. Dabei
   erzeugt die Hivora Cloud einen neuen Geräteschlüssel und damit eine neue PIN.
-  Das Workshop-WLAN wird auf diesem Weg nicht übertragen. Ein Etikett, das Sie
-  vorher gedruckt haben, passt danach nicht mehr.
+  Das Workshop-WLAN wird auf diesem Weg nicht übertragen. Ein Etikett, das du
+  vorher gedruckt hast, passt danach nicht mehr.
 
-So flashen Sie ein Kameramodul:
+So flashst du ein Kameramodul:
 
-1. Schließen Sie das Kameramodul mit einem USB-Datenkabel an den Computer an.
-2. Klicken Sie bei dem Locktopf auf **Flashen (Firmware + NVS)** oder auf
+1. Schließ das Kameramodul mit einem USB-Datenkabel an den Computer an.
+2. Klick bei dem Locktopf auf **Flashen (Firmware + NVS)** oder auf
    **Programmieren**. Der Dialog **Software auf den Locktopf installieren**
    öffnet sich und zeigt den **Ausgewählten Locktopf**.
-3. Prüfen Sie, ob unter **Browser-Prüfung** der Hinweis
+3. Prüfe, ob unter **Browser-Prüfung** der Hinweis
    **Browser ist geeignet** steht.
-4. Klicken Sie auf **Installation starten**.
-5. Wählen Sie im Fenster des Browsers den USB-Anschluss des Kameramoduls aus
-   und bestätigen Sie die Verbindung.
-6. Warten Sie, bis der Dialog **Installation abgeschlossen.** meldet, und
-   klicken Sie auf **Schließen**.
+4. Klick auf **Installation starten**.
+5. Wähle im Fenster des Browsers den USB-Anschluss des Kameramoduls aus
+   und bestätige die Verbindung.
+6. Warte, bis der Dialog **Installation abgeschlossen.** meldet, und
+   klick auf **Schließen**.
 
 ```{image} /_assets/cloud/workshop-pool-flashen.webp
 :alt: Dialog „Software auf den Locktopf installieren“ der Hivora Cloud für den Pool-Locktopf Demo-Workshop 3 mit Browser-Prüfung „Browser ist geeignet“, den aufklappbaren Bereichen „USB-Treiber unter Windows“ und „Software-Details“ und dem Hinweis „Beim Flashen wird ein frischer Geräteschlüssel geschrieben – Etikett danach drucken.“
@@ -156,12 +156,12 @@ Einrichtung öffnet; die PIN ist dessen Passwort.
 
 Mehrere Etiketten auf einmal:
 
-1. Wählen Sie in der Liste **Pool-Geräte (offen)** die Locktöpfe mit den
-   Kästchen links aus oder klicken Sie auf **Alle auswählen**.
-2. Klicken Sie auf **Etiketten (Dymo) exportieren** oder auf
+1. Wähle in der Liste **Pool-Geräte (offen)** die Locktöpfe mit den
+   Kästchen links aus oder klick auf **Alle auswählen**.
+2. Klick auf **Etiketten (Dymo) exportieren** oder auf
    **Etiketten (A4) exportieren**. Die Hivora Cloud lädt eine PDF-Datei
    herunter.
-3. Drucken Sie die PDF-Datei aus.
+3. Drucke die PDF-Datei aus.
 
 ```{image} /_assets/cloud/workshop-pool-liste.webp
 :alt: Liste „Pool-Geräte (offen)“ der Hivora Cloud mit vier ausgewählten Demo-Pool-Locktöpfen, dem Zähler „2 von 4 provisioniert“, den Kästchen „provisioniert“, dem Hinweis „Offen“ und der Schaltfläche „Programmieren“ in jeder Zeile; die Schaltfläche „Etiketten (Dymo) exportieren“ ist hervorgehoben.
@@ -184,23 +184,23 @@ direkt den Druckdialog des Browsers, der Pfeil nach unten
 (**Etikett herunterladen**) lädt das Etikett als PDF-Datei herunter.
 
 :::{important}
-Haben Sie einen Locktopf mit **Programmieren** geflasht, hat er eine neue PIN.
-Drucken Sie sein Etikett erst danach.
+Hast du einen Locktopf mit **Programmieren** geflasht, hat er eine neue PIN.
+Drucke sein Etikett erst danach.
 :::
 
 ## Den Workshop-Pool in der Hivora Cloud im Blick behalten
 
-In der Liste **Pool-Geräte (offen)** sehen Sie alle Pool-Locktöpfe, die Sie
-angelegt haben und die noch niemand übernommen hat.
+In der Liste **Pool-Geräte (offen)** siehst du alle Pool-Locktöpfe, die du
+angelegt hast und die noch niemand übernommen hat.
 
-- Mit dem Kästchen **provisioniert** haken Sie ab, welche Kameramodule fertig
+- Mit dem Kästchen **provisioniert** hakst du ab, welche Kameramodule fertig
   vorbereitet sind. Nach einer erfolgreichen Installation setzt die Hivora Cloud
   den Haken selbst. Über der Liste steht, wie viele Locktöpfe provisioniert sind,
   zum Beispiel „2 von 4 provisioniert“.
 - **Aktualisieren** lädt die Liste neu, zum Beispiel nachdem Teilnehmende ihre
   Locktöpfe übernommen haben.
 
-Öffnen Sie **Filter**, um die Liste einzugrenzen:
+Öffne **Filter**, um die Liste einzugrenzen:
 
 - **Name**: zeigt nur Locktöpfe, deren Name so beginnt, zum Beispiel mit dem
   Namenspräfix eines Workshops.
@@ -217,26 +217,26 @@ angelegt haben und die noch niemand übernommen hat.
 :width: 100%
 ```
 
-Einen Pool-Locktopf widerrufen oder löschen können Sie in der Pool-Liste nicht.
+Einen Pool-Locktopf widerrufen oder löschen kannst du in der Pool-Liste nicht.
 Das kann nur die Plattform-Administration von Hivora.
 
 ## Einen Workshop-Locktopf als Teilnehmerin oder Teilnehmer übernehmen
 
-Als Teilnehmerin oder Teilnehmer eines Workshops übernehmen Sie Ihren Hivora
-Sense Locktopf mit dem QR-Code auf seinem Aufkleber in Ihr Hivora-Cloud-Konto.
+Als Teilnehmerin oder Teilnehmer eines Workshops übernimmst du deinen Hivora
+Sense Locktopf mit dem QR-Code auf seinem Aufkleber in dein Hivora-Cloud-Konto.
 
-1. Scannen Sie den QR-Code auf dem Aufkleber mit der Kamera Ihres Smartphones
+1. Scanne den QR-Code auf dem Aufkleber mit der Kamera deines Smartphones
    oder Tablets. Die Seite **Locktopf übernehmen** der Hivora Cloud öffnet sich
    und zeigt die Geräte-ID.
-2. Sind Sie noch nicht angemeldet, klicken Sie auf **Anmelden** oder, wenn Sie
-   noch kein Konto haben, auf **Registrieren**. Die Daten vom Aufkleber bleiben
+2. Bist du noch nicht angemeldet, klick auf **Anmelden** oder, wenn du
+   noch kein Konto hast, auf **Registrieren**. Die Daten vom Aufkleber bleiben
    24 Stunden auf diesem Gerät gespeichert.
-3. Nach der Anmeldung kommen Sie automatisch auf die Seite
+3. Nach der Anmeldung kommst du automatisch auf die Seite
    **Locktopf übernehmen** zurück, und die Hivora Cloud übernimmt den Locktopf.
-   Wenn Sie sich neu registrieren, übernimmt die Hivora Cloud den Locktopf schon
+   Wenn du dich neu registrierst, übernimmt die Hivora Cloud den Locktopf schon
    mit der Registrierung.
-4. Die Seite meldet, dass der Locktopf Ihrem Konto hinzugefügt wurde. Klicken
-   Sie auf **Zu meinen Locktöpfen**.
+4. Die Seite meldet, dass der Locktopf deinem Konto hinzugefügt wurde. Klick
+   auf **Zu meinen Locktöpfen**.
 
 ```{image} /_assets/cloud/workshop-uebernehmen.webp
 :alt: Seite „Locktopf übernehmen“ der Hivora Cloud nach dem Scannen eines Aufklebers, ohne Anmeldung: Geräte-ID des Demo-Pool-Locktopfs, die hervorgehobenen Schaltflächen Anmelden und Registrieren, der Hinweis zur Speicherung für 24 Stunden und der Bereich „HornetLog-App installieren“ mit App Store und Google Play.
@@ -244,19 +244,19 @@ Sense Locktopf mit dem QR-Code auf seinem Aufkleber in Ihr Hivora-Cloud-Konto.
 ```
 
 Auf einem Smartphone zeigt die Seite zuerst den Hinweis, die HornetLog App zu
-installieren. Mit der App koppeln Sie den Locktopf direkt am Gerät und sehen
+installieren. Mit der App koppelst du den Locktopf direkt am Gerät und siehst
 seine Sichtungen.
 
 Ohne QR-Scan geht es auch über **Meine Locktöpfe** und
-**Locktopf hinzufügen** mit **Vorbereiteter Locktopf mit QR-Code**. Dort tippen
-Sie Geräte-ID und PIN vom Aufkleber ab, wie in {doc}`/cloud/locktoepfe`
+**Locktopf hinzufügen** mit **Vorbereiteter Locktopf mit QR-Code**. Dort tippst
+du Geräte-ID und PIN vom Aufkleber ab, wie in {doc}`/cloud/locktoepfe`
 beschrieben.
 
 Gut zu wissen:
 
-- Sichtungen, die der Locktopf vor der Übernahme gemacht hat, gehen mit auf Ihr
+- Sichtungen, die der Locktopf vor der Übernahme gemacht hat, gehen mit auf dein
   Konto über.
-- Bestätigen Sie die E-Mail-Adresse Ihres neuen Kontos. Ist sie 14 Tage nach
+- Bestätige die E-Mail-Adresse deines neuen Kontos. Ist sie 14 Tage nach
   der Übernahme noch nicht bestätigt, geht der Locktopf zurück in den
   Workshop-Pool.
 - Meldet die Seite „Dieser Locktopf kann nicht übernommen werden“, stimmt der

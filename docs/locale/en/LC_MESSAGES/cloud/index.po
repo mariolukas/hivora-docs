@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Hivora\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-10 20:44+0100\n"
+"POT-Creation-Date: 2026-12-11 09:03+0100\n"
 "PO-Revision-Date: 2026-12-10 15:00+0100\n"
 "Last-Translator: Hivora Team\n"
 "Language-Team: English\n"
@@ -46,28 +46,28 @@ msgstr "What Hivora Cloud is for"
 
 #: ../../cloud/index.md:19
 msgid ""
-"In der Hivora Cloud können Sie, je nach gewählter Nutzungsart und Rolle:"
+"In der Hivora Cloud kannst du, je nach gewählter Nutzungsart und Rolle:"
 msgstr ""
 "Depending on how you use Hivora and on your role, Hivora Cloud lets you:"
 
 #: ../../cloud/index.md:21
-msgid "Ihre Hivora Sense Locktöpfe anlegen, übernehmen und verwalten,"
+msgid "deine Hivora Sense Locktöpfe anlegen, übernehmen und verwalten,"
 msgstr "add, claim and manage your Hivora Sense bait stations,"
 
 #: ../../cloud/index.md:22
 msgid ""
-"die Sichtungen Ihrer Locktöpfe mit Bild, Zeitpunkt und Koordinaten ansehen,"
+"die Sichtungen deiner Locktöpfe mit Bild, Zeitpunkt und Koordinaten ansehen,"
 msgstr ""
 "view the sightings of your bait stations with image, time and coordinates,"
 
 #: ../../cloud/index.md:23
-msgid "Kennzahlen und Verläufe zu Ihren Locktöpfen auswerten,"
+msgid "Kennzahlen und Verläufe zu deinen Locktöpfen auswerten,"
 msgstr "analyse figures and trends for your bait stations,"
 
 #: ../../cloud/index.md:24
 msgid ""
 "als Mitglied eines Vereins das Dashboard, die Einzelsichtungen und die "
-"Nestmeldungen Ihrer Region sehen,"
+"Nestmeldungen deiner Region sehen,"
 msgstr ""
 "as a member of an association, see the dashboard, the individual sightings "
 "and the nest reports of your region,"
@@ -176,7 +176,7 @@ msgstr ""
 #: ../../cloud/index.md:58
 #, python-brace-format
 msgid ""
-"{doc}`/cloud/sichtungen`: Sichtungen Ihrer Locktöpfe ansehen und filtern, "
+"{doc}`/cloud/sichtungen`: Sichtungen deiner Locktöpfe ansehen und filtern, "
 "Einzelsichtungen im Verein."
 msgstr ""
 "{doc}`/cloud/sichtungen`: view and filter the sightings of your bait "

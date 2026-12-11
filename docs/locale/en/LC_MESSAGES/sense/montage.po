@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Hivora Sense\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 02:31+0100\n"
+"POT-Creation-Date: 2026-12-11 09:03+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: en <LL@li.org>\n"
@@ -43,8 +43,8 @@ msgstr ""
 
 #: ../../sense/montage.md:16
 msgid ""
-"Diese Anleitung führt Sie in 18 Schritten durch die Montage von Hivora "
-"Sense. In jedem Bild ist das Teil, das Sie gerade anbringen oder bewegen, "
+"Diese Anleitung führt dich in 18 Schritten durch die Montage von Hivora "
+"Sense. In jedem Bild ist das Teil, das du gerade anbringst oder bewegst, "
 "orange hervorgehoben. Bereits montierte Teile sind grau."
 msgstr ""
 "This guide takes you through the assembly of Hivora Sense in 18 steps. In "
@@ -52,7 +52,7 @@ msgstr ""
 "Parts already assembled are grey."
 
 #: ../../sense/montage.md:20
-msgid "Bevor Sie beginnen, brauchen Sie:"
+msgid "Bevor du beginnst, brauchst du:"
 msgstr "Before you start, you need:"
 
 #: ../../sense/montage.md:22
@@ -108,7 +108,7 @@ msgid "Schritt 1: Standfuß aufstellen"
 msgstr "Step 1: Set up the base"
 
 #: ../../sense/montage.md:40
-msgid "Stellen Sie den Standfuß von Hivora Sense auf eine ebene Fläche."
+msgid "Stell den Standfuß von Hivora Sense auf eine ebene Fläche."
 msgstr "Place the base of Hivora Sense on a level surface."
 
 #: ../../sense/montage.md:42
@@ -125,8 +125,8 @@ msgstr "Step 2: Put the cup into the base"
 
 #: ../../sense/montage.md:49
 msgid ""
-"Drücken Sie den Becher von oben bis zum Anschlag in die Aufnahme des "
-"Standfußes von Hivora Sense."
+"Drück den Becher von oben bis zum Anschlag in die Aufnahme des Standfußes "
+"von Hivora Sense."
 msgstr ""
 "Press the cup from above into the holder of the Hivora Sense base as far as "
 "it goes."
@@ -145,9 +145,8 @@ msgstr "Step 3: Push the wick through the lid slot"
 
 #: ../../sense/montage.md:59
 msgid ""
-"Nehmen Sie den Becherdeckel von Hivora Sense in die Hand. Schieben Sie den "
-"Docht von unten durch den Schlitz im Deckel, bis er oben etwa 8 mm "
-"herausragt."
+"Nimm den Becherdeckel von Hivora Sense in die Hand. Schieb den Docht von "
+"unten durch den Schlitz im Deckel, bis er oben etwa 8 mm herausragt."
 msgstr ""
 "Take the cup lid of Hivora Sense in your hand. Push the wick through the "
 "slot in the lid from below until about 8 mm sticks out at the top."
@@ -166,9 +165,8 @@ msgstr "Step 4: Screw the cup into the lid"
 
 #: ../../sense/montage.md:69
 msgid ""
-"Setzen Sie den Becherdeckel mit dem Docht nach unten auf den Becher. Drehen "
-"Sie dann den Becher im Standfuß in den Deckel ein. Der Docht hängt in den "
-"Becher."
+"Setz den Becherdeckel mit dem Docht nach unten auf den Becher. Dreh dann den"
+" Becher im Standfuß in den Deckel ein. Der Docht hängt in den Becher."
 msgstr ""
 "Place the cup lid on the cup with the wick pointing down. Then turn the cup "
 "in the base to screw it into the lid. The wick hangs into the cup."
@@ -187,8 +185,8 @@ msgstr "Step 5: Fit the lid ring"
 
 #: ../../sense/montage.md:79
 msgid ""
-"Stecken Sie den Deckelring von Hivora Sense von oben auf den Becherdeckel. "
-"Der Halter für den Ständer zeigt nach hinten."
+"Steck den Deckelring von Hivora Sense von oben auf den Becherdeckel. Der "
+"Halter für den Ständer zeigt nach hinten."
 msgstr ""
 "Push the lid ring of Hivora Sense onto the cup lid from above. The holder "
 "for the stand points to the back."
@@ -206,14 +204,14 @@ msgid "Schritt 6: Deckelring mit Kabelbinder fixieren"
 msgstr "Step 6: Fix the lid ring with a cable tie"
 
 #: ../../sense/montage.md:89
-msgid "Sie brauchen: einen Kabelbinder."
+msgid "Du brauchst: einen Kabelbinder."
 msgstr "You need: a cable tie."
 
 #: ../../sense/montage.md:91
 msgid ""
-"Fädeln Sie den Kabelbinder hinten durch die Öffnung am Halter des "
-"Deckelrings, legen Sie ihn außen um den Ring und ziehen Sie ihn fest. "
-"Schneiden Sie das überstehende Ende ab."
+"Fädle den Kabelbinder hinten durch die Öffnung am Halter des Deckelrings, "
+"leg ihn außen um den Ring und zieh ihn fest. Schneide das überstehende Ende "
+"ab."
 msgstr ""
 "Thread the cable tie through the opening at the holder on the back of the "
 "lid ring, wrap it around the outside of the ring and pull it tight. Cut off "
@@ -235,7 +233,7 @@ msgstr "Step 7: Lay out the right housing half"
 
 #: ../../sense/montage.md:102
 msgid ""
-"Legen Sie die rechte Hälfte des Kameragehäuses von Hivora Sense bereit, die "
+"Leg die rechte Hälfte des Kameragehäuses von Hivora Sense bereit, die "
 "Innenseite nach oben. Es ist die Hälfte mit dem Antennenclip."
 msgstr ""
 "Lay out the right half of the Hivora Sense camera housing with the inside "
@@ -256,10 +254,10 @@ msgstr "Step 8: Insert the electronics"
 #: ../../sense/montage.md:112
 #, python-brace-format
 msgid ""
-"Legen Sie die vorbereitete Kamera-Elektronik aus {doc}`/sense/kamera-"
-"vorbereiten` in die rechte Gehäusehälfte: das Objektiv in die Öffnung unten,"
-" die USB-C-Buchse nach hinten. Drücken Sie die flache WLAN-Antenne von oben "
-"in den Antennenclip am Gehäuse."
+"Leg die vorbereitete Kamera-Elektronik aus {doc}`/sense/kamera-vorbereiten` "
+"in die rechte Gehäusehälfte: das Objektiv in die Öffnung unten, die USB-C-"
+"Buchse nach hinten. Drück die flache WLAN-Antenne von oben in den "
+"Antennenclip am Gehäuse."
 msgstr ""
 "Place the prepared camera electronics from {doc}`/sense/kamera-vorbereiten` "
 "into the right housing half: the lens into the opening at the bottom, the "
@@ -282,9 +280,8 @@ msgstr "Step 9: Close the camera housing"
 
 #: ../../sense/montage.md:124
 msgid ""
-"Setzen Sie die linke Gehäusehälfte seitlich an und drücken Sie sie an, bis "
-"die Federzunge oben einrastet. Achten Sie darauf, dass kein Kabel "
-"eingeklemmt wird."
+"Setz die linke Gehäusehälfte seitlich an und drück sie an, bis die "
+"Federzunge oben einrastet. Achte darauf, dass kein Kabel eingeklemmt wird."
 msgstr ""
 "Put the left housing half on from the side and press it on until the spring "
 "tongue at the top snaps in. Make sure that no cable gets pinched."
@@ -303,15 +300,15 @@ msgstr "Step 10: Stick on the heat sink"
 
 #: ../../sense/montage.md:135
 msgid ""
-"Sie brauchen: den Kühlkörper aus dem Lieferumfang des XIAO ESP32-S3 Sense."
+"Du brauchst: den Kühlkörper aus dem Lieferumfang des XIAO ESP32-S3 Sense."
 msgstr "You need: the heat sink that comes with the XIAO ESP32-S3 Sense."
 
 #: ../../sense/montage.md:137
 msgid ""
-"Der Kühlkörper ist 10 × 10 mm groß und selbstklebend. Kleben Sie ihn von "
-"oben durch die quadratische Öffnung oben im geschlossenen Kameragehäuse auf "
-"die XIAO-Platine. In die Öffnung passt nur ein Kühlkörper. Montieren Sie den"
-" Kühlkörper unbedingt, denn in der Sommersonne wird es im Gehäuse sehr warm."
+"Der Kühlkörper ist 10 × 10 mm groß und selbstklebend. Kleb ihn von oben "
+"durch die quadratische Öffnung oben im geschlossenen Kameragehäuse auf die "
+"XIAO-Platine. In die Öffnung passt nur ein Kühlkörper. Montiere den "
+"Kühlkörper unbedingt, denn in der Sommersonne wird es im Gehäuse sehr warm."
 msgstr ""
 "The heat sink measures 10 × 10 mm and is self-adhesive. Glue it from above "
 "through the square opening at the top of the closed camera housing onto the "
@@ -333,8 +330,7 @@ msgid "Schritt 11: Ständer bereitlegen"
 msgstr "Step 11: Lay out the stand"
 
 #: ../../sense/montage.md:149
-msgid ""
-"Legen Sie den Ständer von Hivora Sense bereit, die Gabel zeigt nach oben."
+msgid "Leg den Ständer von Hivora Sense bereit, die Gabel zeigt nach oben."
 msgstr "Lay out the stand of Hivora Sense with the fork pointing up."
 
 #: ../../sense/montage.md:151
@@ -351,9 +347,9 @@ msgstr "Step 12: Slide the camera into the stand"
 
 #: ../../sense/montage.md:158
 msgid ""
-"Schieben Sie das geschlossene Kameragehäuse mit dem Schwalbenschwanz von "
-"oben in die Nut am Ständer, bis die Rastnase einrastet. Das Objektiv zeigt "
-"nach unten."
+"Schieb das geschlossene Kameragehäuse mit dem Schwalbenschwanz von oben in "
+"die Nut am Ständer, bis die Rastnase einrastet. Das Objektiv zeigt nach "
+"unten."
 msgstr ""
 "Slide the closed camera housing with its dovetail into the groove on the "
 "stand from above until the latch snaps in. The lens points down."
@@ -371,14 +367,14 @@ msgid "Schritt 13: USB-C-Kabel einstecken"
 msgstr "Step 13: Plug in the USB-C cable"
 
 #: ../../sense/montage.md:168
-msgid "Sie brauchen: ein USB-C-Kabel."
+msgid "Du brauchst: ein USB-C-Kabel."
 msgstr "You need: a USB-C cable."
 
 #: ../../sense/montage.md:170
 msgid ""
-"Stecken Sie das USB-C-Kabel hinten oben in die USB-C-Buchse der Kamera, "
-"nicht in den flachen SD-Kartenschlitz darunter. Führen Sie das Kabel nach "
-"hinten durch die Gabel des Ständers."
+"Steck das USB-C-Kabel hinten oben in die USB-C-Buchse der Kamera, nicht in "
+"den flachen SD-Kartenschlitz darunter. Führ das Kabel nach hinten durch die "
+"Gabel des Ständers."
 msgstr ""
 "Plug the USB-C cable into the camera's USB-C port at the top of the back, "
 "not into the flat SD card slot below it. Route the cable backwards through "
@@ -400,8 +396,8 @@ msgstr "Step 14: Put on the roof"
 
 #: ../../sense/montage.md:181
 msgid ""
-"Drücken Sie das Dach von Hivora Sense von oben auf die Gabel des Ständers. "
-"Das USB-C-Kabel liegt dabei in der Kabeltasche des Dachs."
+"Drück das Dach von Hivora Sense von oben auf die Gabel des Ständers. Das "
+"USB-C-Kabel liegt dabei in der Kabeltasche des Dachs."
 msgstr ""
 "Press the roof of Hivora Sense onto the fork of the stand from above. The "
 "USB-C cable lies in the cable pocket of the roof."
@@ -420,9 +416,8 @@ msgstr "Step 15: Insert the stand into the lid ring"
 
 #: ../../sense/montage.md:191
 msgid ""
-"Schieben Sie den Ständer mit Kamera und Dach von oben in den Halter am "
-"Deckelring, bis er aufsitzt. Führen Sie das USB-C-Kabel am Ständer entlang "
-"nach unten."
+"Schieb den Ständer mit Kamera und Dach von oben in den Halter am Deckelring,"
+" bis er aufsitzt. Führ das USB-C-Kabel am Ständer entlang nach unten."
 msgstr ""
 "Slide the stand with the camera and roof into the holder on the lid ring "
 "from above until it is seated. Route the USB-C cable down along the stand."
@@ -441,9 +436,9 @@ msgstr "Step 16: Unscrew the cup"
 
 #: ../../sense/montage.md:203
 msgid ""
-"Halten Sie den Becherdeckel mit Deckelring und Ständer fest. Drehen Sie den "
-"Becher gegen den Uhrzeigersinn (von unten gesehen) aus dem Deckel. Der Docht"
-" bleibt im Deckel."
+"Halte den Becherdeckel mit Deckelring und Ständer fest. Dreh den Becher "
+"gegen den Uhrzeigersinn (von unten gesehen) aus dem Deckel. Der Docht bleibt"
+" im Deckel."
 msgstr ""
 "Hold the cup lid with the lid ring and stand still. Turn the cup "
 "anticlockwise (seen from below) to unscrew it from the lid. The wick stays "
@@ -464,15 +459,15 @@ msgid "Schritt 17: Lockstoff einfüllen"
 msgstr "Step 17: Fill in the bait"
 
 #: ../../sense/montage.md:215
-msgid "Sie brauchen: den Lockstoff."
+msgid "Du brauchst: den Lockstoff."
 msgstr "You need: the bait."
 
 #: ../../sense/montage.md:217
 #, python-brace-format
 msgid ""
-"Mischen Sie den Lockstoff nach der Anleitung unter {doc}`/sense/lockstoff` "
-"an und füllen Sie ihn in den Becher von Hivora Sense. Der Becher bleibt "
-"dabei im Standfuß."
+"Misch den Lockstoff nach der Anleitung unter {doc}`/sense/lockstoff` an und "
+"füll ihn in den Becher von Hivora Sense. Der Becher bleibt dabei im "
+"Standfuß."
 msgstr ""
 "Mix the bait as described under {doc}`/sense/lockstoff` and pour it into the"
 " cup of Hivora Sense. The cup stays in the base."
@@ -490,9 +485,9 @@ msgstr "Step 18: Screw the cup back in"
 #: ../../sense/montage.md:229
 #, python-brace-format
 msgid ""
-"Drehen Sie den Becher im Uhrzeigersinn (von unten gesehen) wieder in den "
+"Dreh den Becher im Uhrzeigersinn (von unten gesehen) wieder in den "
 "Becherdeckel. Der Docht taucht in den Lockstoff. Hivora Sense ist jetzt "
-"fertig montiert. Wie Sie die Firmware installieren, steht unter "
+"fertig montiert. Wie du die Firmware installierst, steht unter "
 "{doc}`/sense/software`."
 msgstr ""
 "Turn the cup clockwise (seen from below) to screw it back into the cup lid. "

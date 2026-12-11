@@ -3,7 +3,7 @@ produkt: cloud
 thema: Verein
 gilt_fuer: "Hivora Cloud 1.80.1"
 zusammenfassung: "Wie lege ich einen Verein in der Hivora Cloud an und füge Mitglieder hinzu?"
-stand: "2026-12-10"
+stand: "2026-12-11"
 ---
 
 # Verein in der Hivora Cloud
@@ -15,25 +15,25 @@ verwaltet, fügt Mitglieder hinzu und vergibt Rollen.
 
 ## Einen Verein in der Hivora Cloud anlegen
 
-1. Wählen Sie bei der ersten Anmeldung unter
-   **Wie möchtest du Hivora nutzen?** die Karte **Vereine** und klicken Sie auf
-   **Mit Registrierung fortfahren**. Wie Sie dorthin kommen, steht unter
+1. Wähle bei der ersten Anmeldung unter
+   **Wie möchtest du Hivora nutzen?** die Karte **Vereine** und klick auf
+   **Mit Registrierung fortfahren**. Wie du dorthin kommst, steht unter
    {doc}`/cloud/konto`.
-2. Tragen Sie auf der Seite **Imkerverein-Organisation einrichten** den
+2. Trag auf der Seite **Imkerverein-Organisation einrichten** den
    **Vereins- / Organisationsname**n ein.
-3. Wählen Sie das **Land** und suchen Sie unter **Region (Bundesland / NUTS)**
-   das Gebiet Ihres Vereins.
-4. Wählen Sie die **Vereinsgröße**. Sie dient nur zur Einstufung des
+3. Wähle das **Land** und such unter **Region (Bundesland / NUTS)**
+   das Gebiet deines Vereins.
+4. Wähle die **Vereinsgröße**. Sie dient nur zur Einstufung des
    Vereinsplans und begrenzt nicht, wie viele Personen die Hivora Cloud nutzen.
-5. Klicken Sie auf **Verein anlegen**.
+5. Klick auf **Verein anlegen**.
 
 Wer den Verein anlegt, verwaltet ihn danach mit der Rolle **Operations-Admin**.
 
 ## Mitglieder eines Vereins in der Hivora Cloud ansehen
 
-Öffnen Sie im Menü links unter **Verwaltung** den Eintrag **Mitglieder**. Die
+Öffne im Menü links unter **Verwaltung** den Eintrag **Mitglieder**. Die
 Seite **Organisationsmitglieder** zeigt unter **Mitglieder & Einladungen** alle
-Mitglieder und offenen Einladungen Ihres Vereins mit **Benutzer**, **Status**,
+Mitglieder und offenen Einladungen deines Vereins mit **Benutzer**, **Status**,
 **Rolle**, **Telefon** und **Regionen**. Den Bereich **Verwaltung** sehen nur
 Personen, die den Verein verwalten.
 
@@ -43,20 +43,20 @@ Personen, die den Verein verwalten.
 ```
 
 Rechts in jeder Zeile öffnet der Stift **Mitgliedschaft bearbeiten**, um Rolle
-und Status zu ändern. Mit dem Papierkorb widerrufen Sie eine Mitgliedschaft.
-Bei offenen Einladungen können Sie die Einladung erneut senden oder den
+und Status zu ändern. Mit dem Papierkorb widerrufst du eine Mitgliedschaft.
+Bei offenen Einladungen kannst du die Einladung erneut senden oder den
 Einladungslink kopieren.
 
 ## Ein Mitglied zum Verein in der Hivora Cloud hinzufügen
 
-1. Klicken Sie auf der Seite **Organisationsmitglieder** auf
+1. Klick auf der Seite **Organisationsmitglieder** auf
    **Benutzer hinzufügen**.
-2. Tragen Sie die **E-Mail-Adresse** der Person ein.
-3. Optional tragen Sie eine **Telefonnummer** im internationalen Format ein,
+2. Trag die **E-Mail-Adresse** der Person ein.
+3. Optional trägst du eine **Telefonnummer** im internationalen Format ein,
    zum Beispiel +4930123456. Sie wird nur übernommen, wenn die Person noch keine
    Nummer hinterlegt hat.
-4. Wählen Sie die **Rolle**, zum Beispiel **Operations-Mitglied**.
-5. Klicken Sie auf **Benutzer hinzufügen**.
+4. Wähle die **Rolle**, zum Beispiel **Operations-Mitglied**.
+5. Klick auf **Benutzer hinzufügen**.
 
 ```{image} /_assets/cloud/verein-mitglied-hinzufuegen.webp
 :alt: Dialog „Benutzer hinzufügen“ der Hivora Cloud mit einer Beispiel-E-Mail-Adresse, leerer Telefonnummer und der Rolle Operations-Mitglied; die Schaltfläche „Benutzer hinzufügen“ ist hervorgehoben.
@@ -69,10 +69,10 @@ erscheinen in der Liste mit **Einladung ausstehend**.
 
 ## Eine Einladung zu einem Verein in der Hivora Cloud annehmen
 
-1. Öffnen Sie den Link in der Einladungs-E-Mail.
-2. Die Seite **Einladung annehmen** übernimmt Ihre E-Mail-Adresse aus der
-   Einladung. Legen Sie ein Passwort fest und ergänzen Sie Ihren Namen.
-3. Klicken Sie auf **Einladung annehmen** und melden Sie sich anschließend an.
+1. Öffne den Link in der Einladungs-E-Mail.
+2. Die Seite **Einladung annehmen** übernimmt deine E-Mail-Adresse aus der
+   Einladung. Leg ein Passwort fest und ergänze deinen Namen.
+3. Klick auf **Einladung annehmen** und melde dich anschließend an.
 
 ## Rollen in einem Verein der Hivora Cloud
 
@@ -91,6 +91,6 @@ erscheinen in der Liste mit **Einladung ausstehend**.
     **Nestmeldungen**. Den Bereich **Verwaltung** sieht diese Rolle nicht.
 :::
 
-Sind Sie Mitglied in mehreren Vereinen, wechseln Sie oben in der Kopfzeile über
+Bist du Mitglied in mehreren Vereinen, wechselst du oben in der Kopfzeile über
 **Organisation wechseln** zwischen ihnen. Mehr zur Oberfläche steht unter
 {doc}`/cloud/ueberblick`.

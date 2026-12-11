@@ -3,17 +3,17 @@ produkt: sense
 thema: Lockstoff
 gilt_fuer: "Hivora Sense (Variante Rastung liegend)"
 zusammenfassung: "Wie mische ich den Lockstoff für Hivora Sense an?"
-stand: "2026-12-10"
+stand: "2026-12-11"
 ---
 
 # Lockstoff anmischen
 
-Den Lockstoff für Hivora Sense mischen Sie selbst an. Er lockt die Asiatischen
+Den Lockstoff für Hivora Sense mischst du selbst an. Er lockt die Asiatischen
 Hornissen an den Locktopf, wo die Kamera sie beobachtet.
 
 ## Zutaten für den Lockstoff von Hivora Sense
 
-Sie brauchen drei Zutaten zu **gleichen Teilen (1 : 1 : 1)**:
+Du brauchst drei Zutaten zu **gleichen Teilen (1 : 1 : 1)**:
 
 - hochprozentiges Schwarzbier
 - lieblichen Weißwein
@@ -21,18 +21,18 @@ Sie brauchen drei Zutaten zu **gleichen Teilen (1 : 1 : 1)**:
 
 ## Lockstoff anmischen und einfüllen
 
-1. Mischen Sie Schwarzbier, Weißwein und Himbeersirup zu gleichen Teilen in
+1. Misch Schwarzbier, Weißwein und Himbeersirup zu gleichen Teilen in
    einem sauberen Gefäß.
-2. Drehen Sie den Becher von Hivora Sense aus dem Deckel, füllen Sie den
-   Lockstoff ein und drehen Sie den Becher wieder ein. Die Schritte mit Bildern
+2. Dreh den Becher von Hivora Sense aus dem Deckel, füll den
+   Lockstoff ein und dreh den Becher wieder ein. Die Schritte mit Bildern
    stehen in der {doc}`/sense/montage`: {ref}`montage-becher-abdrehen`,
    {ref}`montage-lockstoff-einfuellen` und {ref}`montage-becher-eindrehen`.
 
 ## Lockstoff im Sommer häufiger nachfüllen
 
 Vor allem ab dem Hochsommer trinken Wespen einen kleinen Becher teils innerhalb
-eines Tages leer. Prüfen Sie den Füllstand von Hivora Sense dann häufiger und
-füllen Sie Lockstoff nach.
+eines Tages leer. Prüfe den Füllstand von Hivora Sense dann häufiger und
+füll Lockstoff nach.
 
 ## Warum Wein im Lockstoff steckt
 
@@ -45,9 +45,9 @@ besuchten auch mit mehr Alkohol weiter viele Honigbienen die Behälter.
 
 ## Wenn Honigbienen den Becher anfliegen
 
-1. Stellen Sie Hivora Sense an einen anderen Platz, am besten etwa 20 m von
+1. Stell Hivora Sense an einen anderen Platz, am besten etwa 20 m von
    Bienenbeuten entfernt ([bienen.ch](https://bienen.ch/wp-content/uploads/2024/08/anleitung_nestsuche_mit_dochtglaesern.pdf)).
-2. Fliegen weiter Bienen an, erhöhen Sie den Anteil an Alkohol, zum Beispiel
+2. Fliegen weiter Bienen an, erhöhe den Anteil an Alkohol, zum Beispiel
    mit etwas Obstbrand ([bienen.ch](https://bienen.ch/wp-content/uploads/2024/08/anleitung_nestsuche_mit_dochtglaesern.pdf)).
 3. Im Frühjahr, wenn wenig Tracht blüht, kommen besonders viele Bienen. Eine
    Pause von einigen Tagen kann helfen, bis die Bienen andere Futterquellen
@@ -65,9 +65,9 @@ experimentiert werden kann.
 
 - Hivora Sense fängt oder tötet keine Tiere, es beobachtet nur. Der Lockstoff
   lockt die Hornissen vor die Kamera.
-- Der Lockstoff enthält Alkohol. Bewahren Sie ihn außerhalb der Reichweite von
-  Kindern und Haustieren auf und beschriften Sie das Gefäß.
-- Hornissen können stechen. Befüllen Sie den Becher ruhig und ohne Hast
+- Der Lockstoff enthält Alkohol. Bewahre ihn außerhalb der Reichweite von
+  Kindern und Haustieren auf und beschrifte das Gefäß.
+- Hornissen können stechen. Befülle den Becher ruhig und ohne Hast
   ([National Bee Unit](https://www.kentwildlifetrust.org.uk/sites/default/files/2023-09/Asian%20Hornet%20Monitoring.pdf)).
 
 ## Quellen

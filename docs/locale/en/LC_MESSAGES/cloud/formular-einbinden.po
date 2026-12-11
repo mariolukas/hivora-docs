@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Hivora\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-10 17:43+0100\n"
+"POT-Creation-Date: 2026-12-11 09:03+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: English\n"
@@ -31,8 +31,8 @@ msgstr "Embedding a Hivora Cloud report form on the association's website"
 
 #: ../../cloud/formular-einbinden.md:11
 msgid ""
-"Ein Meldeformular aus der Hivora Cloud erscheint auf der Webseite Ihres "
-"Vereins, wenn Sie ein kurzes Code-Stück (den Einbettungsschnipsel) in die "
+"Ein Meldeformular aus der Hivora Cloud erscheint auf der Webseite deines "
+"Vereins, wenn du ein kurzes Code-Stück (den Einbettungsschnipsel) in die "
 "Seite einfügen. Das Formular lädt seine Einstellungen dann direkt aus der "
 "Hivora Cloud."
 msgstr ""
@@ -50,18 +50,18 @@ msgstr "The report form exists and has the status **Active**."
 
 #: ../../cloud/formular-einbinden.md:19
 msgid ""
-"Die Adresse Ihrer Webseite steht im Formular unter **Erlaubte Domains**."
+"Die Adresse deiner Webseite steht im Formular unter **Erlaubte Domains**."
 msgstr ""
 "The address of your website is listed in the form under **Allowed domains**."
 
 #: ../../cloud/formular-einbinden.md:20
-msgid "Sie haben die Rolle **Operations-Admin** in Ihrem Verein."
+msgid "Du hast die Rolle **Operations-Admin** in deinem Verein."
 msgstr "You have the **Operations Admin** role in your association."
 
 #: ../../cloud/formular-einbinden.md:22
 #, python-brace-format
 msgid ""
-"Wie Sie ein Meldeformular anlegen und aktivieren, steht unter "
+"Wie du ein Meldeformular anlegst und aktivierst, steht unter "
 "{doc}`/cloud/meldeformulare`."
 msgstr ""
 "How to create and activate a report form is described in "
@@ -73,28 +73,27 @@ msgstr "Copying the embed snippet in Hivora Cloud"
 
 #: ../../cloud/formular-einbinden.md:27
 msgid ""
-"Öffnen Sie im Menü links unter **Verwaltung** den Eintrag "
-"**Meldeformulare**."
+"Öffne im Menü links unter **Verwaltung** den Eintrag **Meldeformulare**."
 msgstr "In the menu on the left, open **Report forms** under **Management**."
 
 #: ../../cloud/formular-einbinden.md:28
 msgid ""
-"Klicken Sie in der Zeile des Formulars auf **Einbetten** (das Symbol mit den"
-" spitzen Klammern)."
+"Klick in der Zeile des Formulars auf **Einbetten** (das Symbol mit den "
+"spitzen Klammern)."
 msgstr ""
 "In the row of the form, click **Embed** (the icon with the angle brackets)."
 
 #: ../../cloud/formular-einbinden.md:30
 msgid ""
 "Der Dialog **Meldeformular einbetten** zeigt das **Widget-Skript**, den "
-"**Einbettungsschlüssel** und den **Einbettungsschnipsel**. Lassen Sie die "
+"**Einbettungsschlüssel** und den **Einbettungsschnipsel**. Lass die "
 "Registerkarte **Einfach (1 Zeile)** ausgewählt."
 msgstr ""
 "The **Embed report form** dialog shows the **Widget script**, the **Embed "
 "key** and the **Embed snippet**. Leave the **Simple (1 line)** tab selected."
 
 #: ../../cloud/formular-einbinden.md:33
-msgid "Klicken Sie auf **Schnipsel kopieren**."
+msgid "Klick auf **Schnipsel kopieren**."
 msgstr "Click **Copy snippet**."
 
 #: ../../cloud/formular-einbinden.md:35
@@ -118,8 +117,8 @@ msgstr ""
 
 #: ../../cloud/formular-einbinden.md:47
 msgid ""
-"Verwenden Sie immer den Schnipsel aus dem Dialog. Er enthält den Schlüssel "
-"Ihres Formulars und die passenden Adressen."
+"Verwende immer den Schnipsel aus dem Dialog. Er enthält den Schlüssel deines"
+" Formulars und die passenden Adressen."
 msgstr ""
 "Always use the snippet from the dialog. It contains the key of your form and"
 " the right addresses."
@@ -130,35 +129,33 @@ msgstr "Inserting the snippet into the association's website"
 
 #: ../../cloud/formular-einbinden.md:52
 msgid ""
-"Öffnen Sie die Seite Ihrer Webseite, auf der das Formular erscheinen soll, "
-"im Bearbeitungsmodus Ihres Webseiten-Programms."
+"Öffne die Seite deiner Webseite, auf der das Formular erscheinen soll, im "
+"Bearbeitungsmodus deines Webseiten-Programms."
 msgstr ""
 "Open the page of your website on which the form should appear in the editing"
 " mode of your website software."
 
 #: ../../cloud/formular-einbinden.md:54
 msgid ""
-"Fügen Sie den Schnipsel als HTML-Code an der Stelle ein, an der das Formular"
-" stehen soll. Das Formular erscheint genau dort, wo der Schnipsel steht."
+"Füge den Schnipsel als HTML-Code an der Stelle ein, an der das Formular "
+"stehen soll. Das Formular erscheint genau dort, wo der Schnipsel steht."
 msgstr ""
 "Insert the snippet as HTML code where the form should be. The form appears "
 "exactly where the snippet is."
 
 #: ../../cloud/formular-einbinden.md:56
-msgid "Speichern und veröffentlichen Sie die Seite."
+msgid "Speichere und veröffentliche die Seite."
 msgstr "Save and publish the page."
 
 #: ../../cloud/formular-einbinden.md:57
-msgid ""
-"Rufen Sie die Seite im Browser auf und prüfen Sie, ob das Formular "
-"erscheint."
+msgid "Ruf die Seite im Browser auf und prüfe, ob das Formular erscheint."
 msgstr "Open the page in the browser and check that the form appears."
 
 #: ../../cloud/formular-einbinden.md:60
 msgid ""
 "Soll das Formular an einer anderen Stelle erscheinen als der Schnipsel, "
-"ergänzen Sie im Schnipsel `data-target=\"#container\"`. Dabei ist "
-"`#container` die ID des HTML-Elements, in das das Formular eingesetzt wird."
+"ergänzt du im Schnipsel `data-target=\"#container\"`. Dabei ist `#container`"
+" die ID des HTML-Elements, in das das Formular eingesetzt wird."
 msgstr ""
 "If the form should appear somewhere other than where the snippet is, add "
 "`data-target=\"#container\"` to the snippet. Here `#container` is the ID of "
@@ -188,7 +185,7 @@ msgstr "The form guides through the report in three steps:"
 msgid ""
 "**Art der Meldung**: **Hornisse** (Sichtung mit Bild und Standort) oder "
 "**Nest** (Nestfund mit Kontakt für Rückfragen). Welche Karten erscheinen, "
-"legen Sie im Formular unter **Was kann gemeldet werden?** fest."
+"legst du im Formular unter **Was kann gemeldet werden?** fest."
 msgstr ""
 "**Choose report type**: **Hornet** (sighting with image and location) or "
 "**Nest** (nest find with contact for follow-up questions). Which cards "
@@ -211,7 +208,7 @@ msgstr ""
 #: ../../cloud/formular-einbinden.md:80
 msgid ""
 "Die Sprache des Formulars richtet sich nach der Einstellung **Sprache** im "
-"Meldeformular, nicht nach der Sprache Ihrer Webseite. Unten im Formular "
+"Meldeformular, nicht nach der Sprache deiner Webseite. Unten im Formular "
 "steht **Bereitgestellt durch hivora.eu**."
 msgstr ""
 "The language of the form follows the **Language** setting of the report "
@@ -221,10 +218,10 @@ msgstr ""
 #: ../../cloud/formular-einbinden.md:84
 #, python-brace-format
 msgid ""
-"Eine Nestmeldung erscheint sofort in der Nestliste Ihres Vereins; die "
+"Eine Nestmeldung erscheint sofort in der Nestliste deines Vereins; die "
 "meldende Person bestätigt ihre E-Mail-Adresse über eine Bestätigungsmail. "
-"Wie Ihr Verein Nestmeldungen bearbeitet, steht unter {doc}`/cloud/nester`. "
-"Liegt der gemeldete Ort außerhalb des Gebiets Ihres Vereins und der direkt "
+"Wie dein Verein Nestmeldungen bearbeitet, steht unter {doc}`/cloud/nester`. "
+"Liegt der gemeldete Ort außerhalb des Gebiets deines Vereins und der direkt "
 "angrenzenden Gemeinden, weist das Formular die Meldung mit einem Hinweis "
 "zurück."
 msgstr ""
@@ -241,12 +238,12 @@ msgstr "Previewing a report form in Hivora Cloud"
 
 #: ../../cloud/formular-einbinden.md:92
 msgid ""
-"Bevor Sie das Formular einbinden, können Sie es in der Hivora Cloud ansehen."
+"Bevor du das Formular einbindest, kannst du es in der Hivora Cloud ansehen."
 msgstr "Before you embed the form, you can view it in Hivora Cloud."
 
 #: ../../cloud/formular-einbinden.md:94
 msgid ""
-"Klicken Sie auf der Seite **Meldeformulare** in der Zeile des Formulars auf "
+"Klick auf der Seite **Meldeformulare** in der Zeile des Formulars auf "
 "**Vorschau** (Auge)."
 msgstr ""
 "On the **Report forms** page, click **Preview** (eye) in the row of the "
@@ -254,14 +251,14 @@ msgstr ""
 
 #: ../../cloud/formular-einbinden.md:96
 msgid ""
-"Wechseln Sie oben zwischen **Desktop** und **Mobil**, um die Darstellung auf"
-" großen und kleinen Bildschirmen zu sehen."
+"Wechsle oben zwischen **Desktop** und **Mobil**, um die Darstellung auf "
+"großen und kleinen Bildschirmen zu sehen."
 msgstr ""
 "At the top, switch between **Desktop** and **Mobile** to see the form on "
 "large and small screens."
 
 #: ../../cloud/formular-einbinden.md:98
-msgid "Schließen Sie die Vorschau mit **Schließen**."
+msgid "Schließ die Vorschau mit **Schließen**."
 msgstr "Close the preview with **Close**."
 
 #: ../../cloud/formular-einbinden.md:100
@@ -314,7 +311,7 @@ msgstr ""
 "(`privacy-url`). The form appears where this element is."
 
 #: ../../cloud/formular-einbinden.md:122
-msgid "Auch hier gilt: Kopieren Sie den Schnipsel aus dem Dialog."
+msgid "Auch hier gilt: Kopiere den Schnipsel aus dem Dialog."
 msgstr "Here, too: copy the snippet from the dialog."
 
 #: ../../cloud/formular-einbinden.md:124
@@ -323,8 +320,8 @@ msgstr "If the embedded form does not appear"
 
 #: ../../cloud/formular-einbinden.md:126
 msgid ""
-"Zeigt Ihre Webseite statt des Formulars eine Fehlermeldung oder nichts, "
-"prüfen Sie in der Hivora Cloud unter **Meldeformulare**:"
+"Zeigt deine Webseite statt des Formulars eine Fehlermeldung oder nichts, "
+"prüfe in der Hivora Cloud unter **Meldeformulare**:"
 msgstr ""
 "If your website shows an error message or nothing instead of the form, check"
 " in Hivora Cloud under **Report forms**:"
@@ -339,10 +336,10 @@ msgstr ""
 
 #: ../../cloud/formular-einbinden.md:131
 msgid ""
-"**Erlaubte Domains**: Die Adresse Ihrer Webseite muss genau so eingetragen "
+"**Erlaubte Domains**: Die Adresse deiner Webseite muss genau so eingetragen "
 "sein, wie sie im Browser steht. `www.mein-imkerverein.de` und `mein-"
-"imkerverein.de` sind zwei verschiedene Einträge; ist Ihre Webseite unter "
-"beiden erreichbar, tragen Sie beide ein."
+"imkerverein.de` sind zwei verschiedene Einträge; ist deine Webseite unter "
+"beiden erreichbar, trag beide ein."
 msgstr ""
 "**Allowed domains**: The address of your website must be entered exactly as "
 "it appears in the browser. `www.mein-imkerverein.de` and `mein-"
@@ -352,7 +349,7 @@ msgstr ""
 #: ../../cloud/formular-einbinden.md:135
 msgid ""
 "**Einbettungsschlüssel**: Wurde der Schlüssel mit **Schlüssel rotieren** "
-"erneuert, kopieren Sie den Schnipsel neu und ersetzen den alten auf Ihrer "
+"erneuert, kopierst du den Schnipsel neu und ersetzt den alten auf deiner "
 "Webseite."
 msgstr ""
 "**Embed key**: If the key was renewed with **Rotate key**, copy the snippet "

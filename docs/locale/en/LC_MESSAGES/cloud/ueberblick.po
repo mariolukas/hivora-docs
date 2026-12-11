@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Hivora\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-10 14:59+0100\n"
+"POT-Creation-Date: 2026-12-11 09:03+0100\n"
 "PO-Revision-Date: 2026-12-10 15:00+0100\n"
 "Last-Translator: Hivora Team\n"
 "Language-Team: en\n"
@@ -34,7 +34,7 @@ msgstr "Overview of Hivora Cloud"
 msgid ""
 "Nach der Anmeldung zeigt die Hivora Cloud links ein Menü, oben eine "
 "Kopfzeile und in der Mitte die gewählte Seite. Diese Seite erklärt die "
-"Bereiche und das Dashboard. Wie Sie ein Konto anlegen und sich anmelden, "
+"Bereiche und das Dashboard. Wie du ein Konto anlegst und dich anmeldest, "
 "steht unter {doc}`/cloud/konto`."
 msgstr ""
 "After you sign in, Hivora Cloud shows a menu on the left, a header bar at "
@@ -63,8 +63,8 @@ msgstr "The Hivora Cloud menu"
 
 #: ../../cloud/ueberblick.md:23
 msgid ""
-"Welche Einträge das Menü links zeigt, hängt von Ihrer Nutzungsart und Ihrer "
-"Rolle ab. Unter **Arbeitsbereich** finden Sie:"
+"Welche Einträge das Menü links zeigt, hängt von deiner Nutzungsart und "
+"deiner Rolle ab. Unter **Arbeitsbereich** findest du:"
 msgstr ""
 "Which entries the menu on the left shows depends on how you use Hivora and "
 "on your role. Under **Workspace** you find:"
@@ -83,8 +83,8 @@ msgstr "**Dashboard**"
 
 #: ../../cloud/ueberblick.md:33
 msgid ""
-"Kennzahlen und Diagramme zu Sichtungen und Nestern im Gebiet Ihres Vereins. "
-"Nur für Mitglieder eines Vereins."
+"Kennzahlen und Diagramme zu Sichtungen und Nestern im Gebiet deines Vereins."
+" Nur für Mitglieder eines Vereins."
 msgstr ""
 "Key figures and charts on sightings and nests in your association's area. "
 "Only for members of an association."
@@ -104,7 +104,7 @@ msgstr "**Individual sightings**"
 #: ../../cloud/ueberblick.md:38
 #, python-brace-format
 msgid ""
-"Liste der Sichtungen im Gebiet Ihres Vereins. Siehe "
+"Liste der Sichtungen im Gebiet deines Vereins. Siehe "
 "{doc}`/cloud/sichtungen`. Nur für Mitglieder eines Vereins."
 msgstr ""
 "List of the sightings in your association's area. See "
@@ -116,7 +116,7 @@ msgstr "**Nest reports**"
 
 #: ../../cloud/ueberblick.md:41
 msgid ""
-"Gemeldete Nester im Gebiet Ihres Vereins. Nur für Mitglieder eines Vereins."
+"Gemeldete Nester im Gebiet deines Vereins. Nur für Mitglieder eines Vereins."
 msgstr ""
 "Reported nests in your association's area. Only for members of an "
 "association."
@@ -127,7 +127,7 @@ msgstr "**My Bait Stations**"
 
 #: ../../cloud/ueberblick.md:43
 #, python-brace-format
-msgid "Ihre Hivora Sense Locktöpfe. Siehe {doc}`/cloud/locktoepfe`."
+msgid "Deine Hivora Sense Locktöpfe. Siehe {doc}`/cloud/locktoepfe`."
 msgstr "Your Hivora Sense bait stations. See {doc}`/cloud/locktoepfe`."
 
 #: ../../cloud/ueberblick.md:44
@@ -137,7 +137,7 @@ msgstr "**Station Sightings**"
 #: ../../cloud/ueberblick.md:45
 #, python-brace-format
 msgid ""
-"Die Sichtungen Ihrer eigenen Locktöpfe. Siehe {doc}`/cloud/sichtungen`."
+"Die Sichtungen deiner eigenen Locktöpfe. Siehe {doc}`/cloud/sichtungen`."
 msgstr ""
 "The sightings of your own bait stations. See {doc}`/cloud/sichtungen`."
 
@@ -147,7 +147,7 @@ msgstr "**Station Statistics**"
 
 #: ../../cloud/ueberblick.md:47
 #, python-brace-format
-msgid "Kennzahlen zu Ihren Locktöpfen. Siehe {doc}`/cloud/locktoepfe`."
+msgid "Kennzahlen zu deinen Locktöpfen. Siehe {doc}`/cloud/locktoepfe`."
 msgstr "Key figures for your bait stations. See {doc}`/cloud/locktoepfe`."
 
 #: ../../cloud/ueberblick.md:48
@@ -155,7 +155,7 @@ msgid "**Bekanntmachungen**"
 msgstr "**Announcements**"
 
 #: ../../cloud/ueberblick.md:49
-msgid "Neuigkeiten und Hinweise, allgemein und für Ihren Standort."
+msgid "Neuigkeiten und Hinweise, allgemein und für deinen Standort."
 msgstr "News and notices, general and for your location."
 
 #: ../../cloud/ueberblick.md:52
@@ -169,8 +169,8 @@ msgstr ""
 
 #: ../../cloud/ueberblick.md:55
 msgid ""
-"Mit dem Pfeil unten im Menü klappen Sie das Menü ein und wieder aus. "
-"Darunter steht die Version der Hivora Cloud."
+"Mit dem Pfeil unten im Menü klappst du das Menü ein und wieder aus. Darunter"
+" steht die Version der Hivora Cloud."
 msgstr ""
 "The arrow at the bottom of the menu collapses and expands the menu. Below it"
 " is the Hivora Cloud version."
@@ -180,14 +180,14 @@ msgid "Die Kopfzeile der Hivora Cloud"
 msgstr "The Hivora Cloud header bar"
 
 #: ../../cloud/ueberblick.md:60
-msgid "In der Kopfzeile oben finden Sie von links nach rechts:"
+msgid "In der Kopfzeile oben findest du von links nach rechts:"
 msgstr "In the header bar at the top you find, from left to right:"
 
 #: ../../cloud/ueberblick.md:62
 msgid ""
-"**Organisation wechseln**: Sind Sie Mitglied in einem oder mehreren "
-"Vereinen, wählen Sie hier, in welchem Verein Sie gerade arbeiten. Dashboard,"
-" Einzelsichtungen und Nestmeldungen zeigen dann die Daten dieses Vereins."
+"**Organisation wechseln**: Bist du Mitglied in einem oder mehreren Vereinen,"
+" wählst du hier, in welchem Verein du gerade arbeitest. Dashboard, "
+"Einzelsichtungen und Nestmeldungen zeigen dann die Daten dieses Vereins."
 msgstr ""
 "**Switch workspace**: if you are a member of one or more associations, "
 "choose here which association you are currently working in. Dashboard, "
@@ -198,7 +198,7 @@ msgstr ""
 msgid ""
 "**Weltkugel**: stellt die Sprache der Oberfläche um. Bei der nächsten "
 "Anmeldung gilt wieder die bevorzugte Sprache aus den Kontoeinstellungen; wie"
-" Sie diese dauerhaft ändern, steht unter {doc}`/cloud/konto`."
+" du diese dauerhaft änderst, steht unter {doc}`/cloud/konto`."
 msgstr ""
 "**Globe**: switches the interface language. At your next sign-in, the "
 "preferred language from the account settings applies again; how to change it"
@@ -209,7 +209,7 @@ msgid "**Sonne**: wählt die Darstellung **Hell**, **Dunkel** oder **System**."
 msgstr "**Sun**: chooses the appearance **Light**, **Dark** or **System**."
 
 #: ../../cloud/ueberblick.md:69
-msgid "**Ihre E-Mail-Adresse**: öffnet das Benutzermenü."
+msgid "**Deine E-Mail-Adresse**: öffnet das Benutzermenü."
 msgstr "**Your email address**: opens the user menu."
 
 #: ../../cloud/ueberblick.md:71
@@ -218,7 +218,7 @@ msgstr "The Hivora Cloud user menu"
 
 #: ../../cloud/ueberblick.md:73
 msgid ""
-"Ein Klick auf Ihre E-Mail-Adresse oben rechts öffnet das Benutzermenü mit "
+"Ein Klick auf deine E-Mail-Adresse oben rechts öffnet das Benutzermenü mit "
 "**Kontoeinstellungen**, **Pläne & Lizenzen** und **Abmelden**."
 msgstr ""
 "Clicking your email address at the top right opens the user menu with "
@@ -246,15 +246,15 @@ msgstr ""
 
 #: ../../cloud/ueberblick.md:86
 msgid ""
-"Oben rechts wählen Sie den Zeitraum, zum Beispiel **Letzte 30 Tage**. Mit "
-"**PDF-Export** speichern Sie das Dashboard als PDF."
+"Oben rechts wählst du den Zeitraum, zum Beispiel **Letzte 30 Tage**. Mit "
+"**PDF-Export** speicherst du das Dashboard als PDF."
 msgstr ""
 "At the top right you choose the period, for example **Last 30 days**. "
 "**Export PDF** saves the dashboard as a PDF."
 
 #: ../../cloud/ueberblick.md:88
 msgid ""
-"Unter **Filter** grenzen Sie die Auswertung ein, zum Beispiel nach Quelle "
+"Unter **Filter** grenzt du die Auswertung ein, zum Beispiel nach Quelle "
 "(App, Meldeformular, Hivora Sense), nach Art und nach Beobachtungsgebiet."
 msgstr ""
 "Under **Filters** you narrow down the analysis, for example by source (App, "

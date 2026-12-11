@@ -3,14 +3,14 @@ produkt: cloud
 thema: Überblick
 gilt_fuer: "Hivora Cloud 1.80.1"
 zusammenfassung: "Wie ist die Oberfläche der Hivora Cloud aufgebaut und was zeigt das Dashboard?"
-stand: "2026-12-10"
+stand: "2026-12-11"
 ---
 
 # Überblick über die Hivora Cloud
 
 Nach der Anmeldung zeigt die Hivora Cloud links ein Menü, oben eine Kopfzeile und
 in der Mitte die gewählte Seite. Diese Seite erklärt die Bereiche und das
-Dashboard. Wie Sie ein Konto anlegen und sich anmelden, steht unter
+Dashboard. Wie du ein Konto anlegst und dich anmeldest, steht unter
 {doc}`/cloud/konto`.
 
 ```{image} /_assets/cloud/ueberblick-dashboard.webp
@@ -20,8 +20,8 @@ Dashboard. Wie Sie ein Konto anlegen und sich anmelden, steht unter
 
 ## Das Menü der Hivora Cloud
 
-Welche Einträge das Menü links zeigt, hängt von Ihrer Nutzungsart und Ihrer
-Rolle ab. Unter **Arbeitsbereich** finden Sie:
+Welche Einträge das Menü links zeigt, hängt von deiner Nutzungsart und deiner
+Rolle ab. Unter **Arbeitsbereich** findest du:
 
 :::{list-table}
 :header-rows: 1
@@ -30,47 +30,47 @@ Rolle ab. Unter **Arbeitsbereich** finden Sie:
 - - Eintrag
   - Inhalt
 - - **Dashboard**
-  - Kennzahlen und Diagramme zu Sichtungen und Nestern im Gebiet Ihres Vereins.
+  - Kennzahlen und Diagramme zu Sichtungen und Nestern im Gebiet deines Vereins.
     Nur für Mitglieder eines Vereins.
 - - **Karte**
   - Sichtungen auf einer Karte.
 - - **Einzelsichtungen**
-  - Liste der Sichtungen im Gebiet Ihres Vereins. Siehe {doc}`/cloud/sichtungen`.
+  - Liste der Sichtungen im Gebiet deines Vereins. Siehe {doc}`/cloud/sichtungen`.
     Nur für Mitglieder eines Vereins.
 - - **Nestmeldungen**
-  - Gemeldete Nester im Gebiet Ihres Vereins. Nur für Mitglieder eines Vereins.
+  - Gemeldete Nester im Gebiet deines Vereins. Nur für Mitglieder eines Vereins.
 - - **Meine Locktöpfe**
-  - Ihre Hivora Sense Locktöpfe. Siehe {doc}`/cloud/locktoepfe`.
+  - Deine Hivora Sense Locktöpfe. Siehe {doc}`/cloud/locktoepfe`.
 - - **Locktopf-Sichtungen**
-  - Die Sichtungen Ihrer eigenen Locktöpfe. Siehe {doc}`/cloud/sichtungen`.
+  - Die Sichtungen deiner eigenen Locktöpfe. Siehe {doc}`/cloud/sichtungen`.
 - - **Locktopf-Statistik**
-  - Kennzahlen zu Ihren Locktöpfen. Siehe {doc}`/cloud/locktoepfe`.
+  - Kennzahlen zu deinen Locktöpfen. Siehe {doc}`/cloud/locktoepfe`.
 - - **Bekanntmachungen**
-  - Neuigkeiten und Hinweise, allgemein und für Ihren Standort.
+  - Neuigkeiten und Hinweise, allgemein und für deinen Standort.
 :::
 
 Wer einen Verein verwaltet, sieht zusätzlich den Bereich **Verwaltung**, zum
 Beispiel mit **Mitglieder**. Siehe {doc}`/cloud/verein`.
 
-Mit dem Pfeil unten im Menü klappen Sie das Menü ein und wieder aus. Darunter
+Mit dem Pfeil unten im Menü klappst du das Menü ein und wieder aus. Darunter
 steht die Version der Hivora Cloud.
 
 ## Die Kopfzeile der Hivora Cloud
 
-In der Kopfzeile oben finden Sie von links nach rechts:
+In der Kopfzeile oben findest du von links nach rechts:
 
-- **Organisation wechseln**: Sind Sie Mitglied in einem oder mehreren Vereinen,
-  wählen Sie hier, in welchem Verein Sie gerade arbeiten. Dashboard,
+- **Organisation wechseln**: Bist du Mitglied in einem oder mehreren Vereinen,
+  wählst du hier, in welchem Verein du gerade arbeitest. Dashboard,
   Einzelsichtungen und Nestmeldungen zeigen dann die Daten dieses Vereins.
 - **Weltkugel**: stellt die Sprache der Oberfläche um. Bei der nächsten
   Anmeldung gilt wieder die bevorzugte Sprache aus den Kontoeinstellungen; wie
-  Sie diese dauerhaft ändern, steht unter {doc}`/cloud/konto`.
+  du diese dauerhaft änderst, steht unter {doc}`/cloud/konto`.
 - **Sonne**: wählt die Darstellung **Hell**, **Dunkel** oder **System**.
-- **Ihre E-Mail-Adresse**: öffnet das Benutzermenü.
+- **Deine E-Mail-Adresse**: öffnet das Benutzermenü.
 
 ## Das Benutzermenü der Hivora Cloud
 
-Ein Klick auf Ihre E-Mail-Adresse oben rechts öffnet das Benutzermenü mit
+Ein Klick auf deine E-Mail-Adresse oben rechts öffnet das Benutzermenü mit
 **Kontoeinstellungen**, **Pläne & Lizenzen** und **Abmelden**.
 
 ```{image} /_assets/cloud/ueberblick-benutzermenue.webp
@@ -83,9 +83,9 @@ Ein Klick auf Ihre E-Mail-Adresse oben rechts öffnet das Benutzermenü mit
 Das **Dashboard** sehen Mitglieder eines Vereins. Es fasst Sichtungen und Nester
 im Gebiet des Vereins zusammen:
 
-- Oben rechts wählen Sie den Zeitraum, zum Beispiel **Letzte 30 Tage**. Mit
-  **PDF-Export** speichern Sie das Dashboard als PDF.
-- Unter **Filter** grenzen Sie die Auswertung ein, zum Beispiel nach Quelle
+- Oben rechts wählst du den Zeitraum, zum Beispiel **Letzte 30 Tage**. Mit
+  **PDF-Export** speicherst du das Dashboard als PDF.
+- Unter **Filter** grenzt du die Auswertung ein, zum Beispiel nach Quelle
   (App, Meldeformular, Hivora Sense), nach Art und nach Beobachtungsgebiet.
 - Die Kacheln zeigen Kennzahlen wie **Sichtungen gesamt**, **Neu im Zeitraum**,
   **Nester gemeldet** und **Nester entfernt**. Ein kleiner Hinweis unter jeder
