@@ -1,9 +1,12 @@
 #!/usr/bin/env bash
 # Export every visible part of a FreeCAD assembly to GLB + parts.json.
 #
-# Usage: run_export.sh <assembly.FCStd> <outdir>
+# Usage: run_export.sh [--replace OLD.FCStd=NEW.FCStd ...] <assembly.FCStd> <outdir>
 #   <assembly.FCStd>  path relative to $HIVORA_CAD_ROOT (or absolute, inside it)
 #   <outdir>          output directory (parts.json + parts/<id>.glb)
+#   --replace         relink the assembly's links to bodies in OLD to the body with
+#                     the same object name in NEW (both relative to $HIVORA_CAD_ROOT),
+#                     e.g. a variant part file; repeatable. Done on the temp copy only.
 #
 # Env:
 #   HIVORA_CAD_ROOT  CAD root (default: ../hivora-sense/3D_Files next to this repo)
@@ -13,8 +16,17 @@
 # temporary directory first, so FreeCAD cannot touch the originals.
 set -euo pipefail
 
+replace=""
+while [[ $# -gt 0 && "$1" == --replace ]]; do
+  if [[ $# -lt 2 || "$2" != *=* ]]; then
+    echo "--replace needs OLD.FCStd=NEW.FCStd" >&2
+    exit 2
+  fi
+  replace="${replace:+$replace;}$2"
+  shift 2
+done
 if [[ $# -ne 2 ]]; then
-  echo "usage: $0 <assembly.FCStd> <outdir>" >&2
+  echo "usage: $0 [--replace OLD.FCStd=NEW.FCStd ...] <assembly.FCStd> <outdir>" >&2
   exit 2
 fi
 
@@ -68,6 +80,7 @@ rsync -a --exclude '*.FCBak' "$cad_root/" "$work/cad/"
 EXPORT_CAD_ROOT="$work/cad" \
 EXPORT_ASSEMBLY="$assembly" \
 EXPORT_OUTDIR="$outdir" \
+EXPORT_REPLACE="$replace" \
   "$freecadcmd" "$here/export_assembly.py" > "$work/freecad.log" 2>&1 || true
 
 # freecadcmd does not reliably propagate script errors; the script writes a

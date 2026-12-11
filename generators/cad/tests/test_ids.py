@@ -41,3 +41,11 @@ def test_different_bodies_same_id_raise():
     msg = str(exc.value)
     assert "dach" in msg and "A.FCStd" in msg and "B.FCStd" in msg
     assert "Dach (alt)" in msg and "Dach (neu)" in msg
+
+
+def test_parse_replace():
+    from export_assembly import parse_replace
+    assert parse_replace("") == {}
+    assert parse_replace("a.FCStd=b.FCStd; c=d") == {"a.FCStd": "b.FCStd", "c": "d"}
+    with pytest.raises(ValueError):
+        parse_replace("a.FCStd")

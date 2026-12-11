@@ -6,6 +6,10 @@ run_export.sh, which passes its arguments through environment variables:
   EXPORT_CAD_ROOT  CAD root (a temporary copy; paths in parts.json are relative to it)
   EXPORT_ASSEMBLY  assembly file, relative to EXPORT_CAD_ROOT
   EXPORT_OUTDIR    output directory
+  EXPORT_REPLACE   optional: "old.FCStd=new.FCStd[;...]" (relative to EXPORT_CAD_ROOT);
+                   links to a body in old.FCStd are relinked to the body with the
+                   same object name in new.FCStd before export (variant files,
+                   e.g. the heatsink camera housing). Only the in-memory copy changes.
 
 Conventions (see README.md):
   * GLB vertices are WORLD coordinates of the assembly, in meters, Y-up
@@ -77,6 +81,17 @@ def group_instances(instances):
         groups.append(group)
         by_key[key] = by_id[pid] = group
     return groups
+
+
+def parse_replace(spec: str) -> dict:
+    """'a.FCStd=b.FCStd;c=d' -> {'a.FCStd': 'b.FCStd', 'c': 'd'} (empty -> {})."""
+    out = {}
+    for item in filter(None, (s.strip() for s in spec.split(";"))):
+        old, sep, new = item.partition("=")
+        if not sep or not old.strip() or not new.strip():
+            raise ValueError("bad EXPORT_REPLACE entry %r (want old.FCStd=new.FCStd)" % item)
+        out[old.strip()] = new.strip()
+    return out
 
 
 def write_glb(path: str, name: str, points, facets) -> None:
@@ -169,6 +184,9 @@ def main():
     doc = App.openDocument(os.path.join(cad_root, assembly_rel))
     doc.recompute()  # in memory only; the document is never saved
 
+    def _src(obj):
+        return os.path.relpath(os.path.realpath(obj.Document.FileName), cad_root).replace(os.sep, "/")
+
     assemblies = [o for o in doc.Objects if o.TypeId == "Assembly::AssemblyObject"]
     if len(assemblies) != 1:
         raise RuntimeError("expected exactly one assembly, found %d" % len(assemblies))
@@ -178,15 +196,33 @@ def main():
     asm_placement = asm.Placement
 
     links = [o for o in asm.Group if o.TypeId == "App::Link"]
+    replace = parse_replace(os.environ.get("EXPORT_REPLACE", ""))
+    used = set()
+    for link in links:
+        target = link.LinkedObject
+        if target is None or _src(target) not in replace:
+            continue
+        old = _src(target)
+        new_doc = App.openDocument(os.path.join(cad_root, replace[old]))
+        new_doc.recompute()
+        new_target = new_doc.getObject(target.Name)
+        if new_target is None or new_target.TypeId != target.TypeId:
+            raise RuntimeError("replace %s -> %s: no %s named %r in the new file"
+                               % (old, replace[old], target.TypeId, target.Name))
+        link.LinkedObject = new_target
+        used.add(old)
+        _log("%s: %s -> %s (%s)" % (link.Name, old, replace[old], new_target.Label))
+    unused = set(replace) - used
+    if unused:
+        raise RuntimeError("EXPORT_REPLACE: no link uses %s" % ", ".join(sorted(unused)))
+    if used:
+        doc.recompute()
     visible = []
     for link in links:
         if not link.Visibility or link.LinkedObject is None:
             _log("skip hidden/broken link %s" % link.Name)
             continue
         visible.append(link)
-
-    def _src(obj):
-        return os.path.relpath(os.path.realpath(obj.Document.FileName), cad_root).replace(os.sep, "/")
 
     groups = group_instances([
         ((l.LinkedObject.Document.Name, l.LinkedObject.Name), l.LinkedObject.Label, _src(l.LinkedObject))

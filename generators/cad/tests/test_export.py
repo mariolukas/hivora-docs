@@ -31,8 +31,9 @@ def test_hidden_helper_bodies_skipped(parts):
 def test_deckelring_standard_and_housing_variant(parts):
     p = by_id(parts)
     assert p["deckelring"]["datei"].endswith("Deckelring_Standard.FCStd")
-    assert p["kameragehaeuse_links"]["datei"].endswith("Kameragehaeuse_Rast_liegend.FCStd")
-    assert p["kameragehaeuse_rechts"]["datei"].endswith("Kameragehaeuse_Rast_liegend.FCStd")
+    # heatsink housing (_Kuehl) is the standard, relinked by --replace
+    assert p["kameragehaeuse_links"]["datei"].endswith("Kameragehaeuse_Rast_liegend_Kuehl.FCStd")
+    assert p["kameragehaeuse_rechts"]["datei"].endswith("Kameragehaeuse_Rast_liegend_Kuehl.FCStd")
 
 
 def test_no_absolute_paths(parts):
@@ -115,3 +116,23 @@ def test_missing_cad_root_gives_clear_error(tmp_path):
                           env=env, capture_output=True, text=True)
     assert proc.returncode != 0
     assert "HIVORA_CAD_ROOT" in proc.stderr and "not found" in proc.stderr
+
+
+def test_without_replace_the_assembly_keeps_its_own_links(tmp_path):
+    from conftest import ASSEMBLY
+    p = by_id(run_export(tmp_path / "sense", [ASSEMBLY]))
+    assert p["kameragehaeuse_links"]["datei"].endswith("Kameragehaeuse_Rast_liegend.FCStd")
+
+
+def test_replace_of_a_file_no_link_uses_fails(tmp_path):
+    import os
+    import subprocess
+    from conftest import ASSEMBLY, RUN_EXPORT, cad_root, freecadcmd
+    if freecadcmd() is None or not (cad_root() / ASSEMBLY).is_file():
+        import pytest
+        pytest.skip("FreeCAD or CAD sources missing")
+    env = dict(os.environ, HIVORA_CAD_ROOT=str(cad_root()), FREECADCMD=freecadcmd())
+    proc = subprocess.run([str(RUN_EXPORT), "--replace", "Nope.FCStd=Other.FCStd", ASSEMBLY,
+                           str(tmp_path / "o")], env=env, capture_output=True, text=True)
+    assert proc.returncode != 0
+    assert "Nope.FCStd" in proc.stderr

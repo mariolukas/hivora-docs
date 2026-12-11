@@ -16,6 +16,12 @@ CAD_DIR = Path(__file__).resolve().parents[1]
 REPO_ROOT = CAD_DIR.parents[1]
 RUN_EXPORT = CAD_DIR / "run_export.sh"
 ASSEMBLY = "PartDesign_Neuaufbau/Variante_Rastung_liegend/Hivora_Sense_Assembly_Rast_liegend.FCStd"
+# The heatsink camera housing (_Kuehl) is the standard; the assembly still links
+# the plain housing, so the export relinks it (same command as in README.md).
+_PARTS = "PartDesign_Neuaufbau/Variante_Rastung_liegend/Einzelteile/"
+HOUSING_PLAIN = _PARTS + "Kameragehaeuse_Rast_liegend.FCStd"
+HOUSING_KUEHL = _PARTS + "Kameragehaeuse_Rast_liegend_Kuehl.FCStd"
+EXPORT_ARGS = ["--replace", f"{HOUSING_PLAIN}={HOUSING_KUEHL}", ASSEMBLY]
 DEFAULT_FREECADCMD = "/Applications/FreeCAD.app/Contents/Resources/bin/freecadcmd"
 
 
@@ -30,14 +36,14 @@ def freecadcmd() -> str | None:
     return shutil.which("freecadcmd")
 
 
-def run_export(outdir: Path) -> list[dict]:
+def run_export(outdir: Path, args: list[str] | None = None) -> list[dict]:
     if freecadcmd() is None:
         pytest.skip("freecadcmd not found (set FREECADCMD); skipping CAD export tests")
     if not (cad_root() / ASSEMBLY).is_file():
         pytest.skip(f"CAD sources not found under {cad_root()} (set HIVORA_CAD_ROOT)")
     env = dict(os.environ, HIVORA_CAD_ROOT=str(cad_root()), FREECADCMD=freecadcmd())
     proc = subprocess.run(
-        [str(RUN_EXPORT), ASSEMBLY, str(outdir)],
+        [str(RUN_EXPORT), *(EXPORT_ARGS if args is None else args), str(outdir)],
         env=env, capture_output=True, text=True, timeout=1800,
     )
     assert proc.returncode == 0, f"export failed:\n{proc.stdout[-4000:]}\n{proc.stderr[-4000:]}"

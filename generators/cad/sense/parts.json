@@ -91,8 +91,8 @@
   },
   {
     "id": "kameragehaeuse_links",
-    "label": "Kameragehäuse links (liegend)",
-    "datei": "PartDesign_Neuaufbau/Variante_Rastung_liegend/Einzelteile/Kameragehaeuse_Rast_liegend.FCStd",
+    "label": "Kameragehäuse links (liegend, Kuehlkoerper)",
+    "datei": "PartDesign_Neuaufbau/Variante_Rastung_liegend/Einzelteile/Kameragehaeuse_Rast_liegend_Kuehl.FCStd",
     "glb": "parts/kameragehaeuse_links.glb",
     "placement": [
       [1.0, 0.0, 0.0, 0.0],
@@ -109,8 +109,8 @@
   },
   {
     "id": "kameragehaeuse_rechts",
-    "label": "Kameragehäuse rechts (liegend)",
-    "datei": "PartDesign_Neuaufbau/Variante_Rastung_liegend/Einzelteile/Kameragehaeuse_Rast_liegend.FCStd",
+    "label": "Kameragehäuse rechts (liegend, Kuehlkoerper)",
+    "datei": "PartDesign_Neuaufbau/Variante_Rastung_liegend/Einzelteile/Kameragehaeuse_Rast_liegend_Kuehl.FCStd",
     "glb": "parts/kameragehaeuse_rechts.glb",
     "placement": [
       [1.0, 0.0, 0.0, 0.0],
