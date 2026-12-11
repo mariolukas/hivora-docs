@@ -122,7 +122,7 @@ schritte:
     richtung: [1, 0, 0]
     bewegung: stecken
     kamera: front_iso
-    hinweis: Linke Hälfte seitlich ansetzen und andrücken, bis die Federzunge oben einrastet. Kein Kabel einklemmen.
+    hinweis: Linke Hälfte seitlich ansetzen und andrücken, bis beide Hälften ohne Spalt aufeinandersitzen. Kein Kabel einklemmen.
 
   - nr: 10
     titel: Kühlkörper aufkleben

@@ -54,7 +54,7 @@ Drucke das Dach von Hivora Sense (`Dach_Rast.stl`) mit einem Brim von etwa
 ## Passung von Gehäuse und Ständer prüfen
 
 Das Kameragehäuse von Hivora Sense rastet mit einer kleinen Rastnase in der Nut
-des Ständers ein. Die beiden Gehäusehälften halten über eine Federzunge oben an
-der linken Hälfte zusammen. Wie stramm beides sitzt, hängt vom Drucker und vom
+des Ständers ein. Die beiden Gehäusehälften halten oben über einen Haken an der
+linken Hälfte zusammen, der unter eine Lippe der rechten Hälfte greift. Wie stramm beides sitzt, hängt vom Drucker und vom
 Filament ab. Sitzt das Gehäuse zu locker oder zu stramm im Ständer, melde
 das bitte im [Hivora Community Forum](https://hivora.discourse.group/).

@@ -121,8 +121,8 @@ Gehäuse.
 
 ## Schritt 9: Kameragehäuse schließen
 
-Setz die linke Gehäusehälfte seitlich an und drück sie an, bis die
-Federzunge oben einrastet. Achte darauf, dass kein Kabel eingeklemmt wird.
+Setz die linke Gehäusehälfte seitlich an und drück sie an, bis beide
+Hälften ohne Spalt aufeinandersitzen. Achte darauf, dass kein Kabel eingeklemmt wird.
 
 ```{image} /_assets/sense/montage/schritt-09.webp
 :alt: Rendering: die linke Gehäusehälfte, orange hervorgehoben, wird seitlich an die rechte Hälfte mit der Elektronik gesteckt, ein Pfeil zeigt die Richtung
