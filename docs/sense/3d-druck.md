@@ -26,26 +26,24 @@ Das Kameragehäuse und der Ständer von Hivora Sense sind für den liegenden Dru
 ohne Stützstrukturen konstruiert:
 
 1. Leg beide Gehäusehälften **liegend auf ihre Außenseite** auf das
-   Druckbett. Die Dateien mit `_Drucklage` sind bereits so ausgerichtet.
-2. Leg den Ständer (`Staender_Rast_liegend_Drucklage.stl`) **liegend auf
-   die Seite**.
+   Druckbett. Die Druckdateien sind bereits so ausgerichtet.
+2. Leg den Ständer **liegend auf die Seite**.
 3. Drucke ohne Stützstrukturen. An der Hinterkante des Schwalbenschwanzes
    der Gehäusehälften setzt der Slicer eventuell einen kleinen Stützpunkt. Das
    ist in Ordnung.
 
-Drucke die Gehäusehälften mit `_Kuehl` im Namen
-(`Kameragehaeuse_links_liegend_Kuehl_Drucklage.stl` und
-`Kameragehaeuse_rechts_liegend_Kuehl_Drucklage.stl`). Sie haben oben eine
-Öffnung für den Kühlkörper, den du bei der Montage durch diese Öffnung auf die
-XIAO-Platine klebst. Die Hälften ohne `_Kuehl` sind eine ältere Ausführung,
-deren Öffnung oben zu klein für den Kühlkörper ist. Verwende sie nicht mehr.
+Nimm für das Gehäuse genau die beiden Dateien, die unter
+{doc}`/sense/material` stehen. Diese Gehäusehälften haben oben eine Öffnung,
+durch die du bei der Montage den Kühlkörper auf die XIAO-Platine klebst. Im
+Ordner liegen auch ältere Gehäusehälften, deren Öffnung zu klein für den
+Kühlkörper ist. Verwende sie nicht mehr.
 
 ## Alle Teile auf einer Druckplatte
 
 Für den Bambu Lab A1 mini gibt es eine fertige Druckplatte mit allen
 Druckteilen von Hivora Sense: `Hivora_Sense_Druckplatte_A1mini.3mf`. Sie
-enthält Dach, Standfuß, Deckelring, Ständer und die beiden Gehäusehälften mit
-`_Kuehl`, jeweils schon richtig ausgerichtet. Eingestellt sind PETG und eine
+enthält Dach, Standfuß, Deckelring, Ständer und die beiden Gehäusehälften,
+jeweils schon richtig ausgerichtet. Eingestellt sind PETG und eine
 Schichthöhe von 0,16 mm, das Dach hat einen Brim von 5 mm. Der Druck dauert
 etwa drei Stunden und braucht rund 65 g Filament.
 

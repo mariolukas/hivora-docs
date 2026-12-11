@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Hivora\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 13:49+0100\n"
+"POT-Creation-Date: 2026-12-11 13:51+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: en <LL@li.org>\n"
@@ -72,20 +72,16 @@ msgstr ""
 #: ../../sense/3d-druck.md:28
 msgid ""
 "Leg beide Gehäusehälften **liegend auf ihre Außenseite** auf das Druckbett. "
-"Die Dateien mit `_Drucklage` sind bereits so ausgerichtet."
+"Die Druckdateien sind bereits so ausgerichtet."
 msgstr ""
-"Place both housing halves on the print bed **lying on their outer side**. "
-"The files with `_Drucklage` are already oriented this way."
+"Place both housing halves **lying on their outer side** on the print bed. "
+"The print files are already oriented this way."
 
 #: ../../sense/3d-druck.md:30
-msgid ""
-"Leg den Ständer (`Staender_Rast_liegend_Drucklage.stl`) **liegend auf die "
-"Seite**."
-msgstr ""
-"Place the stand (`Staender_Rast_liegend_Drucklage.stl`) **lying on its "
-"side**."
+msgid "Leg den Ständer **liegend auf die Seite**."
+msgstr "Place the stand **lying on its side**."
 
-#: ../../sense/3d-druck.md:32
+#: ../../sense/3d-druck.md:31
 msgid ""
 "Drucke ohne Stützstrukturen. An der Hinterkante des Schwalbenschwanzes der "
 "Gehäusehälften setzt der Slicer eventuell einen kleinen Stützpunkt. Das ist "
@@ -94,45 +90,42 @@ msgstr ""
 "Print without supports. The slicer may add a small support point at the rear"
 " edge of the dovetail on the housing halves. That is fine."
 
-#: ../../sense/3d-druck.md:36
+#: ../../sense/3d-druck.md:35
+#, python-brace-format
 msgid ""
-"Drucke die Gehäusehälften mit `_Kuehl` im Namen "
-"(`Kameragehaeuse_links_liegend_Kuehl_Drucklage.stl` und "
-"`Kameragehaeuse_rechts_liegend_Kuehl_Drucklage.stl`). Sie haben oben eine "
-"Öffnung für den Kühlkörper, den du bei der Montage durch diese Öffnung auf "
-"die XIAO-Platine klebst. Die Hälften ohne `_Kuehl` sind eine ältere "
-"Ausführung, deren Öffnung oben zu klein für den Kühlkörper ist. Verwende sie"
-" nicht mehr."
+"Nimm für das Gehäuse genau die beiden Dateien, die unter "
+"{doc}`/sense/material` stehen. Diese Gehäusehälften haben oben eine Öffnung,"
+" durch die du bei der Montage den Kühlkörper auf die XIAO-Platine klebst. Im"
+" Ordner liegen auch ältere Gehäusehälften, deren Öffnung zu klein für den "
+"Kühlkörper ist. Verwende sie nicht mehr."
 msgstr ""
-"Print the housing halves with `_Kuehl` in the name "
-"(`Kameragehaeuse_links_liegend_Kuehl_Drucklage.stl` and "
-"`Kameragehaeuse_rechts_liegend_Kuehl_Drucklage.stl`). They have an opening "
-"at the top for the heat sink, which you glue onto the XIAO board through "
-"this opening during assembly. The halves without `_Kuehl` are an older "
-"version whose opening at the top is too small for the heat sink. Don't use "
-"them any more."
+"For the housing, use exactly the two files listed under "
+"{doc}`/sense/material`. These housing halves have an opening at the top "
+"through which you glue the heat sink onto the XIAO board during assembly. "
+"The folder also contains older housing halves whose opening is too small for"
+" the heat sink. Don't use them any more."
 
-#: ../../sense/3d-druck.md:43
+#: ../../sense/3d-druck.md:41
 msgid "Alle Teile auf einer Druckplatte"
 msgstr "All parts on one print plate"
 
-#: ../../sense/3d-druck.md:45
+#: ../../sense/3d-druck.md:43
 msgid ""
 "Für den Bambu Lab A1 mini gibt es eine fertige Druckplatte mit allen "
 "Druckteilen von Hivora Sense: `Hivora_Sense_Druckplatte_A1mini.3mf`. Sie "
-"enthält Dach, Standfuß, Deckelring, Ständer und die beiden Gehäusehälften "
-"mit `_Kuehl`, jeweils schon richtig ausgerichtet. Eingestellt sind PETG und "
-"eine Schichthöhe von 0,16 mm, das Dach hat einen Brim von 5 mm. Der Druck "
-"dauert etwa drei Stunden und braucht rund 65 g Filament."
+"enthält Dach, Standfuß, Deckelring, Ständer und die beiden Gehäusehälften, "
+"jeweils schon richtig ausgerichtet. Eingestellt sind PETG und eine "
+"Schichthöhe von 0,16 mm, das Dach hat einen Brim von 5 mm. Der Druck dauert "
+"etwa drei Stunden und braucht rund 65 g Filament."
 msgstr ""
 "For the Bambu Lab A1 mini there is a ready-made print plate with all printed"
 " parts of Hivora Sense: `Hivora_Sense_Druckplatte_A1mini.3mf`. It contains "
-"the roof, stand base, lid ring, stand and both housing halves with `_Kuehl`,"
-" each already in the right orientation. It is set up for PETG with a layer "
-"height of 0.16 mm, and the roof has a 5 mm brim. The print takes about three"
-" hours and uses around 65 g of filament."
+"the roof, stand base, lid ring, stand and both housing halves, each already "
+"in the right orientation. It is set up for PETG with a layer height of 0.16 "
+"mm, and the roof has a 5 mm brim. The print takes about three hours and uses"
+" around 65 g of filament."
 
-#: ../../sense/3d-druck.md:52
+#: ../../sense/3d-druck.md:50
 msgid ""
 "Rendering der Druckplatte: Dach als Halbkugel mit der Wölbung nach oben, "
 "Standfuß mit dem Becherhalter nach oben, Deckelring umgedreht mit den Ösen "
@@ -144,7 +137,7 @@ msgstr ""
 "the print bed, stand and both housing halves lying with the inside up on the"
 " square print bed"
 
-#: ../../sense/3d-druck.md:57
+#: ../../sense/3d-druck.md:55
 msgid ""
 "Den Deckelring druckst du umgedreht, sodass seine Ösen auf dem Druckbett "
 "liegen. Druckst du auf einem anderen Drucker, richte die Teile so aus wie im"
@@ -156,11 +149,11 @@ msgstr ""
 "The older print plate `Rast_liegend_Buildplate.3mf` still contains the old "
 "housing halves. Don't use it any more."
 
-#: ../../sense/3d-druck.md:63
+#: ../../sense/3d-druck.md:61
 msgid "Dach drucken"
 msgstr "Print the roof"
 
-#: ../../sense/3d-druck.md:65
+#: ../../sense/3d-druck.md:63
 msgid ""
 "Drucke das Dach von Hivora Sense (`Dach_Rast.stl`) mit einem Brim von etwa 5"
 " mm. So haftet es besser auf dem Druckbett."
@@ -168,11 +161,11 @@ msgstr ""
 "Print the roof of Hivora Sense (`Dach_Rast.stl`) with a brim of about 5 mm. "
 "This helps it stick to the print bed."
 
-#: ../../sense/3d-druck.md:68
+#: ../../sense/3d-druck.md:66
 msgid "Passung von Gehäuse und Ständer prüfen"
 msgstr "Check the fit of the housing and stand"
 
-#: ../../sense/3d-druck.md:70
+#: ../../sense/3d-druck.md:68
 msgid ""
 "Das Kameragehäuse von Hivora Sense rastet mit einer kleinen Rastnase in der "
 "Nut des Ständers ein. Die beiden Gehäusehälften halten oben über einen Haken"
