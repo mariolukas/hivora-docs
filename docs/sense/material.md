@@ -38,7 +38,7 @@ Druckbett ausrichten, steht unter {doc}`/sense/3d-druck`.
 
     `Staender_Rast_liegend_Drucklage.stl`
   - 1
-- - ![Rendering der linken Hälfte des Kameragehäuses mit Lüftungsschlitzen](/_assets/sense/montage/teile/kameragehaeuse_links.webp){w=120px}
+- - ![Rendering der linken Hälfte des Kameragehäuses mit den Lichtschlitzen für die LED](/_assets/sense/montage/teile/kameragehaeuse_links.webp){w=120px}
   - **Kameragehäuse, linke Hälfte**
 
     `Kameragehaeuse_links_liegend_Kuehl_Drucklage.stl`
