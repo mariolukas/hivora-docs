@@ -51,9 +51,17 @@ ein Blick auf den Locktopf genügt.
 :::
 
 :::{note}
-Die LED sitzt auf der Platine des Kameramoduls und ist je nach Gehäuse nur
-von nahem oder durch das Gehäuse hindurch schwach zu erkennen. Eine
-zusätzliche, dauerhaft leuchtende rote LED direkt daneben ist die
+Die LED sitzt auf der Platine des Kameramoduls im Kameragehäuse. Ihr Licht
+sehen Sie durch die drei Lichtschlitze seitlich am Kameragehäuse, unter dem
+Dach. Solche Lichtschlitze gibt es auf beiden Seiten des Gehäuses. Das Licht
+ist schwach: Schauen Sie von nahem und von schräg unten unter das Dach.
+
+```{image} /_assets/sense/montage/led-fenster.webp
+:alt: Rendering von schräg unten unter das Dach von Hivora Sense: ein oranger Pfeil zeigt auf die drei kleinen waagerechten Lichtschlitze seitlich am Kameragehäuse, durch die das Licht der LED zu sehen ist
+:width: 70%
+```
+
+Eine zusätzliche, dauerhaft leuchtende rote LED direkt daneben ist die
 Betriebs- bzw. Ladeanzeige des Moduls – sie sagt nichts über den Zustand der
 Software aus.
 :::

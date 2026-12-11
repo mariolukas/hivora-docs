@@ -40,6 +40,7 @@ SIZES = {
     "explosion": (1200, 1600),
     "titelbild": (1600, 1200),
     "produktbild": (1200, 1200),
+    "led": (1600, 1200),
     "teil": (800, 800),
 }
 WEBP_QUALITY = 90
@@ -136,7 +137,25 @@ TITELBILD = {"view": (-20, -15), "highlight": []}
 # background so it can be layered over the screenshots.
 PRODUKTBILD = {"view": (-35, 20),
                "highlight": ["dach", "kameragehaeuse_links", "kameragehaeuse_rechts"]}
-TRANSPARENT_KINDS = {"produktbild"}    # rendered with alpha (film_transparent)
+TRANSPARENT_KINDS = {"produktbild"}
+# Where the board LEDs can be seen: the three LED light slits in the outer side
+# walls of both housing halves (pockets L_LEDSchlitz / R_LEDSchlitz, behind them
+# the wall is thinned from the inside, L_LEDi / R_LEDi). Measured in
+# Kameragehaeuse_Rast_liegend_Kuehl, local frame: left half x = 11.02, right half
+# x = -10.96, y -1 .. 3.7, z 11.9 .. 14.9; the housing sits at (0, -0.5, 130.5),
+# so in the assembly: y -1.5 .. 3.2, z 142.4 .. 145.4. Shown on the +x side (left
+# half), close-up from below the roof rim; a short accent arrow points at the slits.
+LED_FENSTER = {
+    "shown": ["staender", "kameragehaeuse_rechts", "elektronik", "kameragehaeuse_links", "dach"],
+    "standins": ["kuehlkoerper"],
+    "focus": ["kameragehaeuse_links", "kameragehaeuse_rechts"],
+    "frame_margin": 1.9,                   # wider than FRAME_MARGIN: roof rim and stand in view
+    "guide_span_mm": 90.0,                 # arrow sized as for a 90 mm scene (slimmer)
+    "view": (65, -22),
+    "slits": {"x": 11.02, "y": (-1.5, 3.2), "z": (142.4, 145.4)},
+    # arrow from the front below up to the slit centre, 1.5 mm off the wall (mm)
+    "arrow": [(13.5, -20.0, 132.0), (12.5, -1.0, 143.9)],
+}    # rendered with alpha (film_transparent)
 EXPLOSION = {
     "view": (-35, 22),
     "exclude": ["docht"],   # Mario: explosion drawing without the wick

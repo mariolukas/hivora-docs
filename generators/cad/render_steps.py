@@ -722,7 +722,7 @@ def choose_view(scene, job, targets, ground, helpers_objs):
     return candidates[0]
 
 
-def frame_camera(cam, scene, points, az, el, width, height):
+def frame_camera(cam, scene, points, az, el, width, height, margin=None):
     vd = view_dir(az, el)
     lo = Vector([min(p[i] for p in points) for i in range(3)])
     hi = Vector([max(p[i] for p in points) for i in range(3)])
@@ -742,7 +742,7 @@ def frame_camera(cam, scene, points, az, el, width, height):
         scale = max(span_x, span_y * width / height)
     else:
         scale = max(span_x * height / width, span_y)
-    cam.data.ortho_scale = scale * style.FRAME_MARGIN
+    cam.data.ortho_scale = scale * (margin or style.FRAME_MARGIN)
     cam.data.clip_start = 0.01
     cam.data.clip_end = 5.0
     scene.render.resolution_x, scene.render.resolution_y = width, height
@@ -860,7 +860,8 @@ def main():
             start, end = place_guide(scene, g, objs, job.shown, job.highlight, view_dir(az, el))
             if job.guide.reverse:
                 start, end = end, start
-            guide_obj = build_guide(start, end, span_mm, helpers, mats["guide"])
+            guide_obj = build_guide(start, end, job.guide_span_mm or span_mm, helpers,
+                                    mats["accent" if job.guide_accent else "guide"])
         rot_obj = None
         if job.rotation is not None:
             rot_obj = build_rotation(job.rotation, span_mm, view_dir(az, el), helpers, mats["guide"])
@@ -877,7 +878,7 @@ def main():
         base_w, base_h = style.SIZES[job.kind]
         w = max(16, round(base_w * width / style.FINAL["width"]))
         h = max(16, round(base_h * width / style.FINAL["width"]))
-        frame_camera(cam, scene, frame_pts, az, el, w, h)
+        frame_camera(cam, scene, frame_pts, az, el, w, h, job.frame_margin)
         scene.render.line_thickness = max(0.5, style.OUTLINE_PX_AT_1600 * w / 1600)
 
         transparent = job.kind in style.TRANSPARENT_KINDS

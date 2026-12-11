@@ -47,7 +47,7 @@ class Rotation:
 @dataclass
 class Job:
     name: str                    # output path relative to the language folder
-    kind: str                    # schritt | titelbild | produktbild | explosion | teil (key of style.SIZES)
+    kind: str                    # schritt | titelbild | produktbild | explosion | led | teil (key of style.SIZES)
     shown: list[str]
     highlight: set[str]
     offsets: dict[str, Vec] = field(default_factory=dict)
@@ -58,6 +58,9 @@ class Job:
     focus: list[str] | None = None            # frame on these ids instead of all shown
     rotation: Rotation | None = None          # bewegung: drehen
     nr: int | None = None
+    guide_accent: bool = False                # arrow in the accent colour (marks a spot)
+    guide_span_mm: float | None = None        # size the arrow for this scene diagonal
+    frame_margin: float | None = None         # instead of style.FRAME_MARGIN
 
 
 def step_name(nr: int) -> str:
@@ -69,7 +72,8 @@ def part_name(pid: str) -> str:
 
 
 def output_names(steps, parts) -> list[str]:
-    return ([f"{OUT_DIR}/titelbild.webp", f"{OUT_DIR}/produktbild.webp", f"{OUT_DIR}/explosion.webp"]
+    return ([f"{OUT_DIR}/titelbild.webp", f"{OUT_DIR}/produktbild.webp", f"{OUT_DIR}/explosion.webp",
+             f"{OUT_DIR}/led-fenster.webp"]
             + [step_name(s.nr) for s in steps] + [part_name(p["id"]) for p in parts])
 
 
@@ -295,6 +299,14 @@ def plan_jobs(steps, parts) -> list[Job]:
                       if k in all_standins},
             view=tuple(style.EXPLOSION["view"])),
     ]
+    led = style.LED_FENSTER
+    start, end = (tuple(float(x) for x in p) for p in led["arrow"])
+    jobs.append(Job(name=f"{OUT_DIR}/led-fenster.webp", kind="led",
+                    shown=[pid for pid in led["shown"] if pid in ids], highlight=set(),
+                    standins={k: StandIn(highlight=False) for k in led["standins"] if k in all_standins},
+                    guide=Guide(start=start, end=end), guide_accent=True,
+                    guide_span_mm=led.get("guide_span_mm"), frame_margin=led.get("frame_margin"),
+                    view=tuple(led["view"]), focus=list(led["focus"])))
     jobs += [_step_job(s, steps, parts) for s in steps]
     jobs += [Job(name=part_name(pid), kind="teil", shown=[pid], highlight=set(),
                  family=style.TEIL["family"]) for pid in ids]

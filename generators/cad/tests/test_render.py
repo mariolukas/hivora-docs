@@ -51,7 +51,8 @@ def test_output_names_are_deterministic():
         assert f"montage/schritt-{s.nr:02d}.webp" in names
     for p in PARTS:
         assert f"montage/teile/{p['id']}.webp" in names
-    assert len(names) == len(set(names)) == 3 + len(STEPS) + len(PARTS)
+    assert "montage/led-fenster.webp" in names
+    assert len(names) == len(set(names)) == 4 + len(STEPS) + len(PARTS)
 
 
 def test_plan_has_a_job_per_output(jobs):
@@ -345,3 +346,23 @@ def test_heatsink_step(jobs):
             assert later.standins["kuehlkoerper"].offset == later.offsets["elektronik"]
     for name in ("titelbild", "produktbild", "explosion"):
         assert "kuehlkoerper" in jobs[f"montage/{name}.webp"].standins
+
+
+def test_led_window_job(jobs):
+    """Close-up of the LED light slits on the side of the camera housing."""
+    led = jobs["montage/led-fenster.webp"]
+    spec = style.LED_FENSTER
+    assert led.kind in style.SIZES and led.kind not in style.TRANSPARENT_KINDS
+    assert {"kameragehaeuse_links", "kameragehaeuse_rechts", "staender", "dach"} <= set(led.shown)
+    assert led.highlight == set() and led.offsets == {}
+    assert led.guide is not None and led.guide_accent
+    assert set(led.focus) <= set(led.shown)
+    # the arrow ends just outside the slits on the +x wall of the left half
+    end = led.guide.end
+    slits = spec["slits"]
+    assert slits["x"] < end[0] < slits["x"] + 3
+    assert slits["y"][0] <= end[1] <= slits["y"][1]
+    assert slits["z"][0] <= end[2] <= slits["z"][1]
+    housing = next(p for p in PARTS if p["id"] == "kameragehaeuse_links")["bbox_world_mm"]
+    assert slits["x"] == pytest.approx(housing["max"][0], abs=0.01)  # slits are in the outer wall
+    assert led.view[1] < 0  # from below the roof rim
