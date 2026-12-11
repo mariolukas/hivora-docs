@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Hivora\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-10 16:42+0100\n"
+"POT-Creation-Date: 2026-12-11 02:31+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: en <LL@li.org>\n"
@@ -186,39 +186,23 @@ msgstr ""
 " under the camera and the half-inserted microSD card"
 
 #: ../../sense/kamera-vorbereiten.md:80
-msgid "Kühlkörper aufkleben"
-msgstr "Stick on the heat sink"
+msgid "Kühlkörper beiseitelegen"
+msgstr "Set the heat sink aside"
 
 #: ../../sense/kamera-vorbereiten.md:82
-msgid ""
-"Kleben Sie den Kühlkörper auf die Hauptplatine des XIAO ESP32-S3 Sense. "
-"Montieren Sie den Kühlkörper unbedingt, denn in der Sommersonne wird es im "
-"Gehäuse sehr warm. Im Gehäuse sitzt der Kühlkörper oben in der Öffnung."
-msgstr ""
-"Stick the heat sink onto the main board of the XIAO ESP32-S3 Sense. Always "
-"fit the heat sink, because the housing gets very warm in the summer sun. In "
-"the housing, the heat sink sits in the opening at the top."
-
-#: ../../sense/kamera-vorbereiten.md:86
-msgid ""
-"Kühlkörper oben in der Öffnung eines geschlossenen grünen Kameragehäuses, "
-"daneben die WLAN-Antenne"
-msgstr ""
-"Heat sink in the opening at the top of a closed green camera housing, with "
-"the Wi-Fi antenna next to it"
-
-#: ../../sense/kamera-vorbereiten.md:92
 #, python-brace-format
 msgid ""
-"Dieses Foto zeigt noch das ältere Kameragehäuse. Beim aktuellen Gehäuse "
-"haben die Hälften mit `_Kuehl` im Dateinamen oben eine passende Öffnung für "
-"den Kühlkörper (siehe {doc}`/sense/3d-druck`)."
+"Kleben Sie den Kühlkörper jetzt noch nicht auf. Legen Sie ihn beiseite. Sie "
+"kleben ihn erst auf, wenn das Kameragehäuse geschlossen ist: von oben durch "
+"die Öffnung im Gehäuse auf die XIAO-Platine. Das beschreibt die "
+"{doc}`/sense/montage` unter {ref}`montage-kuehlkoerper`."
 msgstr ""
-"This photo still shows the older camera housing. In the current housing, the"
-" halves with `_Kuehl` in the file name have a matching opening for the heat "
-"sink at the top (see {doc}`/sense/3d-druck`)."
+"Do not stick on the heat sink yet. Set it aside. You glue it on only once "
+"the camera housing is closed: from above, through the opening in the "
+"housing, onto the XIAO board. This is described in the {doc}`/sense/montage`"
+" under {ref}`montage-kuehlkoerper`."
 
-#: ../../sense/kamera-vorbereiten.md:97
+#: ../../sense/kamera-vorbereiten.md:87
 #, python-brace-format
 msgid ""
 "Die vorbereitete Elektronik legen Sie danach in die rechte Gehäusehälfte. "

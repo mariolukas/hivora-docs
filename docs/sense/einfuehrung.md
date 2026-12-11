@@ -3,7 +3,7 @@ produkt: sense
 thema: Einführung
 gilt_fuer: "Hivora Sense (Variante Rastung liegend)"
 zusammenfassung: "Was ist Hivora Sense und wie erkennt der Locktopf Hornissen?"
-stand: "2026-12-10"
+stand: "2026-12-11"
 ---
 
 # Einführung
@@ -62,8 +62,8 @@ Der Aufbau folgt diesen Seiten:
 
 1. {doc}`/sense/material`: Was Sie drucken und kaufen müssen.
 2. {doc}`/sense/3d-druck`: Wie Sie die Teile drucken.
-3. {doc}`/sense/kamera-vorbereiten`: Antenne, Platinen, SD-Karte und Kühlkörper
-   der Kamera zusammenstecken.
+3. {doc}`/sense/kamera-vorbereiten`: Antenne, Platinen und SD-Karte der Kamera
+   zusammenstecken.
 4. {doc}`/sense/montage`: Hivora Sense Schritt für Schritt zusammenbauen.
 5. {doc}`/sense/lockstoff`: Den Lockstoff anmischen und einfüllen.
 6. {doc}`/sense/software`: Firmware installieren und Hivora Sense einrichten.

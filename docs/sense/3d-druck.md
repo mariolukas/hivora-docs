@@ -3,7 +3,7 @@ produkt: sense
 thema: 3D-Druck
 gilt_fuer: "Hivora Sense (Variante Rastung liegend)"
 zusammenfassung: "Wie drucke ich die Teile von Hivora Sense auf dem 3D-Drucker?"
-stand: "2026-12-10"
+stand: "2026-12-11"
 ---
 
 # 3D-Druck
@@ -33,9 +33,12 @@ ohne Stützstrukturen konstruiert:
    der Gehäusehälften setzt der Slicer eventuell einen kleinen Stützpunkt. Das
    ist in Ordnung.
 
-Für die Gehäusehälften gibt es zwei Ausführungen: mit `_Kuehl` im Namen mit
-einer größeren Öffnung oben für den Kühlkörper, ohne `_Kuehl` mit kleinerer
-Öffnung. Drucken Sie beide Hälften aus derselben Ausführung.
+Drucken Sie die Gehäusehälften mit `_Kuehl` im Namen
+(`Kameragehaeuse_links_liegend_Kuehl_Drucklage.stl` und
+`Kameragehaeuse_rechts_liegend_Kuehl_Drucklage.stl`). Sie haben oben eine
+Öffnung für den Kühlkörper, den Sie bei der Montage durch diese Öffnung auf die
+XIAO-Platine kleben. Als Alternative gibt es die Hälften ohne `_Kuehl` mit einer
+kleineren Öffnung oben. Drucken Sie beide Hälften aus derselben Ausführung.
 
 :::{warning}
 Die fertige Druckplatte `Rast_liegend_Buildplate.3mf` enthält noch die älteren

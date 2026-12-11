@@ -3,7 +3,7 @@ produkt: sense
 thema: Aufbau
 gilt_fuer: "Hivora Sense (Variante Rastung liegend)"
 zusammenfassung: "Wie bereite ich die Kamera-Elektronik des Hivora Sense vor dem Einbau ins Gehäuse vor?"
-stand: "2026-12-10"
+stand: "2026-12-11"
 ---
 
 # Kamera vorbereiten
@@ -77,22 +77,12 @@ ganz zu versenken.
 :width: 60%
 ```
 
-## Kühlkörper aufkleben
+## Kühlkörper beiseitelegen
 
-Kleben Sie den Kühlkörper auf die Hauptplatine des XIAO ESP32-S3 Sense.
-Montieren Sie den Kühlkörper unbedingt, denn in der Sommersonne wird es im
-Gehäuse sehr warm. Im Gehäuse sitzt der Kühlkörper oben in der Öffnung.
-
-```{image} /_assets/sense/kamera/kuehlkoerper-altes-gehaeuse.jpeg
-:alt: Kühlkörper oben in der Öffnung eines geschlossenen grünen Kameragehäuses, daneben die WLAN-Antenne
-:width: 50%
-```
-
-:::{note}
-Dieses Foto zeigt noch das ältere Kameragehäuse. Beim aktuellen Gehäuse haben
-die Hälften mit `_Kuehl` im Dateinamen oben eine passende Öffnung für den
-Kühlkörper (siehe {doc}`/sense/3d-druck`).
-:::
+Kleben Sie den Kühlkörper jetzt noch nicht auf. Legen Sie ihn beiseite. Sie
+kleben ihn erst auf, wenn das Kameragehäuse geschlossen ist: von oben durch die
+Öffnung im Gehäuse auf die XIAO-Platine. Das beschreibt die
+{doc}`/sense/montage` unter {ref}`montage-kuehlkoerper`.
 
 Die vorbereitete Elektronik legen Sie danach in die rechte Gehäusehälfte. Das
 beschreibt die {doc}`/sense/montage` ab dem Schritt „Elektronik einlegen“.

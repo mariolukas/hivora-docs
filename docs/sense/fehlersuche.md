@@ -3,7 +3,7 @@ produkt: sense
 thema: Fehlersuche
 gilt_fuer: "Hivora Sense (Variante Rastung liegend)"
 zusammenfassung: "Was tue ich, wenn der Hivora-Sense-Locktopf nicht wie erwartet funktioniert?"
-stand: "2026-12-10"
+stand: "2026-12-11"
 ---
 
 # Problembehebung
@@ -208,7 +208,7 @@ browserbasierten Meshtastic-Flasher (Community-Tipp von *Einhorndg*, siehe
   im Sommer sehr heiß, das Dach neigt sich nach vorne und die Kamera verliert
   den Docht aus dem Blick. Teile in einer hellen Farbe aus PETG oder ASA drucken
   (siehe {doc}`/sense/3d-druck`) und den Kühlkörper der Kamera unbedingt
-  montieren (siehe {doc}`/sense/kamera-vorbereiten`).
+  montieren (siehe {ref}`montage-kuehlkoerper`).
 - **Locktopf kippt um**: Der hohe Aufbau verlagert den Schwerpunkt. Der
   Standfuß hat zwei Bohrungen, mit denen er sich auf einer Unterlage
   festschrauben lässt.

@@ -4,12 +4,11 @@
 # package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
 #
-#, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: Hivora Sense\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-10 16:42+0100\n"
+"POT-Creation-Date: 2026-12-11 02:31+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: en <LL@li.org>\n"
@@ -54,7 +53,7 @@ msgstr ""
 "You print these parts yourself or have them printed. How to orient them on "
 "the print bed is described under {doc}`/sense/3d-druck`."
 
-#: ../../sense/material.md:23 ../../sense/material.md:77
+#: ../../sense/material.md:23 ../../sense/material.md:76
 msgid "Bild"
 msgstr "Image"
 
@@ -62,7 +61,7 @@ msgstr "Image"
 msgid "Teil und Druckdatei"
 msgstr "Part and print file"
 
-#: ../../sense/material.md:25 ../../sense/material.md:79
+#: ../../sense/material.md:25 ../../sense/material.md:78
 msgid "Anzahl"
 msgstr "Quantity"
 
@@ -93,10 +92,10 @@ msgid "`Standfuss.stl`"
 msgstr "`Standfuss.stl`"
 
 #: ../../sense/material.md:30 ../../sense/material.md:35
-#: ../../sense/material.md:40 ../../sense/material.md:47
-#: ../../sense/material.md:54 ../../sense/material.md:59
-#: ../../sense/material.md:83 ../../sense/material.md:87
-#: ../../sense/material.md:91 ../../sense/material.md:95
+#: ../../sense/material.md:40 ../../sense/material.md:45
+#: ../../sense/material.md:50 ../../sense/material.md:55
+#: ../../sense/material.md:82 ../../sense/material.md:86
+#: ../../sense/material.md:90 ../../sense/material.md:94
 msgid "1"
 msgstr "1"
 
@@ -130,8 +129,7 @@ msgid ""
 " Kameragehäuse](/_assets/sense/montage/teile/staender.webp){w=120px}"
 msgstr ""
 "![Rendering of the stand: upright post with a fork at the top and a groove "
-"for the camera "
-"housing](/_assets/sense/montage/teile/staender.webp){w=120px}"
+"for the camera housing](/_assets/sense/montage/teile/staender.webp){w=120px}"
 
 #: ../../sense/material.md:36
 msgid ""
@@ -168,18 +166,10 @@ msgid "**Kameragehäuse, linke Hälfte**"
 msgstr "**Camera housing, left half**"
 
 #: ../../sense/material.md:44
-msgid ""
-"mit Öffnung für den Kühlkörper: "
-"`Kameragehaeuse_links_liegend_Kuehl_Drucklage.stl`"
-msgstr ""
-"with opening for the heat sink: "
-"`Kameragehaeuse_links_liegend_Kuehl_Drucklage.stl`"
+msgid "`Kameragehaeuse_links_liegend_Kuehl_Drucklage.stl`"
+msgstr "`Kameragehaeuse_links_liegend_Kuehl_Drucklage.stl`"
 
 #: ../../sense/material.md:46
-msgid "ohne: `Kameragehaeuse_links_liegend_Drucklage.stl`"
-msgstr "without: `Kameragehaeuse_links_liegend_Drucklage.stl`"
-
-#: ../../sense/material.md:48
 #, python-brace-format
 msgid ""
 "![Rendering der rechten Hälfte des Kameragehäuses mit "
@@ -188,27 +178,19 @@ msgstr ""
 "![Rendering of the right half of the camera housing with antenna "
 "clip](/_assets/sense/montage/teile/kameragehaeuse_rechts.webp){w=120px}"
 
-#: ../../sense/material.md:48
+#: ../../sense/material.md:46
 msgid "Rendering der rechten Hälfte des Kameragehäuses mit Antennenclip"
 msgstr "Rendering of the right half of the camera housing with antenna clip"
 
-#: ../../sense/material.md:49
+#: ../../sense/material.md:47
 msgid "**Kameragehäuse, rechte Hälfte (mit Antennenclip)**"
 msgstr "**Camera housing, right half (with antenna clip)**"
 
+#: ../../sense/material.md:49
+msgid "`Kameragehaeuse_rechts_liegend_Kuehl_Drucklage.stl`"
+msgstr "`Kameragehaeuse_rechts_liegend_Kuehl_Drucklage.stl`"
+
 #: ../../sense/material.md:51
-msgid ""
-"mit Öffnung für den Kühlkörper: "
-"`Kameragehaeuse_rechts_liegend_Kuehl_Drucklage.stl`"
-msgstr ""
-"with opening for the heat sink: "
-"`Kameragehaeuse_rechts_liegend_Kuehl_Drucklage.stl`"
-
-#: ../../sense/material.md:53
-msgid "ohne: `Kameragehaeuse_rechts_liegend_Drucklage.stl`"
-msgstr "without: `Kameragehaeuse_rechts_liegend_Drucklage.stl`"
-
-#: ../../sense/material.md:55
 #, python-brace-format
 msgid ""
 "![Rendering des Dachs: Halbkugel als Wetterschutz über der "
@@ -217,34 +199,42 @@ msgstr ""
 "![Rendering of the roof: hemisphere that shields the camera from the "
 "weather](/_assets/sense/montage/teile/dach.webp){w=120px}"
 
-#: ../../sense/material.md:55
+#: ../../sense/material.md:51
 msgid "Rendering des Dachs: Halbkugel als Wetterschutz über der Kamera"
 msgstr ""
 "Rendering of the roof: hemisphere that shields the camera from the weather"
 
-#: ../../sense/material.md:56
+#: ../../sense/material.md:52
 msgid "**Dach**"
 msgstr "**Roof**"
 
-#: ../../sense/material.md:58
+#: ../../sense/material.md:54
 msgid "`Dach_Rast.stl`"
 msgstr "`Dach_Rast.stl`"
 
-#: ../../sense/material.md:62
+#: ../../sense/material.md:58
 msgid ""
-"Die Gehäusehälften gibt es in zwei Ausführungen. Die Dateien mit `_Kuehl` "
-"haben oben eine größere Öffnung für den Kühlkörper der Kamera. Drucken Sie "
-"beide Hälften aus derselben Ausführung."
+"Drucken Sie die Gehäusehälften mit `_Kuehl` im Dateinamen. Sie haben oben "
+"eine Öffnung, durch die Sie den Kühlkörper der Kamera auf die XIAO-Platine "
+"kleben. Die Dateien ohne `_Kuehl` "
+"(`Kameragehaeuse_links_liegend_Drucklage.stl` und "
+"`Kameragehaeuse_rechts_liegend_Drucklage.stl`) sind eine Alternative mit "
+"einer kleineren Öffnung oben. Die Montageanleitung zeigt die Ausführung mit "
+"`_Kuehl`. Drucken Sie beide Hälften aus derselben Ausführung."
 msgstr ""
-"The housing halves come in two versions. The files with `_Kuehl` have a "
-"larger opening at the top for the camera's heat sink. Print both halves from"
-" the same version."
+"Print the housing halves with `_Kuehl` in the file name. They have an "
+"opening at the top through which you glue the camera's heat sink onto the "
+"XIAO board. The files without `_Kuehl` "
+"(`Kameragehaeuse_links_liegend_Drucklage.stl` and "
+"`Kameragehaeuse_rechts_liegend_Drucklage.stl`) are an alternative with a "
+"smaller opening at the top. The assembly guide shows the `_Kuehl` version. "
+"Print both halves from the same version."
 
-#: ../../sense/material.md:66
+#: ../../sense/material.md:65
 msgid "Kaufteile für Hivora Sense"
 msgstr "Purchased parts for Hivora Sense"
 
-#: ../../sense/material.md:69
+#: ../../sense/material.md:68
 msgid ""
 "Die angegebenen Links sind nur Beispiele. Ein Kauf bei Amazon und Seeed "
 "unterstützt das Projekt."
@@ -252,15 +242,15 @@ msgstr ""
 "The links provided are only examples. Buying via Amazon and Seeed supports "
 "the project."
 
-#: ../../sense/material.md:78
+#: ../../sense/material.md:77
 msgid "Teil"
 msgstr "Part"
 
-#: ../../sense/material.md:80
+#: ../../sense/material.md:79
 msgid "Hinweis"
 msgstr "Note"
 
-#: ../../sense/material.md:81
+#: ../../sense/material.md:80
 #, python-brace-format
 msgid ""
 "![Rendering des Bechers: transparenter, sich nach unten verjüngender "
@@ -269,21 +259,21 @@ msgstr ""
 "![Rendering of the cup: transparent cup that tapers towards the "
 "bottom](/_assets/sense/montage/teile/becher.webp){w=120px}"
 
-#: ../../sense/material.md:81
+#: ../../sense/material.md:80
 msgid ""
 "Rendering des Bechers: transparenter, sich nach unten verjüngender Becher"
 msgstr "Rendering of the cup: transparent cup that tapers towards the bottom"
 
-#: ../../sense/material.md:82
+#: ../../sense/material.md:81
 msgid "Becher (100-ml-Urinbecher)"
 msgstr "Cup (100 ml urine cup)"
 
-#: ../../sense/material.md:84
+#: ../../sense/material.md:83
 msgid ""
 "Erhältlich in der Apotheke oder bei [Amazon.de](https://amzn.to/4uyTTnX)."
 msgstr "Available at pharmacies or from [Amazon.de](https://amzn.to/4uyTTnX)."
 
-#: ../../sense/material.md:85
+#: ../../sense/material.md:84
 #, python-brace-format
 msgid ""
 "![Rendering des Becherdeckels: flacher runder Schraubdeckel mit Schlitz in "
@@ -292,24 +282,24 @@ msgstr ""
 "![Rendering of the cup lid: flat round screw lid with a slot in the "
 "middle](/_assets/sense/montage/teile/becherdeckel.webp){w=120px}"
 
-#: ../../sense/material.md:85
+#: ../../sense/material.md:84
 msgid ""
 "Rendering des Becherdeckels: flacher runder Schraubdeckel mit Schlitz in der"
 " Mitte"
 msgstr ""
 "Rendering of the cup lid: flat round screw lid with a slot in the middle"
 
-#: ../../sense/material.md:86
+#: ../../sense/material.md:85
 msgid "Becherdeckel (Schraubdeckel des Bechers)"
 msgstr "Cup lid (the cup's screw lid)"
 
-#: ../../sense/material.md:88
+#: ../../sense/material.md:87
 msgid ""
 "Gehört zum Becher. Der Docht steckt in einem Schlitz in der Mitte des "
 "Deckels."
 msgstr "Comes with the cup. The wick sits in a slot in the middle of the lid."
 
-#: ../../sense/material.md:89
+#: ../../sense/material.md:88
 #, python-brace-format
 msgid ""
 "![Rendering des Dochts: schmaler, langer "
@@ -318,15 +308,15 @@ msgstr ""
 "![Rendering of the wick: narrow, long "
 "strip](/_assets/sense/montage/teile/docht.webp){w=120px}"
 
-#: ../../sense/material.md:89
+#: ../../sense/material.md:88
 msgid "Rendering des Dochts: schmaler, langer Streifen"
 msgstr "Rendering of the wick: narrow, long strip"
 
-#: ../../sense/material.md:90
+#: ../../sense/material.md:89
 msgid "Docht aus Spülschwamm"
 msgstr "Wick made from a dish sponge"
 
-#: ../../sense/material.md:92
+#: ../../sense/material.md:91
 msgid ""
 "Ein Streifen von etwa 10 mm Breite, passend zum Schlitz im Deckel. Er reicht"
 " vom Becherboden bis knapp über den Deckel."
@@ -334,7 +324,7 @@ msgstr ""
 "A strip about 10 mm wide that fits the slot in the lid. It reaches from the "
 "bottom of the cup to just above the lid."
 
-#: ../../sense/material.md:93
+#: ../../sense/material.md:92
 #, python-brace-format
 msgid ""
 "![Rendering der Elektronik: XIAO-Platine mit aufgesteckter "
@@ -343,28 +333,28 @@ msgstr ""
 "![Rendering of the electronics: XIAO board with the camera board "
 "attached](/_assets/sense/montage/teile/elektronik.webp){w=120px}"
 
-#: ../../sense/material.md:93
+#: ../../sense/material.md:92
 msgid "Rendering der Elektronik: XIAO-Platine mit aufgesteckter Kameraplatine"
 msgstr ""
 "Rendering of the electronics: XIAO board with the camera board attached"
 
-#: ../../sense/material.md:94
+#: ../../sense/material.md:93
 msgid "Seeed Studio XIAO ESP32-S3 Sense"
 msgstr "Seeed Studio XIAO ESP32-S3 Sense"
 
-#: ../../sense/material.md:96
+#: ../../sense/material.md:95
 msgid ""
-"Hauptplatine, Kameraplatine mit Kamera, Kühlkörper und WLAN-Antenne sind im "
-"Lieferumfang."
+"Hauptplatine, Kameraplatine mit Kamera, Kühlkörper (10 × 10 mm, "
+"selbstklebend) und WLAN-Antenne sind im Lieferumfang."
 msgstr ""
-"Main board, camera board with camera, heat sink and Wi-Fi antenna are "
-"included."
+"Main board, camera board with camera, heat sink (10 × 10 mm, self-adhesive) "
+"and Wi-Fi antenna are included."
 
-#: ../../sense/material.md:99
+#: ../../sense/material.md:98
 msgid "Bezugsquellen für den **Seeed Studio XIAO ESP32-S3 Sense**:"
 msgstr "Where to buy the **Seeed Studio XIAO ESP32-S3 Sense**:"
 
-#: ../../sense/material.md:101
+#: ../../sense/material.md:100
 msgid ""
 "[Seeed Studio](https://www.seeedstudio.com/XIAO-"
 "ESP32S3-Sense-p-5639.html?sensecap_affiliate=ZEBpOxG&referring_service=link)"
@@ -374,25 +364,25 @@ msgstr ""
 "ESP32S3-Sense-p-5639.html?sensecap_affiliate=ZEBpOxG&referring_service=link)"
 " – Promo Code: TURU7V1M"
 
-#: ../../sense/material.md:102
+#: ../../sense/material.md:101
 msgid "[Amazon.de](https://amzn.to/4uWFQJw)"
 msgstr "[Amazon.de](https://amzn.to/4uWFQJw)"
 
-#: ../../sense/material.md:103
+#: ../../sense/material.md:102
 msgid ""
 "[Reichelt](https://www.reichelt.de/de/de/shop/produkt/xiao_esp32s3_sense_wifi_bt_kamera_ov3660_ohne_header-358353)"
 msgstr ""
 "[Reichelt](https://www.reichelt.de/de/de/shop/produkt/xiao_esp32s3_sense_wifi_bt_kamera_ov3660_ohne_header-358353)"
 
-#: ../../sense/material.md:104
+#: ../../sense/material.md:103
 msgid "[AliExpress](https://de.aliexpress.com/item/1005010129797593.html)"
 msgstr "[AliExpress](https://de.aliexpress.com/item/1005010129797593.html)"
 
-#: ../../sense/material.md:106
+#: ../../sense/material.md:105
 msgid "Außerdem brauchen Sie:"
 msgstr "You also need:"
 
-#: ../../sense/material.md:108
+#: ../../sense/material.md:107
 msgid ""
 "**microSD-Karte** für die Aufnahmen, zum Beispiel bei "
 "[Amazon.de](https://amzn.to/4gdnuPU). Sie ist beim XIAO ESP32-S3 Sense nicht"
@@ -402,7 +392,7 @@ msgstr ""
 "[Amazon.de](https://amzn.to/4gdnuPU). It is not included with the XIAO "
 "ESP32-S3 Sense."
 
-#: ../../sense/material.md:111
+#: ../../sense/material.md:110
 msgid ""
 "**USB-C-Kabel** als Datenkabel, nicht nur als Ladekabel, zum Beispiel bei "
 "[Amazon.de](https://amzn.to/4gdnuPU). Ein dünnes, abgewinkeltes Kabel drückt"
@@ -412,19 +402,19 @@ msgstr ""
 "from [Amazon.de](https://amzn.to/4gdnuPU). A thin, angled cable presses less"
 " against the roof."
 
-#: ../../sense/material.md:114
+#: ../../sense/material.md:113
 msgid "**Kabelbinder**, um den Deckelring am Deckel zu fixieren."
 msgstr "**Cable tie** to fix the lid ring to the lid."
 
-#: ../../sense/material.md:115
+#: ../../sense/material.md:114
 msgid "**Stromversorgung**, zum Beispiel USB-Netzteil oder Powerbank."
 msgstr "**Power supply**, for example a USB power adapter or a power bank."
 
-#: ../../sense/material.md:117
+#: ../../sense/material.md:116
 msgid "Selbst gemacht: Lockstoff für Hivora Sense"
 msgstr "Self-made: bait for Hivora Sense"
 
-#: ../../sense/material.md:119
+#: ../../sense/material.md:118
 #, python-brace-format
 msgid ""
 "Den Lockstoff mischen Sie selbst an. Zutaten und Mischung stehen unter "
@@ -433,19 +423,19 @@ msgstr ""
 "You mix the bait yourself. Ingredients and mixing are described under "
 "{doc}`/sense/lockstoff`."
 
-#: ../../sense/material.md:122
+#: ../../sense/material.md:121
 msgid "Werkzeug für den Aufbau von Hivora Sense"
 msgstr "Tools for building Hivora Sense"
 
-#: ../../sense/material.md:124
+#: ../../sense/material.md:123
 msgid "3D-Drucker oder Zugang zu gedruckten Teilen"
 msgstr "A 3D printer or access to printed parts"
 
-#: ../../sense/material.md:125
+#: ../../sense/material.md:124
 msgid "Schere oder Seitenschneider für den Kabelbinder"
 msgstr "Scissors or side cutters for the cable tie"
 
-#: ../../sense/material.md:126
+#: ../../sense/material.md:125
 #, python-brace-format
 msgid ""
 "Computer mit Internetzugang und USB-C-Anschluss oder Adapter, um die "
@@ -454,11 +444,11 @@ msgstr ""
 "A computer with internet access and a USB-C port or adapter to install the "
 "firmware (see {doc}`/sense/software`)"
 
-#: ../../sense/material.md:128
+#: ../../sense/material.md:127
 msgid "Smartphone oder Laptop zum Testen der Verbindung"
 msgstr "A smartphone or laptop to test the connection"
 
-#: ../../sense/material.md:130
+#: ../../sense/material.md:129
 msgid ""
 "Kein 3D-Drucker? In Deutschland gibt es viele Vereine, Maker Spaces und "
 "andere Orte mit Zugang zu 3D-Druckern. Solche Orte finden Sie auf der Karte "
@@ -467,151 +457,3 @@ msgstr ""
 "No 3D printer? In Germany there are many clubs, maker spaces and other "
 "places with access to 3D printers. You can find such places on the map at "
 "<https://maker-faire.de/makerspaces/>."
-
-#~ msgid ""
-#~ "Dieser Abschnitt listet auf, welches Material für den Aufbau eines Hivora-"
-#~ "Sense-Locktopfs benötigt wird und wo es bezogen werden kann. Der Fokus liegt"
-#~ " auf einem einfachen, nachbaubaren Aufbau mit handelsüblichen Komponenten, "
-#~ "die nicht angelötet werden müssen."
-#~ msgstr ""
-#~ "This section lists the material you need to build a Hivora Sense bait "
-#~ "station and where you can source it. The focus is on a simple, reproducible "
-#~ "build using off-the-shelf components that do not need to be soldered."
-
-#~ msgid "Benötigte Teile"
-#~ msgstr "Required parts"
-
-#~ msgid ""
-#~ "Für einen einfachen Aufbau werden voraussichtlich folgende Komponenten "
-#~ "benötigt:"
-#~ msgstr "For a simple build you will likely need the following components:"
-
-#~ msgid "Ein Behälter für den Locktopf (Urinbecher)"
-#~ msgstr "A container for the bait station (urine cup)"
-
-#~ msgid "Apotheke"
-#~ msgstr "Pharmacy"
-
-#~ msgid "USB-C-Kabel"
-#~ msgstr "USB-C cable"
-
-#~ msgid "[Amazon.de](https://amzn.to/4gdnuPU)"
-#~ msgstr "[Amazon.de](https://amzn.to/4gdnuPU)"
-
-#~ msgid "microSD-Karte"
-#~ msgstr "microSD card"
-
-#~ msgid "Gehäuse oder 3D-Druckteile"
-#~ msgstr "Housing or 3D-printed parts"
-
-#~ msgid "[Thingiverse](https://www.thingiverse.com/thing:7349629) (kostenlos)"
-#~ msgstr "[Thingiverse](https://www.thingiverse.com/thing:7349629) (free)"
-
-#~ msgid ""
-#~ "[Printables](https://www.printables.com/model/1714933-hivora-sense-ai-asian-"
-#~ "hornet-bait-station) (kostenlos)"
-#~ msgstr ""
-#~ "[Printables](https://www.printables.com/model/1714933-hivora-sense-ai-asian-"
-#~ "hornet-bait-station) (free)"
-
-#~ msgid "optional Kabelbinder oder anderes Befestigungsmaterial"
-#~ msgstr "optionally cable ties or other mounting hardware"
-
-#~ msgid ""
-#~ "Beim **Seeed Studio XIAO ESP32-S3 Sense** sind alle Teile (Hauptplatine, "
-#~ "Kameraplatine, Kühlkörper, WiFi-Antenne) enthalten – mit Ausnahme der SD-"
-#~ "Karte."
-#~ msgstr ""
-#~ "With the **Seeed Studio XIAO ESP32-S3 Sense**, all parts (main board, camera"
-#~ " board, heat sink, Wi-Fi antenna) are included – with the exception of the "
-#~ "SD card."
-
-#~ msgid "Benötigte Werkzeuge"
-#~ msgstr "Required tools"
-
-#~ msgid "Je nach Aufbau können hilfreich sein:"
-#~ msgstr "Depending on your build, the following may be helpful:"
-
-#~ msgid "3D-Druck"
-#~ msgstr "3D printing"
-
-#~ msgid ""
-#~ "Für den Außeneinsatz sind Materialien wie **PETG** oder **ASA** meist besser"
-#~ " geeignet als PLA. PLA kann sich bei Wärme verformen und ist langfristig "
-#~ "draußen weniger robust."
-#~ msgstr ""
-#~ "For outdoor use, materials such as **PETG** or **ASA** are usually better "
-#~ "suited than PLA. PLA can deform in heat and is less robust outdoors over the"
-#~ " long term."
-
-#~ msgid ""
-#~ "Außerdem sollten **helle Farben** (z. B. Weiß, Gelb, Hellgrün oder Hellgrau)"
-#~ " gewählt werden. Schwarze Teile heizen sich in der Sonne so stark auf, dass "
-#~ "sich Dach und Ständer verformen können und die Kamera den Docht aus dem "
-#~ "Blick verliert."
-#~ msgstr ""
-#~ "You should also choose **light colours** (e.g. white, yellow, light green or"
-#~ " light grey). Black parts heat up so much in the sun that the roof and stand"
-#~ " can warp and the camera loses sight of the wick."
-
-#~ msgid ""
-#~ "Für den Ständer gibt es zwei Varianten, passend zum verbauten Kameramodul "
-#~ "(siehe {ref}`kamera-revision`):"
-#~ msgstr ""
-#~ "There are two versions of the stand, matching the installed camera module "
-#~ "(see {ref}`kamera-revision`):"
-
-#~ msgid "**Rev. A** (ältere Kamera OV2640): Standard-Ständer"
-#~ msgstr "**Rev. A** (older OV2640 camera): standard stand"
-
-#~ msgid ""
-#~ "**Rev. B** (neuere Kamera OV3660): `stand_REV_B.stl` – etwas kürzer, damit "
-#~ "die Kamera näher am Docht sitzt und das größere Sichtfeld ausgeglichen wird"
-#~ msgstr ""
-#~ "**Rev. B** (newer OV3660 camera): `stand_REV_B.stl` – slightly shorter, so "
-#~ "the camera sits closer to the wick and compensates for the wider field of "
-#~ "view"
-
-#~ msgid "Neu gekaufte Module sind in der Regel Rev. B."
-#~ msgstr "Newly purchased modules are usually Rev. B."
-
-#~ msgid ""
-#~ "Ergänzend gibt es einen kleinen **Aufsteller**, da der hohe Aufbau den "
-#~ "Schwerpunkt des Locktopfs verlagert und ein leichter Becher sonst schnell "
-#~ "umkippt. Für Gläser mit 250 g gibt es zusätzlich einen passenden Deckelring "
-#~ "(`Deckel_Ring_Neutralglas_250.stl`). Alle Dateien liegen bei den übrigen "
-#~ "Druckteilen."
-#~ msgstr ""
-#~ "There is also a small **base**, because the tall assembly shifts the bait "
-#~ "station's centre of gravity and a light cup would otherwise tip over easily."
-#~ " For 250 g jars there is a matching lid ring "
-#~ "(`Deckel_Ring_Neutralglas_250.stl`). All files are included with the other "
-#~ "printed parts."
-
-#~ msgid ""
-#~ "Ständer und Gehäuseteile müssen mit Support gedruckt werden. Beim Dach wird "
-#~ "ein Brim von 5 mm empfohlen, um eine bessere Haftung am Druckbett zu "
-#~ "erhalten."
-#~ msgstr ""
-#~ "The stand and housing parts must be printed with support. For the roof, a 5 "
-#~ "mm brim is recommended to achieve better adhesion to the print bed."
-
-#~ msgid ""
-#~ "Orientierungshilfe zum Ausrichten der Teile auf dem Druckbett des "
-#~ "3D-Druckers:"
-#~ msgstr ""
-#~ "Orientation guide for aligning the parts on the print bed of the 3D printer:"
-
-#~ msgid "Orientierung der Teile auf dem Druckbett"
-#~ msgstr "Orientation of the parts on the print bed"
-
-#~ msgid ""
-#~ "Die Druckdateien stehen kostenlos auf "
-#~ "[Thingiverse](https://www.thingiverse.com/thing:7349629) und "
-#~ "[Printables](https://www.printables.com/model/1714933-hivora-sense-ai-asian-"
-#~ "hornet-bait-station) zur Verfügung."
-#~ msgstr ""
-#~ "The print files are available for free on "
-#~ "[Thingiverse](https://www.thingiverse.com/thing:7349629) and "
-#~ "[Printables](https://www.printables.com/model/1714933-hivora-sense-ai-asian-"
-#~ "hornet-bait-station)."

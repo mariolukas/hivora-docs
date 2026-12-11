@@ -4,12 +4,11 @@
 # package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
 #
-#, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: Hivora Sense\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-10 16:51+0100\n"
+"POT-Creation-Date: 2026-12-11 02:31+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: en <LL@li.org>\n"
@@ -178,11 +177,11 @@ msgstr "{doc}`/sense/3d-druck`: how to print the parts."
 #: ../../sense/einfuehrung.md:65
 #, python-brace-format
 msgid ""
-"{doc}`/sense/kamera-vorbereiten`: Antenne, Platinen, SD-Karte und Kühlkörper"
-" der Kamera zusammenstecken."
+"{doc}`/sense/kamera-vorbereiten`: Antenne, Platinen und SD-Karte der Kamera "
+"zusammenstecken."
 msgstr ""
-"{doc}`/sense/kamera-vorbereiten`: put together the camera's antenna, boards,"
-" SD card and heat sink."
+"{doc}`/sense/kamera-vorbereiten`: put together the camera's antenna, boards "
+"and SD card."
 
 #: ../../sense/einfuehrung.md:67
 #, python-brace-format
@@ -238,39 +237,3 @@ msgstr ""
 "stable power supply or other practical adjustments can and should be shared "
 "in the [Hivora Community Forum](https://hivora.discourse.group/). The guide "
 "is developed further based on practical experience."
-
-#~ msgid "Hivora Sense Blue Print"
-#~ msgstr "Hivora Sense Blue Print"
-
-#~ msgid "Ziel des Aufbaus"
-#~ msgstr "Goal of the build"
-
-#~ msgid ""
-#~ "Ein klassischer Locktopf soll mit einer kleinen elektronischen Erweiterung "
-#~ "ergänzt werden. Diese Erweiterung kann Beobachtungen am Locktopf "
-#~ "dokumentieren und perspektivisch mithilfe von Bilderkennung Hinweise auf die"
-#~ " Asiatische Hornisse (*Vespa velutina*) liefern."
-#~ msgstr ""
-#~ "A classic bait station is to be extended with a small electronic add-on. "
-#~ "This add-on can document observations at the bait station and, going "
-#~ "forward, provide indications of the Asian hornet (*Vespa velutina*) using "
-#~ "image recognition."
-
-#~ msgid ""
-#~ "Diese Dokumentation basiert auf der Aufbauanleitung aus dem [Hivora "
-#~ "Community Forum](https://hivora.discourse.group/t/aufbauanleitung-hivora-"
-#~ "sense-locktopf/12) (englische Version "
-#~ "[hier](https://hivora.discourse.group/t/build-guide-hivora-sense-wick-bait-"
-#~ "station/19)). Das Projekt lebt vom Mitmachen: Verbesserungen, bessere "
-#~ "Gehäuse, stabilere Stromversorgung oder andere praktische Anpassungen können"
-#~ " und sollen in der Community geteilt werden. Die Anleitung ist noch nicht "
-#~ "final und wird auf Basis von Praxiserfahrungen weiterentwickelt."
-#~ msgstr ""
-#~ "This documentation is based on the build guide from the [Hivora Community "
-#~ "Forum](https://hivora.discourse.group/t/aufbauanleitung-hivora-sense-"
-#~ "locktopf/12) (English version [here](https://hivora.discourse.group/t/build-"
-#~ "guide-hivora-sense-wick-bait-station/19)). The project thrives on "
-#~ "participation: improvements, better enclosures, a more reliable power supply"
-#~ " or other practical adjustments can and should be shared within the "
-#~ "community. The guide is not yet final and will continue to be developed "
-#~ "based on hands-on experience."

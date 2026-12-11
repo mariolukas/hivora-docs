@@ -3,7 +3,7 @@ produkt: sense
 thema: Material
 gilt_fuer: "Hivora Sense (Variante Rastung liegend)"
 zusammenfassung: "Welche Druckteile, Kaufteile und Werkzeuge brauche ich für den Aufbau von Hivora Sense?"
-stand: "2026-12-10"
+stand: "2026-12-11"
 ---
 
 # Material und Stückliste
@@ -41,16 +41,12 @@ Druckbett ausrichten, steht unter {doc}`/sense/3d-druck`.
 - - ![Rendering der linken Hälfte des Kameragehäuses mit Lüftungsschlitzen](/_assets/sense/montage/teile/kameragehaeuse_links.webp){w=120px}
   - **Kameragehäuse, linke Hälfte**
 
-    mit Öffnung für den Kühlkörper: `Kameragehaeuse_links_liegend_Kuehl_Drucklage.stl`
-
-    ohne: `Kameragehaeuse_links_liegend_Drucklage.stl`
+    `Kameragehaeuse_links_liegend_Kuehl_Drucklage.stl`
   - 1
 - - ![Rendering der rechten Hälfte des Kameragehäuses mit Antennenclip](/_assets/sense/montage/teile/kameragehaeuse_rechts.webp){w=120px}
   - **Kameragehäuse, rechte Hälfte (mit Antennenclip)**
 
-    mit Öffnung für den Kühlkörper: `Kameragehaeuse_rechts_liegend_Kuehl_Drucklage.stl`
-
-    ohne: `Kameragehaeuse_rechts_liegend_Drucklage.stl`
+    `Kameragehaeuse_rechts_liegend_Kuehl_Drucklage.stl`
   - 1
 - - ![Rendering des Dachs: Halbkugel als Wetterschutz über der Kamera](/_assets/sense/montage/teile/dach.webp){w=120px}
   - **Dach**
@@ -59,9 +55,12 @@ Druckbett ausrichten, steht unter {doc}`/sense/3d-druck`.
   - 1
 :::
 
-Die Gehäusehälften gibt es in zwei Ausführungen. Die Dateien mit `_Kuehl`
-haben oben eine größere Öffnung für den Kühlkörper der Kamera. Drucken Sie beide
-Hälften aus derselben Ausführung.
+Drucken Sie die Gehäusehälften mit `_Kuehl` im Dateinamen. Sie haben oben eine
+Öffnung, durch die Sie den Kühlkörper der Kamera auf die XIAO-Platine kleben.
+Die Dateien ohne `_Kuehl` (`Kameragehaeuse_links_liegend_Drucklage.stl` und
+`Kameragehaeuse_rechts_liegend_Drucklage.stl`) sind eine Alternative mit einer
+kleineren Öffnung oben. Die Montageanleitung zeigt die Ausführung mit `_Kuehl`.
+Drucken Sie beide Hälften aus derselben Ausführung.
 
 ## Kaufteile für Hivora Sense
 
@@ -93,7 +92,7 @@ unterstützt das Projekt.
 - - ![Rendering der Elektronik: XIAO-Platine mit aufgesteckter Kameraplatine](/_assets/sense/montage/teile/elektronik.webp){w=120px}
   - Seeed Studio XIAO ESP32-S3 Sense
   - 1
-  - Hauptplatine, Kameraplatine mit Kamera, Kühlkörper und WLAN-Antenne sind im Lieferumfang.
+  - Hauptplatine, Kameraplatine mit Kamera, Kühlkörper (10 × 10 mm, selbstklebend) und WLAN-Antenne sind im Lieferumfang.
 :::
 
 Bezugsquellen für den **Seeed Studio XIAO ESP32-S3 Sense**:
