@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Hivora\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 13:36+0100\n"
+"POT-Creation-Date: 2026-12-11 13:49+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: en <LL@li.org>\n"
@@ -135,29 +135,32 @@ msgstr ""
 #: ../../sense/3d-druck.md:52
 msgid ""
 "Rendering der Druckplatte: Dach als Halbkugel mit der Wölbung nach oben, "
-"Standfuß mit dem Becherhalter nach oben, Deckelring flach, Ständer und beide"
-" Gehäusehälften liegend mit der Innenseite nach oben auf dem quadratischen "
-"Druckbett"
+"Standfuß mit dem Becherhalter nach oben, Deckelring umgedreht mit den Ösen "
+"auf dem Druckbett, Ständer und beide Gehäusehälften liegend mit der "
+"Innenseite nach oben auf dem quadratischen Druckbett"
 msgstr ""
 "Rendering of the print plate: roof as a half dome with the curved side up, "
-"stand base with the cup holder up, lid ring flat, stand and both housing "
-"halves lying with the inside up on the square print bed"
+"stand base with the cup holder up, lid ring upside down with its eyelets on "
+"the print bed, stand and both housing halves lying with the inside up on the"
+" square print bed"
 
 #: ../../sense/3d-druck.md:57
 msgid ""
-"Druckst du auf einem anderen Drucker, richte die Teile so aus wie im Bild. "
-"Die ältere Druckplatte `Rast_liegend_Buildplate.3mf` enthält noch die alten "
-"Gehäusehälften. Verwende sie nicht mehr."
+"Den Deckelring druckst du umgedreht, sodass seine Ösen auf dem Druckbett "
+"liegen. Druckst du auf einem anderen Drucker, richte die Teile so aus wie im"
+" Bild. Die ältere Druckplatte `Rast_liegend_Buildplate.3mf` enthält noch die"
+" alten Gehäusehälften. Verwende sie nicht mehr."
 msgstr ""
-"If you print on a different printer, orient the parts as shown in the image."
-" The older print plate `Rast_liegend_Buildplate.3mf` still contains the old "
+"Print the lid ring upside down so that its eyelets lie on the print bed. If "
+"you print on a different printer, orient the parts as shown in the image. "
+"The older print plate `Rast_liegend_Buildplate.3mf` still contains the old "
 "housing halves. Don't use it any more."
 
-#: ../../sense/3d-druck.md:61
+#: ../../sense/3d-druck.md:63
 msgid "Dach drucken"
 msgstr "Print the roof"
 
-#: ../../sense/3d-druck.md:63
+#: ../../sense/3d-druck.md:65
 msgid ""
 "Drucke das Dach von Hivora Sense (`Dach_Rast.stl`) mit einem Brim von etwa 5"
 " mm. So haftet es besser auf dem Druckbett."
@@ -165,11 +168,11 @@ msgstr ""
 "Print the roof of Hivora Sense (`Dach_Rast.stl`) with a brim of about 5 mm. "
 "This helps it stick to the print bed."
 
-#: ../../sense/3d-druck.md:66
+#: ../../sense/3d-druck.md:68
 msgid "Passung von Gehäuse und Ständer prüfen"
 msgstr "Check the fit of the housing and stand"
 
-#: ../../sense/3d-druck.md:68
+#: ../../sense/3d-druck.md:70
 msgid ""
 "Das Kameragehäuse von Hivora Sense rastet mit einer kleinen Rastnase in der "
 "Nut des Ständers ein. Die beiden Gehäusehälften halten oben über einen Haken"

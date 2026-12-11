@@ -50,11 +50,13 @@ Schichthöhe von 0,16 mm, das Dach hat einen Brim von 5 mm. Der Druck dauert
 etwa drei Stunden und braucht rund 65 g Filament.
 
 ```{image} /_assets/sense/3d-druck/druckplatte.webp
-:alt: Rendering der Druckplatte: Dach als Halbkugel mit der Wölbung nach oben, Standfuß mit dem Becherhalter nach oben, Deckelring flach, Ständer und beide Gehäusehälften liegend mit der Innenseite nach oben auf dem quadratischen Druckbett
+:alt: Rendering der Druckplatte: Dach als Halbkugel mit der Wölbung nach oben, Standfuß mit dem Becherhalter nach oben, Deckelring umgedreht mit den Ösen auf dem Druckbett, Ständer und beide Gehäusehälften liegend mit der Innenseite nach oben auf dem quadratischen Druckbett
 :width: 80%
 ```
 
-Druckst du auf einem anderen Drucker, richte die Teile so aus wie im Bild.
+Den Deckelring druckst du umgedreht, sodass seine Ösen auf dem Druckbett
+liegen. Druckst du auf einem anderen Drucker, richte die Teile so aus wie im
+Bild.
 Die ältere Druckplatte `Rast_liegend_Buildplate.3mf` enthält noch die alten
 Gehäusehälften. Verwende sie nicht mehr.
 
