@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Hivora Sense\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 09:30+0100\n"
+"POT-Creation-Date: 2026-12-11 11:11+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: en <LL@li.org>\n"
@@ -611,14 +611,15 @@ msgstr ""
 "the housing is properly sealed."
 
 #: ../../sense/fehlersuche.md:210
+#, python-brace-format
 msgid ""
 "**WLAN-Verbindung instabil**: Festen Sitz des Antennensteckers auf der "
 "Hauptplatine prüfen und ob die flache Antenne im Antennenclip am Gehäuse "
-"sitzt."
+"sitzt (siehe {ref}`montage-antenne`)."
 msgstr ""
 "**Unstable Wi-Fi connection**: Check that the antenna plug sits firmly on "
 "the main board and that the flat antenna sits in the antenna clip on the "
-"housing."
+"housing (see {ref}`montage-antenne`)."
 
 #: ../../sense/fehlersuche.md:213
 msgid ""

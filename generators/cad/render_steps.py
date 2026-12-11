@@ -838,6 +838,45 @@ def build_kuehlkoerper(spec, offset_mm, collection, mat):
     return [obj], frame
 
 
+def mats_offset(job, spec):
+    """Offset of the stand-in's anchor part in this job (mm)."""
+    return job.offsets.get(spec["anchor"], (0.0, 0.0, 0.0))
+
+
+def build_antenne(spec, offset_mm, anchor_offset_mm, collection, mat):
+    """Flat antenna patch standing in the clip + its thin cable from the opening in
+    the housing front (the cable start moves with the housing, its end with the patch)."""
+    off, aoff = Vector(offset_mm), Vector(anchor_offset_mm)
+    (x0, x1), (z0, z1) = spec["patch_x"], spec["patch_z"]
+    y, th = spec["patch_y"], spec["patch_thickness"]
+    bm = bmesh.new()
+    add_box(bm, (Vector((x0, y - th / 2, z0)) + off) * MM, (Vector((x1, y + th / 2, z1)) + off) * MM,
+            bevel=0.1 * MM)
+    patch = bm_to_object("antenne_patch", bm, collection, mat)
+    w = Vector(spec["window"]) + aoff
+    attach = Vector((spec["window"][0], y + th / 2, spec["window"][2])) + off
+    pts = [w + Vector((0, 0.6, 0)), w, (w + attach) / 2 + Vector((0, -1.5, 0)), attach]
+    curve = bpy.data.curves.new("antenne_cable_curve", "CURVE")
+    curve.dimensions = "3D"
+    curve.bevel_depth = spec["cable_radius"] * MM
+    curve.bevel_resolution = 3
+    spline = curve.splines.new("BEZIER")
+    spline.bezier_points.add(len(pts) - 1)
+    for bp, p in zip(spline.bezier_points, pts):
+        bp.co = p * MM
+        bp.handle_left_type = bp.handle_right_type = "AUTO"
+    tmp = bpy.data.objects.new("antenne_tmp", curve)
+    collection.objects.link(tmp)
+    bpy.context.view_layer.update()
+    mesh = bpy.data.meshes.new_from_object(tmp.evaluated_get(bpy.context.evaluated_depsgraph_get()))
+    bpy.data.objects.remove(tmp)
+    bpy.data.curves.remove(curve)
+    mesh.shade_smooth()
+    cable = new_object("antenne_cable", mesh, collection, mat)
+    frame = [Vector((x, y, z)) + off for x in (x0, x1) for z in (z0, z1)] + [w]
+    return [patch, cable], frame
+
+
 # --- camera -------------------------------------------------------------------------------------
 
 def view_dir(az_deg: float, el_deg: float) -> Vector:
@@ -973,6 +1012,8 @@ def main():
                                   transmission=style.CLEAR_CUP["accent_transmission"],
                                   ior=style.CLEAR_CUP["ior"],
                                   emission=style.CLEAR_CUP["accent_emission"]),
+        "black_plastic": material("black_plastic", style.BLACK_PLASTIC["color"],
+                                  style.BLACK_PLASTIC["roughness"]),
         "anodised": material("anodised", style.ANODISED["color"], style.ANODISED["roughness"],
                              metallic=style.ANODISED["metallic"]),
     }
@@ -1020,6 +1061,8 @@ def main():
                 new, frame = build_usb(spec, si.offset, ground_mm, standin_coll, mat)
             elif kind == "kabelbinder":
                 new, frame = build_kabelbinder(spec, si.offset, standin_coll, mat)
+            elif kind == "antenne":
+                new, frame = build_antenne(spec, si.offset, mats_offset(job, spec), standin_coll, mat)
             elif kind == "kuehlkoerper":
                 new, frame = build_kuehlkoerper(spec, si.offset, standin_coll, mat)
             elif kind == "lockstoff":

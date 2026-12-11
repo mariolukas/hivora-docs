@@ -427,3 +427,24 @@ def test_product_image_without_bait_behind_the_clear_cup(jobs):
     assert "lockstoff" in jobs["montage/titelbild.webp"].standins
     cup = style.CLEAR_CUP
     assert 0.85 <= cup["transmission"] <= 0.95 and cup["ior"] == pytest.approx(1.49)
+
+
+def test_antenna_step_after_closing_and_mounted_later(jobs):
+    nr = next(s.nr for s in STEPS if "WLAN-Antenne" in s.kaufteile)
+    closed = next(s.nr for s in STEPS if "kameragehaeuse_links" in s.neu)
+    assert closed < nr <= closed + 2                     # right after closing (after the heatsink)
+    job = jobs[f"montage/schritt-{nr:02d}.webp"]
+    ant = job.standins["antenne"]
+    spec = style.STANDINS["antenne"]
+    assert ant.highlight and job.highlight == set() and job.guide is not None
+    assert job.guide.end == tuple(spec["mount_point"])
+    # the patch stands in the measured clip slot (y -20.15 .. -19.35, floor z 138.5)
+    assert -20.15 < spec["patch_y"] - spec["patch_thickness"] / 2
+    assert spec["patch_y"] + spec["patch_thickness"] / 2 < -19.35
+    assert spec["patch_z"][0] == pytest.approx(138.5)
+    assert spec["patch_z"][1] - spec["mount_point"][2] < spec["patch_z"][1] - spec["patch_z"][0]
+    for s in STEPS[nr:]:
+        later = jobs[f"montage/schritt-{s.nr:02d}.webp"]
+        if "kameragehaeuse_rechts" in later.shown:
+            assert not later.standins["antenne"].highlight
+    assert "antenne" not in jobs["montage/explosion.webp"].standins

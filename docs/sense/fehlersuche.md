@@ -209,7 +209,7 @@ browserbasierten Meshtastic-Flasher (Community-Tipp von *Einhorndg*, siehe
   des Gehäuses achten.
 - **WLAN-Verbindung instabil**: Festen Sitz des Antennensteckers auf der
   Hauptplatine prüfen und ob die flache Antenne im Antennenclip am Gehäuse
-  sitzt.
+  sitzt (siehe {ref}`montage-antenne`).
 - **Keine Sichtungen auf der SD-Karte**: Prüfen, ob die SD-Karte korrekt im Slot
   unter dem Kameramodul sitzt (sie ragt sichtbar heraus).
 - **Dach oder Ständer verformen sich in der Sonne**: Schwarze Druckteile werden

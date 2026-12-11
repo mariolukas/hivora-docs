@@ -35,6 +35,8 @@
 # the prepared electronics are laid into the right housing half. The heatsink that
 # comes with the XIAO is set aside there and glued on after the housing is closed,
 # through the opening in the lid of the _Kuehl housing (stand-in `kuehlkoerper`).
+# The antenna cable leaves the housing through the opening on the front face; the
+# flat antenna is pressed into the clip there after closing (stand-in `antenne`).
 # Camera and roof are built onto the stand away from the pot (sichtbar shows only that
 # sub-assembly); the finished stand unit goes into the holder on the Deckelring.
 # The cup is screwed into the lid by turning the cup (in the stand foot); the lid,
@@ -113,7 +115,7 @@ schritte:
     richtung: [1, 0, 0]
     bewegung: stecken
     kamera: front_iso
-    hinweis: Vorbereitete Elektronik einlegen, Objektiv in die Öffnung unten, USB-C nach hinten. Die flache Antenne von oben in den Antennenclip am Gehäuse drücken.
+    hinweis: Vorbereitete Elektronik einlegen, Objektiv in die Öffnung unten, USB-C nach hinten. Das Antennenkabel durch die Öffnung an der Stirnseite (neben dem Antennenclip) nach außen führen, die flache Antenne bleibt draußen.
 
   - nr: 9
     titel: Gehäuse schließen
@@ -134,8 +136,18 @@ schritte:
     kamera: top
     hinweis: Schutzfolie von der Klebefläche an der Unterseite abziehen, dann den selbstklebenden Kühlkörper (10 × 10 mm, liegt dem XIAO ESP32-S3 Sense bei) von oben durch die quadratische Öffnung oben im geschlossenen Gehäuse auf die XIAO-Platine kleben. In die Öffnung passt nur ein Kühlkörper.
 
-  # --- Ständer mit Kamera und Dach (ohne Locktopf) -------------------------
   - nr: 11
+    titel: Antenne in den Clip drücken
+    neu: []
+    kaufteile: [WLAN-Antenne]
+    sichtbar: [kameragehaeuse_rechts, elektronik, kameragehaeuse_links]
+    richtung: [0, 0, 1]
+    bewegung: stecken
+    kamera: front_iso
+    hinweis: Die flache Antenne wie ein Blatt Papier von oben in den Clip an der Stirnseite der rechten Gehäusehälfte drücken. Sie liegt waagerecht vor der Stirnseite, die kurze Seite steht senkrecht.
+
+  # --- Ständer mit Kamera und Dach (ohne Locktopf) -------------------------
+  - nr: 12
     titel: Ständer bereitlegen
     neu: [staender]
     sichtbar: []
@@ -143,7 +155,7 @@ schritte:
     kamera: side
     hinweis: Ständer bereitlegen, die Gabel zeigt nach oben.
 
-  - nr: 12
+  - nr: 13
     titel: Kamera in den Ständer schieben
     neu: []
     bewegt: [kameragehaeuse_rechts, elektronik, kameragehaeuse_links]
@@ -153,7 +165,7 @@ schritte:
     kamera: detail_staender
     hinweis: Gehäuse mit dem Schwalbenschwanz von oben in die Nut am Ständer schieben, bis die Rastnase einrastet. Das Objektiv zeigt nach unten.
 
-  - nr: 13
+  - nr: 14
     titel: USB-C-Kabel einstecken
     neu: []
     kaufteile: [USB-C-Kabel]
@@ -163,7 +175,7 @@ schritte:
     kamera: side
     hinweis: USB-C-Kabel hinten oben in die USB-C-Buchse der Kamera stecken (nicht in den flachen SD-Kartenschlitz darunter) und nach hinten durch die Gabel des Ständers führen.
 
-  - nr: 14
+  - nr: 15
     titel: Dach aufsetzen
     neu: [dach]
     sichtbar: [staender, kameragehaeuse_rechts, elektronik, kameragehaeuse_links]
@@ -173,7 +185,7 @@ schritte:
     hinweis: Dach von oben auf die Gabel des Ständers drücken. Das Kabel liegt dabei in der Kabeltasche des Dachs.
 
   # --- Ständer an den Locktopf ------------------------------------------------
-  - nr: 15
+  - nr: 16
     titel: Ständer in den Deckelring stecken
     neu: []
     bewegt: [staender, kameragehaeuse_rechts, elektronik, kameragehaeuse_links, dach]
@@ -184,7 +196,7 @@ schritte:
     hinweis: Ständer mit Kamera und Dach von oben in den Halter am Deckelring schieben, bis er aufsitzt. Kabel nach unten am Ständer entlang führen.
 
   # --- Lockstoff (zum Schluss) ------------------------------------------------
-  - nr: 16
+  - nr: 17
     titel: Becher abdrehen
     neu: []
     bewegt: [standfuss, becher]
@@ -195,7 +207,7 @@ schritte:
     kamera: front_iso
     hinweis: Deckel mit Ring und Ständer festhalten und den Becher gegen den Uhrzeigersinn (von unten gesehen) aus dem Deckel drehen. Der Docht bleibt im Deckel.
 
-  - nr: 17
+  - nr: 18
     titel: Lockstoff einfüllen
     neu: []
     material: [Lockstoff]
@@ -204,7 +216,7 @@ schritte:
     kamera: front_iso
     hinweis: Den Lockstoff selbst nach seiner eigenen Anleitung anmischen und in den Becher füllen.
 
-  - nr: 18
+  - nr: 19
     titel: Becher wieder eindrehen
     neu: []
     bewegt: [standfuss, becher]

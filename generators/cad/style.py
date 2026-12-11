@@ -56,6 +56,8 @@ CLEAR_CUP = {"color": "#f7fafb", "roughness": 0.1, "transmission": 0.95, "ior": 
 PART_LOOKS = {"docht": {"mounted": "docht", "highlight": "docht_accent"},
               "becher": {"mounted": "becher_clear", "highlight": "becher_accent"}}
 
+BLACK_PLASTIC = {"color": "#262624", "roughness": 0.55}
+
 # black anodised aluminium (mounted heatsink stand-in): dark, slightly metallic
 ANODISED = {"color": "#2b2a27", "roughness": 0.4, "metallic": 0.5}
 
@@ -128,24 +130,27 @@ STEP_OVERRIDES = {
     # Heatsink: from above the front right so the square opening in the lid of the
     # closed housing shows; frame on the housing and the heatsink.
     10: {"focus": ["kameragehaeuse_links", "kameragehaeuse_rechts", "kuehlkoerper"], "view": (30, 38)},
+    # Antenna into the clip: from the front left and above, so the clip on the
+    # front face of the right half (x -7.5 .. -1) and its slot read; close-up.
+    11: {"focus": ["kameragehaeuse_links", "kameragehaeuse_rechts", "antenne"], "view": (-35, 16)},
     # Camera housing straight above the dovetail groove of the stand
     # (groove at x 0, y 8.4..8.8, top z 137.9); side view shows the gap.
-    12: {"guide_xy": (0.0, 8.6), "view": (70, 12)},
+    13: {"guide_xy": (0.0, 8.6), "view": (70, 12)},
     # USB-C: close-up of the camera back: upper oval port = USB-C, the flat slot
     # below it is the SD card.
-    13: {"focus": ["kameragehaeuse_rechts", "kameragehaeuse_links", "usb_c_kabel"],
+    14: {"focus": ["kameragehaeuse_rechts", "kameragehaeuse_links", "usb_c_kabel"],
          "view": (118, 16)},
     # Roof: lift it well clear of the camera, look from lower, and point the
     # guide at the fork of the stand it clips onto.
-    14: {"view": (30, 12), "explode_mm": 45.0, "guide_axis": "staender"},
+    15: {"view": (30, 12), "explode_mm": 45.0, "guide_axis": "staender"},
     # The dome hides the camera housing from above: look from slightly below
     # the roof rim so the housing under it stays visible.
-    15: {"view": (-20, -15)},
-    16: dict(_CUP_TURN),
+    16: {"view": (-20, -15)},
+    17: dict(_CUP_TURN),
     # Bait: look into the cup from above the front; the bottle comes in from the
     # upper left and is cut off by the frame (only the neck counts for framing).
-    17: {"view": (30, 50), "focus": ["standfuss", "becher", "lockstoff"]},
-    18: dict(_CUP_TURN),
+    18: {"view": (30, 50), "focus": ["standfuss", "becher", "lockstoff"]},
+    19: dict(_CUP_TURN),
 }
 
 # --- explode distance -----------------------------------------------------------------
@@ -206,7 +211,7 @@ EXPLOSION = {
     # offset of every part from its mounted position (mm)
     # purchased stand-ins drawn in the explosion, offset like the parts (mm):
     # the heatsink floats above the electronics
-    "standin_offsets": {"kuehlkoerper": (0, -38, 90)},
+    "standin_offsets": {"kuehlkoerper": (0, -38, 90)},  # antenna left out: it hid the electronics
     "offsets": {
         "standfuss": (0, 0, 0),
         "becher": (0, 0, 28),
@@ -246,6 +251,15 @@ TEIL = {"family": "front_iso"}
 #     of three fins split by one cross groove (3 x 2 pins); height about the width,
 #     so ~10 mm (approximate, no spec). Top then at z 156.63; the roof inner
 #     surface above the opening is at z >= 166.49, so it stays clear of the roof.
+#   Antenne: the flat FPC Wi-Fi antenna of the XIAO kit, pressed into the clip on
+#     the front face of the right half like a sheet of paper (owner): standing in
+#     the clip slot, long side horizontal, short side vertical. Clip measured in
+#     Kameragehaeuse_Rast_liegend_Kuehl (assembly frame): slot 0.8 mm at y -20.15 ..
+#     -19.35 between the spring tongue (front) and the front wall, x -7.52 .. -1,
+#     floor z 138.5, open at the top (z ~147.5). The cable leaves the housing through
+#     the front opening ("Fenster vorne") at x 3.21 .. 6.31, z 142.27 .. 144.1.
+#     Patch size ~38 x 10.5 mm is an estimate from the parts photo (board = 21 mm),
+#     its position along x (centred on the housing front) an assumption.
 #   Lockstoff: self-mixed bait (1:1:1 Schwarzbier, sweet white wine, raspberry
 #     syrup), not a product. Liquid in the cup (inner radius 23.0 at z 5 .. 26.8
 #     at z 48), a plain PET bottle pouring from the upper left, one smooth tapering
@@ -297,6 +311,20 @@ STANDINS = {
         "mount_point": (0.03, -5.30, 148.73),  # opening centre at the lid top
         "insert_mm": 2.1,                      # lid top - board top: guide ends in the opening
         "explode_mm": 18.0,
+    },
+    "antenne": {
+        "kaufteil": "WLAN-Antenne",
+        "anchor": "kameragehaeuse_rechts",
+        "patch_x": (-18.97, 19.03),            # ~38 mm long, centred on the housing front
+        "patch_z": (138.5, 149.0),             # ~10.5 mm high, standing on the clip floor
+        "patch_y": -19.75,                     # centre of the 0.8 mm clip slot
+        "patch_thickness": 0.3,
+        "window": (4.76, -19.35, 143.19),      # cable opening, centre on the outer wall
+        "cable_radius": 0.4,
+        "mounted_material": "black_plastic",   # black FPC antenna
+        "mount_point": (-4.26, -19.75, 147.5),  # slot top, middle of the clip
+        "insert_mm": 9.0,                      # slot top - slot floor
+        "explode_mm": 16.0,
     },
     "lockstoff": {
         "material": "Lockstoff",

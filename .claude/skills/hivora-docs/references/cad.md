@@ -63,7 +63,7 @@ Pages reference the images language-neutrally as
 
 ## Assembly sequence (montage.yaml)
 
-`generators/cad/sense/montage.yaml` is approved by Mario (18 steps). The schema
+`generators/cad/sense/montage.yaml` is approved by Mario (19 steps). The schema
 is in its header comment. `montage.py` validates it and `tests/test_montage.py`
 covers it. Fields per step:
 
@@ -93,14 +93,15 @@ Order:
 8. electronics
 9. close the housing
 10. glue the heatsink through the lid opening onto the XIAO board
-11. stand
-12. camera into the stand's groove
-13. USB-C into the upper oval port (the flat slot below it is the SD card)
-14. roof
-15. stand into the Deckelring
-16. turn the cup out of the lid
-17. fill the Lockstoff
-18. turn the cup back in
+11. press the flat antenna into the clip on the front face
+12. stand
+13. camera into the stand's groove
+14. USB-C into the upper oval port (the flat slot below it is the SD card)
+15. roof
+16. stand into the Deckelring
+17. turn the cup out of the lid
+18. fill the Lockstoff
+19. turn the cup back in
 
 ## Rendering style
 
@@ -136,6 +137,9 @@ All values are in `generators/cad/style.py`.
 - Stand-ins (`style.STANDINS`) carry their placement assumptions in comments:
   - USB-C plug and cable. Port centre (0.04, 5.5, 143.8) mm; the cable runs
     through the fork of the stand.
+  - Wi-Fi antenna: flat black patch (~38 x 10.5 mm, estimated from the parts
+    photo) standing in the clip slot on the front face, cable from the front
+    opening. Not drawn before step 11 and not in the explosion.
   - Cable tie around the ring. It runs through the opening between the ring
     wall and the holder at the back.
   - Heatsink: a 10 × 10 mm finned block on the XIAO board top (z 146.63),
@@ -174,6 +178,10 @@ Binding for every re-render. Change them only on Mario's request.
   `_Kuehl` housing is the standard.
 - Lockstoff is a self-mixed liquid poured from a plain PET bottle (only the spout
   end is in the picture), never shown as a purchased part.
+- The flat Wi-Fi antenna is pressed into the clip on the front face of the right
+  housing half like a sheet of paper, after the housing is closed: long side
+  horizontal, short side vertical; its cable leaves the housing through the
+  opening next to the clip. Drawn black when mounted.
 - The cable tie runs through the opening at the back of the ring holder.
 - USB-C goes into the upper port, not into the flat SD slot below it.
 - The exploded view has no wick.
