@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Hivora\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 13:51+0100\n"
+"POT-Creation-Date: 2026-12-11 14:08+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: en <LL@li.org>\n"
@@ -139,6 +139,28 @@ msgstr ""
 
 #: ../../sense/3d-druck.md:55
 msgid ""
+"Hast du noch die ältere Kamera OV2640, nimm die Druckplatte "
+"`Hivora_Sense_Druckplatte_A1mini_REV_A.3mf`. Sie enthält statt des normalen "
+"Ständers den längeren Ständer für die OV2640. Er liegt schräg auf der "
+"Platte, weil er sonst nicht darauf passt."
+msgstr ""
+"If you still have the older OV2640 camera, use the print plate "
+"`Hivora_Sense_Druckplatte_A1mini_REV_A.3mf`. Instead of the normal stand it "
+"contains the longer stand for the OV2640. It lies at an angle on the plate "
+"because it would not fit otherwise."
+
+#: ../../sense/3d-druck.md:60
+msgid ""
+"Rendering der Druckplatte für die Kamera OV2640: gleiche Teile wie oben, der"
+" längere Ständer liegt schräg rechts unten, die beiden Gehäusehälften liegen"
+" links und rechts davon"
+msgstr ""
+"Rendering of the print plate for the OV2640 camera: the same parts as above,"
+" the longer stand lies at an angle at the bottom right, the two housing "
+"halves lie to its left and right"
+
+#: ../../sense/3d-druck.md:65
+msgid ""
 "Den Deckelring druckst du umgedreht, sodass seine Ösen auf dem Druckbett "
 "liegen. Druckst du auf einem anderen Drucker, richte die Teile so aus wie im"
 " Bild. Die ältere Druckplatte `Rast_liegend_Buildplate.3mf` enthält noch die"
@@ -149,11 +171,11 @@ msgstr ""
 "The older print plate `Rast_liegend_Buildplate.3mf` still contains the old "
 "housing halves. Don't use it any more."
 
-#: ../../sense/3d-druck.md:61
+#: ../../sense/3d-druck.md:71
 msgid "Dach drucken"
 msgstr "Print the roof"
 
-#: ../../sense/3d-druck.md:63
+#: ../../sense/3d-druck.md:73
 msgid ""
 "Drucke das Dach von Hivora Sense (`Dach_Rast.stl`) mit einem Brim von etwa 5"
 " mm. So haftet es besser auf dem Druckbett."
@@ -161,11 +183,11 @@ msgstr ""
 "Print the roof of Hivora Sense (`Dach_Rast.stl`) with a brim of about 5 mm. "
 "This helps it stick to the print bed."
 
-#: ../../sense/3d-druck.md:66
+#: ../../sense/3d-druck.md:76
 msgid "Passung von Gehäuse und Ständer prüfen"
 msgstr "Check the fit of the housing and stand"
 
-#: ../../sense/3d-druck.md:68
+#: ../../sense/3d-druck.md:78
 msgid ""
 "Das Kameragehäuse von Hivora Sense rastet mit einer kleinen Rastnase in der "
 "Nut des Ständers ein. Die beiden Gehäusehälften halten oben über einen Haken"

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Hivora Sense\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 13:51+0100\n"
+"POT-Creation-Date: 2026-12-11 14:08+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: en <LL@li.org>\n"
@@ -351,11 +351,28 @@ msgstr ""
 "Main board, camera board with camera, heat sink (10 × 10 mm, self-adhesive) "
 "and Wi-Fi antenna are included."
 
-#: ../../sense/material.md:96
+#: ../../sense/material.md:97
+#, python-brace-format
+msgid ""
+"Der Ständer muss zur Kamera passen. Der Ständer aus der Tabelle ist für die "
+"Kameras OV3660 und OV5640. Neue XIAO ESP32-S3 Sense werden mit der OV5640 "
+"geliefert. Für die ältere OV2640 gibt es einen eigenen Ständer "
+"(`Staender_Rast_liegend_REV_A_Drucklage.stl`). Er ist 20,5 mm länger, damit "
+"die Kamera im richtigen Abstand zum Docht sitzt. Welche Kamera verbaut ist, "
+"steht unter {ref}`kamera-revision`."
+msgstr ""
+"The stand must match the camera. The stand in the table is for the OV3660 "
+"and OV5640 cameras. New XIAO ESP32-S3 Sense boards come with the OV5640. For"
+" the older OV2640 there is a separate stand "
+"(`Staender_Rast_liegend_REV_A_Drucklage.stl`). It is 20.5 mm longer so that "
+"the camera sits at the right distance from the wick. Which camera is fitted "
+"is described under {ref}`kamera-revision`."
+
+#: ../../sense/material.md:105
 msgid "Bezugsquellen für den **Seeed Studio XIAO ESP32-S3 Sense**:"
 msgstr "Where to buy the **Seeed Studio XIAO ESP32-S3 Sense**:"
 
-#: ../../sense/material.md:98
+#: ../../sense/material.md:107
 msgid ""
 "[Seeed Studio](https://www.seeedstudio.com/XIAO-"
 "ESP32S3-Sense-p-5639.html?sensecap_affiliate=ZEBpOxG&referring_service=link)"
@@ -365,25 +382,25 @@ msgstr ""
 "ESP32S3-Sense-p-5639.html?sensecap_affiliate=ZEBpOxG&referring_service=link)"
 " – Promo Code: TURU7V1M"
 
-#: ../../sense/material.md:99
+#: ../../sense/material.md:108
 msgid "[Amazon.de](https://amzn.to/4uWFQJw)"
 msgstr "[Amazon.de](https://amzn.to/4uWFQJw)"
 
-#: ../../sense/material.md:100
+#: ../../sense/material.md:109
 msgid ""
 "[Reichelt](https://www.reichelt.de/de/de/shop/produkt/xiao_esp32s3_sense_wifi_bt_kamera_ov3660_ohne_header-358353)"
 msgstr ""
 "[Reichelt](https://www.reichelt.de/de/de/shop/produkt/xiao_esp32s3_sense_wifi_bt_kamera_ov3660_ohne_header-358353)"
 
-#: ../../sense/material.md:101
+#: ../../sense/material.md:110
 msgid "[AliExpress](https://de.aliexpress.com/item/1005010129797593.html)"
 msgstr "[AliExpress](https://de.aliexpress.com/item/1005010129797593.html)"
 
-#: ../../sense/material.md:103
+#: ../../sense/material.md:112
 msgid "Außerdem brauchst du:"
 msgstr "You also need:"
 
-#: ../../sense/material.md:105
+#: ../../sense/material.md:114
 msgid ""
 "**microSD-Karte** für die Aufnahmen, zum Beispiel bei "
 "[Amazon.de](https://amzn.to/4gdnuPU). Sie ist beim XIAO ESP32-S3 Sense nicht"
@@ -393,7 +410,7 @@ msgstr ""
 "[Amazon.de](https://amzn.to/4gdnuPU). It is not included with the XIAO "
 "ESP32-S3 Sense."
 
-#: ../../sense/material.md:108
+#: ../../sense/material.md:117
 msgid ""
 "**USB-C-Kabel** als Datenkabel, nicht nur als Ladekabel, zum Beispiel bei "
 "[Amazon.de](https://amzn.to/4gdnuPU). Ein dünnes, abgewinkeltes Kabel drückt"
@@ -403,19 +420,19 @@ msgstr ""
 "from [Amazon.de](https://amzn.to/4gdnuPU). A thin, angled cable presses less"
 " against the roof."
 
-#: ../../sense/material.md:111
+#: ../../sense/material.md:120
 msgid "**Kabelbinder**, um den Deckelring am Deckel zu fixieren."
 msgstr "**Cable tie** to fix the lid ring to the lid."
 
-#: ../../sense/material.md:112
+#: ../../sense/material.md:121
 msgid "**Stromversorgung**, zum Beispiel USB-Netzteil oder Powerbank."
 msgstr "**Power supply**, for example a USB power adapter or a power bank."
 
-#: ../../sense/material.md:114
+#: ../../sense/material.md:123
 msgid "Selbst gemacht: Lockstoff für Hivora Sense"
 msgstr "Self-made: bait for Hivora Sense"
 
-#: ../../sense/material.md:116
+#: ../../sense/material.md:125
 #, python-brace-format
 msgid ""
 "Den Lockstoff mischst du selbst an. Zutaten und Mischung stehen unter "
@@ -424,19 +441,19 @@ msgstr ""
 "You mix the bait yourself. Ingredients and mixing are described under "
 "{doc}`/sense/lockstoff`."
 
-#: ../../sense/material.md:119
+#: ../../sense/material.md:128
 msgid "Werkzeug für den Aufbau von Hivora Sense"
 msgstr "Tools for building Hivora Sense"
 
-#: ../../sense/material.md:121
+#: ../../sense/material.md:130
 msgid "3D-Drucker oder Zugang zu gedruckten Teilen"
 msgstr "A 3D printer or access to printed parts"
 
-#: ../../sense/material.md:122
+#: ../../sense/material.md:131
 msgid "Schere oder Seitenschneider für den Kabelbinder"
 msgstr "Scissors or side cutters for the cable tie"
 
-#: ../../sense/material.md:123
+#: ../../sense/material.md:132
 #, python-brace-format
 msgid ""
 "Computer mit Internetzugang und USB-C-Anschluss oder Adapter, um die "
@@ -445,11 +462,11 @@ msgstr ""
 "A computer with internet access and a USB-C port or adapter to install the "
 "firmware (see {doc}`/sense/software`)"
 
-#: ../../sense/material.md:125
+#: ../../sense/material.md:134
 msgid "Smartphone oder Laptop zum Testen der Verbindung"
 msgstr "A smartphone or laptop to test the connection"
 
-#: ../../sense/material.md:127
+#: ../../sense/material.md:136
 msgid ""
 "Kein 3D-Drucker? In Deutschland gibt es viele Vereine, Maker Spaces und "
 "andere Orte mit Zugang zu 3D-Druckern. Solche Orte findest du auf der Karte "

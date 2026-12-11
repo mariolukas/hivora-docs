@@ -93,6 +93,15 @@ unterstützt das Projekt.
   - Hauptplatine, Kameraplatine mit Kamera, Kühlkörper (10 × 10 mm, selbstklebend) und WLAN-Antenne sind im Lieferumfang.
 :::
 
+:::{note}
+Der Ständer muss zur Kamera passen. Der Ständer aus der Tabelle ist für die
+Kameras OV3660 und OV5640. Neue XIAO ESP32-S3 Sense werden mit der OV5640
+geliefert. Für die ältere OV2640 gibt es einen eigenen Ständer
+(`Staender_Rast_liegend_REV_A_Drucklage.stl`). Er ist 20,5 mm länger, damit die
+Kamera im richtigen Abstand zum Docht sitzt. Welche Kamera verbaut ist, steht
+unter {ref}`kamera-revision`.
+:::
+
 Bezugsquellen für den **Seeed Studio XIAO ESP32-S3 Sense**:
 
 - [Seeed Studio](https://www.seeedstudio.com/XIAO-ESP32S3-Sense-p-5639.html?sensecap_affiliate=ZEBpOxG&referring_service=link) – Promo Code: TURU7V1M

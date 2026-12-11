@@ -52,6 +52,16 @@ etwa drei Stunden und braucht rund 65 g Filament.
 :width: 80%
 ```
 
+Hast du noch die ältere Kamera OV2640, nimm die Druckplatte
+`Hivora_Sense_Druckplatte_A1mini_REV_A.3mf`. Sie enthält statt des normalen
+Ständers den längeren Ständer für die OV2640. Er liegt schräg auf der Platte,
+weil er sonst nicht darauf passt.
+
+```{image} /_assets/sense/3d-druck/druckplatte-rev-a.webp
+:alt: Rendering der Druckplatte für die Kamera OV2640: gleiche Teile wie oben, der längere Ständer liegt schräg rechts unten, die beiden Gehäusehälften liegen links und rechts davon
+:width: 80%
+```
+
 Den Deckelring druckst du umgedreht, sodass seine Ösen auf dem Druckbett
 liegen. Druckst du auf einem anderen Drucker, richte die Teile so aus wie im
 Bild.

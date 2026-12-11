@@ -255,6 +255,8 @@ montiert. Wie du die Firmware installierst, steht unter {doc}`/sense/software`.
 
 :::{tip}
 Hivora Sense ist recht hoch und kann bei Wind oder durch Tiere umfallen. Der
-Standfuß hat zwei Bohrungen. Damit kannst du ihn auf eine kleine Holzplatte
-oder einen anderen schweren Gegenstand schrauben, damit er sicher steht.
+Standfuß hat zwei Bohrungen mit 4 mm Durchmesser im Abstand von 68 mm. Damit
+kannst du ihn mit zwei Holzschrauben 3,5 mm (zum Beispiel Spax) auf eine kleine
+Holzplatte oder einen anderen schweren Gegenstand schrauben, damit er sicher
+steht.
 :::

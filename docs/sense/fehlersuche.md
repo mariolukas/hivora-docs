@@ -266,6 +266,11 @@ Die Revision wird in der HornetLog App nach einer Synchronisation in der
 Locktopf-Kachel angezeigt (z. B. „Rev. B – FW 1.6.0“). Sie steht außerdem auf
 dem Flachbandkabel der Kamera.
 
+Der Ständer muss zur Kamera passen. Für Rev. B und die OV5640-Module nimmst du
+den normalen Ständer, für Rev. A (OV2640) den längeren Ständer für die OV2640
+(siehe {doc}`/sense/material`). Mit dem falschen Ständer sitzt die Kamera im
+falschen Abstand zum Docht und Hornissen werden schlechter erkannt.
+
 Die beiden OV5640-Varianten sind nur an der Bauform zu unterscheiden: Das
 Kameramodul mit Autofokus ist länger als das mit festem Fokus. Eine
 Kennzeichnung auf dem Flachbandkabel gibt es bisher nicht.
