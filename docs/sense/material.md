@@ -57,10 +57,8 @@ Druckbett ausrichtest, steht unter {doc}`/sense/3d-druck`.
 
 Drucke die Gehäusehälften mit `_Kuehl` im Dateinamen. Sie haben oben eine
 Öffnung, durch die du den Kühlkörper der Kamera auf die XIAO-Platine klebst.
-Die Dateien ohne `_Kuehl` (`Kameragehaeuse_links_liegend_Drucklage.stl` und
-`Kameragehaeuse_rechts_liegend_Drucklage.stl`) sind eine Alternative mit einer
-kleineren Öffnung oben. Die Montageanleitung zeigt die Ausführung mit `_Kuehl`.
-Drucke beide Hälften aus derselben Ausführung.
+Die Dateien ohne `_Kuehl` sind eine ältere Ausführung. Ihre Öffnung oben ist
+zu klein für den Kühlkörper, deshalb verwendest du sie nicht mehr.
 
 ## Kaufteile für Hivora Sense
 

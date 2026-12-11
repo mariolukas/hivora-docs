@@ -37,8 +37,8 @@ Drucke die Gehäusehälften mit `_Kuehl` im Namen
 (`Kameragehaeuse_links_liegend_Kuehl_Drucklage.stl` und
 `Kameragehaeuse_rechts_liegend_Kuehl_Drucklage.stl`). Sie haben oben eine
 Öffnung für den Kühlkörper, den du bei der Montage durch diese Öffnung auf die
-XIAO-Platine klebst. Als Alternative gibt es die Hälften ohne `_Kuehl` mit einer
-kleineren Öffnung oben. Drucke beide Hälften aus derselben Ausführung.
+XIAO-Platine klebst. Die Hälften ohne `_Kuehl` sind eine ältere Ausführung,
+deren Öffnung oben zu klein für den Kühlkörper ist. Verwende sie nicht mehr.
 
 :::{warning}
 Die fertige Druckplatte `Rast_liegend_Buildplate.3mf` enthält noch die älteren
