@@ -18,6 +18,9 @@ LIQUID = {"tint": "#f3d9cf", "absorption": "#a8401f", "density": 55.0,  # densit
           "ior": 1.34, "roughness": 0.05}
 BOTTLE = "#e4e6e3"        # PET bottle: clear-ish neutral plastic
 
+# black anodised aluminium (mounted heatsink stand-in): dark, slightly metallic
+ANODISED = {"color": "#2b2a27", "roughness": 0.4, "metallic": 0.5}
+
 ROUGHNESS_NEUTRAL = 0.65
 ROUGHNESS_ACCENT = 0.5
 
@@ -162,7 +165,7 @@ EXPLOSION = {
     # offset of every part from its mounted position (mm)
     # purchased stand-ins drawn in the explosion, offset like the parts (mm):
     # the heatsink floats above the electronics
-    "standin_offsets": {"kuehlkoerper": (0, -38, 96)},
+    "standin_offsets": {"kuehlkoerper": (0, -38, 90)},
     "offsets": {
         "standfuss": (0, 0, 0),
         "becher": (0, 0, 28),
@@ -197,9 +200,11 @@ TEIL = {"family": "front_iso"}
 #     halves, measured in the assembly): x -5.27..5.33, y -10.50..-0.10 (10.6 x 10.4),
 #     lid z 147.13..148.73. Board top under it: z 146.63 (flat, no parts above it).
 #     Centre of the 10 x 10 footprint = centre of the opening (0.03, -5.30).
-#     Height 5 mm as the reference shape (Heatsink_2x10x10x5_REFERENCE.step);
-#     height and fins are only illustrative. The roof is > 17 mm above the lid
-#     there, so the stand-in stays clear of it.
+#     Shape and proportions from the owner's photo of the heatsinks actually used
+#     (generic 10 x 10 mm aluminium, black anodised): solid base, on top a pin grid
+#     of three fins split by one cross groove (3 x 2 pins); height about the width,
+#     so ~10 mm (approximate, no spec). Top then at z 156.63; the roof inner
+#     surface above the opening is at z >= 166.49, so it stays clear of the roof.
 #   Lockstoff: self-mixed bait (1:1:1 Schwarzbier, sweet white wine, raspberry
 #     syrup), not a product. Liquid in the cup (inner radius 23.0 at z 5 .. 26.8
 #     at z 48), a plain PET bottle pouring from the upper left, one smooth tapering
@@ -241,10 +246,13 @@ STANDINS = {
         "center_xy": (0.03, -5.30),
         "base_z": 146.63,                      # XIAO board top
         "size": (10.0, 10.0),
-        "height": 5.0,                         # illustrative (reference shape)
-        "base_mm": 1.5,                        # solid plate under the fins
-        "fins": 3,                             # fins run along y
-        "fin_mm": 1.6,
+        "height": 10.0,                        # approximate (owner's photo: about as tall as wide)
+        "base_mm": 3.0,                        # solid base under the pins
+        "fins": 3,                             # fins run along y ...
+        "fin_mm": 2.2,
+        "cross_grooves": 1,                    # ... cut by one groove across them: 3 x 2 pins
+        "groove_mm": 1.8,
+        "mounted_material": "anodised",        # mounted: dark like the real part
         "mount_point": (0.03, -5.30, 148.73),  # opening centre at the lid top
         "insert_mm": 2.1,                      # lid top - board top: guide ends in the opening
         "explode_mm": 18.0,

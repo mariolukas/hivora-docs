@@ -81,13 +81,16 @@ def linear(hex_color: str) -> tuple[float, float, float, float]:
     return (*out, 1.0)
 
 
-def material(name: str, hex_color: str, roughness: float, transmission: float = 0.0) -> bpy.types.Material:
+def material(name: str, hex_color: str, roughness: float, transmission: float = 0.0,
+             metallic: float = 0.0) -> bpy.types.Material:
     mat = bpy.data.materials.new(name)
     if mat.node_tree is None:
         mat.use_nodes = True
     bsdf = next(n for n in mat.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
     bsdf.inputs["Base Color"].default_value = linear(hex_color)
     bsdf.inputs["Roughness"].default_value = roughness
+    if metallic:
+        bsdf.inputs["Metallic"].default_value = metallic
     if transmission:
         for key in ("Transmission Weight", "Transmission"):
             if key in bsdf.inputs:
@@ -649,21 +652,26 @@ def build_kabelbinder(spec, offset_mm, collection, mat):
 
 
 def build_kuehlkoerper(spec, offset_mm, collection, mat):
-    """Small finned heatsink: base plate plus fins along y, standing on the XIAO board."""
+    """Small heatsink: solid base, on top a pin grid (fins along y, cut by cross grooves)."""
     off = Vector(offset_mm)
     cx, cy = spec["center_xy"]
     sx, sy = spec["size"]
     z0, h, base = spec["base_z"], spec["height"], spec["base_mm"]
     n, fin = spec["fins"], spec["fin_mm"]
+    grooves, groove = spec["cross_grooves"], spec["groove_mm"]
     o = Vector((cx, cy, z0)) + off
     bm = bmesh.new()
     add_box(bm, (o + Vector((-sx / 2, -sy / 2, 0))) * MM, (o + Vector((sx / 2, sy / 2, base))) * MM,
             bevel=0.2 * MM)
-    pitch = (sx - fin) / (n - 1) if n > 1 else 0.0
+    xpitch = (sx - fin) / (n - 1) if n > 1 else 0.0
+    rows = grooves + 1
+    pin_y = (sy - grooves * groove) / rows
     for i in range(n):
-        x = -sx / 2 + fin / 2 + i * pitch
-        add_box(bm, (o + Vector((x - fin / 2, -sy / 2, base - 0.05))) * MM,
-                (o + Vector((x + fin / 2, sy / 2, h))) * MM, bevel=0.2 * MM)
+        x = -sx / 2 + fin / 2 + i * xpitch
+        for j in range(rows):
+            y0 = -sy / 2 + j * (pin_y + groove)
+            add_box(bm, (o + Vector((x - fin / 2, y0, base - 0.05))) * MM,
+                    (o + Vector((x + fin / 2, y0 + pin_y, h))) * MM, bevel=0.2 * MM)
     obj = bm_to_object("kuehlkoerper", bm, collection, mat)
     frame = [o + Vector((ax * sx / 2, ay * sy / 2, z)) for ax in (-1, 1) for ay in (-1, 1) for z in (0, h)]
     return [obj], frame
@@ -789,6 +797,8 @@ def main():
         "guide": material("guide", style.GUIDE, 0.6),
         "liquid": liquid_material("liquid", style.LIQUID),
         "bottle": material("bottle", style.BOTTLE, 0.12, transmission=0.85),
+        "anodised": material("anodised", style.ANODISED["color"], style.ANODISED["roughness"],
+                             metallic=style.ANODISED["metallic"]),
     }
     cam = bpy.data.objects.new("camera", bpy.data.cameras.new("camera"))
     cam.data.type = "ORTHO"
@@ -831,7 +841,7 @@ def main():
         standin_objs, standin_pts, targets = [], {}, [objs[p] for p in sorted(job.highlight)]
         for kind, si in job.standins.items():
             spec = style.STANDINS[kind]
-            mat = mats["accent" if si.highlight else "neutral"]
+            mat = mats["accent" if si.highlight else spec.get("mounted_material", "neutral")]
             if kind == "usb_c_kabel":
                 new, frame = build_usb(spec, si.offset, ground_mm, standin_coll, mat)
             elif kind == "kabelbinder":

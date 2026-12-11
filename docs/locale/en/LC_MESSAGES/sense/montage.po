@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Hivora Sense\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 09:03+0100\n"
+"POT-Creation-Date: 2026-12-11 09:30+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: en <LL@li.org>\n"
@@ -305,17 +305,21 @@ msgstr "You need: the heat sink that comes with the XIAO ESP32-S3 Sense."
 
 #: ../../sense/montage.md:137
 msgid ""
-"Der Kühlkörper ist 10 × 10 mm groß und selbstklebend. Kleb ihn von oben "
-"durch die quadratische Öffnung oben im geschlossenen Kameragehäuse auf die "
-"XIAO-Platine. In die Öffnung passt nur ein Kühlkörper. Montiere den "
-"Kühlkörper unbedingt, denn in der Sommersonne wird es im Gehäuse sehr warm."
+"Der Kühlkörper ist 10 × 10 mm groß und selbstklebend. Zieh zuerst die "
+"Schutzfolie von der Klebefläche an der Unterseite ab. Kleb den Kühlkörper "
+"dann von oben durch die quadratische Öffnung oben im geschlossenen "
+"Kameragehäuse auf die XIAO-Platine. In die Öffnung passt nur ein Kühlkörper."
+" Montiere den Kühlkörper unbedingt, denn in der Sommersonne wird es im "
+"Gehäuse sehr warm."
 msgstr ""
-"The heat sink measures 10 × 10 mm and is self-adhesive. Glue it from above "
-"through the square opening at the top of the closed camera housing onto the "
-"XIAO board. Only one heat sink fits into the opening. Always fit the heat "
-"sink, because the housing gets very warm in the summer sun."
+"The heat sink measures 10 × 10 mm and is self-adhesive. First peel the "
+"protective film off the adhesive surface on its underside. Then glue the "
+"heat sink from above through the square opening at the top of the closed "
+"camera housing onto the XIAO board. Only one heat sink fits into the "
+"opening. Always fit the heat sink, because the housing gets very warm in the"
+" summer sun."
 
-#: ../../sense/montage.md:142
+#: ../../sense/montage.md:143
 msgid ""
 "Rendering: der Kühlkörper, orange hervorgehoben, schwebt über dem "
 "geschlossenen grauen Kameragehäuse, ein Pfeil zeigt von oben in die "
@@ -325,15 +329,15 @@ msgstr ""
 "grey camera housing, an arrow points from above into the square opening in "
 "the housing"
 
-#: ../../sense/montage.md:147
+#: ../../sense/montage.md:148
 msgid "Schritt 11: Ständer bereitlegen"
 msgstr "Step 11: Lay out the stand"
 
-#: ../../sense/montage.md:149
+#: ../../sense/montage.md:150
 msgid "Leg den Ständer von Hivora Sense bereit, die Gabel zeigt nach oben."
 msgstr "Lay out the stand of Hivora Sense with the fork pointing up."
 
-#: ../../sense/montage.md:151
+#: ../../sense/montage.md:152
 msgid ""
 "Rendering: der Ständer, orange hervorgehoben, steht senkrecht mit der Gabel "
 "oben"
@@ -341,11 +345,11 @@ msgstr ""
 "Rendering: the stand, highlighted in orange, stands upright with the fork at"
 " the top"
 
-#: ../../sense/montage.md:156
+#: ../../sense/montage.md:157
 msgid "Schritt 12: Kamera in den Ständer schieben"
 msgstr "Step 12: Slide the camera into the stand"
 
-#: ../../sense/montage.md:158
+#: ../../sense/montage.md:159
 msgid ""
 "Schieb das geschlossene Kameragehäuse mit dem Schwalbenschwanz von oben in "
 "die Nut am Ständer, bis die Rastnase einrastet. Das Objektiv zeigt nach "
@@ -354,7 +358,7 @@ msgstr ""
 "Slide the closed camera housing with its dovetail into the groove on the "
 "stand from above until the latch snaps in. The lens points down."
 
-#: ../../sense/montage.md:161
+#: ../../sense/montage.md:162
 msgid ""
 "Rendering: das geschlossene Kameragehäuse, orange hervorgehoben, über der "
 "Nut am Arm des Ständers, ein Pfeil zeigt nach unten"
@@ -362,15 +366,15 @@ msgstr ""
 "Rendering: the closed camera housing, highlighted in orange, above the "
 "groove on the arm of the stand, an arrow points down"
 
-#: ../../sense/montage.md:166
+#: ../../sense/montage.md:167
 msgid "Schritt 13: USB-C-Kabel einstecken"
 msgstr "Step 13: Plug in the USB-C cable"
 
-#: ../../sense/montage.md:168
+#: ../../sense/montage.md:169
 msgid "Du brauchst: ein USB-C-Kabel."
 msgstr "You need: a USB-C cable."
 
-#: ../../sense/montage.md:170
+#: ../../sense/montage.md:171
 msgid ""
 "Steck das USB-C-Kabel hinten oben in die USB-C-Buchse der Kamera, nicht in "
 "den flachen SD-Kartenschlitz darunter. Führ das Kabel nach hinten durch die "
@@ -380,7 +384,7 @@ msgstr ""
 "not into the flat SD card slot below it. Route the cable backwards through "
 "the fork of the stand."
 
-#: ../../sense/montage.md:174
+#: ../../sense/montage.md:175
 msgid ""
 "Rendering in Nahaufnahme: der USB-C-Stecker, orange hervorgehoben, wird in "
 "die obere Buchse an der Rückseite des Kameragehäuses gesteckt, das Kabel "
@@ -390,11 +394,11 @@ msgstr ""
 "the upper port on the back of the camera housing, the cable lies in the fork"
 " of the stand"
 
-#: ../../sense/montage.md:179
+#: ../../sense/montage.md:180
 msgid "Schritt 14: Dach aufsetzen"
 msgstr "Step 14: Put on the roof"
 
-#: ../../sense/montage.md:181
+#: ../../sense/montage.md:182
 msgid ""
 "Drück das Dach von Hivora Sense von oben auf die Gabel des Ständers. Das "
 "USB-C-Kabel liegt dabei in der Kabeltasche des Dachs."
@@ -402,7 +406,7 @@ msgstr ""
 "Press the roof of Hivora Sense onto the fork of the stand from above. The "
 "USB-C cable lies in the cable pocket of the roof."
 
-#: ../../sense/montage.md:184
+#: ../../sense/montage.md:185
 msgid ""
 "Rendering: das Dach, orange hervorgehoben, über dem Ständer mit "
 "Kameragehäuse, ein Pfeil zeigt nach unten auf die Gabel"
@@ -410,11 +414,11 @@ msgstr ""
 "Rendering: the roof, highlighted in orange, above the stand with the camera "
 "housing, an arrow points down onto the fork"
 
-#: ../../sense/montage.md:189
+#: ../../sense/montage.md:190
 msgid "Schritt 15: Ständer in den Deckelring stecken"
 msgstr "Step 15: Insert the stand into the lid ring"
 
-#: ../../sense/montage.md:191
+#: ../../sense/montage.md:192
 msgid ""
 "Schieb den Ständer mit Kamera und Dach von oben in den Halter am Deckelring,"
 " bis er aufsitzt. Führ das USB-C-Kabel am Ständer entlang nach unten."
@@ -422,7 +426,7 @@ msgstr ""
 "Slide the stand with the camera and roof into the holder on the lid ring "
 "from above until it is seated. Route the USB-C cable down along the stand."
 
-#: ../../sense/montage.md:195
+#: ../../sense/montage.md:196
 msgid ""
 "Rendering: Ständer mit Kameragehäuse und Dach, orange hervorgehoben, über "
 "dem Halter des Deckelrings auf dem Becher, ein Pfeil zeigt nach unten"
@@ -430,11 +434,11 @@ msgstr ""
 "Rendering: stand with camera housing and roof, highlighted in orange, above "
 "the holder of the lid ring on the cup, an arrow points down"
 
-#: ../../sense/montage.md:201
+#: ../../sense/montage.md:202
 msgid "Schritt 16: Becher abdrehen"
 msgstr "Step 16: Unscrew the cup"
 
-#: ../../sense/montage.md:203
+#: ../../sense/montage.md:204
 msgid ""
 "Halte den Becherdeckel mit Deckelring und Ständer fest. Dreh den Becher "
 "gegen den Uhrzeigersinn (von unten gesehen) aus dem Deckel. Der Docht bleibt"
@@ -444,7 +448,7 @@ msgstr ""
 "anticlockwise (seen from below) to unscrew it from the lid. The wick stays "
 "in the lid."
 
-#: ../../sense/montage.md:207
+#: ../../sense/montage.md:208
 msgid ""
 "Rendering: der fertige Hivora Sense, Becher und Standfuß orange "
 "hervorgehoben, ein Pfeil nach unten und ein Drehpfeil zeigen, wie der Becher"
@@ -454,15 +458,15 @@ msgstr ""
 "downward arrow and a rotation arrow show how the cup is unscrewed from the "
 "lid"
 
-#: ../../sense/montage.md:213
+#: ../../sense/montage.md:214
 msgid "Schritt 17: Lockstoff einfüllen"
 msgstr "Step 17: Fill in the bait"
 
-#: ../../sense/montage.md:215
+#: ../../sense/montage.md:216
 msgid "Du brauchst: den Lockstoff."
 msgstr "You need: the bait."
 
-#: ../../sense/montage.md:217
+#: ../../sense/montage.md:218
 #, python-brace-format
 msgid ""
 "Misch den Lockstoff nach der Anleitung unter {doc}`/sense/lockstoff` an und "
@@ -472,17 +476,17 @@ msgstr ""
 "Mix the bait as described under {doc}`/sense/lockstoff` and pour it into the"
 " cup of Hivora Sense. The cup stays in the base."
 
-#: ../../sense/montage.md:221
+#: ../../sense/montage.md:222
 msgid ""
 "Rendering: aus einer Flasche fließt dunkelroter Lockstoff in den Becher im "
 "Standfuß"
 msgstr "Rendering: dark red bait flows from a bottle into the cup in the base"
 
-#: ../../sense/montage.md:227
+#: ../../sense/montage.md:228
 msgid "Schritt 18: Becher wieder eindrehen"
 msgstr "Step 18: Screw the cup back in"
 
-#: ../../sense/montage.md:229
+#: ../../sense/montage.md:230
 #, python-brace-format
 msgid ""
 "Dreh den Becher im Uhrzeigersinn (von unten gesehen) wieder in den "
@@ -494,7 +498,7 @@ msgstr ""
 "The wick dips into the bait. Hivora Sense is now fully assembled. How to "
 "install the firmware is described under {doc}`/sense/software`."
 
-#: ../../sense/montage.md:233
+#: ../../sense/montage.md:234
 msgid ""
 "Rendering: der fertige Hivora Sense, Becher und Standfuß orange "
 "hervorgehoben, ein Pfeil nach oben und ein Drehpfeil zeigen, wie der Becher "

@@ -366,3 +366,12 @@ def test_led_window_job(jobs):
     housing = next(p for p in PARTS if p["id"] == "kameragehaeuse_links")["bbox_world_mm"]
     assert slits["x"] == pytest.approx(housing["max"][0], abs=0.01)  # slits are in the outer wall
     assert led.view[1] < 0  # from below the roof rim
+
+
+def test_heatsink_shape_clears_the_roof():
+    spec = style.STANDINS["kuehlkoerper"]
+    # roof inner surface above the lid opening is at z >= 166.49 (measured)
+    assert spec["base_z"] + spec["height"] < 166.49 - 5
+    pins_y = spec["size"][1] - spec["cross_grooves"] * spec["groove_mm"]
+    assert pins_y > 0 and spec["fins"] * spec["fin_mm"] < spec["size"][0]
+    assert spec["mounted_material"] == "anodised" and style.ANODISED["metallic"] > 0

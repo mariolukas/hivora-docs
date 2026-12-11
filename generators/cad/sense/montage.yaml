@@ -132,7 +132,7 @@ schritte:
     richtung: [0, 0, 1]
     bewegung: stecken
     kamera: top
-    hinweis: Den selbstklebenden Kühlkörper (10 × 10 mm, liegt dem XIAO ESP32-S3 Sense bei) von oben durch die quadratische Öffnung oben im geschlossenen Gehäuse auf die XIAO-Platine kleben. In die Öffnung passt nur ein Kühlkörper.
+    hinweis: Schutzfolie von der Klebefläche an der Unterseite abziehen, dann den selbstklebenden Kühlkörper (10 × 10 mm, liegt dem XIAO ESP32-S3 Sense bei) von oben durch die quadratische Öffnung oben im geschlossenen Gehäuse auf die XIAO-Platine kleben. In die Öffnung passt nur ein Kühlkörper.
 
   # --- Ständer mit Kamera und Dach (ohne Locktopf) -------------------------
   - nr: 11

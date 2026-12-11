@@ -134,9 +134,10 @@ Federzunge oben einrastet. Achte darauf, dass kein Kabel eingeklemmt wird.
 
 Du brauchst: den Kühlkörper aus dem Lieferumfang des XIAO ESP32-S3 Sense.
 
-Der Kühlkörper ist 10 × 10 mm groß und selbstklebend. Kleb ihn von oben
-durch die quadratische Öffnung oben im geschlossenen Kameragehäuse auf die
-XIAO-Platine. In die Öffnung passt nur ein Kühlkörper. Montiere den
+Der Kühlkörper ist 10 × 10 mm groß und selbstklebend. Zieh zuerst die
+Schutzfolie von der Klebefläche an der Unterseite ab. Kleb den Kühlkörper dann
+von oben durch die quadratische Öffnung oben im geschlossenen Kameragehäuse auf
+die XIAO-Platine. In die Öffnung passt nur ein Kühlkörper. Montiere den
 Kühlkörper unbedingt, denn in der Sommersonne wird es im Gehäuse sehr warm.
 
 ```{image} /_assets/sense/montage/schritt-10.webp
