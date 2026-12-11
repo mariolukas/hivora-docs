@@ -251,9 +251,7 @@ Erkennung:
 - - –
   - OV5640 (Autofokus)
   - Wird von Seeed nur als separates Zubehör verkauft, nicht mit dem
-    XIAO ESP32-S3 Sense. Wird von der aktuellen Firmware unterstützt. Einzeln gekaufte OV5640-Kameras passen wegen
-    unterschiedlicher Pinbelegung teils nicht auf das Board – davon wird
-    abgeraten.
+    XIAO ESP32-S3 Sense. Wird von der aktuellen Firmware unterstützt.
 :::
 
 Die Revision wird in der HornetLog App nach einer Synchronisation in der

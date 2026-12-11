@@ -742,14 +742,10 @@ msgstr "OV5640 (autofocus)"
 #: ../../sense/fehlersuche.md:253
 msgid ""
 "Wird von Seeed nur als separates Zubehör verkauft, nicht mit dem XIAO "
-"ESP32-S3 Sense. Wird von der aktuellen Firmware unterstützt. Einzeln "
-"gekaufte OV5640-Kameras passen wegen unterschiedlicher Pinbelegung teils "
-"nicht auf das Board – davon wird abgeraten."
+"ESP32-S3 Sense. Wird von der aktuellen Firmware unterstützt."
 msgstr ""
 "Sold by Seeed only as a separate accessory, not with the XIAO ESP32-S3 "
-"Sense. Supported by the current firmware. Separately purchased OV5640 "
-"cameras sometimes do not fit the board due to different pinouts – this is "
-"not recommended."
+"Sense. Supported by the current firmware."
 
 #: ../../sense/fehlersuche.md:259
 msgid ""
