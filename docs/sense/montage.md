@@ -238,3 +238,9 @@ montiert. Wie du die Firmware installierst, steht unter {doc}`/sense/software`.
 :alt: Rendering: der fertige Hivora Sense, Becher und Standfuß orange hervorgehoben, ein Pfeil nach oben und ein Drehpfeil zeigen, wie der Becher in den Deckel gedreht wird
 :width: 70%
 ```
+
+:::{tip}
+Hivora Sense ist recht hoch und kann bei Wind oder durch Tiere umfallen. Der
+Standfuß hat zwei Bohrungen. Damit kannst du ihn auf eine kleine Holzplatte
+oder einen anderen schweren Gegenstand schrauben, damit er sicher steht.
+:::
