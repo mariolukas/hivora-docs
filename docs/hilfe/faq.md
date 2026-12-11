@@ -38,7 +38,7 @@ Weißwein und Himbeersirup zu gleichen Teilen. Die Anleitung steht unter
 
 ## Was bedeutet die blinkende LED an Hivora Sense?
 
-Die kleine LED auf dem Kameramodul zeigt den Zustand von Hivora Sense an.
+Die kleine LED auf der Hauptplatine des XIAO ESP32-S3 Sense zeigt den Zustand von Hivora Sense an.
 Langsames Blinken heißt zum Beispiel, dass Hivora Sense sein eigenes WLAN
 geöffnet hat. Alle Blinkmuster erklärt der Abschnitt {ref}`status-led`.
 

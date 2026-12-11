@@ -15,7 +15,7 @@ Installation und Betrieb des Hivora-Sense-Locktopfs zusammen.
 
 ## Die Status-LED verstehen
 
-Der Locktopf zeigt seinen Zustand über eine kleine LED auf dem Kameramodul an.
+Der Locktopf zeigt seinen Zustand über eine kleine LED auf der Hauptplatine des XIAO ESP32-S3 Sense an.
 Damit lässt sich ohne Computer und ohne App erkennen, ob alles in Ordnung ist –
 ein Blick auf den Locktopf genügt.
 
@@ -51,7 +51,7 @@ ein Blick auf den Locktopf genügt.
 :::
 
 :::{note}
-Die LED sitzt auf der Platine des Kameramoduls im Kameragehäuse. Ihr Licht
+Die LED sitzt auf der Hauptplatine des XIAO ESP32-S3 Sense im Kameragehäuse. Ihr Licht
 siehst du durch die drei Lichtschlitze seitlich am Kameragehäuse, unter dem
 Dach. Solche Lichtschlitze gibt es auf beiden Seiten des Gehäuses. Das Licht
 ist schwach: Schau von nahem und von schräg unten unter das Dach.

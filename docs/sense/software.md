@@ -125,7 +125,7 @@ wieder eingesteckt werden. Das Kameramodul startet nun neu und lädt die eben
 übertragene Software.
 
 :::{tip}
-Nach dem Neustart blinkt die kleine LED auf dem Kameramodul langsam – das
+Nach dem Neustart blinkt die kleine LED auf der Hauptplatine langsam – das
 Gerät hat sein eigenes WLAN geöffnet und ist bereit. Was die übrigen
 Blinkmuster bedeuten, steht unter {ref}`status-led`.
 :::
