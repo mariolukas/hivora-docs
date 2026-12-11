@@ -18,7 +18,7 @@ CAD_DIR = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(CAD_DIR))
 import style  # noqa: E402
 from montage import load_montage  # noqa: E402
-from render_plan import explode_distance, output_names, plan_jobs  # noqa: E402
+from render_plan import adjust_parts, explode_distance, output_names, plan_jobs  # noqa: E402
 
 SENSE = CAD_DIR / "sense"
 MONTAGE = SENSE / "montage.yaml"
@@ -96,7 +96,7 @@ def test_moving_parts_clear_the_mounted_ones(jobs):
             assert d == 0, f"step {s.nr}"
             continue
         neutrals = [p for p in list(s.sichtbar) + s.neu + s.bewegt if p not in active]
-        auto = explode_distance(sorted(active), neutrals, s.richtung, PARTS)
+        auto = explode_distance(sorted(active), neutrals, s.richtung, adjust_parts(PARTS))
         assert d > 0
         assert d == pytest.approx(style.STEP_OVERRIDES.get(s.nr, {}).get("explode_mm", auto))
 
@@ -392,3 +392,30 @@ def test_soft_wick_stays_straight_in_the_slot_and_clear_of_the_cup():
     reach_y = half_y * (1 + spec["thickness_var"]) + spec["sag_mm"] + spec["s_bend_mm"]
     reach_x = half_x * (1 + spec["edge_var"]) + spec["lateral_mm"]
     assert max(reach_x, reach_y) < 22.5  # cup inner radius near the bottom
+
+
+def test_wick_top_4_to_5_mm_above_the_lid_and_bottom_stays_in_the_cup():
+    from render_plan import adjust_parts, remap_z
+    adj = {p["id"]: p for p in adjust_parts(PARTS)}
+    lid_top = adj["becherdeckel"]["bbox_world_mm"]["max"][2]
+    wick = adj["docht"]["bbox_world_mm"]
+    assert 4.0 <= wick["max"][2] - lid_top <= 5.0
+    raw = next(p for p in PARTS if p["id"] == "docht")["bbox_world_mm"]
+    assert wick["min"][2] == raw["min"][2]          # not through the cup floor
+    rng, straight = style.PART_Z_RANGE["docht"], style.SOFT_PARTS["docht"]["straight_above_z"]
+    zmin, zmax = raw["min"][2], raw["max"][2]
+    assert remap_z(zmax, zmin, zmax, rng, straight) == pytest.approx(rng["top_z"])
+    assert remap_z(zmin, zmin, zmax, rng, straight) == pytest.approx(rng["bottom_z"])
+    # straight part (through the slot) is only shifted, not compressed
+    shift = rng["top_z"] - zmax
+    for z in (straight - shift + 0.1, 70.0, 80.0):
+        assert remap_z(z, zmin, zmax, rng, straight) == pytest.approx(z + shift)
+    assert straight < adj["becherdeckel"]["bbox_world_mm"]["min"][2]
+
+
+def test_wick_step_arrow_ends_at_the_rendered_wick():
+    nr = next(s.nr for s in STEPS if "docht" in s.neu)
+    job = plan_jobs(STEPS, PARTS)
+    job = {j.name: j for j in job}[f"montage/schritt-{nr:02d}.webp"]
+    top = style.PART_Z_RANGE["docht"]["top_z"] + job.offsets["docht"][2]
+    assert job.guide.start[2] == pytest.approx(top)

@@ -59,7 +59,6 @@ class Job:
     rotation: Rotation | None = None          # bewegung: drehen
     nr: int | None = None
     guide_accent: bool = False                # arrow in the accent colour (marks a spot)
-    guide_span_mm: float | None = None        # size the arrow for this scene diagonal
     frame_margin: float | None = None         # instead of style.FRAME_MARGIN
 
 
@@ -279,7 +278,34 @@ def _rotation(offsets, parts, unscrew) -> Rotation:
     return Rotation(center=center, axis=(0.0, 0.0, 1.0), radius=half + spec["clearance_mm"], ccw=ccw)
 
 
+def adjust_parts(parts) -> list[dict]:
+    """parts.json with the render-time z ranges of style.PART_Z_RANGE applied to
+    the bounding boxes (the mesh is moved/shortened the same way in Blender)."""
+    out = []
+    for p in parts:
+        rng = style.PART_Z_RANGE.get(p["id"])
+        if rng:
+            p = dict(p, bbox_world_mm={"min": [*p["bbox_world_mm"]["min"][:2], rng["bottom_z"]],
+                                       "max": [*p["bbox_world_mm"]["max"][:2], rng["top_z"]]})
+            p["bbox_mm"] = [p["bbox_mm"][0], p["bbox_mm"][1], rng["top_z"] - rng["bottom_z"]]
+        out.append(p)
+    return out
+
+
+def remap_z(z, z_min, z_max, rng, straight_above_z) -> float:
+    """Render-time z of a wick vertex: shifted so the top lands on rng["top_z"]; the
+    part below `straight_above_z` (after the shift) is compressed so the bottom
+    lands on rng["bottom_z"]."""
+    shift = rng["top_z"] - z_max
+    z1 = z + shift
+    lo = z_min + shift
+    if z1 >= straight_above_z or straight_above_z - lo <= 1e-9:
+        return z1
+    return rng["bottom_z"] + (z1 - lo) * (straight_above_z - rng["bottom_z"]) / (straight_above_z - lo)
+
+
 def plan_jobs(steps, parts) -> list[Job]:
+    parts = adjust_parts(parts)
     ids = [p["id"] for p in parts]
     all_standins = {k: StandIn(highlight=False) for k, spec in style.STANDINS.items()
                     if _intro(spec, steps) is not None}
@@ -305,7 +331,7 @@ def plan_jobs(steps, parts) -> list[Job]:
                     shown=[pid for pid in led["shown"] if pid in ids], highlight=set(),
                     standins={k: StandIn(highlight=False) for k in led["standins"] if k in all_standins},
                     guide=Guide(start=start, end=end), guide_accent=True,
-                    guide_span_mm=led.get("guide_span_mm"), frame_margin=led.get("frame_margin"),
+                    frame_margin=led.get("frame_margin"),
                     view=tuple(led["view"]), focus=list(led["focus"])))
     jobs += [_step_job(s, steps, parts) for s in steps]
     jobs += [Job(name=part_name(pid), kind="teil", shown=[pid], highlight=set(),

@@ -30,6 +30,12 @@ DOCHT = {"color": "#3c8a45", "roughness": 0.92, "cell_mm": 3.5, "diamond": 0.36,
 # mm. The cup's inner radius is >= 22.5 mm there, so the strip stays clear of the
 # wall. Rounded long edges, smooth thickness/edge variation (no geometry noise that
 # would show up as Freestyle lines).
+# Wick height (owner): at most 4-5 mm above the lid top (z 74.0) so a hornet sits ON
+# the wick while feeding (back clearly visible to the camera) instead of hanging at
+# its side. The CAD wick ends at z 82.0 (8 mm); rendered with its top at z 78.5
+# (4.5 mm). The hanging part is shortened so the bottom stays at the CAD bottom
+# z 4.8 (cup floor) instead of poking through it.
+PART_Z_RANGE = {"docht": {"top_z": 78.5, "bottom_z": 4.8}}
 SOFT_PARTS = {"docht": {"cuts": 24, "straight_above_z": 58.0, "corner_mm": 1.2,
                         "sag_mm": 3.0, "s_bend_mm": 1.4, "s_bend_waves": 1.5,
                         "lateral_mm": 1.2, "noise_freq": 0.12, "thickness_var": 0.12,
@@ -143,11 +149,12 @@ GAP_MAX_MM = 35.0
 STANDIN_EXPLODE_MM = 10.0              # purchased item that is the step's only content
 
 # --- arrows ------------------------------------------------------------------------------
-# Straight arrow: solid shaft + cone head from the offset part to its seat.
-# Sizes are fractions of the diagonal of the shown parts' bounding box.
-ARROW_SHAFT = 0.0065                   # shaft radius
-ARROW_HEAD_RADIUS = 0.022
-ARROW_HEAD_LENGTH = 0.06
+# Flat 2D arrows as in classic assembly instructions (arrows2d.py): uniform colour
+# (GUIDE, or ACCENT for a marker arrow), no shading or shadow, drawn on top of the
+# parts, constant size on screen. Sizes in px at 1600 px image width.
+ARROW_2D = {"shaft_px": 14.0, "head_width_px": 44.0, "head_length_px": 46.0,
+            "halo_px": 4.0,           # thin outline in the background colour (dark areas)
+            "toward_camera_m": 0.5}   # moved this far towards the camera: drawn on top
 # Rotation arrow (bewegung: drehen): the CUP is turned (the lid is held). Arc around
 # the cup just below its rim, on the camera side. Convention, seen from ABOVE: the
 # cup turns clockwise to come off (= counter-clockwise seen from below, from its
@@ -176,7 +183,6 @@ LED_FENSTER = {
     "standins": ["kuehlkoerper"],
     "focus": ["kameragehaeuse_links", "kameragehaeuse_rechts"],
     "frame_margin": 1.9,                   # wider than FRAME_MARGIN: roof rim and stand in view
-    "guide_span_mm": 90.0,                 # arrow sized as for a 90 mm scene (slimmer)
     "view": (65, -22),
     "slits": {"x": 11.02, "y": (-1.5, 3.2), "z": (142.4, 145.4)},
     # arrow from the front below up to the slit centre, 1.5 mm off the wall (mm)

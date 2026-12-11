@@ -20,14 +20,15 @@ from pathlib import Path
 
 import bmesh
 import bpy
-from mathutils import Matrix, Vector, noise
+from mathutils import Vector, noise
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 for sp in glob.glob(str(HERE.parents[1] / ".venv/lib/python*/site-packages")):
     sys.path.append(sp)  # PyYAML from the repo venv
+import arrows2d  # noqa: E402
 import style  # noqa: E402
-from render_plan import output_names, plan_jobs  # noqa: E402
+from render_plan import output_names, plan_jobs, remap_z  # noqa: E402
 
 MM = 0.001
 
@@ -351,6 +352,12 @@ def soften_strip(obj, spec):
     zs = [v.co.z / MM for v in bm.verts]
     cx, cy = (min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2
     hx, hy = (max(xs) - min(xs)) / 2, (max(ys) - min(ys)) / 2
+    rng = style.PART_Z_RANGE.get(obj.name)
+    if rng:  # move / shorten first (render_plan.remap_z), the bbox in the plan matches
+        zmin, zmax = min(zs), max(zs)
+        for v in bm.verts:
+            v.co.z = remap_z(v.co.z / MM, zmin, zmax, rng, spec["straight_above_z"]) * MM
+        zs = [v.co.z / MM for v in bm.verts]
     z0, z_top = min(zs), spec["straight_above_z"]
     r = min(spec["corner_mm"], hx * 0.9, hy * 0.9)
     for v in bm.verts:
@@ -482,28 +489,69 @@ def place_guide(scene, guide, objs, shown, highlight, vd):
     return start, end
 
 
-def build_guide(start, end, span_mm, collection, mat):
-    """Bold arrow from start to end (m): solid shaft and a cone head at the end."""
-    span = span_mm * MM
-    length = (end - start).length
-    if length < 0.002:  # shorter than 2 mm: no arrow
+def flat_material(name: str, hex_color: str) -> bpy.types.Material:
+    """Uniform colour, no shading (emission; with the Standard view transform the
+    output pixel is exactly hex_color)."""
+    mat = bpy.data.materials.new(name)
+    if mat.node_tree is None:
+        mat.use_nodes = True
+    nodes, links = mat.node_tree.nodes, mat.node_tree.links
+    for n in list(nodes):
+        nodes.remove(n)
+    out = nodes.new("ShaderNodeOutputMaterial")
+    em = nodes.new("ShaderNodeEmission")
+    em.inputs["Color"].default_value = linear(hex_color)
+    em.inputs["Strength"].default_value = 1.0
+    links.new(em.outputs[0], out.inputs[0])  # Surface
+    mat.diffuse_color = linear(hex_color)
+    return mat
+
+
+def arrow_sizes(cam, width_px, height_px):
+    """Arrow stroke sizes in m for the current camera (constant on screen)."""
+    px = cam.data.ortho_scale / max(width_px, height_px)   # m per pixel
+    k = width_px / 1600
+    a = style.ARROW_2D
+    return {key: a[key] * k * px for key in ("shaft_px", "head_width_px", "head_length_px", "halo_px")}
+
+
+def build_flat_arrow(name, polys, vd, collection, mat, behind=0.0):
+    """Mesh from flat polygons (m), moved towards the camera so it is drawn on top;
+    invisible to shadows and indirect light (pure 2D overlay look)."""
+    if not polys:
         return None
-    direction = (end - start).normalized()
-    head_len = min(span * style.ARROW_HEAD_LENGTH, length * 0.6)
-    head_r = min(span * style.ARROW_HEAD_RADIUS, head_len * 0.45)
+    lift = Vector(vd) * (style.ARROW_2D["toward_camera_m"] - behind)
     bm = bmesh.new()
-    shaft_end = end - direction * head_len
-    if (shaft_end - start).length > 1e-5:
-        add_rod(bm, start, shaft_end + direction * 1e-4, span * style.ARROW_SHAFT, span * style.ARROW_SHAFT, 16)
-    add_rod(bm, shaft_end, end, head_r, 0.0, 24)
-    obj = bm_to_object("guide", bm, collection, mat)
-    obj.visible_shadow = False
+    for poly in polys:
+        verts = [bm.verts.new(Vector(p) + lift) for p in poly]
+        bm.faces.new(verts)
+    mesh = bpy.data.meshes.new(name)
+    bm.to_mesh(mesh)
+    bm.free()
+    obj = new_object(name, mesh, collection, mat)
+    for attr in ("visible_shadow", "visible_diffuse", "visible_glossy", "visible_transmission",
+                 "visible_volume_scatter"):
+        if hasattr(obj, attr):
+            setattr(obj, attr, False)
     return obj
 
 
-def build_rotation(rot, span_mm, vd, collection, mat):
-    """Bold arc around the screw axis on the camera side, cone head in the turning sense."""
-    span = span_mm * MM
+def unoccluded_start(scene, start, end, vd, moving) -> Vector:
+    """Where the arrow comes out from behind the moving part: the first point from
+    `start` towards `end` that no moving object hides from the camera (a 3D arrow
+    started inside the part was hidden by it; the flat arrow is drawn on top)."""
+    depsgraph = bpy.context.evaluated_depsgraph_get()
+    n = 40
+    for i in range(n + 1):
+        p = start + (end - start) * (i / n)
+        hit, _loc, _n, _i, obj, _m = scene.ray_cast(depsgraph, p + vd * 1e-4, vd, distance=1.0)
+        if not hit or obj is None or obj.name not in moving:
+            return p
+    return start
+
+
+def rotation_points(rot, vd) -> list[Vector]:
+    """Arc around the screw axis on the camera side, ordered in the turning sense (m)."""
     center = Vector(rot.center) * MM
     axis = Vector(rot.axis).normalized()
     u = axis.orthogonal().normalized()
@@ -513,26 +561,9 @@ def build_rotation(rot, span_mm, vd, collection, mat):
     half = math.radians(style.ROTATION_SPAN_DEG) / 2
     a0, a1 = (phi_c - half, phi_c + half) if rot.ccw else (phi_c + half, phi_c - half)
     radius = rot.radius * MM
-
-    def point(phi):
-        return center + (u * math.cos(phi) + v * math.sin(phi)) * radius
-
-    head_len = span * style.ARROW_HEAD_LENGTH
-    head_ang = head_len / radius
-    shaft_end = a1 - math.copysign(head_ang, a1 - a0)
-    n = 40
-    bm = bmesh.new()
-    pts = [point(a0 + (shaft_end - a0) * i / n) for i in range(n + 1)]
-    r = span * style.ARROW_SHAFT
-    for p, q in zip(pts, pts[1:]):
-        add_rod(bm, p, q, r, r, 12)
-        bmesh.ops.create_uvsphere(bm, u_segments=12, v_segments=6, radius=r,
-                                  matrix=Matrix.Translation(q))  # smooth joints
-    tip = point(a1)
-    add_rod(bm, pts[-1], tip, min(span * style.ARROW_HEAD_RADIUS, head_len * 0.45), 0.0, 24)
-    obj = bm_to_object("rotation", bm, collection, mat)
-    obj.visible_shadow = False
-    return obj
+    n = 64
+    return [center + (u * math.cos(a0 + (a1 - a0) * i / n) + v * math.sin(a0 + (a1 - a0) * i / n)) * radius
+            for i in range(n + 1)]
 
 
 def stream_points(spec, off: Vector) -> list[Vector]:
@@ -917,7 +948,9 @@ def main():
     mats = {
         "accent": material("accent", style.ACCENT, style.ROUGHNESS_ACCENT),
         "neutral": material("neutral", style.NEUTRAL, style.ROUGHNESS_NEUTRAL),
-        "guide": material("guide", style.GUIDE, 0.6),
+        "arrow": flat_material("arrow", style.GUIDE),
+        "arrow_accent": flat_material("arrow_accent", style.ACCENT),
+        "arrow_halo": flat_material("arrow_halo", style.BACKGROUND),
         "liquid": liquid_material("liquid", style.LIQUID),
         "bottle": material("bottle", style.BOTTLE, 0.12, transmission=0.85),
         "docht": sponge_material("docht", style.DOCHT["color"], style.DOCHT),
@@ -961,8 +994,6 @@ def main():
         # (arrows of parts being put down end there)
         mounted_low = min(min(c[2] for c in objs[pid].bound_box) for pid in job.shown)
         ground_mm = min(min(p.z for p in all_pts), mounted_low) / MM
-        span_mm = (Vector([max(p[i] for p in all_pts) for i in range(3)])
-                   - Vector([min(p[i] for p in all_pts) for i in range(3)])).length / MM
 
         standin_objs, standin_pts, targets = [], {}, [objs[p] for p in sorted(job.highlight)]
         for kind, si in job.standins.items():
@@ -985,7 +1016,7 @@ def main():
                 targets += new
         bpy.context.view_layer.update()
         az, el = choose_view(scene, job, targets, ground, [])
-        guide_obj = None
+        guide_pts = rot_pts = None
         if job.guide is not None:
             if ground is not None:
                 ground.hide_viewport = True
@@ -996,11 +1027,9 @@ def main():
             start, end = place_guide(scene, g, objs, job.shown, job.highlight, view_dir(az, el))
             if job.guide.reverse:
                 start, end = end, start
-            guide_obj = build_guide(start, end, job.guide_span_mm or span_mm, helpers,
-                                    mats["accent" if job.guide_accent else "guide"])
-        rot_obj = None
+            guide_pts = (start, end)
         if job.rotation is not None:
-            rot_obj = build_rotation(job.rotation, span_mm, view_dir(az, el), helpers, mats["guide"])
+            rot_pts = rotation_points(job.rotation, view_dir(az, el))
         if ground is not None:
             ground.location = (0, 0, ground_mm * MM - 1e-5)
             ground.hide_render = ground.hide_viewport = el < 0  # camera below the floor
@@ -1008,13 +1037,31 @@ def main():
             frame_pts = [p for f in job.focus for p in (part_pts.get(f) or standin_pts.get(f) or [])]
         else:
             frame_pts = all_pts + [p for pts in standin_pts.values() for p in pts]
-        for extra in (guide_obj, rot_obj):
-            if extra is not None:
-                frame_pts += world_corners(extra)
+        frame_pts += list(guide_pts or []) + list(rot_pts or [])
         base_w, base_h = style.SIZES[job.kind]
         w = max(16, round(base_w * width / style.FINAL["width"]))
         h = max(16, round(base_h * width / style.FINAL["width"]))
         frame_camera(cam, scene, frame_pts, az, el, w, h, job.frame_margin)
+        # flat 2D arrows, sized on screen now that the camera is framed
+        vd = view_dir(az, el)
+        sizes = arrow_sizes(cam, w, h)
+        arrow_paths = []
+        if guide_pts is not None:
+            start = unoccluded_start(scene, guide_pts[0], guide_pts[1], vd,
+                                     set(job.highlight) | {o.name for o in targets})
+            arrow_paths.append(([tuple(start), tuple(guide_pts[1])],
+                                "arrow_accent" if job.guide_accent else "arrow"))
+        if rot_pts is not None:
+            arrow_paths.append(([tuple(p) for p in rot_pts], "arrow"))
+        for i, (path, mat_key) in enumerate(arrow_paths):
+            args = (tuple(vd), sizes["shaft_px"], sizes["head_width_px"], sizes["head_length_px"])
+            body = (arrows2d.straight_arrow(path[0], path[1], *args, min_len=0.002) if len(path) == 2
+                    else arrows2d.path_arrow(path, *args))
+            if not body:
+                continue
+            build_flat_arrow(f"arrow{i}", body, vd, helpers, mats[mat_key])
+            build_flat_arrow(f"arrow{i}_halo", arrows2d.halo(path, *args, sizes["halo_px"]), vd,
+                             helpers, mats["arrow_halo"], behind=0.001)
         scene.render.line_thickness = max(0.5, style.OUTLINE_PX_AT_1600 * w / 1600)
 
         transparent = job.kind in style.TRANSPARENT_KINDS

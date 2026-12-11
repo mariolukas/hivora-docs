@@ -58,7 +58,9 @@ von Hivora Sense.
 
 Nimm den Becherdeckel von Hivora Sense in die Hand. Schieb den Docht, den
 Streifen aus Schwammtuch, von unten durch den Schlitz im Deckel, bis er oben
-etwa 8 mm herausragt.
+höchstens 4–5 mm herausragt. So setzt sich die Hornisse beim Fressen oben auf
+den Docht und hängt nicht seitlich daran. Ihr Rücken ist dann gut für die
+Kamera zu sehen.
 
 ```{image} /_assets/sense/montage/schritt-03.webp
 :alt: Rendering: der Becherdeckel von unten gesehen, darunter der Docht, orange hervorgehoben, ein Pfeil zeigt nach oben in den Schlitz des Deckels

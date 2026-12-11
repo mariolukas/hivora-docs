@@ -114,10 +114,15 @@ All values are in `generators/cad/style.py`.
   - Soft sun plus fill light, and a shadow catcher floor.
   - Orthographic camera.
   - No text in the images.
-- Arrows are bold and near-black (`#2b2a27`). The shape depends on the step:
+- Arrows are flat 2D shapes as in classic assembly instructions
+  (`arrows2d.py`, sizes in `style.ARROW_2D`): uniform near-black (`#2b2a27`,
+  accent for marker arrows), no shading or shadow, a thin halo in the background
+  colour, drawn on top of the parts with a constant size on screen. Where the
+  arrow starts behind the moving part, it starts where it comes out from
+  behind it. The shape depends on the step:
   - `stecken`/`schieben`: a straight arrow from the camera-facing edge of the
     offset part to its seat.
-  - `drehen`: an extra arc around the CUP. The cup is the part that turns; the
+  - `drehen`: an extra flat arc around the CUP (with a triangular head). The cup is the part that turns; the
     lid is held. Seen from above, the cup turns clockwise to come off and
     counter-clockwise to go back in (right-hand thread). The hinweis states the
     direction "von unten gesehen".

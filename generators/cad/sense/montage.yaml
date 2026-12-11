@@ -66,7 +66,7 @@ schritte:
     richtung: [0, 0, -1]
     bewegung: stecken
     kamera: detail_becherdeckel
-    hinweis: Deckel in die Hand nehmen und den Docht (Streifen aus Schwammtuch) von unten durch den Schlitz schieben, bis er oben etwa 8 mm herausragt.
+    hinweis: Deckel in die Hand nehmen und den Docht (Streifen aus Schwammtuch) von unten durch den Schlitz schieben, bis er oben höchstens 4–5 mm herausragt (die Hornisse sitzt dann oben auf dem Docht, ihr Rücken ist gut im Bild).
 
   - nr: 4
     titel: Becher in den Deckel eindrehen
