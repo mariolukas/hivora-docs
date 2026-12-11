@@ -316,7 +316,9 @@ def plan_jobs(steps, parts) -> list[Job]:
             standins=dict(all_standins), view=tuple(style.TITELBILD["view"])),
         Job(name=f"{OUT_DIR}/produktbild.webp", kind="produktbild", shown=list(ids),
             highlight=set(style.PRODUKTBILD["highlight"]) & set(ids),
-            standins=dict(all_standins), view=tuple(style.PRODUKTBILD["view"])),
+            standins={k: v for k, v in all_standins.items()
+                      if k not in style.PRODUKTBILD.get("standins_exclude", [])},
+            view=tuple(style.PRODUKTBILD["view"])),
         Job(name=f"{OUT_DIR}/explosion.webp", kind="explosion", shown=exploded, highlight=set(),
             offsets={pid: tuple(float(x) for x in style.EXPLOSION["offsets"].get(pid, ZERO))
                      for pid in exploded},

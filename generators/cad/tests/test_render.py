@@ -380,6 +380,7 @@ def test_heatsink_shape_clears_the_roof():
 def test_wick_has_its_own_sponge_look():
     look = style.PART_LOOKS["docht"]
     assert look == {"mounted": "docht", "highlight": "docht_accent"}
+    assert style.PART_LOOKS["becher"]["mounted"] == "becher_clear"
     assert style.DOCHT["color"].startswith("#") and style.DOCHT["roughness"] > 0.8
     assert 3.0 <= style.DOCHT["cell_mm"] <= 4.0  # raised diamonds ~3-4 mm (owner's photo)
 
@@ -419,3 +420,10 @@ def test_wick_step_arrow_ends_at_the_rendered_wick():
     job = {j.name: j for j in job}[f"montage/schritt-{nr:02d}.webp"]
     top = style.PART_Z_RANGE["docht"]["top_z"] + job.offsets["docht"][2]
     assert job.guide.start[2] == pytest.approx(top)
+
+
+def test_product_image_without_bait_behind_the_clear_cup(jobs):
+    assert "lockstoff" not in jobs["montage/produktbild.webp"].standins
+    assert "lockstoff" in jobs["montage/titelbild.webp"].standins
+    cup = style.CLEAR_CUP
+    assert 0.85 <= cup["transmission"] <= 0.95 and cup["ior"] == pytest.approx(1.49)

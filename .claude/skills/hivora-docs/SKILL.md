@@ -94,7 +94,7 @@ Resolve ambiguous German source words first (e.g. "laden" = charge a battery, no
 - Name files in lowercase with hyphens, describing content (`locktopf-laden.jpeg`).
 - Never commit real user data in screenshots (Cloud uses demo data).
 - Videos (sphinxcontrib-youtube): a fenced `{youtube}` directive with the video id on one line, e.g. a block opening with three backticks followed by `{youtube} VIDEO_ID` and closing with three backticks. Only published YouTube videos, with a heading and a sentence of text around them.
-- CAD renderings for Sense assembly: `references/cad.md`. Cloud screenshots: `references/cloud.md`.
+- CAD renderings for Sense assembly: `references/cad.md` (its "Render style rules" section is binding). Cloud screenshots: `references/cloud.md`.
 
 ## Common mistakes
 

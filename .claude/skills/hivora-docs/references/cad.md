@@ -155,6 +155,31 @@ All values are in `generators/cad/style.py`.
   - In the filling step, a small area light above the cup makes the colour
     read.
 
+## Render style rules (owner decisions)
+
+Binding for every re-render. Change them only on Mario's request.
+
+- Arrows are flat 2D shapes with a thin light halo, drawn on top of the parts.
+  A rotation arc means: the cup turns, the lid is held.
+- No arrow where nothing moves (parts that are only put down get none).
+- Accent orange marks the new or moving part. Mounted parts are neutral grey,
+  except parts drawn in their real colour (wick, heatsink, cup).
+- The cup is clear, transparent plastic; as the moving part translucent orange.
+- The wick is a green sponge-cloth strip, soft and floppy. It sticks out at most
+  4-5 mm above the lid, so a hornet sits on top of it with its back visible to
+  the camera. It is pushed through the lid before the lid ring is mounted.
+- The bait is filled at the very end (cup turned out of the lid and back in).
+- The heatsink is a black 10 x 10 mm pin heatsink, glued on after the housing is
+  closed, through the lid opening; peel off the protective film first. The
+  `_Kuehl` housing is the standard.
+- Lockstoff is a self-mixed liquid poured from a plain PET bottle (only the spout
+  end is in the picture), never shown as a purchased part.
+- The cable tie runs through the opening at the back of the ring holder.
+- USB-C goes into the upper port, not into the flat SD slot below it.
+- The exploded view has no wick.
+- Preparing the camera electronics stays with photos, not renders.
+- Look at every changed image before committing.
+
 ## Re-rendering and publishing
 
 1. Re-export, and refresh `sense/parts.json` if the model changed.

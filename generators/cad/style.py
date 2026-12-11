@@ -45,7 +45,16 @@ SOFT_PARTS = {"docht": {"cuts": 24, "straight_above_z": 58.0, "corner_mm": 1.2,
 DOCHT_ACCENT = {"top_shade": 1.04, "groove_shade": 0.94, "bump_strength": 0.45}
 # Parts with their own look instead of neutral grey / accent: material keys used
 # when the part is mounted (neutral) and when it is the moving part (highlight).
-PART_LOOKS = {"docht": {"mounted": "docht", "highlight": "docht_accent"}}
+# The cup is a purchased clear plastic cup: clear-ish, slightly frosted plastic so
+# the wick and the bait show through the wall. As the moving part transparent orange
+# plastic: a pale orange base with high transmission (light passes both walls, so
+# the tint adds up to a clean accent orange instead of brown) and a faint glow;
+# chosen from variants on step 2/4 (owner: clearly transparent, clearly orange).
+CLEAR_CUP = {"color": "#f7fafb", "roughness": 0.1, "transmission": 0.95, "ior": 1.49,
+             "accent_roughness": 0.05, "accent_transmission": 0.98,
+             "accent_color": "#ffd08a", "accent_emission": 0.04}
+PART_LOOKS = {"docht": {"mounted": "docht", "highlight": "docht_accent"},
+              "becher": {"mounted": "becher_clear", "highlight": "becher_accent"}}
 
 # black anodised aluminium (mounted heatsink stand-in): dark, slightly metallic
 ANODISED = {"color": "#2b2a27", "roughness": 0.4, "metallic": 0.5}
@@ -169,7 +178,10 @@ TITELBILD = {"view": (-20, -15), "highlight": []}
 # from the upper front left, roof and camera housing in the accent, transparent
 # background so it can be layered over the screenshots.
 PRODUKTBILD = {"view": (-35, 20),
-               "highlight": ["dach", "kameragehaeuse_links", "kameragehaeuse_rechts"]}
+               "highlight": ["dach", "kameragehaeuse_links", "kameragehaeuse_rechts"],
+               # no bait: seen through the clear cup on the transparent background
+               # the refracted liquid only makes dark blotches
+               "standins_exclude": ["lockstoff"]}
 TRANSPARENT_KINDS = {"produktbild"}
 # Where the board LEDs can be seen: the three LED light slits in the outer side
 # walls of both housing halves (pockets L_LEDSchlitz / R_LEDSchlitz, behind them

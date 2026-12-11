@@ -83,7 +83,8 @@ def linear(hex_color: str) -> tuple[float, float, float, float]:
 
 
 def material(name: str, hex_color: str, roughness: float, transmission: float = 0.0,
-             metallic: float = 0.0) -> bpy.types.Material:
+             metallic: float = 0.0, ior: float | None = None,
+             emission: float = 0.0) -> bpy.types.Material:
     mat = bpy.data.materials.new(name)
     if mat.node_tree is None:
         mat.use_nodes = True
@@ -92,6 +93,15 @@ def material(name: str, hex_color: str, roughness: float, transmission: float = 
     bsdf.inputs["Roughness"].default_value = roughness
     if metallic:
         bsdf.inputs["Metallic"].default_value = metallic
+    if ior is not None and "IOR" in bsdf.inputs:
+        bsdf.inputs["IOR"].default_value = ior
+    if emission:  # a little self-glow keeps a transmissive tint bright instead of brownish
+        for key in ("Emission Color", "Emission"):
+            if key in bsdf.inputs:
+                bsdf.inputs[key].default_value = linear(hex_color)
+                break
+        if "Emission Strength" in bsdf.inputs:
+            bsdf.inputs["Emission Strength"].default_value = emission
     if transmission:
         for key in ("Transmission Weight", "Transmission"):
             if key in bsdf.inputs:
@@ -956,6 +966,13 @@ def main():
         "docht": sponge_material("docht", style.DOCHT["color"], style.DOCHT),
         "docht_accent": sponge_material("docht_accent", style.ACCENT,
                                         {**style.DOCHT, **style.DOCHT_ACCENT}),
+        "becher_clear": material("becher_clear", style.CLEAR_CUP["color"], style.CLEAR_CUP["roughness"],
+                                 transmission=style.CLEAR_CUP["transmission"], ior=style.CLEAR_CUP["ior"]),
+        "becher_accent": material("becher_accent", style.CLEAR_CUP["accent_color"],
+                                  style.CLEAR_CUP["accent_roughness"],
+                                  transmission=style.CLEAR_CUP["accent_transmission"],
+                                  ior=style.CLEAR_CUP["ior"],
+                                  emission=style.CLEAR_CUP["accent_emission"]),
         "anodised": material("anodised", style.ANODISED["color"], style.ANODISED["roughness"],
                              metallic=style.ANODISED["metallic"]),
     }
