@@ -648,6 +648,27 @@ def build_kabelbinder(spec, offset_mm, collection, mat):
     return [obj], frame
 
 
+def build_kuehlkoerper(spec, offset_mm, collection, mat):
+    """Small finned heatsink: base plate plus fins along y, standing on the XIAO board."""
+    off = Vector(offset_mm)
+    cx, cy = spec["center_xy"]
+    sx, sy = spec["size"]
+    z0, h, base = spec["base_z"], spec["height"], spec["base_mm"]
+    n, fin = spec["fins"], spec["fin_mm"]
+    o = Vector((cx, cy, z0)) + off
+    bm = bmesh.new()
+    add_box(bm, (o + Vector((-sx / 2, -sy / 2, 0))) * MM, (o + Vector((sx / 2, sy / 2, base))) * MM,
+            bevel=0.2 * MM)
+    pitch = (sx - fin) / (n - 1) if n > 1 else 0.0
+    for i in range(n):
+        x = -sx / 2 + fin / 2 + i * pitch
+        add_box(bm, (o + Vector((x - fin / 2, -sy / 2, base - 0.05))) * MM,
+                (o + Vector((x + fin / 2, sy / 2, h))) * MM, bevel=0.2 * MM)
+    obj = bm_to_object("kuehlkoerper", bm, collection, mat)
+    frame = [o + Vector((ax * sx / 2, ay * sy / 2, z)) for ax in (-1, 1) for ay in (-1, 1) for z in (0, h)]
+    return [obj], frame
+
+
 # --- camera -------------------------------------------------------------------------------------
 
 def view_dir(az_deg: float, el_deg: float) -> Vector:
@@ -815,6 +836,8 @@ def main():
                 new, frame = build_usb(spec, si.offset, ground_mm, standin_coll, mat)
             elif kind == "kabelbinder":
                 new, frame = build_kabelbinder(spec, si.offset, standin_coll, mat)
+            elif kind == "kuehlkoerper":
+                new, frame = build_kuehlkoerper(spec, si.offset, standin_coll, mat)
             elif kind == "lockstoff":
                 new, frame = build_lockstoff(spec, si.highlight, si.offset, standin_coll,
                                              mats["liquid"], mats["bottle"], helpers)

@@ -83,24 +83,27 @@ STEP_OVERRIDES = {
     # Cable tie: from straight behind, so the strap shows going into the holder
     # opening on one side and coming out on the other.
     6: {"view": (180, 12)},
+    # Heatsink: from above the front right so the square opening in the lid of the
+    # closed housing shows; frame on the housing and the heatsink.
+    10: {"focus": ["kameragehaeuse_links", "kameragehaeuse_rechts", "kuehlkoerper"], "view": (30, 38)},
     # Camera housing straight above the dovetail groove of the stand
     # (groove at x 0, y 8.4..8.8, top z 137.9); side view shows the gap.
-    11: {"guide_xy": (0.0, 8.6), "view": (70, 12)},
+    12: {"guide_xy": (0.0, 8.6), "view": (70, 12)},
     # USB-C: close-up of the camera back: upper oval port = USB-C, the flat slot
     # below it is the SD card.
-    12: {"focus": ["kameragehaeuse_rechts", "kameragehaeuse_links", "usb_c_kabel"],
+    13: {"focus": ["kameragehaeuse_rechts", "kameragehaeuse_links", "usb_c_kabel"],
          "view": (118, 16)},
     # Roof: lift it well clear of the camera, look from lower, and point the
     # guide at the fork of the stand it clips onto.
-    13: {"view": (30, 12), "explode_mm": 45.0, "guide_axis": "staender"},
+    14: {"view": (30, 12), "explode_mm": 45.0, "guide_axis": "staender"},
     # The dome hides the camera housing from above: look from slightly below
     # the roof rim so the housing under it stays visible.
-    14: {"view": (-20, -15)},
-    15: dict(_CUP_TURN),
+    15: {"view": (-20, -15)},
+    16: dict(_CUP_TURN),
     # Bait: look into the cup from above the front; the bottle comes in from the
     # upper left and is cut off by the frame (only the neck counts for framing).
-    16: {"view": (30, 50), "focus": ["standfuss", "becher", "lockstoff"]},
-    17: dict(_CUP_TURN),
+    17: {"view": (30, 50), "focus": ["standfuss", "becher", "lockstoff"]},
+    18: dict(_CUP_TURN),
 }
 
 # --- explode distance -----------------------------------------------------------------
@@ -138,6 +141,9 @@ EXPLOSION = {
     "view": (-35, 22),
     "exclude": ["docht"],   # Mario: explosion drawing without the wick
     # offset of every part from its mounted position (mm)
+    # purchased stand-ins drawn in the explosion, offset like the parts (mm):
+    # the heatsink floats above the electronics
+    "standin_offsets": {"kuehlkoerper": (0, -38, 96)},
     "offsets": {
         "standfuss": (0, 0, 0),
         "becher": (0, 0, 28),
@@ -166,6 +172,15 @@ TEIL = {"family": "front_iso"}
 #     back the ring wall is open between the wall (r 31) and the dovetail block of
 #     the holder (y 34.3, |x| < ~6): the band runs through that opening at r 31.6.
 #     Lock head at azimuth -50 deg (front right).
+#   Kuehlkoerper: the 10 x 10 mm heatsink that comes with the XIAO ESP32-S3 Sense,
+#     self-adhesive, glued through the opening in the lid of the closed _Kuehl
+#     housing onto the XIAO board. Opening (Kameragehaeuse_Rast_liegend_Kuehl, both
+#     halves, measured in the assembly): x -5.27..5.33, y -10.50..-0.10 (10.6 x 10.4),
+#     lid z 147.13..148.73. Board top under it: z 146.63 (flat, no parts above it).
+#     Centre of the 10 x 10 footprint = centre of the opening (0.03, -5.30).
+#     Height 5 mm as the reference shape (Heatsink_2x10x10x5_REFERENCE.step);
+#     height and fins are only illustrative. The roof is > 17 mm above the lid
+#     there, so the stand-in stays clear of it.
 #   Lockstoff: self-mixed bait (1:1:1 Schwarzbier, sweet white wine, raspberry
 #     syrup), not a product. Liquid in the cup (inner radius 23.0 at z 5 .. 26.8
 #     at z 48), a plain PET bottle pouring from the upper left, one smooth tapering
@@ -200,6 +215,20 @@ STANDINS = {
         "guide": [(27.6, 27.6, 70.2), (6.83, 35.14, 70.2)],
         "head": (6.0, 4.6, 7.0),               # tangential, radial, z
         "tail_mm": 10.0,
+    },
+    "kuehlkoerper": {
+        "kaufteil": "Kühlkörper",
+        "anchor": "elektronik",
+        "center_xy": (0.03, -5.30),
+        "base_z": 146.63,                      # XIAO board top
+        "size": (10.0, 10.0),
+        "height": 5.0,                         # illustrative (reference shape)
+        "base_mm": 1.5,                        # solid plate under the fins
+        "fins": 3,                             # fins run along y
+        "fin_mm": 1.6,
+        "mount_point": (0.03, -5.30, 148.73),  # opening centre at the lid top
+        "insert_mm": 2.1,                      # lid top - board top: guide ends in the opening
+        "explode_mm": 18.0,
     },
     "lockstoff": {
         "material": "Lockstoff",

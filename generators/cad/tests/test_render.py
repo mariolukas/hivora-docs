@@ -320,3 +320,28 @@ def test_lockstoff_liquid_spec():
     assert t0 > t1 > 0  # thicker at the spout
     assert spec["stream"][-1][2] == pytest.approx(zs[-1], abs=1.0)  # ends at the surface
     assert style.LIQUID["ior"] == pytest.approx(1.34) and style.LIQUID["density"] > 0
+
+
+def test_heatsink_step(jobs):
+    """Heatsink is glued through the lid opening right after the housing is closed."""
+    nr = step_nr(lambda s: "Kühlkörper" in s.kaufteile)
+    closed = STEPS[nr - 2]
+    assert "kameragehaeuse_links" in closed.neu  # directly after "Gehäuse schließen"
+    job = jobs[f"montage/schritt-{nr:02d}.webp"]
+    hs = job.standins["kuehlkoerper"]
+    assert hs.highlight and job.highlight == set()  # housing neutral, heatsink accent
+    spec = style.STANDINS["kuehlkoerper"]
+    assert hs.offset == pytest.approx((0.0, 0.0, spec["explode_mm"]))
+    assert job.guide.end == tuple(spec["mount_point"]) and job.guide.start[2] > job.guide.end[2]
+    # footprint inside the measured opening of the _Kuehl housing (x -5.27..5.33, y -10.50..-0.10)
+    (cx, cy), (sx, sy) = spec["center_xy"], spec["size"]
+    assert -5.27 < cx - sx / 2 and cx + sx / 2 < 5.33
+    assert -10.50 < cy - sy / 2 and cy + sy / 2 < -0.10
+    assert "kuehlkoerper" not in jobs[f"montage/schritt-{nr - 1:02d}.webp"].standins
+    for s in STEPS[nr:]:
+        later = jobs[f"montage/schritt-{s.nr:02d}.webp"]
+        if "elektronik" in later.shown:
+            assert not later.standins["kuehlkoerper"].highlight
+            assert later.standins["kuehlkoerper"].offset == later.offsets["elektronik"]
+    for name in ("titelbild", "produktbild", "explosion"):
+        assert "kuehlkoerper" in jobs[f"montage/{name}.webp"].standins

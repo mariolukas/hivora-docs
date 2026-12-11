@@ -30,9 +30,11 @@
 #               the part must be in neu, bewegt or sichtbar of the same step)
 #     hinweis   short German bullet for the page text
 #
-# The camera electronics (XIAO board, camera module, Wi-Fi antenna, SD card, heatsink)
-# are prepared in the PHOTO section of the guide; `elektronik` appears here once, when
-# the prepared electronics are laid into the right housing half.
+# The camera electronics (XIAO board, camera module, Wi-Fi antenna, SD card) are
+# prepared in the PHOTO section of the guide; `elektronik` appears here once, when
+# the prepared electronics are laid into the right housing half. The heatsink that
+# comes with the XIAO is set aside there and glued on after the housing is closed,
+# through the opening in the lid of the _Kuehl housing (stand-in `kuehlkoerper`).
 # Camera and roof are built onto the stand away from the pot (sichtbar shows only that
 # sub-assembly); the finished stand unit goes into the holder on the Deckelring.
 # The cup is screwed into the lid by turning the cup (in the stand foot); the lid,
@@ -122,8 +124,18 @@ schritte:
     kamera: front_iso
     hinweis: Linke Hälfte seitlich ansetzen und andrücken, bis die Federzunge oben einrastet. Kein Kabel einklemmen.
 
-  # --- Ständer mit Kamera und Dach (ohne Locktopf) -------------------------
   - nr: 10
+    titel: Kühlkörper aufkleben
+    neu: []
+    kaufteile: [Kühlkörper]
+    sichtbar: [kameragehaeuse_rechts, elektronik, kameragehaeuse_links]
+    richtung: [0, 0, 1]
+    bewegung: stecken
+    kamera: top
+    hinweis: Den selbstklebenden Kühlkörper (10 × 10 mm, liegt dem XIAO ESP32-S3 Sense bei) von oben durch die quadratische Öffnung oben im geschlossenen Gehäuse auf die XIAO-Platine kleben. In die Öffnung passt nur ein Kühlkörper.
+
+  # --- Ständer mit Kamera und Dach (ohne Locktopf) -------------------------
+  - nr: 11
     titel: Ständer bereitlegen
     neu: [staender]
     sichtbar: []
@@ -131,7 +143,7 @@ schritte:
     kamera: side
     hinweis: Ständer bereitlegen, die Gabel zeigt nach oben.
 
-  - nr: 11
+  - nr: 12
     titel: Kamera in den Ständer schieben
     neu: []
     bewegt: [kameragehaeuse_rechts, elektronik, kameragehaeuse_links]
@@ -141,7 +153,7 @@ schritte:
     kamera: detail_staender
     hinweis: Gehäuse mit dem Schwalbenschwanz von oben in die Nut am Ständer schieben, bis die Rastnase einrastet. Das Objektiv zeigt nach unten.
 
-  - nr: 12
+  - nr: 13
     titel: USB-C-Kabel einstecken
     neu: []
     kaufteile: [USB-C-Kabel]
@@ -151,7 +163,7 @@ schritte:
     kamera: side
     hinweis: USB-C-Kabel hinten oben in die USB-C-Buchse der Kamera stecken (nicht in den flachen SD-Kartenschlitz darunter) und nach hinten durch die Gabel des Ständers führen.
 
-  - nr: 13
+  - nr: 14
     titel: Dach aufsetzen
     neu: [dach]
     sichtbar: [staender, kameragehaeuse_rechts, elektronik, kameragehaeuse_links]
@@ -161,7 +173,7 @@ schritte:
     hinweis: Dach von oben auf die Gabel des Ständers drücken. Das Kabel liegt dabei in der Kabeltasche des Dachs.
 
   # --- Ständer an den Locktopf ------------------------------------------------
-  - nr: 14
+  - nr: 15
     titel: Ständer in den Deckelring stecken
     neu: []
     bewegt: [staender, kameragehaeuse_rechts, elektronik, kameragehaeuse_links, dach]
@@ -172,7 +184,7 @@ schritte:
     hinweis: Ständer mit Kamera und Dach von oben in den Halter am Deckelring schieben, bis er aufsitzt. Kabel nach unten am Ständer entlang führen.
 
   # --- Lockstoff (zum Schluss) ------------------------------------------------
-  - nr: 15
+  - nr: 16
     titel: Becher abdrehen
     neu: []
     bewegt: [standfuss, becher]
@@ -183,7 +195,7 @@ schritte:
     kamera: front_iso
     hinweis: Deckel mit Ring und Ständer festhalten und den Becher gegen den Uhrzeigersinn (von unten gesehen) aus dem Deckel drehen. Der Docht bleibt im Deckel.
 
-  - nr: 16
+  - nr: 17
     titel: Lockstoff einfüllen
     neu: []
     material: [Lockstoff]
@@ -192,7 +204,7 @@ schritte:
     kamera: front_iso
     hinweis: Den Lockstoff selbst nach seiner eigenen Anleitung anmischen und in den Becher füllen.
 
-  - nr: 17
+  - nr: 18
     titel: Becher wieder eindrehen
     neu: []
     bewegt: [standfuss, becher]

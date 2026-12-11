@@ -4,12 +4,11 @@
 # package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
 #
-#, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: Hivora Sense\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-10 16:42+0100\n"
+"POT-Creation-Date: 2026-12-11 02:31+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: en <LL@li.org>\n"
@@ -44,11 +43,11 @@ msgstr ""
 
 #: ../../sense/montage.md:16
 msgid ""
-"Diese Anleitung führt Sie in 17 Schritten durch die Montage von Hivora "
+"Diese Anleitung führt Sie in 18 Schritten durch die Montage von Hivora "
 "Sense. In jedem Bild ist das Teil, das Sie gerade anbringen oder bewegen, "
 "orange hervorgehoben. Bereits montierte Teile sind grau."
 msgstr ""
-"This guide takes you through the assembly of Hivora Sense in 17 steps. In "
+"This guide takes you through the assembly of Hivora Sense in 18 steps. In "
 "each picture, the part you are fitting or moving is highlighted in orange. "
 "Parts already assembled are grey."
 
@@ -86,21 +85,23 @@ msgstr "Overview of all Hivora Sense parts"
 msgid ""
 "Die Explosionszeichnung zeigt alle Teile von Hivora Sense in ihrer Lage "
 "zueinander. Von unten nach oben: Standfuß, Becher, Becherdeckel, Deckelring,"
-" Ständer, Kameragehäuse mit Elektronik und Dach."
+" Ständer, Kameragehäuse mit Elektronik und Kühlkörper sowie Dach."
 msgstr ""
 "The exploded view shows all parts of Hivora Sense in their position relative"
 " to each other. From bottom to top: base, cup, cup lid, lid ring, stand, "
-"camera housing with electronics and roof."
+"camera housing with electronics and heat sink, and roof."
 
 #: ../../sense/montage.md:33
 msgid ""
 "Explosionszeichnung von Hivora Sense: unten Standfuß, Becher, Becherdeckel "
 "und Deckelring übereinander, darüber der Ständer mit den beiden "
-"Gehäusehälften und der Elektronik seitlich daneben und ganz oben das Dach"
+"Gehäusehälften und der Elektronik seitlich daneben, über der Elektronik der "
+"Kühlkörper und ganz oben das Dach"
 msgstr ""
 "Exploded view of Hivora Sense: at the bottom the base, cup, cup lid and lid "
 "ring stacked, above them the stand with the two housing halves and the "
-"electronics beside it, and the roof at the very top"
+"electronics beside it, the heat sink above the electronics, and the roof at "
+"the very top"
 
 #: ../../sense/montage.md:38
 msgid "Schritt 1: Standfuß aufstellen"
@@ -296,16 +297,47 @@ msgstr ""
 "Rendering: the left housing half, highlighted in orange, is pushed sideways "
 "onto the right half with the electronics, an arrow shows the direction"
 
-#: ../../sense/montage.md:132
-msgid "Schritt 10: Ständer bereitlegen"
-msgstr "Step 10: Lay out the stand"
+#: ../../sense/montage.md:133
+msgid "Schritt 10: Kühlkörper aufkleben"
+msgstr "Step 10: Stick on the heat sink"
 
-#: ../../sense/montage.md:134
+#: ../../sense/montage.md:135
+msgid ""
+"Sie brauchen: den Kühlkörper aus dem Lieferumfang des XIAO ESP32-S3 Sense."
+msgstr "You need: the heat sink that comes with the XIAO ESP32-S3 Sense."
+
+#: ../../sense/montage.md:137
+msgid ""
+"Der Kühlkörper ist 10 × 10 mm groß und selbstklebend. Kleben Sie ihn von "
+"oben durch die quadratische Öffnung oben im geschlossenen Kameragehäuse auf "
+"die XIAO-Platine. In die Öffnung passt nur ein Kühlkörper. Montieren Sie den"
+" Kühlkörper unbedingt, denn in der Sommersonne wird es im Gehäuse sehr warm."
+msgstr ""
+"The heat sink measures 10 × 10 mm and is self-adhesive. Glue it from above "
+"through the square opening at the top of the closed camera housing onto the "
+"XIAO board. Only one heat sink fits into the opening. Always fit the heat "
+"sink, because the housing gets very warm in the summer sun."
+
+#: ../../sense/montage.md:142
+msgid ""
+"Rendering: der Kühlkörper, orange hervorgehoben, schwebt über dem "
+"geschlossenen grauen Kameragehäuse, ein Pfeil zeigt von oben in die "
+"quadratische Öffnung im Gehäuse"
+msgstr ""
+"Rendering: the heat sink, highlighted in orange, floats above the closed "
+"grey camera housing, an arrow points from above into the square opening in "
+"the housing"
+
+#: ../../sense/montage.md:147
+msgid "Schritt 11: Ständer bereitlegen"
+msgstr "Step 11: Lay out the stand"
+
+#: ../../sense/montage.md:149
 msgid ""
 "Legen Sie den Ständer von Hivora Sense bereit, die Gabel zeigt nach oben."
 msgstr "Lay out the stand of Hivora Sense with the fork pointing up."
 
-#: ../../sense/montage.md:136
+#: ../../sense/montage.md:151
 msgid ""
 "Rendering: der Ständer, orange hervorgehoben, steht senkrecht mit der Gabel "
 "oben"
@@ -313,11 +345,11 @@ msgstr ""
 "Rendering: the stand, highlighted in orange, stands upright with the fork at"
 " the top"
 
-#: ../../sense/montage.md:141
-msgid "Schritt 11: Kamera in den Ständer schieben"
-msgstr "Step 11: Slide the camera into the stand"
+#: ../../sense/montage.md:156
+msgid "Schritt 12: Kamera in den Ständer schieben"
+msgstr "Step 12: Slide the camera into the stand"
 
-#: ../../sense/montage.md:143
+#: ../../sense/montage.md:158
 msgid ""
 "Schieben Sie das geschlossene Kameragehäuse mit dem Schwalbenschwanz von "
 "oben in die Nut am Ständer, bis die Rastnase einrastet. Das Objektiv zeigt "
@@ -326,7 +358,7 @@ msgstr ""
 "Slide the closed camera housing with its dovetail into the groove on the "
 "stand from above until the latch snaps in. The lens points down."
 
-#: ../../sense/montage.md:146
+#: ../../sense/montage.md:161
 msgid ""
 "Rendering: das geschlossene Kameragehäuse, orange hervorgehoben, über der "
 "Nut am Arm des Ständers, ein Pfeil zeigt nach unten"
@@ -334,15 +366,15 @@ msgstr ""
 "Rendering: the closed camera housing, highlighted in orange, above the "
 "groove on the arm of the stand, an arrow points down"
 
-#: ../../sense/montage.md:151
-msgid "Schritt 12: USB-C-Kabel einstecken"
-msgstr "Step 12: Plug in the USB-C cable"
+#: ../../sense/montage.md:166
+msgid "Schritt 13: USB-C-Kabel einstecken"
+msgstr "Step 13: Plug in the USB-C cable"
 
-#: ../../sense/montage.md:153
+#: ../../sense/montage.md:168
 msgid "Sie brauchen: ein USB-C-Kabel."
 msgstr "You need: a USB-C cable."
 
-#: ../../sense/montage.md:155
+#: ../../sense/montage.md:170
 msgid ""
 "Stecken Sie das USB-C-Kabel hinten oben in die USB-C-Buchse der Kamera, "
 "nicht in den flachen SD-Kartenschlitz darunter. Führen Sie das Kabel nach "
@@ -352,7 +384,7 @@ msgstr ""
 "not into the flat SD card slot below it. Route the cable backwards through "
 "the fork of the stand."
 
-#: ../../sense/montage.md:159
+#: ../../sense/montage.md:174
 msgid ""
 "Rendering in Nahaufnahme: der USB-C-Stecker, orange hervorgehoben, wird in "
 "die obere Buchse an der Rückseite des Kameragehäuses gesteckt, das Kabel "
@@ -362,11 +394,11 @@ msgstr ""
 "the upper port on the back of the camera housing, the cable lies in the fork"
 " of the stand"
 
-#: ../../sense/montage.md:164
-msgid "Schritt 13: Dach aufsetzen"
-msgstr "Step 13: Put on the roof"
+#: ../../sense/montage.md:179
+msgid "Schritt 14: Dach aufsetzen"
+msgstr "Step 14: Put on the roof"
 
-#: ../../sense/montage.md:166
+#: ../../sense/montage.md:181
 msgid ""
 "Drücken Sie das Dach von Hivora Sense von oben auf die Gabel des Ständers. "
 "Das USB-C-Kabel liegt dabei in der Kabeltasche des Dachs."
@@ -374,7 +406,7 @@ msgstr ""
 "Press the roof of Hivora Sense onto the fork of the stand from above. The "
 "USB-C cable lies in the cable pocket of the roof."
 
-#: ../../sense/montage.md:169
+#: ../../sense/montage.md:184
 msgid ""
 "Rendering: das Dach, orange hervorgehoben, über dem Ständer mit "
 "Kameragehäuse, ein Pfeil zeigt nach unten auf die Gabel"
@@ -382,11 +414,11 @@ msgstr ""
 "Rendering: the roof, highlighted in orange, above the stand with the camera "
 "housing, an arrow points down onto the fork"
 
-#: ../../sense/montage.md:174
-msgid "Schritt 14: Ständer in den Deckelring stecken"
-msgstr "Step 14: Insert the stand into the lid ring"
+#: ../../sense/montage.md:189
+msgid "Schritt 15: Ständer in den Deckelring stecken"
+msgstr "Step 15: Insert the stand into the lid ring"
 
-#: ../../sense/montage.md:176
+#: ../../sense/montage.md:191
 msgid ""
 "Schieben Sie den Ständer mit Kamera und Dach von oben in den Halter am "
 "Deckelring, bis er aufsitzt. Führen Sie das USB-C-Kabel am Ständer entlang "
@@ -395,7 +427,7 @@ msgstr ""
 "Slide the stand with the camera and roof into the holder on the lid ring "
 "from above until it is seated. Route the USB-C cable down along the stand."
 
-#: ../../sense/montage.md:180
+#: ../../sense/montage.md:195
 msgid ""
 "Rendering: Ständer mit Kameragehäuse und Dach, orange hervorgehoben, über "
 "dem Halter des Deckelrings auf dem Becher, ein Pfeil zeigt nach unten"
@@ -403,11 +435,11 @@ msgstr ""
 "Rendering: stand with camera housing and roof, highlighted in orange, above "
 "the holder of the lid ring on the cup, an arrow points down"
 
-#: ../../sense/montage.md:185
-msgid "Schritt 15: Becher abdrehen"
-msgstr "Step 15: Unscrew the cup"
+#: ../../sense/montage.md:201
+msgid "Schritt 16: Becher abdrehen"
+msgstr "Step 16: Unscrew the cup"
 
-#: ../../sense/montage.md:187
+#: ../../sense/montage.md:203
 msgid ""
 "Halten Sie den Becherdeckel mit Deckelring und Ständer fest. Drehen Sie den "
 "Becher gegen den Uhrzeigersinn (von unten gesehen) aus dem Deckel. Der Docht"
@@ -417,7 +449,7 @@ msgstr ""
 "anticlockwise (seen from below) to unscrew it from the lid. The wick stays "
 "in the lid."
 
-#: ../../sense/montage.md:191
+#: ../../sense/montage.md:207
 msgid ""
 "Rendering: der fertige Hivora Sense, Becher und Standfuß orange "
 "hervorgehoben, ein Pfeil nach unten und ein Drehpfeil zeigen, wie der Becher"
@@ -427,15 +459,15 @@ msgstr ""
 "downward arrow and a rotation arrow show how the cup is unscrewed from the "
 "lid"
 
-#: ../../sense/montage.md:196
-msgid "Schritt 16: Lockstoff einfüllen"
-msgstr "Step 16: Fill in the bait"
+#: ../../sense/montage.md:213
+msgid "Schritt 17: Lockstoff einfüllen"
+msgstr "Step 17: Fill in the bait"
 
-#: ../../sense/montage.md:198
+#: ../../sense/montage.md:215
 msgid "Sie brauchen: den Lockstoff."
 msgstr "You need: the bait."
 
-#: ../../sense/montage.md:200
+#: ../../sense/montage.md:217
 #, python-brace-format
 msgid ""
 "Mischen Sie den Lockstoff nach der Anleitung unter {doc}`/sense/lockstoff` "
@@ -445,17 +477,17 @@ msgstr ""
 "Mix the bait as described under {doc}`/sense/lockstoff` and pour it into the"
 " cup of Hivora Sense. The cup stays in the base."
 
-#: ../../sense/montage.md:204
+#: ../../sense/montage.md:221
 msgid ""
 "Rendering: aus einer Flasche fließt dunkelroter Lockstoff in den Becher im "
 "Standfuß"
 msgstr "Rendering: dark red bait flows from a bottle into the cup in the base"
 
-#: ../../sense/montage.md:209
-msgid "Schritt 17: Becher wieder eindrehen"
-msgstr "Step 17: Screw the cup back in"
+#: ../../sense/montage.md:227
+msgid "Schritt 18: Becher wieder eindrehen"
+msgstr "Step 18: Screw the cup back in"
 
-#: ../../sense/montage.md:211
+#: ../../sense/montage.md:229
 #, python-brace-format
 msgid ""
 "Drehen Sie den Becher im Uhrzeigersinn (von unten gesehen) wieder in den "
@@ -467,7 +499,7 @@ msgstr ""
 "The wick dips into the bait. Hivora Sense is now fully assembled. How to "
 "install the firmware is described under {doc}`/sense/software`."
 
-#: ../../sense/montage.md:215
+#: ../../sense/montage.md:233
 msgid ""
 "Rendering: der fertige Hivora Sense, Becher und Standfuß orange "
 "hervorgehoben, ein Pfeil nach oben und ein Drehpfeil zeigen, wie der Becher "
@@ -475,319 +507,3 @@ msgid ""
 msgstr ""
 "Rendering: the finished Hivora Sense, cup and base highlighted in orange, an"
 " upward arrow and a rotation arrow show how the cup is screwed into the lid"
-
-#~ msgid ""
-#~ "Wie baue ich einen Hivora-Sense-Locktopf mechanisch und elektronisch auf?"
-#~ msgstr ""
-#~ "How do I assemble the mechanics and electronics of a Hivora Sense bait "
-#~ "station?"
-
-#~ msgid "Aufbau Hardware"
-#~ msgstr "Hardware Assembly"
-
-#~ msgid ""
-#~ "Dieser Abschnitt beschreibt den mechanischen und elektronischen Aufbau des "
-#~ "Hivora-Sense-Locktopfs. Der Aufbau besteht grob aus diesen Schritten:"
-#~ msgstr ""
-#~ "This section describes the mechanical and electronic assembly of the Hivora "
-#~ "Sense bait station. The build roughly consists of these steps:"
-
-#~ msgid "Locktopf vorbereiten"
-#~ msgstr "Prepare the bait station"
-
-#~ msgid "Hivora Sense Aufbau"
-#~ msgstr "Hivora Sense assembly"
-
-#~ msgid "Software installieren (siehe {doc}`/sense/software`)"
-#~ msgstr "Install the software (see {doc}`/sense/software`)"
-
-#~ msgid "Gerät testen (siehe {doc}`/sense/fehlersuche`)"
-#~ msgstr "Test the device (see {doc}`/sense/fehlersuche`)"
-
-#~ msgid "1. Locktopf vorbereiten"
-#~ msgstr "1. Prepare the bait station"
-
-#~ msgid ""
-#~ "Zunächst wird der Locktopf selbst vorbereitet. Im Prinzip kann jedes "
-#~ "geeignete Gefäß dazu genutzt werden. Der Hivora-Sense-Aufbau ist "
-#~ "standardgemäß auf die Verwendung von Urinbechern ausgelegt, so wie sie oft "
-#~ "auch sonst verbaut werden."
-#~ msgstr ""
-#~ "First, prepare the bait station itself. In principle, any suitable vessel "
-#~ "can be used for this. By default, the Hivora Sense build is designed for the"
-#~ " use of urine cups, as they are often used elsewhere too."
-
-#~ msgid ""
-#~ "Da es bereits unzählige Aufbauanleitungen im Internet gibt, gehen wir hier "
-#~ "nicht weiter auf den Grundaufbau ein. Eine sehr detaillierte Beschreibung zu"
-#~ " Locktöpfen gibt es bei der Velutina Army: <https://velutina-"
-#~ "army.de/locktopf/>"
-#~ msgstr ""
-#~ "Since there are already countless build instructions on the internet, we "
-#~ "will not go into the basic build any further here. A very detailed "
-#~ "description of bait stations is available from the Velutina Army: "
-#~ "<https://velutina-army.de/locktopf/>"
-
-#~ msgid "Einige Aufbauten unter Verwendung von Urinbechern:"
-#~ msgstr "Some builds using urine cups:"
-
-#~ msgid ""
-#~ "[SWR: Locktopf basteln](https://www.swr.de/swraktuell/baden-"
-#~ "wuerttemberg/karlsruhe/asiatische-hornisse-kampf-gegen-invasion-locktopf-"
-#~ "basteln-100.html)"
-#~ msgstr ""
-#~ "[SWR: Building a bait station](https://www.swr.de/swraktuell/baden-"
-#~ "wuerttemberg/karlsruhe/asiatische-hornisse-kampf-gegen-invasion-locktopf-"
-#~ "basteln-100.html)"
-
-#~ msgid ""
-#~ "[Velutina-Service: Effektive Ködermischungen](https://www.velutina-"
-#~ "service.com/2024/09/02/effektive-koedermischungen-zur-hornissenueberwachung-"
-#~ "dochttoepfe-in-aktion/)"
-#~ msgstr ""
-#~ "[Velutina-Service: Effective bait mixtures](https://www.velutina-"
-#~ "service.com/2024/09/02/effektive-koedermischungen-zur-hornissenueberwachung-"
-#~ "dochttoepfe-in-aktion/)"
-
-#~ msgid ""
-#~ "Hier noch eine geeignete Halterung für Rohrmontage, beispielsweise für den "
-#~ "Balkon: <https://cbrell.de/blog/vespa-velutina-locktopf-halterung/>"
-#~ msgstr ""
-#~ "Here is also a suitable mount for pole mounting, for example on a balcony: "
-#~ "<https://cbrell.de/blog/vespa-velutina-locktopf-halterung/>"
-
-#~ msgid "2. Hivora Sense Aufbau"
-#~ msgstr "2. Hivora Sense assembly"
-
-#~ msgid ""
-#~ "Das Gehäuse schützt Elektronik und Kamera vor Witterung. Wichtige Punkte:"
-#~ msgstr ""
-#~ "The housing protects the electronics and camera from the weather. Important "
-#~ "points:"
-
-#~ msgid "Schutz vor Regen"
-#~ msgstr "Protection from rain"
-
-#~ msgid "Schutz vor direkter Feuchtigkeit"
-#~ msgstr "Protection from direct moisture"
-
-#~ msgid "ausreichende Belüftung gegen Kondensation"
-#~ msgstr "sufficient ventilation against condensation"
-
-#~ msgid "stabile Befestigung"
-#~ msgstr "stable mounting"
-
-#~ msgid "zugänglicher USB-C-Anschluss"
-#~ msgstr "accessible USB-C port"
-
-#~ msgid "Sichtöffnung für die Kamera"
-#~ msgstr "Viewing opening for the camera"
-
-#~ msgid "Möglichkeit zur späteren Wartung"
-#~ msgstr "Option for later maintenance"
-
-#~ msgid "Gehäuse für Elektronik und Kamera"
-#~ msgstr "Housing for electronics and camera"
-
-#~ msgid "Sensor zusammenbauen"
-#~ msgstr "Assemble the sensor"
-
-#~ msgid ""
-#~ "Zunächst muss der Sensor **Seeed Studio XIAO ESP32-S3 Sense** zusammengebaut"
-#~ " werden. Alle Teile müssen bereitliegen. Alle Teile bis auf die SD-Karte "
-#~ "sind beim Controller enthalten."
-#~ msgstr ""
-#~ "First, the **Seeed Studio XIAO ESP32-S3 Sense** sensor must be assembled. "
-#~ "Have all parts ready. All parts except the SD card are included with the "
-#~ "controller."
-
-#~ msgid "kleine Hauptplatine mit USB-C-Anschluss"
-#~ msgstr "small main board with USB-C port"
-
-#~ msgid "kleine Kameraplatine"
-#~ msgstr "small camera board"
-
-#~ msgid "Kühlkörper"
-#~ msgstr "heat sink"
-
-#~ msgid "WiFi-Antenne"
-#~ msgstr "Wi-Fi antenna"
-
-#~ msgid "SD-Karte (nicht enthalten beim Seeed Studio XIAO ESP32-S3 Sense)"
-#~ msgstr "SD card (not included with the Seeed Studio XIAO ESP32-S3 Sense)"
-
-#~ msgid "Seeed Studio XIAO ESP32-S3 Sense im Auslieferungszustand"
-#~ msgstr "Seeed Studio XIAO ESP32-S3 Sense as delivered"
-
-#~ msgid ""
-#~ "Im Auslieferungszustand ist auf der Linse noch eine kleine Schutzfolie, "
-#~ "diese muss natürlich vorher entfernt werden."
-#~ msgstr ""
-#~ "As delivered, there is still a small protective film on the lens, which of "
-#~ "course must be removed beforehand."
-
-#~ msgid ""
-#~ "Anschließend beginnt man damit, die WLAN-Antenne an die kleine Hauptplatine "
-#~ "mit USB-C-Anschluss zu stecken. Der Anschluss befindet sich an der oberen "
-#~ "rechten Kante der Hauptplatine (wenn die USB-C-Buchse nach unten zeigt). Mit"
-#~ " leichtem Druck wird die Verbindung hergestellt. Die Antenne muss eine feste"
-#~ " Verbindung haben."
-#~ msgstr ""
-#~ "Next, start by plugging the Wi-Fi antenna into the small main board with the"
-#~ " USB-C port. The connector is located at the top right edge of the main "
-#~ "board (when the USB-C socket is facing down). Apply light pressure to make "
-#~ "the connection. The antenna must be firmly connected."
-
-#~ msgid "Einzelteile des Seeed XIAO ESP32-Sense Sets"
-#~ msgstr "Individual parts of the Seeed XIAO ESP32-Sense set"
-
-#~ msgid "WiFi-Antenne anbringen"
-#~ msgstr "Attach the Wi-Fi antenna"
-
-#~ msgid ""
-#~ "Danach werden die kleine Hauptplatine mit USB-C-Anschluss und die "
-#~ "Kameraplatine miteinander verbunden. Auf beiden Platinen ist dazu ein "
-#~ "Verbinder vorgesehen. Beide Teile werden mit sanftem Druck "
-#~ "aufeinandergesteckt. Abschließend wird die SD-Karte in den Slot unter dem "
-#~ "Kameramodul geschoben. Die SD-Karte ragt dabei aus dem Slot heraus (es "
-#~ "handelt sich nicht um einen Slot, in welchem die SD-Karte vollständig "
-#~ "versenkt werden kann!)."
-#~ msgstr ""
-#~ "After that, connect the small main board with the USB-C port and the camera "
-#~ "board together. Both boards have a connector for this purpose. Push the two "
-#~ "parts together with gentle pressure. Finally, slide the SD card into the "
-#~ "slot beneath the camera module. The SD card protrudes from the slot (this is"
-#~ " not a slot in which the SD card can be fully recessed!)."
-
-#~ msgid "Beide PCBs miteinander verbinden"
-#~ msgstr "Connect the two PCBs together"
-
-#~ msgid "PCB-Stack bereit"
-#~ msgstr "PCB stack ready"
-
-#~ msgid "SD-Karte unter dem Kameramodul einführen"
-#~ msgstr "Insert the SD card beneath the camera module"
-
-#~ msgid "Kamera in das Gehäuse einbauen"
-#~ msgstr "Install the camera into the housing"
-
-#~ msgid ""
-#~ "Die Kamera wird von beiden Gehäuseteilen eingefasst. Am einfachsten "
-#~ "funktioniert das, indem man die Kamera in eines der beiden Gehäuseteile "
-#~ "steckt. Dann führt man vorsichtig das zweite Gehäuseteil zu und verklemmt "
-#~ "mit sanftem Druck beide Gehäuseteile miteinander. Auf der entgegengesetzten "
-#~ "Seite des USB-C-Anschlusses befindet sich am Gehäuse eine Durchführung für "
-#~ "die WiFi-Antenne. Zum Schluss kann der Kühlkörper an das Kameramodul geklebt"
-#~ " werden. Hierzu kann die dafür vorgesehene Öffnung im Gehäuse verwendet "
-#~ "werden."
-#~ msgstr ""
-#~ "The camera is enclosed by both housing parts. The easiest way to do this is "
-#~ "to place the camera into one of the two housing parts. Then carefully bring "
-#~ "the second housing part into place and clamp both housing parts together "
-#~ "with gentle pressure. On the side opposite the USB-C port, the housing has a"
-#~ " pass-through for the Wi-Fi antenna. Finally, the heat sink can be glued to "
-#~ "the camera module. You can use the opening provided in the housing for this "
-#~ "purpose."
-
-#~ msgid "XIAO Sense Board in das Gehäuse einbauen"
-#~ msgstr "Install the XIAO Sense board into the housing"
-
-#~ msgid "WiFi-Kabel in der Aussparung anbringen"
-#~ msgstr "Place the Wi-Fi cable in the recess"
-
-#~ msgid "Kühlkörper anbringen"
-#~ msgstr "Attach the heat sink"
-
-#~ msgid "Kamera am Ständer montieren"
-#~ msgstr "Mount the camera on the stand"
-
-#~ msgid ""
-#~ "Das so zusammengebaute Kameragehäuse wird nun oben in die obere Aussparung "
-#~ "des Ständers gedrückt. Dabei sind USB-C-Anschluss und SD-Karte nach hinten "
-#~ "gerichtet."
-#~ msgstr ""
-#~ "The assembled camera housing is now pressed into the upper recess at the top"
-#~ " of the stand. The USB-C port and SD card face toward the rear."
-
-#~ msgid ""
-#~ "Für die neueren Kameramodule (**Rev. B**, OV3660) muss der kürzere Ständer "
-#~ "`stand_REV_B.stl` verwendet werden. Mit dem alten Ständer ist die Kamera zu "
-#~ "weit vom Docht entfernt und Hornissen werden schlecht erkannt. Welche "
-#~ "Revision verbaut ist, steht unter {ref}`kamera-revision`."
-#~ msgstr ""
-#~ "For the newer camera modules (**Rev. B**, OV3660) the shorter stand "
-#~ "`stand_REV_B.stl` must be used. With the old stand the camera is too far "
-#~ "from the wick and hornets are poorly detected. How to find out which "
-#~ "revision is installed is described under {ref}`kamera-revision`."
-
-#~ msgid "USB-C-Kabel durch die Gabelung führen"
-#~ msgstr "Route the USB-C cable through the fork"
-
-#~ msgid ""
-#~ "Die Kamera wird nun gegen Herausrutschen mittels des Kamera-Clips fixiert. "
-#~ "Der Clip wird dabei von vorne über Kamera und Stativ geschoben. Die Seite "
-#~ "mit der kleineren Aussparung am Clip zeigt dabei nach oben und umfasst den "
-#~ "Kühlkörper der Kamera. Der Ständer kann nun mit dem Locktopf-"
-#~ "Befestigungsring verbunden werden. Dazu wird der Ständer in die dafür "
-#~ "vorgesehene Nut im Locktopf-Befestigungsring geschoben."
-#~ msgstr ""
-#~ "The camera is now secured against slipping out using the camera clip. The "
-#~ "clip is pushed from the front over the camera and stand. The side with the "
-#~ "smaller recess on the clip faces upward and encloses the camera's heat sink."
-#~ " The stand can now be connected to the bait station mounting ring. To do so,"
-#~ " slide the stand into the groove provided in the bait station mounting ring."
-
-#~ msgid "Kamera-Clip fixieren (siehe Hinweis)"
-#~ msgstr "Secure the camera clip (see note)"
-
-#~ msgid "Ständer mit Befestigungsring verbinden"
-#~ msgstr "Connect the stand to the mounting ring"
-
-#~ msgid "Detail Befestigung"
-#~ msgstr "Mounting detail"
-
-#~ msgid ""
-#~ "Das Teil mit den Aussparungen, welches über die Kamera geschoben wird, muss "
-#~ "genau um 180° gedreht werden. Die Abbildung ist hier falsch. Die Seite mit "
-#~ "der längeren Aussparung muss über den Kühlkörper geschoben werden."
-#~ msgstr ""
-#~ "The part with the recesses that is pushed over the camera must be rotated by"
-#~ " exactly 180°. The illustration is incorrect here. The side with the longer "
-#~ "recess must be pushed over the heat sink."
-
-#~ msgid "USB-C-Kabel verbinden und Dach anbringen"
-#~ msgstr "Connect the USB-C cable and attach the roof"
-
-#~ msgid ""
-#~ "Das USB-C-Kabel kann nun mit der Kamera verbunden werden. Dabei wird das "
-#~ "Kabel durch die „Gabelung“ nach hinten weg am Ständer geführt."
-#~ msgstr ""
-#~ "The USB-C cable can now be connected to the camera. The cable is routed "
-#~ "through the \"fork\" toward the rear away from the stand."
-
-#~ msgid "USB-C-Kabel mit der Kamera verbinden"
-#~ msgstr "Connect the USB-C cable to the camera"
-
-#~ msgid "Kabeldurchführung unter dem Dach"
-#~ msgstr "Cable pass-through beneath the roof"
-
-#~ msgid ""
-#~ "Abschließend wird das Dach angebracht. Auch hier wieder auf die USB-C-"
-#~ "Kabeldurchführung achten. Das Kabel kann dabei vorsichtig nach unten entlang"
-#~ " des Ständers gehalten werden."
-#~ msgstr ""
-#~ "Finally, attach the roof. Again, pay attention to the USB-C cable pass-"
-#~ "through. The cable can be held carefully downward along the stand."
-
-#~ msgid ""
-#~ "Der Aufbau ist nun einsatzbereit und die Software kann installiert werden. "
-#~ "Zur Stromversorgung kann ein USB-C-Ladegerät verwendet werden."
-#~ msgstr ""
-#~ "The build is now ready for use and the software can be installed. A USB-C "
-#~ "charger can be used for power supply."
-
-#~ msgid "Dach anbringen"
-#~ msgstr "Attach the roof"
-
-#~ msgid "Fertiger Locktopf"
-#~ msgstr "Finished bait station"

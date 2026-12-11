@@ -290,6 +290,9 @@ def plan_jobs(steps, parts) -> list[Job]:
         Job(name=f"{OUT_DIR}/explosion.webp", kind="explosion", shown=exploded, highlight=set(),
             offsets={pid: tuple(float(x) for x in style.EXPLOSION["offsets"].get(pid, ZERO))
                      for pid in exploded},
+            standins={k: StandIn(highlight=False, offset=tuple(float(x) for x in off))
+                      for k, off in style.EXPLOSION.get("standin_offsets", {}).items()
+                      if k in all_standins},
             view=tuple(style.EXPLOSION["view"])),
     ]
     jobs += [_step_job(s, steps, parts) for s in steps]

@@ -7,10 +7,19 @@ First step of the handbook image pipeline: FreeCAD assembly → one GLB per part
 ## Run
 
 ```sh
+P=PartDesign_Neuaufbau/Variante_Rastung_liegend
 generators/cad/run_export.sh \
-  PartDesign_Neuaufbau/Variante_Rastung_liegend/Hivora_Sense_Assembly_Rast_liegend.FCStd \
+  --replace $P/Einzelteile/Kameragehaeuse_Rast_liegend.FCStd=$P/Einzelteile/Kameragehaeuse_Rast_liegend_Kuehl.FCStd \
+  $P/Hivora_Sense_Assembly_Rast_liegend.FCStd \
   generators/cad/out/sense
 ```
+
+- `--replace OLD=NEW` (repeatable, paths relative to the CAD root): relinks every
+  assembly link to a body in `OLD` to the body with the same object name in `NEW`,
+  on the temporary copy only. The handbook uses the heatsink camera housing
+  (`_Kuehl`, opening in the lid for one 10 × 10 mm heatsink) as the standard, while
+  the assembly file still links the plain housing; the command above is the
+  reference export (the tests use it too). The export fails if no link uses `OLD`.
 
 - `HIVORA_CAD_ROOT` – CAD root, default `../hivora-sense/3D_Files` (next to this repo).
   The assembly path is relative to it.
@@ -121,8 +130,8 @@ generators/cad/run_render.sh … --only titelbild,schritt-07,teile/dach  # subse
   highlighted (Hivora accent = `neu` ∪ `bewegt`) and offset along `richtung`;
   `style.py` holds colours, light, sizes, camera presets and per-step overrides;
   `render_steps.py` runs inside Blender.
-- Purchased items (`kaufteile`) that are not in the CAD (USB-C cable, cable tie)
-  are drawn as simple procedural stand-ins; their placement is documented in
-  `style.STANDINS`.
+- Purchased items (`kaufteile`) that are not in the CAD (USB-C cable, cable tie,
+  heatsink) are drawn as simple procedural stand-ins; their placement is
+  documented in `style.STANDINS`.
 - Errors (unknown part id in `montage.yaml`, missing GLB) go to stderr with the
   id, exit code 1. Tests render everything once at 160 px (`tests/test_render.py`).

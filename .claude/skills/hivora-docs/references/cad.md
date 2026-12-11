@@ -13,10 +13,16 @@ FreeCAD export to GLB, then Blender renders. The renders are written to
    coordinates, meters, Y-up).
 
    ```sh
+   P=PartDesign_Neuaufbau/Variante_Rastung_liegend
    generators/cad/run_export.sh \
-     PartDesign_Neuaufbau/Variante_Rastung_liegend/Hivora_Sense_Assembly_Rast_liegend.FCStd \
+     --replace $P/Einzelteile/Kameragehaeuse_Rast_liegend.FCStd=$P/Einzelteile/Kameragehaeuse_Rast_liegend_Kuehl.FCStd \
+     $P/Hivora_Sense_Assembly_Rast_liegend.FCStd \
      generators/cad/out/sense
    ```
+
+   - The `_Kuehl` camera housing (opening in the lid for one 10 × 10 mm
+     heatsink) is the standard. The assembly still links the plain housing, so
+     `--replace` relinks it on the temp copy. Always export with this command.
 
    - `generators/cad/out/` is gitignored.
    - When the model changes, copy the new `out/sense/parts.json` over the
@@ -56,15 +62,15 @@ Pages reference the images language-neutrally as
 
 ## Assembly sequence (montage.yaml)
 
-`generators/cad/sense/montage.yaml` is approved by Mario (17 steps). The schema
+`generators/cad/sense/montage.yaml` is approved by Mario (18 steps). The schema
 is in its header comment. `montage.py` validates it and `tests/test_montage.py`
 covers it. Fields per step:
 
 - `neu`: parts mounted in this step. Each part is `neu` exactly once.
 - `sichtbar`: parts already mounted and shown neutral.
 - `bewegt`: a pre-assembled unit that moves in this step.
-- `kaufteile`: purchased items, drawn as stand-ins. These are the USB-C cable
-  and the cable tie.
+- `kaufteile`: purchased items, drawn as stand-ins. These are the USB-C cable,
+  the cable tie and the heatsink.
 - `material`: self-made materials. Lockstoff is mixed by the user after its own
   guide.
 - `richtung`: the explode direction, in the FreeCAD frame (Z up, the stand at +Y).
@@ -85,14 +91,15 @@ Order:
 7. right housing half
 8. electronics
 9. close the housing
-10. stand
-11. camera into the stand's groove
-12. USB-C into the upper oval port (the flat slot below it is the SD card)
-13. roof
-14. stand into the Deckelring
-15. turn the cup out of the lid
-16. fill the Lockstoff
-17. turn the cup back in
+10. glue the heatsink through the lid opening onto the XIAO board
+11. stand
+12. camera into the stand's groove
+13. USB-C into the upper oval port (the flat slot below it is the SD card)
+14. roof
+15. stand into the Deckelring
+16. turn the cup out of the lid
+17. fill the Lockstoff
+18. turn the cup back in
 
 ## Rendering style
 
@@ -125,6 +132,10 @@ All values are in `generators/cad/style.py`.
     through the fork of the stand.
   - Cable tie around the ring. It runs through the opening between the ring
     wall and the holder at the back.
+  - Heatsink: a 10 × 10 mm finned block on the XIAO board top (z 146.63),
+    centred in the lid opening of the `_Kuehl` housing (0.03, -5.30). The
+    5 mm height and the fins are illustrative. It is also drawn above the
+    electronics in the explosion (`EXPLOSION["standin_offsets"]`).
   - Lockstoff (1:1:1 Schwarzbier, sweet white wine, raspberry syrup). Liquid
     in the cup, following the measured inner wall, with a meniscus. In step 16
     there is also a plain, translucent PET bottle and a stream.
