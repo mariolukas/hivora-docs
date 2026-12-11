@@ -199,3 +199,14 @@ Binding for every re-render. Change them only on Mario's request.
    `montage.yaml` for Mario's review.
 5. Render the final set into `docs/_assets/sense/de` and look at every image.
 6. Commit the WebP files together with the code change.
+
+## Print plate image (3d-druck.md)
+
+`generators/cad/render_druckplatte.py` renders a Bambu Studio `.3mf` print plate in the
+assembly-image look (neutral parts on a dark 180 × 180 mm bed, settings in
+`style.DRUCKPLATTE`). Re-render whenever the plate changes:
+
+    /Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup --python-exit-code 1 \
+      -P generators/cad/render_druckplatte.py -- \
+      <hivora-sense>/3D_Files/PartDesign_Neuaufbau/Variante_Rastung_liegend/Druckdateien/Hivora_Sense_Druckplatte_A1mini.3mf \
+      docs/_assets/sense/de/3d-druck/druckplatte.webp

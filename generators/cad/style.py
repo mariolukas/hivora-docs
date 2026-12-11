@@ -188,6 +188,11 @@ PRODUKTBILD = {"view": (-35, 20),
                # the refracted liquid only makes dark blotches
                "standins_exclude": ["lockstoff"]}
 TRANSPARENT_KINDS = {"produktbild"}
+# Print plate render (render_druckplatte.py): all parts in the neutral colour on a dark
+# square bed (Bambu Lab A1 mini, 180 x 180 mm), seen from the front at a steep angle.
+DRUCKPLATTE = {"bed_mm": 180.0, "thickness_mm": 4.0, "corner_mm": 6.0,
+               "bed_color": "#4a4945", "bed_roughness": 0.8,
+               "view": (-25, 50), "size": (1600, 1200), "margin": 1.06}
 # Where the board LEDs can be seen: the three LED light slits in the outer side
 # walls of both housing halves (pockets L_LEDSchlitz / R_LEDSchlitz, behind them
 # the wall is thinned from the inside, L_LEDi / R_LEDi). Measured in

@@ -40,11 +40,23 @@ Drucke die Gehäusehälften mit `_Kuehl` im Namen
 XIAO-Platine klebst. Die Hälften ohne `_Kuehl` sind eine ältere Ausführung,
 deren Öffnung oben zu klein für den Kühlkörper ist. Verwende sie nicht mehr.
 
-:::{warning}
-Die fertige Druckplatte `Rast_liegend_Buildplate.3mf` enthält noch die älteren
-Gehäusehälften. Lade stattdessen die STL-Dateien der beiden Hälften und
-ordne sie im Slicer selbst auf dem Druckbett an.
-:::
+## Alle Teile auf einer Druckplatte
+
+Für den Bambu Lab A1 mini gibt es eine fertige Druckplatte mit allen
+Druckteilen von Hivora Sense: `Hivora_Sense_Druckplatte_A1mini.3mf`. Sie
+enthält Dach, Standfuß, Deckelring, Ständer und die beiden Gehäusehälften mit
+`_Kuehl`, jeweils schon richtig ausgerichtet. Eingestellt sind PETG und eine
+Schichthöhe von 0,16 mm, das Dach hat einen Brim von 5 mm. Der Druck dauert
+etwa drei Stunden und braucht rund 65 g Filament.
+
+```{image} /_assets/sense/3d-druck/druckplatte.webp
+:alt: Rendering der Druckplatte: Dach als Halbkugel mit der Wölbung nach oben, Standfuß mit dem Becherhalter nach oben, Deckelring flach, Ständer und beide Gehäusehälften liegend mit der Innenseite nach oben auf dem quadratischen Druckbett
+:width: 80%
+```
+
+Druckst du auf einem anderen Drucker, richte die Teile so aus wie im Bild.
+Die ältere Druckplatte `Rast_liegend_Buildplate.3mf` enthält noch die alten
+Gehäusehälften. Verwende sie nicht mehr.
 
 ## Dach drucken
 
