@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Hivora Sense\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 09:03+0100\n"
+"POT-Creation-Date: 2026-12-11 09:49+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: en <LL@li.org>\n"
@@ -304,27 +304,30 @@ msgstr "Comes with the cup. The wick sits in a slot in the middle of the lid."
 #: ../../sense/material.md:88
 #, python-brace-format
 msgid ""
-"![Rendering des Dochts: schmaler, langer "
-"Streifen](/_assets/sense/montage/teile/docht.webp){w=120px}"
+"![Rendering des Dochts: grüner Streifen aus Schwammtuch mit "
+"Rautenmuster](/_assets/sense/montage/teile/docht.webp){w=120px}"
 msgstr ""
-"![Rendering of the wick: narrow, long "
-"strip](/_assets/sense/montage/teile/docht.webp){w=120px}"
+"![Rendering of the wick: green strip of sponge cloth with a diamond "
+"pattern](/_assets/sense/montage/teile/docht.webp){w=120px}"
 
 #: ../../sense/material.md:88
-msgid "Rendering des Dochts: schmaler, langer Streifen"
-msgstr "Rendering of the wick: narrow, long strip"
+msgid "Rendering des Dochts: grüner Streifen aus Schwammtuch mit Rautenmuster"
+msgstr ""
+"Rendering of the wick: green strip of sponge cloth with a diamond pattern"
 
 #: ../../sense/material.md:89
-msgid "Docht aus Spülschwamm"
-msgstr "Wick made from a dish sponge"
+msgid "Docht aus Schwammtuch"
+msgstr "Wick made from sponge cloth"
 
 #: ../../sense/material.md:91
 msgid ""
-"Ein Streifen von etwa 10 mm Breite, passend zum Schlitz im Deckel. Er reicht"
-" vom Becherboden bis knapp über den Deckel."
+"Ein Streifen, den du aus einem Schwammtuch (Spültuch) schneidest. Richtwert "
+"aus dem 3D-Modell: etwa 1 cm breit und 7–8 cm lang, passend zum Schlitz im "
+"Deckel. Er reicht vom Becherboden bis knapp über den Deckel."
 msgstr ""
-"A strip about 10 mm wide that fits the slot in the lid. It reaches from the "
-"bottom of the cup to just above the lid."
+"A strip you cut from a sponge cloth (dish cloth). Guide value from the 3D "
+"model: about 1 cm wide and 7–8 cm long, fitting the slot in the lid. It "
+"reaches from the bottom of the cup to just above the lid."
 
 #: ../../sense/material.md:92
 #, python-brace-format

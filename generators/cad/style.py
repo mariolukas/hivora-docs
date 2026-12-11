@@ -18,6 +18,29 @@ LIQUID = {"tint": "#f3d9cf", "absorption": "#a8401f", "density": 55.0,  # densit
           "ior": 1.34, "roughness": 0.05}
 BOTTLE = "#e4e6e3"        # PET bottle: clear-ish neutral plastic
 
+# Wick (`docht`): a strip cut from a green sponge cloth (owner's photo): mid green,
+# soft cellulose, one face with raised diamonds ~3-4 mm on a grid rotated 45 deg.
+# Drawn with a bump-only texture (no geometry, Freestyle stays clean).
+DOCHT = {"color": "#3c8a45", "roughness": 0.92, "cell_mm": 3.5, "diamond": 0.36,
+         "noise_scale": 1800.0, "noise_weight": 0.15, "bump_strength": 1.0,
+         "bump_distance_mm": 0.6, "top_shade": 1.12, "groove_shade": 0.8}
+# Soft shape for the wick at render time (the CAD stays a straight 10 x 4 x 77.2 mm
+# box at x -5..5, y -2..2, z 4.8..82): straight from z 58 up (through the lid slot,
+# lid z 62..74, and the 8 mm above it); below it a gentle sag and S-bend of a few
+# mm. The cup's inner radius is >= 22.5 mm there, so the strip stays clear of the
+# wall. Rounded long edges, smooth thickness/edge variation (no geometry noise that
+# would show up as Freestyle lines).
+SOFT_PARTS = {"docht": {"cuts": 24, "straight_above_z": 58.0, "corner_mm": 1.2,
+                        "sag_mm": 3.0, "s_bend_mm": 1.4, "s_bend_waves": 1.5,
+                        "lateral_mm": 1.2, "noise_freq": 0.12, "thickness_var": 0.12,
+                        "edge_var": 0.35}}
+# As the moving part (step 3) the wick keeps the accent (convention), with the same
+# texture but less colour contrast so it stays clearly orange.
+DOCHT_ACCENT = {"top_shade": 1.04, "groove_shade": 0.94, "bump_strength": 0.45}
+# Parts with their own look instead of neutral grey / accent: material keys used
+# when the part is mounted (neutral) and when it is the moving part (highlight).
+PART_LOOKS = {"docht": {"mounted": "docht", "highlight": "docht_accent"}}
+
 # black anodised aluminium (mounted heatsink stand-in): dark, slightly metallic
 ANODISED = {"color": "#2b2a27", "roughness": 0.4, "metallic": 0.5}
 

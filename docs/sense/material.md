@@ -85,10 +85,10 @@ unterstützt das Projekt.
   - Becherdeckel (Schraubdeckel des Bechers)
   - 1
   - Gehört zum Becher. Der Docht steckt in einem Schlitz in der Mitte des Deckels.
-- - ![Rendering des Dochts: schmaler, langer Streifen](/_assets/sense/montage/teile/docht.webp){w=120px}
-  - Docht aus Spülschwamm
+- - ![Rendering des Dochts: grüner Streifen aus Schwammtuch mit Rautenmuster](/_assets/sense/montage/teile/docht.webp){w=120px}
+  - Docht aus Schwammtuch
   - 1
-  - Ein Streifen von etwa 10 mm Breite, passend zum Schlitz im Deckel. Er reicht vom Becherboden bis knapp über den Deckel.
+  - Ein Streifen, den du aus einem Schwammtuch (Spültuch) schneidest. Richtwert aus dem 3D-Modell: etwa 1 cm breit und 7–8 cm lang, passend zum Schlitz im Deckel. Er reicht vom Becherboden bis knapp über den Deckel.
 - - ![Rendering der Elektronik: XIAO-Platine mit aufgesteckter Kameraplatine](/_assets/sense/montage/teile/elektronik.webp){w=120px}
   - Seeed Studio XIAO ESP32-S3 Sense
   - 1

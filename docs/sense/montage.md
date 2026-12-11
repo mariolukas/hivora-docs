@@ -56,8 +56,9 @@ von Hivora Sense.
 
 ## Schritt 3: Docht durch den Deckelschlitz stecken
 
-Nimm den Becherdeckel von Hivora Sense in die Hand. Schieb den Docht
-von unten durch den Schlitz im Deckel, bis er oben etwa 8 mm herausragt.
+Nimm den Becherdeckel von Hivora Sense in die Hand. Schieb den Docht, den
+Streifen aus Schwammtuch, von unten durch den Schlitz im Deckel, bis er oben
+etwa 8 mm herausragt.
 
 ```{image} /_assets/sense/montage/schritt-03.webp
 :alt: Rendering: der Becherdeckel von unten gesehen, darunter der Docht, orange hervorgehoben, ein Pfeil zeigt nach oben in den Schlitz des Deckels

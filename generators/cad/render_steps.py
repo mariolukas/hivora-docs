@@ -20,7 +20,7 @@ from pathlib import Path
 
 import bmesh
 import bpy
-from mathutils import Matrix, Vector
+from mathutils import Matrix, Vector, noise
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -98,6 +98,73 @@ def material(name: str, hex_color: str, roughness: float, transmission: float = 
                 break
     mat.diffuse_color = linear(hex_color)
     return mat
+
+
+def sponge_material(name: str, hex_color: str, spec: dict) -> bpy.types.Material:
+    """Sponge cloth (the wick): matte colour, bump-only texture (no geometry, so the
+    Freestyle outlines stay clean): raised diamonds on a grid rotated 45 deg in the
+    x-z plane of the strip plus fine noise for the porous cellulose."""
+    mat = material(name, hex_color, spec["roughness"])
+    nt = mat.node_tree
+    nodes, links = nt.nodes, nt.links
+    bsdf = next(n for n in nodes if n.type == "BSDF_PRINCIPLED")
+    coord = nodes.new("ShaderNodeTexCoord")
+    sep = nodes.new("ShaderNodeSeparateXYZ")
+    links.new(coord.outputs["Object"], sep.inputs[0])
+
+    def math(op, a, b=None):
+        n = nodes.new("ShaderNodeMath")
+        n.operation = op
+        for i, v in enumerate((a, b)):
+            if v is None:
+                continue
+            if isinstance(v, (int, float)):
+                n.inputs[i].default_value = v
+            else:
+                links.new(v, n.inputs[i])
+        return n.outputs[0]
+
+    k = 1.0 / (spec["cell_mm"] / 1000.0)        # cells per m (object coords are m)
+    x, z = sep.outputs["X"], sep.outputs["Z"]
+    u = math("MULTIPLY", math("ADD", x, z), k / 1.41421356)
+    v = math("MULTIPLY", math("SUBTRACT", x, z), k / 1.41421356)
+    du = math("ABSOLUTE", math("SUBTRACT", math("FRACT", u), 0.5))
+    dv = math("ABSOLUTE", math("SUBTRACT", math("FRACT", v), 0.5))
+    edge = math("MAXIMUM", du, dv)               # 0 at the diamond centre, 0.5 at its edge
+    plateau = math("MULTIPLY", math("SUBTRACT", spec["diamond"], edge), 10.0)
+    plateau.node.use_clamp = True
+    # only on the two wide faces of the strip (normal along y); the narrow edges stay plain
+    geo = nodes.new("ShaderNodeNewGeometry")
+    nsep = nodes.new("ShaderNodeSeparateXYZ")
+    links.new(geo.outputs["Normal"], nsep.inputs[0])
+    ny = math("ABSOLUTE", nsep.outputs["Y"])
+    plateau = math("ADD", math("MULTIPLY", plateau, ny),
+                   math("MULTIPLY", math("SUBTRACT", 1.0, ny), 0.5))
+    noise = nodes.new("ShaderNodeTexNoise")
+    noise.inputs["Scale"].default_value = spec["noise_scale"]
+    links.new(coord.outputs["Object"], noise.inputs["Vector"])
+    height = math("ADD", plateau, math("MULTIPLY", noise.outputs["Fac"], spec["noise_weight"]))
+    bump = nodes.new("ShaderNodeBump")
+    bump.inputs["Strength"].default_value = spec["bump_strength"]
+    bump.inputs["Distance"].default_value = spec["bump_distance_mm"] / 1000.0
+    links.new(height, bump.inputs["Height"])
+    links.new(bump.outputs["Normal"], bsdf.inputs["Normal"])
+    # raised diamonds slightly lighter, grooves darker (as in the photo)
+    ramp = nodes.new("ShaderNodeValToRGB")
+    lo, hi = ramp.color_ramp.elements[0], ramp.color_ramp.elements[1]
+    lo.position, hi.position = 0.0, 1.0
+    lo.color = linear(shade(hex_color, spec["groove_shade"]))
+    hi.color = linear(shade(hex_color, spec["top_shade"]))
+    links.new(plateau, ramp.inputs["Fac"])
+    links.new(ramp.outputs["Color"], bsdf.inputs["Base Color"])
+    return mat
+
+
+def shade(hex_color: str, factor: float) -> str:
+    """Lighter (factor > 1) or darker (< 1) sRGB hex colour."""
+    h = hex_color.lstrip("#")
+    rgb = [min(255, round(int(h[i:i + 2], 16) * factor)) for i in (0, 2, 4)]
+    return "#" + "".join(f"{c:02x}" for c in rgb)
 
 
 def liquid_material(name: str, spec: dict) -> bpy.types.Material:
@@ -260,6 +327,59 @@ def import_parts(parts, base: Path) -> dict:
         mesh.materials.append(None)
         objs[p["id"]] = obj
     return objs
+
+
+def part_material(pid: str, highlight: bool) -> str:
+    """Key into mats: accent / neutral, or the part's own look (style.PART_LOOKS)."""
+    look = style.PART_LOOKS.get(pid)
+    if look is None:
+        return "accent" if highlight else "neutral"
+    return look["highlight"] if highlight else look["mounted"]
+
+
+def soften_strip(obj, spec):
+    """Make a straight box strip (the wick) look like floppy sponge cloth, in place:
+    subdivide, round the long edges, vary the thickness and edge line with smooth
+    noise, and bend the part below `straight_above_z` gently (sag + S-bend). The
+    part through the lid slot and above stays straight. Mesh is in world mm*MM."""
+    bm = bmesh.new()
+    bm.from_mesh(obj.data)
+    bmesh.ops.subdivide_edges(bm, edges=bm.edges[:], cuts=spec["cuts"], use_grid_fill=True)
+    bmesh.ops.remove_doubles(bm, verts=bm.verts[:], dist=1e-7)
+    xs = [v.co.x / MM for v in bm.verts]
+    ys = [v.co.y / MM for v in bm.verts]
+    zs = [v.co.z / MM for v in bm.verts]
+    cx, cy = (min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2
+    hx, hy = (max(xs) - min(xs)) / 2, (max(ys) - min(ys)) / 2
+    z0, z_top = min(zs), spec["straight_above_z"]
+    r = min(spec["corner_mm"], hx * 0.9, hy * 0.9)
+    for v in bm.verts:
+        x, y, z = v.co.x / MM - cx, v.co.y / MM - cy, v.co.z / MM
+        # round the long edges (cross-section = rounded rectangle)
+        ax, ay = abs(x), abs(y)
+        if ax > hx - r and ay > hy - r:
+            dx, dy = ax - (hx - r), ay - (hy - r)
+            d = math.hypot(dx, dy) or 1.0
+            k = min(1.0, r / d)
+            ax, ay = hx - r + dx * k, hy - r + dy * k
+            x, y = math.copysign(ax, x), math.copysign(ay, y)
+        # soft, uneven cloth: thickness and edge line vary smoothly along the strip
+        n1 = noise.noise(Vector((z * spec["noise_freq"], 0.3, 1.7)))
+        n2 = noise.noise(Vector((z * spec["noise_freq"], 2.1, 0.4 + (1 if x > 0 else 0))))
+        y *= 1.0 + spec["thickness_var"] * n1
+        x *= 1.0 + spec["edge_var"] * n2 / max(hx, 1e-6) * (abs(x) / max(hx, 1e-6))
+        # gentle bend below the lid: 0 at straight_above_z, growing towards the end
+        s = max(0.0, (z_top - z) / max(z_top - z0, 1e-6))
+        sag = spec["sag_mm"] * s * s
+        wave = spec["s_bend_mm"] * math.sin(math.pi * spec["s_bend_waves"] * s) * s
+        lateral = spec["lateral_mm"] * math.sin(math.pi * 1.3 * s) * s
+        v.co = Vector((cx + x + lateral, cy + y + sag + wave, z)) * MM
+    bm.to_mesh(obj.data)
+    bm.free()
+    mesh = obj.data
+    mesh.shade_smooth()
+    if hasattr(mesh, "set_sharp_from_angle"):
+        mesh.set_sharp_from_angle(angle=math.radians(60))
 
 
 # --- helper geometry -------------------------------------------------------------------------
@@ -791,12 +911,18 @@ def main():
     scene.collection.children.link(standin_coll)
     setup_freestyle(scene, helpers)
     objs = import_parts(parts, args.parts_json.parent)
+    for pid, spec in style.SOFT_PARTS.items():
+        if pid in objs:
+            soften_strip(objs[pid], spec)
     mats = {
         "accent": material("accent", style.ACCENT, style.ROUGHNESS_ACCENT),
         "neutral": material("neutral", style.NEUTRAL, style.ROUGHNESS_NEUTRAL),
         "guide": material("guide", style.GUIDE, 0.6),
         "liquid": liquid_material("liquid", style.LIQUID),
         "bottle": material("bottle", style.BOTTLE, 0.12, transmission=0.85),
+        "docht": sponge_material("docht", style.DOCHT["color"], style.DOCHT),
+        "docht_accent": sponge_material("docht_accent", style.ACCENT,
+                                        {**style.DOCHT, **style.DOCHT_ACCENT}),
         "anodised": material("anodised", style.ANODISED["color"], style.ANODISED["roughness"],
                              metallic=style.ANODISED["metallic"]),
     }
@@ -826,7 +952,7 @@ def main():
             shown = pid in job.shown
             obj.hide_render = obj.hide_viewport = not shown
             obj.location = Vector(job.offsets.get(pid, (0, 0, 0))) * MM
-            obj.data.materials[0] = mats["accent" if pid in job.highlight else "neutral"]
+            obj.data.materials[0] = mats[part_material(pid, pid in job.highlight)]
         bpy.context.view_layer.update()
 
         part_pts = {pid: world_corners(objs[pid]) for pid in job.shown}

@@ -375,3 +375,20 @@ def test_heatsink_shape_clears_the_roof():
     pins_y = spec["size"][1] - spec["cross_grooves"] * spec["groove_mm"]
     assert pins_y > 0 and spec["fins"] * spec["fin_mm"] < spec["size"][0]
     assert spec["mounted_material"] == "anodised" and style.ANODISED["metallic"] > 0
+
+
+def test_wick_has_its_own_sponge_look():
+    look = style.PART_LOOKS["docht"]
+    assert look == {"mounted": "docht", "highlight": "docht_accent"}
+    assert style.DOCHT["color"].startswith("#") and style.DOCHT["roughness"] > 0.8
+    assert 3.0 <= style.DOCHT["cell_mm"] <= 4.0  # raised diamonds ~3-4 mm (owner's photo)
+
+
+def test_soft_wick_stays_straight_in_the_slot_and_clear_of_the_cup():
+    spec = style.SOFT_PARTS["docht"]
+    lid = next(p for p in PARTS if p["id"] == "becherdeckel")["bbox_world_mm"]
+    assert spec["straight_above_z"] < lid["min"][2]  # straight through the lid slot
+    half_x, half_y = 5.0, 2.0
+    reach_y = half_y * (1 + spec["thickness_var"]) + spec["sag_mm"] + spec["s_bend_mm"]
+    reach_x = half_x * (1 + spec["edge_var"]) + spec["lateral_mm"]
+    assert max(reach_x, reach_y) < 22.5  # cup inner radius near the bottom
