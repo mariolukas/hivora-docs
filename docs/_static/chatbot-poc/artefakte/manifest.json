@@ -1,0 +1,33 @@
+{
+ "erzeugt": "2026-12-15T15:15:53+00:00",
+ "eintraege": 86,
+ "trainzeilen": 7108,
+ "groessen": {
+  "emb/scale.json": 107,
+  "emb/tokenizer.json": 478407,
+  "emb/train-ids.json": 368733,
+  "emb/train-vecs.i8.bin": 611288,
+  "emb/vocab-emb.i8.bin": 2674514,
+  "hybrid/gewichte.i8.bin": 1232529,
+  "hybrid/modell.json": 392531,
+  "knowledge.de.json": 60688,
+  "model.neo.de.json": 484850,
+  "test.de.json": 35266,
+  "train.de.json": 916184
+ },
+ "groessen_gzip": {
+  "emb/scale.json": 106,
+  "emb/tokenizer.json": 198855,
+  "emb/train-ids.json": 5846,
+  "emb/train-vecs.i8.bin": 491878,
+  "emb/vocab-emb.i8.bin": 1884296,
+  "hybrid/gewichte.i8.bin": 375230,
+  "hybrid/modell.json": 67883,
+  "knowledge.de.json": 17137,
+  "model.neo.de.json": 137859,
+  "test.de.json": 7877,
+  "train.de.json": 112514
+ },
+ "vault_commit": "8879847",
+ "docs_commit": "eb569c9"
+}

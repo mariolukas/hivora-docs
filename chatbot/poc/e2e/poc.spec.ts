@@ -1,10 +1,11 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
+import { ORIGIN, PAGE, RESULTS_DIR } from "./target";
 
 const NAMES = ["minisearch", "neo", "embedding", "hybrid"];
 
 test("PoC page measures the four recognizers", async ({ page, browserName }, info) => {
-  const origin = new URL(info.project.use.baseURL as string).origin;
+  const origin = ORIGIN ?? new URL(info.project.use.baseURL as string).origin;
   const foreign: string[] = [];
   page.on("request", (req) => {
     const url = req.url();
@@ -22,7 +23,7 @@ test("PoC page measures the four recognizers", async ({ page, browserName }, inf
     await cdp.send("Emulation.setCPUThrottlingRate", { rate: 4 });
   }
 
-  await page.goto("/index.html");
+  await page.goto(PAGE);
   await page.getByRole("button", { name: "Test starten" }).click();
   await page.waitForFunction(() => (window as any).__pocErgebnis, undefined, { timeout: 540_000 });
   const ergebnis = await page.evaluate(() => (window as any).__pocErgebnis);
@@ -46,6 +47,6 @@ test("PoC page measures the four recognizers", async ({ page, browserName }, inf
     drosselungArbeiter: false,
     userAgent: await page.evaluate(() => navigator.userAgent),
   };
-  mkdirSync("poc/ergebnisse", { recursive: true });
-  writeFileSync(`poc/ergebnisse/${info.project.name}.json`, JSON.stringify(out, null, 1));
+  mkdirSync(RESULTS_DIR, { recursive: true });
+  writeFileSync(`${RESULTS_DIR}/${info.project.name}.json`, JSON.stringify(out, null, 1));
 });

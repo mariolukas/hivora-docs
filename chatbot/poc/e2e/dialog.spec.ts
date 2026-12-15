@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
+import { PAGE } from "./target";
 
 // The committed dialoge.de.json is built from the public excerpt (no dialog is public yet), and
 // dialoge.entwurf.json is a local opt-in. Serve the shared test fixture instead of both.
@@ -9,7 +10,7 @@ test("dialog with quick replies, free-text fallback and a complete path", async 
   await page.route("**/artefakte/dialoge.de.json", (r) => r.fulfill({ contentType: "application/json", body: `[${fixture}]` }));
   await page.route("**/artefakte/dialoge.entwurf.json", (r) => r.fulfill({ status: 404, body: "" }));
 
-  await page.goto("/index.html");
+  await page.goto(PAGE);
   await page.getByRole("button", { name: "Dialog ausprobieren" }).click();
   const verlauf = page.locator("#dialog-verlauf");
   const optionen = page.locator("#dialog-optionen");
@@ -44,7 +45,7 @@ test("dialog with quick replies, free-text fallback and a complete path", async 
 test("draft dialogs are labelled Entwurf", async ({ page }) => {
   await page.route("**/artefakte/dialoge.de.json", (r) => r.fulfill({ contentType: "application/json", body: "[]" }));
   await page.route("**/artefakte/dialoge.entwurf.json", (r) => r.fulfill({ contentType: "application/json", body: `[${fixture}]` }));
-  await page.goto("/index.html");
+  await page.goto(PAGE);
   await page.getByRole("button", { name: "Dialog ausprobieren" }).click();
   await expect(page.locator("#dialog-entwurf")).toBeVisible();
   await expect(page.locator("#dialog-entwurf")).toHaveText("Entwurf");
@@ -52,7 +53,7 @@ test("draft dialogs are labelled Entwurf", async ({ page }) => {
 
 test("no dialog: the page says so", async ({ page }) => {
   await page.route("**/artefakte/dialoge.entwurf.json", (r) => r.fulfill({ status: 404, body: "" }));
-  await page.goto("/index.html");
+  await page.goto(PAGE);
   await page.getByRole("button", { name: "Dialog ausprobieren" }).click();
   await expect(page.locator("#dialog-status")).toContainText("noch kein Dialog freigegeben");
   await expect(page.locator("#dialog")).toBeHidden();
