@@ -57,6 +57,7 @@ gettext_compact = False
 figure_language_filename = "{path}{language}/{basename}{ext}"
 
 # -- HTML output (Shibuya) ----------------------------------------------------
+templates_path = ["_templates"]
 html_theme = "shibuya"
 html_title = "Hivora"
 html_static_path = ["_static"]

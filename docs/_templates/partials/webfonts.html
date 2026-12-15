@@ -1,0 +1,9 @@
+{#- Overrides Shibuya's partials/webfonts.html: Inter is self-hosted via
+    _static/hivora-shibuya.css, so no request to fonts.googleapis.com /
+    fonts.gstatic.com (GDPR). Only the font variables are kept. -#}
+<style>
+:root {
+  --sy-f-text: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+  --sy-f-heading: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+}
+</style>
