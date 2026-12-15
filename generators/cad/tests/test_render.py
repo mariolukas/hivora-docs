@@ -52,7 +52,7 @@ def test_output_names_are_deterministic():
     for p in PARTS:
         assert f"montage/teile/{p['id']}.webp" in names
     assert "montage/led-fenster.webp" in names
-    assert len(names) == len(set(names)) == 4 + len(STEPS) + len(PARTS)
+    assert len(names) == len(set(names)) == 5 + len(STEPS) + len(PARTS)
 
 
 def test_plan_has_a_job_per_output(jobs):
@@ -448,3 +448,16 @@ def test_antenna_step_after_closing_and_mounted_later(jobs):
         if "kameragehaeuse_rechts" in later.shown:
             assert not later.standins["antenne"].highlight
     assert "antenne" not in jobs["montage/explosion.webp"].standins
+
+
+def test_finished_empty_image_closes_the_assembly_guide(jobs):
+    """End of montage.md: the assembled product, all neutral, cup still empty
+    (the bait is filled in after the software setup, on lockstoff.md)."""
+    assert "montage/fertig-leer.webp" in output_names(STEPS, PARTS)
+    job = jobs["montage/fertig-leer.webp"]
+    assert set(job.shown) == {p["id"] for p in PARTS}
+    assert job.highlight == set()
+    assert "lockstoff" not in job.standins
+    assert "docht" in job.standins or "docht" in job.shown
+    assert job.view == tuple(style.FERTIG_LEER["view"])
+    assert job.kind not in style.TRANSPARENT_KINDS

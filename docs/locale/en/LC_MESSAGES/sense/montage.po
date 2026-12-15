@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Hivora Sense\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 10:37+0100\n"
+"POT-Creation-Date: 2026-12-15 10:45+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: en <LL@li.org>\n"
@@ -466,17 +466,27 @@ msgstr ""
 "the holder of the lid ring on the cup, an arrow points down"
 
 #: ../../sense/montage.md:217
+msgid "Hivora Sense ist fertig montiert"
+msgstr "Hivora Sense is fully assembled"
+
+#: ../../sense/montage.md:219
 #, python-brace-format
 msgid ""
-"Hivora Sense ist jetzt fertig montiert. Als Nächstes installierst du die "
-"Firmware, siehe {doc}`/sense/software`. Den Lockstoff füllst du erst danach "
-"ein, siehe {doc}`/sense/lockstoff`."
+"Hivora Sense ist jetzt fertig montiert. Der Becher bleibt vorerst leer. Als "
+"Nächstes installierst du die Firmware, siehe {doc}`/sense/software`."
 msgstr ""
-"Hivora Sense is now fully assembled. Next, install the firmware, see "
-"{doc}`/sense/software`. Fill in the bait only after that, see "
-"{doc}`/sense/lockstoff`."
+"Hivora Sense is now fully assembled. The cup stays empty for now. Next, "
+"install the firmware, see {doc}`/sense/software`."
 
 #: ../../sense/montage.md:222
+msgid ""
+"Rendering: der fertig montierte Hivora Sense mit leerem, klarem Becher im "
+"Standfuß, darin der grüne Docht, oben Ständer und Dach"
+msgstr ""
+"Rendering: the fully assembled Hivora Sense with an empty, clear cup in the "
+"base, the green wick inside, the stand and roof on top"
+
+#: ../../sense/montage.md:228
 msgid ""
 "Hivora Sense ist recht hoch und kann bei Wind oder durch Tiere umfallen. Der"
 " Standfuß hat zwei Bohrungen mit 4 mm Durchmesser im Abstand von 68 mm. "

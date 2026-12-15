@@ -331,9 +331,6 @@ Sichtungen erscheinen fortan automatisch in der Liste der Sichtungen.
 Die Einrichtung ist nun vollständig abgeschlossen und der Locktopf ist
 vollumfänglich einsatzbereit.
 
-Zum Schluss mischst du den Lockstoff an und füllst ihn ein, siehe
-{doc}`/sense/lockstoff`.
-
 ## Update Software
 
 Neue Firmware-Versionen enthalten neben Fehlerbehebungen immer auch das
@@ -358,4 +355,8 @@ neuesten Stand gebracht werden, da Firmware und App aufeinander abgestimmt
 sind.
 :::
 
-Ausführlichere Hinweise finden sich im Abschnitt {doc}`/sense/fehlersuche`.
+## Wie es weitergeht
+
+- {doc}`/sense/lockstoff`: Zum Schluss mischst du den Lockstoff an und füllst
+  ihn ein.
+- {doc}`/sense/fehlersuche`: Hilfe, wenn etwas nicht funktioniert.

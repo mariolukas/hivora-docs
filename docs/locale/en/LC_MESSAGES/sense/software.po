@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Hivora Sense\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 10:37+0100\n"
+"POT-Creation-Date: 2026-12-15 10:48+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: en <LL@li.org>\n"
@@ -575,17 +575,10 @@ msgstr ""
 "every respect."
 
 #: ../../sense/software.md:334
-#, python-brace-format
-msgid ""
-"Zum Schluss mischst du den Lockstoff an und füllst ihn ein, siehe "
-"{doc}`/sense/lockstoff`."
-msgstr "Finally, mix the bait and fill it in, see {doc}`/sense/lockstoff`."
-
-#: ../../sense/software.md:337
 msgid "Update Software"
 msgstr "Software Update"
 
-#: ../../sense/software.md:339
+#: ../../sense/software.md:336
 msgid ""
 "Neue Firmware-Versionen enthalten neben Fehlerbehebungen immer auch das "
 "neueste KI-Erkennungsmodell. Es lohnt sich daher, den Locktopf regelmäßig zu"
@@ -599,14 +592,14 @@ msgstr ""
 "Releases](https://hivora.discourse.group/t/hivora-sense-firmware-"
 "releases/28)."
 
-#: ../../sense/software.md:345
+#: ../../sense/software.md:342
 msgid ""
 "Bei [hivora.eu](https://hivora.eu/) einloggen und in den Bereich „Meine "
 "Locktöpfe“ wechseln."
 msgstr ""
 "Log in at [hivora.eu](https://hivora.eu/) and go to “My bait stations”."
 
-#: ../../sense/software.md:347
+#: ../../sense/software.md:344
 msgid ""
 "In der Liste beim gewünschten Locktopf auf das Symbol zum Installieren der "
 "Firmware klicken."
@@ -614,13 +607,13 @@ msgstr ""
 "In the list, click the firmware install icon next to the bait station you "
 "want to update."
 
-#: ../../sense/software.md:349
+#: ../../sense/software.md:346
 msgid ""
 "Den Locktopf per USB mit einem Desktop-Rechner verbinden (Chrome oder Edge)."
 msgstr ""
 "Connect the bait station to a desktop computer via USB (Chrome or Edge)."
 
-#: ../../sense/software.md:350
+#: ../../sense/software.md:347
 msgid ""
 "Auf „Installation starten“ klicken und im folgenden Dialog den Zugriff auf "
 "die USB-Schnittstelle mit „Verbinden“ bestätigen."
@@ -628,12 +621,12 @@ msgstr ""
 "Click “Start installation” and confirm access to the USB port with “Connect”"
 " in the following dialog."
 
-#: ../../sense/software.md:352
+#: ../../sense/software.md:349
 msgid "Den Fortschritt abwarten und die Installation mit „Schließen“ beenden."
 msgstr ""
 "Wait for the progress to complete and finish the installation with “Close”."
 
-#: ../../sense/software.md:355
+#: ../../sense/software.md:352
 msgid ""
 "Die Einstellungen des Locktopfs (z. B. WLAN-Zugangsdaten) bleiben bei einem "
 "Update erhalten. Die HornetLog App sollte gleichzeitig ebenfalls auf den "
@@ -644,9 +637,18 @@ msgstr ""
 "update. Update the HornetLog app at the same time, as firmware and app are "
 "designed to work together."
 
-#: ../../sense/software.md:361
+#: ../../sense/software.md:358
+msgid "Wie es weitergeht"
+msgstr "What comes next"
+
+#: ../../sense/software.md:360
 #, python-brace-format
 msgid ""
-"Ausführlichere Hinweise finden sich im Abschnitt {doc}`/sense/fehlersuche`."
-msgstr ""
-"More detailed notes can be found in the section {doc}`/sense/fehlersuche`."
+"{doc}`/sense/lockstoff`: Zum Schluss mischst du den Lockstoff an und füllst "
+"ihn ein."
+msgstr "{doc}`/sense/lockstoff`: Finally, mix the bait and fill it in."
+
+#: ../../sense/software.md:362
+#, python-brace-format
+msgid "{doc}`/sense/fehlersuche`: Hilfe, wenn etwas nicht funktioniert."
+msgstr "{doc}`/sense/fehlersuche`: Help if something does not work."

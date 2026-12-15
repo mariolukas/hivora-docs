@@ -72,7 +72,7 @@ def part_name(pid: str) -> str:
 
 def output_names(steps, parts) -> list[str]:
     return ([f"{OUT_DIR}/titelbild.webp", f"{OUT_DIR}/produktbild.webp", f"{OUT_DIR}/explosion.webp",
-             f"{OUT_DIR}/led-fenster.webp"]
+             f"{OUT_DIR}/led-fenster.webp", f"{OUT_DIR}/fertig-leer.webp"]
             + [step_name(s.nr) for s in steps] + [part_name(p["id"]) for p in parts])
 
 
@@ -319,6 +319,11 @@ def plan_jobs(steps, parts) -> list[Job]:
             standins={k: v for k, v in all_standins.items()
                       if k not in style.PRODUKTBILD.get("standins_exclude", [])},
             view=tuple(style.PRODUKTBILD["view"])),
+        Job(name=f"{OUT_DIR}/fertig-leer.webp", kind="titelbild", shown=list(ids),
+            highlight=set(style.FERTIG_LEER["highlight"]) & set(ids),
+            standins={k: v for k, v in all_standins.items()
+                      if k not in style.FERTIG_LEER["standins_exclude"]},
+            view=tuple(style.FERTIG_LEER["view"])),
         Job(name=f"{OUT_DIR}/explosion.webp", kind="explosion", shown=exploded, highlight=set(),
             offsets={pid: tuple(float(x) for x in style.EXPLOSION["offsets"].get(pid, ZERO))
                      for pid in exploded},

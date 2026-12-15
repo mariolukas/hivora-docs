@@ -214,9 +214,15 @@ unten.
 :width: 70%
 ```
 
-Hivora Sense ist jetzt fertig montiert. Als Nächstes installierst du die
-Firmware, siehe {doc}`/sense/software`. Den Lockstoff füllst du erst danach
-ein, siehe {doc}`/sense/lockstoff`.
+## Hivora Sense ist fertig montiert
+
+Hivora Sense ist jetzt fertig montiert. Der Becher bleibt vorerst leer. Als
+Nächstes installierst du die Firmware, siehe {doc}`/sense/software`.
+
+```{image} /_assets/sense/montage/fertig-leer.webp
+:alt: Rendering: der fertig montierte Hivora Sense mit leerem, klarem Becher im Standfuß, darin der grüne Docht, oben Ständer und Dach
+:width: 70%
+```
 
 :::{tip}
 Hivora Sense ist recht hoch und kann bei Wind oder durch Tiere umfallen. Der

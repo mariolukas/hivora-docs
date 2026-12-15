@@ -188,6 +188,9 @@ PRODUKTBILD = {"view": (-35, 20),
                # the refracted liquid only makes dark blotches
                "standins_exclude": ["lockstoff"]}
 TRANSPARENT_KINDS = {"produktbild"}
+# Last image of the assembly guide (montage.md): the assembled product, all neutral,
+# cup still empty. The bait is filled in later, after the software setup (lockstoff.md).
+FERTIG_LEER = {"view": (-25, 10), "highlight": [], "standins_exclude": ["lockstoff"]}
 # Print plate render (render_druckplatte.py): all parts in the neutral colour on a dark
 # square bed (Bambu Lab A1 mini, 180 x 180 mm), seen from the front at a steep angle.
 DRUCKPLATTE = {"bed_mm": 180.0, "thickness_mm": 4.0, "corner_mm": 6.0,
