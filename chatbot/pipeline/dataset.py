@@ -1,6 +1,7 @@
 """Training data for the intent classifier: LLM paraphrases, typos and negatives."""
 import json
 import random
+import re
 import sys
 from pathlib import Path
 
@@ -9,6 +10,8 @@ from .normalize import normalize
 from .testset import UNKNOWN, load_testset
 
 MAX_LEN = 200
+MAX_TOKENS = 2500  # a looping model is cut off here instead of decoding for minutes
+_STRING = re.compile(r'"(?:[^"\\]|\\.)*"')
 LEAK_JACCARD = 0.8
 _BATCH = 30
 _UMLAUT = {"ä": "ae", "ö": "oe", "ü": "ue", "Ä": "Ae", "Ö": "Oe", "Ü": "Ue", "ß": "ss"}
@@ -93,7 +96,17 @@ def _first_list(answer: str) -> list:
         if isinstance(value, list):
             return value
         pos = answer.find("[", pos + 1)
-    return []
+    # A capped (looping) answer ends inside the list: keep its complete string literals.
+    start = answer.find("[")
+    if start == -1:
+        return []
+    out = []
+    for m in _STRING.finditer(answer, start):
+        try:
+            out.append(json.loads(m.group(0)))
+        except ValueError:
+            pass
+    return out
 
 
 def _clean(items: list, seen: set[str] | None = None) -> list[str]:
@@ -332,6 +345,39 @@ def build_dataset(entries, testset, n_para=30, n_typo=5, n_neg=150, seed=15,
     return rows
 
 
+def _capped_body(system: str, user: str, model: str, temperature: float, max_tokens: int) -> dict:
+    # Thinking off: Gemma 4 otherwise spends ~85 % of the tokens on hidden reasoning (and can loop
+    # there); llama.cpp passes chat_template_kwargs to the chat template.
+    return {"model": model, "temperature": temperature, "max_tokens": max_tokens,
+            "chat_template_kwargs": {"enable_thinking": False},
+            "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]}
+
+
+def _capped_complete(system: str, user: str, config) -> str:
+    """Like llm.complete for the openai provider, but with max_tokens (llm.py has no cap)."""
+    import urllib.error
+    import urllib.request
+    llm = _llm()
+    if config.provider != "openai":
+        return llm.complete(system, user, config)
+    config.validate()
+    headers = {"Content-Type": "application/json"}
+    if config.api_key:
+        headers["Authorization"] = f"Bearer {config.api_key}"
+    body = _capped_body(system, user, config.model, config.temperature, MAX_TOKENS)
+    req = urllib.request.Request(config.base_url.rstrip("/") + "/chat/completions",
+                                 data=json.dumps(body).encode(), headers=headers, method="POST")
+    try:
+        with urllib.request.urlopen(req, timeout=config.timeout) as resp:
+            data = json.load(resp)
+        content = data["choices"][0]["message"].get("content") or ""
+    except (urllib.error.URLError, TimeoutError, KeyError, IndexError, ValueError) as err:
+        raise llm.LLMError(f"{config.label()}: {err}") from err
+    if not content.strip():
+        raise llm.LLMError(f"{config.label()}: empty answer")
+    return llm.clean(content)
+
+
 def robust_complete(system: str, user: str, config=None, tries: int = 3) -> str:
     """llm.complete with a short timeout, a livelier temperature (a low one made the
     model loop for tens of thousands of tokens) and retries; "" after the last failure."""
@@ -341,7 +387,7 @@ def robust_complete(system: str, user: str, config=None, tries: int = 3) -> str:
                                            timeout=240.0)
     for attempt in range(tries):
         try:
-            return llm.complete(system, user, config)
+            return _capped_complete(system, user, config)
         except llm.LLMError as err:
             print(f"LLM error (attempt {attempt + 1}/{tries}): {err}", flush=True)
     return ""

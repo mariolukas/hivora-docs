@@ -173,3 +173,15 @@ def test_leak_guard_is_order_insensitive_and_catches_subsets():
         [entry()], testset, n_para=1, n_typo=0, n_neg=0,
         complete=fake('["Wann ist der Akku leer?"]'))
     assert "Wie lange hält die Powerbank?" not in [r["text"] for r in rows]
+
+
+def test_first_list_salvages_strings_from_truncated_list():
+    answer = '```json\n["Erste Frage?", "Zweite \\"Frage\\"?", "Dritte Fr'
+    assert dataset._first_list(answer) == ["Erste Frage?", 'Zweite "Frage"?']
+
+
+def test_capped_body_sets_max_tokens():
+    body = dataset._capped_body("sys", "usr", model="m", temperature=0.7, max_tokens=123)
+    assert body["max_tokens"] == 123 and body["model"] == "m"
+    assert body["chat_template_kwargs"] == {"enable_thinking": False}
+    assert body["messages"] == [{"role": "system", "content": "sys"}, {"role": "user", "content": "usr"}]
