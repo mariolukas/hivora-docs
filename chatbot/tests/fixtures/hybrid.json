@@ -1,0 +1,156 @@
+{
+ "docs": {
+  "faq/akku": "Wie lange hält die Powerbank? Etwa zwei Wochen am Locktopf. powerbank leer",
+  "faq/wlan": "Wie richte ich das WLAN ein? Öffne die Einstellungsseite des Locktopfs.",
+  "faq/app": "Kostet die App etwas? Nein, HornetLog ist kostenlos. Größe der Straße"
+ },
+ "neg": [
+  "Wie wird das Wetter morgen?",
+  "Was kostet ein Bienenvolk?",
+  "Powerbank für mein Handy?"
+ ],
+ "ns": [
+  3,
+  4,
+  5
+ ],
+ "params": {
+  "a": 0.6,
+  "t1": 0.05,
+  "t2": 0.03
+ },
+ "cases": [
+  {
+   "q": "powerbank geht leer",
+   "emb": {
+    "faq/akku": 0.81,
+    "faq/wlan": 0.52,
+    "faq/app": 0.4,
+    "unbekannt": 0.6
+   },
+   "char": {
+    "faq/akku": 0.695988892145678,
+    "faq/wlan": 0.0,
+    "faq/app": 0.00847360937813777,
+    "unbekannt": 0.8239469890444512
+   },
+   "out": [
+    [
+     "unbekannt",
+     0.5572762877035906
+    ],
+    [
+     "faq/akku",
+     0.4426978441793177
+    ],
+    [
+     "faq/wlan",
+     2.5358381970862323e-05
+    ],
+    [
+     "faq/app",
+     5.097351207530778e-07
+    ]
+   ]
+  },
+  {
+   "q": "Wlan Einstelungen?",
+   "emb": {
+    "faq/akku": 0.3,
+    "faq/wlan": 0.7,
+    "faq/app": 0.35,
+    "unbekannt": 0.5
+   },
+   "char": {
+    "faq/akku": 0.03951970371850813,
+    "faq/wlan": 0.4527767034379982,
+    "faq/app": 0.0247330549198004,
+    "unbekannt": 0.1281116389155662
+   },
+   "out": [
+    [
+     "faq/wlan",
+     0.9983124345448493
+    ],
+    [
+     "unbekannt",
+     0.001414749237600044
+    ],
+    [
+     "faq/akku",
+     0.0001547443568698407
+    ],
+    [
+     "faq/app",
+     0.00011807186068085173
+    ]
+   ]
+  },
+  {
+   "q": "Größe der Strasse kostet",
+   "emb": {
+    "faq/akku": 0.2,
+    "faq/wlan": 0.2,
+    "faq/app": 0.6,
+    "unbekannt": 0.62
+   },
+   "char": {
+    "faq/akku": 0.006177133317831205,
+    "faq/wlan": 0.024485994339091953,
+    "faq/app": 0.6977957151887869,
+    "unbekannt": 0.4122371578101716
+   },
+   "out": [
+    [
+     "faq/app",
+     0.7337171421431995
+    ],
+    [
+     "unbekannt",
+     0.26628098223545427
+    ],
+    [
+     "faq/wlan",
+     1.067825318612675e-06
+    ],
+    [
+     "faq/akku",
+     8.07796027585018e-07
+    ]
+   ]
+  },
+  {
+   "q": "wetter",
+   "emb": {
+    "faq/akku": 0.1,
+    "faq/wlan": 0.1,
+    "faq/app": 0.1,
+    "unbekannt": 0.9
+   },
+   "char": {
+    "faq/akku": 0.061389352827157635,
+    "faq/wlan": 0.0,
+    "faq/app": 0.06359447321229769,
+    "unbekannt": 0.2244880043580299
+   },
+   "out": [
+    [
+     "unbekannt",
+     0.9506727729080976
+    ],
+    [
+     "faq/app",
+     0.022049063543449217
+    ],
+    [
+     "faq/akku",
+     0.02109777793091802
+    ],
+    [
+     "faq/wlan",
+     0.00618038561753529
+    ]
+   ]
+  }
+ ]
+}

@@ -1,9 +1,9 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
 
-const NAMES = ["minisearch", "neo", "embedding"];
+const NAMES = ["minisearch", "neo", "embedding", "hybrid"];
 
-test("PoC page measures the three recognizers", async ({ page, browserName }, info) => {
+test("PoC page measures the four recognizers", async ({ page, browserName }, info) => {
   const origin = new URL(info.project.use.baseURL as string).origin;
   const foreign: string[] = [];
   page.on("request", (req) => {

@@ -3,7 +3,7 @@ import { normalize } from "./normalize";
 export type Treffer = { id: string; score: number };
 
 export interface Erkenner {
-  name: "minisearch" | "neo" | "embedding";
+  name: "minisearch" | "neo" | "embedding" | "hybrid";
   /** Load artifacts from `basis` (a URL prefix ending in "/"). */
   laden(basis: string): Promise<void>;
   /** Top 5, descending, score in [0, 1]. Empty or meaningless input gives []. */

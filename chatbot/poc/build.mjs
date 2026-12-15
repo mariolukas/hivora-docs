@@ -8,7 +8,7 @@ const here = dirname(fileURLToPath(import.meta.url));
 const common = { bundle: true, format: "iife", target: "es2022", minify: true, legalComments: "none", logLevel: "info" };
 
 await build({ ...common, entryPoints: [join(here, "src/main.ts")], outfile: join(here, "public/main.js") });
-for (const name of ["minisearch", "neo", "embedding"]) {
+for (const name of ["minisearch", "neo", "embedding", "hybrid"]) {
   await build({
     ...common,
     entryPoints: [join(here, "src/worker.ts")],

@@ -9,7 +9,7 @@ type Frage = {
 };
 type Lauf = { treffer: Treffer[]; ms: number };
 
-const NAMEN = ["minisearch", "neo", "embedding"] as const;
+const NAMEN = ["minisearch", "neo", "embedding", "hybrid"] as const;
 const BASIS = "artefakte/";
 
 const quantil = (xs: number[], q: number): number => {

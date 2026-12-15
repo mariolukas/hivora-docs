@@ -61,8 +61,8 @@ export class EmbeddingErkenner implements Erkenner {
     return v;
   }
 
-  /** Cosine of a query vector against every training row, max per id, clamped to [0, 1]. */
-  bewerte(q: Float32Array): Treffer[] {
+  /** Cosine of a query vector against every training row, max per id (unclamped, all ids). */
+  alleScores(q: Float32Array): Map<string, number> {
     const d = this.skala.dims;
     const best = new Map<string, number>();
     for (let r = 0; r < this.ids.length; r += 1) {
@@ -71,6 +71,12 @@ export class EmbeddingErkenner implements Erkenner {
       const id = this.ids[r];
       if (dot > (best.get(id) ?? -Infinity)) best.set(id, dot);
     }
+    return best;
+  }
+
+  /** Top 5 of `alleScores`, clamped to [0, 1]. */
+  bewerte(q: Float32Array): Treffer[] {
+    const best = this.alleScores(q);
     for (const [id, s] of best) best.set(id, klemme(s));
     return top5(best);
   }

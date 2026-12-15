@@ -3,11 +3,12 @@
 //           {typ:"lauf", fragen} -> {typ:"ergebnis", laeufe:[{treffer, ms}]}
 import { bytesGeladen, type Erkenner } from "./erkenner";
 
-declare const __VARIANTE__: "minisearch" | "neo" | "embedding";
+declare const __VARIANTE__: "minisearch" | "neo" | "embedding" | "hybrid";
 
 async function erzeuge(): Promise<Erkenner> {
   if (__VARIANTE__ === "minisearch") return new (await import("./minisearch")).MiniSearchErkenner();
   if (__VARIANTE__ === "neo") return new (await import("./neo")).NeoErkenner();
+  if (__VARIANTE__ === "hybrid") return new (await import("./hybrid")).HybridErkenner();
   return new (await import("./embedding")).EmbeddingErkenner();
 }
 
