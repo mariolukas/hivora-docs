@@ -1,0 +1,166 @@
+{"frage": "Was ist das eigentlich für eine App, dieses HornetLog?", "erwartet": "faq/was-ist-hornetlog", "typ": "direkt"}
+{"frage": "muss ich für die hornissen app was zahlen oder gibts die umsonst", "erwartet": "faq/kostet-die-app-etwas", "typ": "umgangssprache"}
+{"frage": "Muss ich mich in der Hornissen-App erst registrieren, bevor ich was melden kann?", "erwartet": "faq/brauche-ich-ein-benutzerkonto", "typ": "direkt"}
+{"frage": "wo kann ich hornetlog runterladen? hab ein samsung", "erwartet": "faq/wo-bekomme-ich-die-app", "typ": "umgangssprache"}
+{"frage": "Gibt es HornetLog fürs iPhone?", "erwartet": "faq/wo-bekomme-ich-die-app", "typ": "direkt"}
+{"frage": "Ich hab eine Hornisse am Flugloch gesehen, wie schick ich das mit der App ab?", "erwartet": "faq/wie-melde-ich-eine-sichtung", "typ": "umgangssprache"}
+{"frage": "wie geht das melden in der app genau, schritt für schritt?", "erwartet": "faq/wie-melde-ich-eine-sichtung", "typ": "umgangssprache"}
+{"frage": "Kann ich ein Foto aus meiner Galerie nehmen, das ich gestern mit dem Handy gemacht habe?", "erwartet": "faq/kann-ich-eigene-fotos-in-die-app-hochladen-zum-beispiel-aus-einer-selbst-gebauten-kamera", "typ": "direkt"}
+{"frage": "meine wildkamera hat ne hornisse fotografiert, kann ich das bild in hornetlog hochladen", "erwartet": "faq/kann-ich-eigene-fotos-in-die-app-hochladen-zum-beispiel-aus-einer-selbst-gebauten-kamera", "typ": "umgangssprache"}
+{"frage": "Beim Melden steht da so eine Prozentzahl, was bedeutet die?", "erwartet": "faq/was-macht-die-ki-in-der-app", "typ": "umgangssprache"}
+{"frage": "Ich hab ein Nest im Baum entdeckt. Wo melde ich das?", "erwartet": "faq/kann-ich-auch-ein-nest-melden", "typ": "direkt"}
+{"frage": "hab ein velutina nest in der hecke vom nachbarn, wer kümmert sich darum und wie geb ich das weiter", "erwartet": "faq/kann-ich-auch-ein-nest-melden", "typ": "umgangssprache"}
+{"frage": "Mein Vater hat kein Smartphone. Kann er eine Hornisse trotzdem irgendwo melden?", "erwartet": "faq/kann-ich-ohne-app-melden", "typ": "direkt"}
+{"frage": "Kann ich mir einen Bereich um meine Bienenstände einrichten und gewarnt werden, wenn da eine gemeldet wird?", "erwartet": "faq/was-sind-beobachtungszonen", "typ": "direkt"}
+{"frage": "bekomme ich eine push nachricht aufs handy wenn in meiner zone eine hornisse auftaucht?", "erwartet": "faq/was-sind-beobachtungszonen", "typ": "umgangssprache"}
+{"frage": "Wie groß darf der Umkreis um meinen Bienenstand höchstens sein?", "erwartet": "faq/was-sind-beobachtungszonen", "typ": "direkt"}
+{"frage": "Was wird mir auf der Landkarte in der App angezeigt?", "erwartet": "faq/was-sehe-ich-auf-der-karte", "typ": "direkt"}
+{"frage": "Sehen andere Leute meine Meldung dann auch? Wo landet die?", "erwartet": "faq/was-passiert-mit-meiner-meldung", "typ": "umgangssprache"}
+{"frage": "Da ist eine Meldung bestätigt, aber auf dem Bild ist eindeutig eine Mittlere Wespe. Wem sag ich das?", "erwartet": "faq/eine-sichtung-ist-als-verifiziert-markiert-zeigt-aber-keine-asiatische-hornisse-was-kann-ich-tun", "typ": "direkt"}
+{"frage": "Wenn ich eine Hornisse melde, schickt dann jemand einen Bekämpfer raus?", "erwartet": "faq/kommt-nach-meiner-meldung-jemand-vorbei-oder-wird-das-nest-entfernt", "typ": "direkt"}
+{"frage": "ich hab gemeldet aber es ist keiner gekommen, macht da keiner was???", "erwartet": "faq/kommt-nach-meiner-meldung-jemand-vorbei-oder-wird-das-nest-entfernt", "typ": "umgangssprache"}
+{"frage": "Reicht die Meldung in der App oder muss ich das auch noch beim Landratsamt melden?", "erwartet": "faq/ist-hornetlog-der-offizielle-meldeweg", "typ": "direkt"}
+{"frage": "Bei uns im Ort wurde eine gemeldet. Heißt das, das Volk sitzt hier irgendwo ganz nah?", "erwartet": "faq/heisst-eine-sichtung-dass-ein-nest-in-der-naehe-ist", "typ": "umgangssprache"}
+{"frage": "Welche Infos werden mitgeschickt, wenn ich eine Sichtung abschicke?", "erwartet": "faq/welche-daten-werden-bei-einer-meldung-erfasst", "typ": "direkt"}
+{"frage": "Wozu braucht die App eigentlich meinen GPS-Standort?", "erwartet": "faq/wofuer-wird-mein-standort-genutzt", "typ": "direkt"}
+{"frage": "Hab mir ein neues Handy gekauft, jetzt ist meine Liste leer und die Töpfe sind weg", "erwartet": "faq/ich-habe-ein-neues-handy-was-passiert-mit-meinen-daten", "typ": "umgangssprache"}
+{"frage": "Was genau macht dieses Hivora Sense? Fängt das die Hornissen?", "erwartet": "faq/was-ist-hivora-sense", "typ": "direkt"}
+{"frage": "Ist die Firmware frei, also kann ich mir den Quellcode irgendwo anschauen?", "erwartet": "faq/ist-hivora-sense-open-source", "typ": "direkt"}
+{"frage": "Kann man den Kameratopf bei euch fertig bestellen? Ich will nicht selbst basteln", "erwartet": "faq/kann-ich-hivora-sense-fertig-kaufen", "typ": "umgangssprache"}
+{"frage": "Ich bin kein Computermensch. Krieg ich das trotzdem hin mit der Software?", "erwartet": "faq/muss-ich-programmieren-koennen", "typ": "umgangssprache"}
+{"frage": "Braucht das Ding einen Handyvertrag, damit es die Bilder schicken kann?", "erwartet": "faq/braucht-der-locktopf-eine-sim-karte-oder-einen-mobilfunkvertrag", "typ": "direkt"}
+{"frage": "Wie oft muss ich da hin, oder läuft das von allein?", "erwartet": "faq/muss-ich-regelmaessig-zum-locktopf", "typ": "umgangssprache"}
+{"frage": "Wie sicher ist das, wenn der Topf Velutina meldet? Kann der sich auch irren?", "erwartet": "faq/ist-die-erkennung-zuverlaessig", "typ": "direkt"}
+{"frage": "Zeigt mir der Locktopf, in welcher Richtung das Nest liegt?", "erwartet": "faq/findet-hivora-sense-das-nest", "typ": "direkt"}
+{"frage": "Speichert die Kamera jedes Insekt oder nur, wenn sie sich sicher ist?", "erwartet": "faq/was-speichert-der-locktopf", "typ": "direkt"}
+{"frage": "Wie groß darf die Speicherkarte sein? Hab noch eine 128er rumliegen", "erwartet": "faq/welche-sd-karte-brauche-ich", "typ": "umgangssprache"}
+{"frage": "Was passiert, wenn die Micro-SD voll ist? Löscht er dann die alten Fotos?", "erwartet": "faq/welche-sd-karte-brauche-ich", "typ": "direkt"}
+{"frage": "Kann ich mich auf die KI verlassen und muss mir die Fotos gar nicht mehr selbst ansehen?", "erwartet": "faq/ersetzt-die-ki-die-eigene-kontrolle", "typ": "direkt"}
+{"frage": "Am Bienenstand hab ich kein Internet. Funktioniert das Teil da überhaupt?", "erwartet": "faq/brauche-ich-wlan-am-standort", "typ": "umgangssprache"}
+{"frage": "Unser Stand ist weit draußen, kann man die Daten nicht per LoRaWAN übertragen?", "erwartet": "faq/kann-der-locktopf-bilder-per-lora-senden", "typ": "direkt"}
+{"frage": "Werden die Bilder vom Topf gelöscht, wenn ich sie mit dem Handy abhole?", "erwartet": "faq/wie-funktioniert-die-uebernahme-der-daten-mit-der-app", "typ": "direkt"}
+{"frage": "Wo find ich die ID und die PIN, um den Topf mit der App zu verbinden?", "erwartet": "faq/wie-funktioniert-die-uebernahme-der-daten-mit-der-app", "typ": "direkt"}
+{"frage": "Gibt es irgendwo eine Bastelanleitung mit Stückliste und den STL-Dateien?", "erwartet": "faq/wo-finde-ich-die-aufbauanleitung", "typ": "direkt"}
+{"frage": "Kann ich die Firmware auch mit Firefox draufspielen?", "erwartet": "faq/welchen-browser-brauche-ich-um-die-software-auf-das-geraet-zu-uebertragen", "typ": "direkt"}
+{"frage": "Muss ich irgendwas einschalten, damit die Kamera loslegt und knipst?", "erwartet": "faq/was-muss-ich-einstellen-damit-der-locktopf-fotos-macht", "typ": "umgangssprache"}
+{"frage": "Kann ich einstellen, dass er Wespen gar nicht erst abspeichert?", "erwartet": "faq/wo-stelle-ich-den-locktopf-ein", "typ": "direkt"}
+{"frage": "Wo finde ich die Einstellungen von dem Ding, gibt's da ein Menü?", "erwartet": "faq/wo-stelle-ich-den-locktopf-ein", "typ": "umgangssprache"}
+{"frage": "Ich hab den Topf an einen anderen Stand gestellt, jetzt stimmt die Position auf der Karte nicht mehr", "erwartet": "faq/wie-aendere-ich-den-standort-meines-locktopfs", "typ": "umgangssprache"}
+{"frage": "Wie bring ich den Topf in mein WLAN daheim?", "erwartet": "faq/wie-richte-ich-das-wlan-des-locktopfs-ein", "typ": "direkt"}
+{"frage": "Ich will den Topf jetzt doch ohne Internet laufen lassen, wo schalte ich das um?", "erwartet": "faq/wie-wechsle-ich-zwischen-betrieb-mit-wlan-und-ohne-internet", "typ": "direkt"}
+{"frage": "Abends ist der Topf immer offline auf der Webseite, ist der kaputt?", "erwartet": "faq/warum-ist-der-locktopf-nachts-nicht-erreichbar-oder-offline", "typ": "umgangssprache"}
+{"frage": "Morgens findet die App den Topf nicht, erst so gegen neun. Normal?", "erwartet": "faq/warum-ist-der-locktopf-nachts-nicht-erreichbar-oder-offline", "typ": "umgangssprache"}
+{"frage": "Wie viele Tage hält eine 20000er Powerbank am Locktopf durch?", "erwartet": "faq/meine-powerbank-schaltet-sich-nachts-ab-was-tun", "typ": "direkt"}
+{"frage": "Mein Topf steht im Wald im Schatten und schläft schon am Nachmittag ein. Kann man das ändern?", "erwartet": "faq/meine-powerbank-schaltet-sich-nachts-ab-was-tun", "typ": "umgangssprache"}
+{"frage": "Wie spiele ich die neue Firmware-Version auf?", "erwartet": "faq/wie-aktualisiere-ich-die-software-des-locktopfs", "typ": "direkt"}
+{"frage": "Gehen beim Update meine Einstellungen verloren?", "erwartet": "faq/wie-aktualisiere-ich-die-software-des-locktopfs", "typ": "direkt"}
+{"frage": "In der App steht bei meiner Kamera OV3660. Was heißt das und welche hab ich da?", "erwartet": "faq/was-bedeutet-rev-a-rev-b-oder-rev-c", "typ": "direkt"}
+{"frage": "Hilft ein Weitwinkelobjektiv, damit mehr vom Topf drauf ist?", "erwartet": "faq/meine-bilder-sind-unscharf-oder-die-hornisse-ist-zu-klein-im-bild-was-hilft", "typ": "direkt"}
+{"frage": "Auf der Einstellungsseite gibt es einen Bereich Autofokus, aber an der Schärfe ändert sich nix. Warum?", "erwartet": "faq/meine-bilder-sind-unscharf-oder-die-hornisse-ist-zu-klein-im-bild-was-hilft", "typ": "direkt"}
+{"frage": "Wie kann ich die Linse scharf drehen, die sitzt so fest?", "erwartet": "faq/meine-bilder-sind-unscharf-oder-die-hornisse-ist-zu-klein-im-bild-was-hilft", "typ": "umgangssprache"}
+{"frage": "Kann ich irgendwo sehen, was die Kamera gerade sieht?", "erwartet": "faq/kann-ich-das-live-bild-der-kamera-sehen", "typ": "direkt"}
+{"frage": "Ich hab zu viele Fehlalarme mit Wespen. Welche Einstellung macht ihn strenger?", "erwartet": "faq/der-locktopf-erkennt-wespen-als-asiatische-hornisse-was-kann-ich-tun", "typ": "direkt"}
+{"frage": "Bei uns gibt es auch Vespa orientalis. Erkennt euer Gerät die?", "erwartet": "faq/erkennt-hivora-sense-auch-andere-hornissenarten-zum-beispiel-die-orientalische-hornisse", "typ": "direkt"}
+{"frage": "Muss dieses Alu-Teil zur Wärmeableitung auf das Board oder geht's auch ohne?", "erwartet": "faq/brauche-ich-den-kuehlkoerper", "typ": "direkt"}
+{"frage": "Kann ich das Gehäuse mit PLA drucken oder lieber was anderes?", "erwartet": "faq/aus-welchem-material-drucke-ich-die-teile", "typ": "direkt"}
+{"frage": "Die Klammer für die Kamera sitzt bei mir ganz anders als in der Anleitung, irgendwas stimmt da nicht", "erwartet": "faq/der-kamera-clip-passt-nicht-wie-auf-dem-bild", "typ": "umgangssprache"}
+{"frage": "Läuft die Software auch auf einem normalen ESP32-CAM von AliExpress?", "erwartet": "faq/funktionieren-andere-esp32-boards-oder-kameramodule", "typ": "direkt"}
+{"frage": "Welche Mailadresse hat euer Support?", "erwartet": "faq/wie-erreiche-ich-das-hivora-team", "typ": "direkt"}
+{"frage": "Ich hätte eine Idee, was man an der App besser machen könnte. Wo schreib ich das hin?", "erwartet": "faq/wo-finde-ich-hilfe-oder-kann-vorschlaege-machen", "typ": "direkt"}
+{"frage": "Ohne Internet am Stand: kann ich mir die Fotos direkt vor Ort am Laptop anschauen?", "erwartet": "faq/wie-sehe-ich-die-bilder-wenn-der-locktopf-ohne-internet-laeuft", "typ": "direkt"}
+{"frage": "Unser Imkerverein will einen Bastelnachmittag machen und die Töpfe zusammen bauen. Dürfen wir das?", "erwartet": "faq/darf-ich-selbst-einen-workshop-zum-bau-anbieten", "typ": "direkt"}
+{"frage": "Darf ich die Firmware vom Board runterladen und für mein eigenes Projekt nehmen?", "erwartet": "faq/darf-ich-die-software-des-locktopfs-auslesen-oder-weiterverwenden", "typ": "direkt"}
+{"frage": "Was muss ich alles angeben, wenn ich mich auf hivora.eu anmelden will?", "erwartet": "faq/was-brauche-ich-fuer-die-registrierung", "typ": "direkt"}
+{"frage": "Komme nicht mehr in mein Konto rein, Kennwort weg", "erwartet": "faq/ich-habe-mein-passwort-vergessen", "typ": "umgangssprache"}
+{"frage": "Geht das Einloggen auch mit Fingerabdruck?", "erwartet": "faq/kann-ich-mich-ohne-passwort-anmelden", "typ": "direkt"}
+{"frage": "Ich hab eine neue Mailadresse. Wie trag ich die im Konto ein?", "erwartet": "faq/wie-aendere-ich-meine-e-mail-adresse", "typ": "direkt"}
+{"frage": "Ich will nicht mehr mitmachen, wie werde ich mein Benutzerkonto auf der Webseite wieder los?", "erwartet": "faq/wie-loesche-ich-mein-konto", "typ": "direkt"}
+{"frage": "Warum muss ich beim Login jedesmal noch so eine Zahl aus der Mail eintippen?", "erwartet": "faq/ich-bekomme-beim-anmelden-einen-code-per-e-mail", "typ": "umgangssprache"}
+{"frage": "Die Übertragung aufs Handy hört kurz vor Schluss auf und dann steht da 0 Aufnahmen", "erwartet": "problem/synchronisation-bricht-ab-oder-scheitert-dauerhaft", "typ": "umgangssprache"}
+{"frage": "Im Browser am Rechner läuft das Livebild, nur in der Handy-App klappt weder Abholen noch die Live-Ansicht. Alle hängen am selben Router", "erwartet": "problem/synchronisation-und-live-bild-in-der-app-gehen-nicht-obwohl-der-locktopf-im-wlan-ist", "typ": "umgangssprache"}
+{"frage": "Sobald der Topf an der Powerbank hängt, klappt die Verbindung erst, nach 5-10 Minuten ist aber Schluss", "erwartet": "problem/nach-einigen-minuten-an-der-powerbank-weder-synchronisation-noch-live-bild", "typ": "umgangssprache"}
+{"frage": "Es kommt beim Abholen immer nur genau ein Foto an, obwohl ständig was am Topf ist", "erwartet": "problem/nur-ein-bild-wird-synchronisiert", "typ": "direkt"}
+{"frage": "Hab mich auf hivora.eu eingeloggt, aber in der App auf meinem Samsung tauchen meine Töpfe nicht auf", "erwartet": "problem/locktoepfe-erscheinen-nicht-in-der-app-android", "typ": "umgangssprache"}
+{"frage": "Zum Testen hab ich eine tote Hornisse reingelegt, die wird aber gar nicht erkannt. Kamera ist die OV3660", "erwartet": "problem/unscharfe-bilder-hornisse-zu-klein-schlechte-erkennung-rev-b", "typ": "umgangssprache"}
+{"frage": "Ich hab die Kamera ohne Halter etwas verschoben, seitdem ist im Live-Bild kein Kasten mehr um die Tiere", "erwartet": "problem/kein-erkennungsrahmen-mehr-im-live-bild", "typ": "direkt"}
+{"frage": "Das Kamerabild ist auf einmal ganz lila, als wär es überbelichtet", "erwartet": "problem/live-bild-violett-ueberstrahlt", "typ": "umgangssprache"}
+{"frage": "Die Fotos sind so finster, man sieht fast nix. Der Topf steht unter einer Hecke", "erwartet": "problem/bilder-sehr-dunkel-vor-allem-wenn-der-locktopf-im-schatten-steht", "typ": "umgangssprache"}
+{"frage": "WLAN klappt, aber auf der Speicherkarte ist kein einziges Foto drauf, er macht einfach keine Aufnahmen", "erwartet": "problem/keine-bilder-keine-aufnahmen-auf-der-sd-karte", "typ": "umgangssprache"}
+{"frage": "WLAN-Daten sind gespeichert, aber auf der Webseite in meinem Konto taucht nichts auf", "erwartet": "problem/locktopf-ist-im-wlan-aber-auf-hivora-eu-kommt-nichts-an", "typ": "umgangssprache"}
+{"frage": "Seit dem Update auf 1.7 meldet er bei mir deutlich öfter normale Wespen als Velutina", "erwartet": "problem/mehr-fehlerkennungen-mit-wespen-seit-1-7-0", "typ": "direkt"}
+{"frage": "Eine tote Hornisse liegt im Topf und ich bekomme jede Minute ein neues Foto davon, hunderte am Tag", "erwartet": "problem/hunderte-gleicher-sichtungen-am-tag", "typ": "umgangssprache"}
+{"frage": "Kann ich den Topf mit einem kleinen Solarpanel betreiben, damit ich nicht dauernd Akkus wechseln muss?", "erwartet": "problem/autarke-stromversorgung-mit-solar", "typ": "direkt"}
+{"frage": "Beim Aufspielen der Software auf meinen selbstgebauten Topf kommt eine Fehlermeldung, was soll ich tun?", "erwartet": "problem/fehlermeldung-bei-der-installation-der-geraetesoftware", "typ": "direkt"}
+{"frage": "Hab das Gerät zurückgesetzt und jetzt steht da 'permission denied' wenn ich neu installieren will", "erwartet": "problem/installation-fehlgeschlagen-permission-denied-nach-dem-zuruecksetzen", "typ": "umgangssprache"}
+{"frage": "Das schwarze Dach hat sich in der Hitze verbogen und die Kamera schaut jetzt schief", "erwartet": "problem/dach-und-halter-verformen-sich-in-der-sonne", "typ": "umgangssprache"}
+{"frage": "Der Becher mit dem Lockmittel ist nach einem Tag leergesoffen und fällt bei Wind um", "erwartet": "problem/lockstoff-becher-zu-klein-zu-leicht-schnell-leer", "typ": "umgangssprache"}
+{"frage": "Guten Tag, ich bin Imker im Ruhestand und möchte gerne wissen, ob ich Ihr Kamerasystem für den Lockstoffbehälter irgendwo komplett kaufen kann.", "erwartet": "faq/kann-ich-hivora-sense-fertig-kaufen", "typ": "direkt"}
+{"frage": "Sehr geehrtes Team, ich habe meine Zugangsdaten nicht mehr. Wie kann ich ein neues Kennwort bekommen?", "erwartet": "faq/ich-habe-mein-passwort-vergessen", "typ": "direkt"}
+{"frage": "Können Sie mir erklären, wie das Abholen der Fotos mit dem Handy per Bluetooth abläuft?", "erwartet": "faq/wie-funktioniert-die-uebernahme-der-daten-mit-der-app", "typ": "direkt"}
+{"frage": "Ist Ihre App wirklich gratis, oder kommen da später versteckte Kosten?", "erwartet": "faq/kostet-die-app-etwas", "typ": "direkt"}
+{"frage": "wie meld ich ne hornise mit der ap", "erwartet": "faq/wie-melde-ich-eine-sichtung", "typ": "tippfehler"}
+{"frage": "welhce sd karte soll ich nehmen fur den loktopf", "erwartet": "faq/welche-sd-karte-brauche-ich", "typ": "tippfehler"}
+{"frage": "locktof nachts imer ofline warum", "erwartet": "faq/warum-ist-der-locktopf-nachts-nicht-erreichbar-oder-offline", "typ": "tippfehler"}
+{"frage": "pawerbank geht nachts aus was kan ich einstelen", "erwartet": "faq/meine-powerbank-schaltet-sich-nachts-ab-was-tun", "typ": "tippfehler"}
+{"frage": "wie mach ich ein updaet der firmwear", "erwartet": "faq/wie-aktualisiere-ich-die-software-des-locktopfs", "typ": "tippfehler"}
+{"frage": "pasword vergesen was nun", "erwartet": "faq/ich-habe-mein-passwort-vergessen", "typ": "tippfehler"}
+{"frage": "is die hornissen ap umsonst oda kostet die was", "erwartet": "faq/kostet-die-app-etwas", "typ": "tippfehler"}
+{"frage": "instalation fehlgeschlagen permision denied nach reset", "erwartet": "problem/installation-fehlgeschlagen-permission-denied-nach-dem-zuruecksetzen", "typ": "tippfehler"}
+{"frage": "synchroniserung bricht imer ab am ende, 0 aufnamen", "erwartet": "problem/synchronisation-bricht-ab-oder-scheitert-dauerhaft", "typ": "tippfehler"}
+{"frage": "beim abholn komt imer bloß ein einziges foto rüber", "erwartet": "problem/nur-ein-bild-wird-synchronisiert", "typ": "tippfehler"}
+{"frage": "braucht man wlan am bienestand?", "erwartet": "faq/brauche-ich-wlan-am-standort", "typ": "tippfehler"}
+{"frage": "wo ist die aufbauanleitng für den kamera topf", "erwartet": "faq/wo-finde-ich-die-aufbauanleitung", "typ": "tippfehler"}
+{"frage": "welches filamnet zum drucken, pla oder petg", "erwartet": "faq/aus-welchem-material-drucke-ich-die-teile", "typ": "tippfehler"}
+{"frage": "live bilt ist ganz violet", "erwartet": "problem/live-bild-violett-ueberstrahlt", "typ": "tippfehler"}
+{"frage": "kann ich mit pasky einlogen", "erwartet": "faq/kann-ich-mich-ohne-passwort-anmelden", "typ": "tippfehler"}
+{"frage": "wofür sind die beobachtunszonen gut, kapier ich nich", "erwartet": "faq/was-sind-beobachtungszonen", "typ": "tippfehler"}
+{"frage": "wespn werden als asiatische horniss erkant, welche einstelung hilft", "erwartet": "faq/der-locktopf-erkennt-wespen-als-asiatische-hornisse-was-kann-ich-tun", "typ": "tippfehler"}
+{"frage": "bilder ganz dunkl im schaten", "erwartet": "problem/bilder-sehr-dunkel-vor-allem-wenn-der-locktopf-im-schatten-steht", "typ": "tippfehler"}
+{"frage": "wie kom ich in die einstelungen vom topf", "erwartet": "faq/wo-stelle-ich-den-locktopf-ein", "typ": "tippfehler"}
+{"frage": "wlan einrichen beim locktopf wie", "erwartet": "faq/wie-richte-ich-das-wlan-des-locktopfs-ein", "typ": "tippfehler"}
+{"frage": "mailadrese vom konto änden", "erwartet": "faq/wie-aendere-ich-meine-e-mail-adresse", "typ": "tippfehler"}
+{"frage": "is hivora sense opensource", "erwartet": "faq/ist-hivora-sense-open-source", "typ": "tippfehler"}
+{"frage": "und wie krieg ich dann die bilder?", "erwartet": "faq/wie-funktioniert-die-uebernahme-der-daten-mit-der-app", "typ": "folgefrage", "kontext": "Am Bienenstand gibt es kein WLAN, geht der Locktopf da trotzdem?"}
+{"frage": "und wo stell ich das um?", "erwartet": "faq/wo-stelle-ich-den-locktopf-ein", "typ": "folgefrage", "kontext": "Kann der Topf auch nur Asiatische Hornissen speichern und keine Wespen?"}
+{"frage": "und wenn ich doch eine größere habe?", "erwartet": "faq/welche-sd-karte-brauche-ich", "typ": "folgefrage", "kontext": "Wie groß darf die SD-Karte im Locktopf sein?"}
+{"frage": "welche taugt da am besten?", "erwartet": "faq/meine-powerbank-schaltet-sich-nachts-ab-was-tun", "typ": "folgefrage", "kontext": "Ich will den Locktopf mit einer Powerbank betreiben."}
+{"frage": "und wo meld ich das dann?", "erwartet": "faq/kann-ich-auch-ein-nest-melden", "typ": "folgefrage", "kontext": "Ich hab ein Hornissennest im Apfelbaum gefunden."}
+{"frage": "geht das auch ohne kabel?", "erwartet": "faq/wie-aktualisiere-ich-die-software-des-locktopfs", "typ": "folgefrage", "kontext": "Wie spiele ich die neue Software auf den Locktopf?"}
+{"frage": "und was ist dann mit meinen töpfen?", "erwartet": "faq/ich-habe-ein-neues-handy-was-passiert-mit-meinen-daten", "typ": "folgefrage", "kontext": "Ich bekomme nächste Woche ein neues Handy."}
+{"frage": "und welche hab ich?", "erwartet": "faq/was-bedeutet-rev-a-rev-b-oder-rev-c", "typ": "folgefrage", "kontext": "Es gibt doch verschiedene Kameras für das XIAO-Board, oder?"}
+{"frage": "Gibt es HornetLog auch auf Französisch?", "erwartet": "unbekannt", "typ": "direkt"}
+{"frage": "Wie viele Locktöpfe kann ich höchstens in meinem Konto anlegen?", "erwartet": "unbekannt", "typ": "direkt"}
+{"frage": "Kann ich alle Fotos von hivora.eu als CSV oder ZIP exportieren?", "erwartet": "unbekannt", "typ": "direkt"}
+{"frage": "Gibt es für hivora.eu eine Schnittstelle, damit ich die Daten in mein eigenes Programm holen kann?", "erwartet": "unbekannt", "typ": "direkt"}
+{"frage": "Welchen Lockstoff nehmt ihr? Hast du ein Rezept?", "erwartet": "unbekannt", "typ": "umgangssprache"}
+{"frage": "In welcher Höhe soll ich den Locktopf aufhängen?", "erwartet": "unbekannt", "typ": "direkt"}
+{"frage": "Kann der Topf den Winter über draußen bleiben oder muss ich ihn reinholen?", "erwartet": "unbekannt", "typ": "direkt"}
+{"frage": "Hält das Gehäuse einen richtigen Platzregen aus?", "erwartet": "unbekannt", "typ": "direkt"}
+{"frage": "Darf ich den Topf in einem Naturschutzgebiet aufstellen?", "erwartet": "unbekannt", "typ": "direkt"}
+{"frage": "Wie lange bleiben meine Fotos auf hivora.eu gespeichert, bevor sie gelöscht werden?", "erwartet": "unbekannt", "typ": "direkt"}
+{"frage": "Kann ich meinen Locktopf mit einem Imkerkollegen teilen, sodass wir beide die Bilder sehen?", "erwartet": "unbekannt", "typ": "direkt"}
+{"frage": "Kann ich in der Hornissen-App einen Dunkelmodus einschalten?", "erwartet": "unbekannt", "typ": "direkt"}
+{"frage": "kann man in hornetlog die schrift größer machen, ich seh so schlecht", "erwartet": "unbekannt", "typ": "umgangssprache"}
+{"frage": "Wie viel Garantie gebt ihr auf die Elektronik?", "erwartet": "unbekannt", "typ": "direkt"}
+{"frage": "Kann der Locktopf auch ein Geräusch machen, um die Hornissen zu vertreiben?", "erwartet": "unbekannt", "typ": "direkt"}
+{"frage": "Wie weit reicht das Bluetooth vom Topf, wie nah muss ich ran?", "erwartet": "unbekannt", "typ": "direkt"}
+{"frage": "Wie wird das Wetter am Wochenende?", "erwartet": "unbekannt", "typ": "fachfremd"}
+{"frage": "Regnet es morgen in Freiburg?", "erwartet": "unbekannt", "typ": "fachfremd"}
+{"frage": "Wie lange lebt eine Wespenkönigin?", "erwartet": "unbekannt", "typ": "fachfremd"}
+{"frage": "Warum sind Wespen im Spätsommer so aggressiv?", "erwartet": "unbekannt", "typ": "fachfremd"}
+{"frage": "Wie unterscheide ich eine Hornisse von einer Hornissenschwebfliege?", "erwartet": "unbekannt", "typ": "fachfremd"}
+{"frage": "Wann ist der beste Zeitpunkt für die Oxalsäurebehandlung gegen Varroa?", "erwartet": "unbekannt", "typ": "fachfremd"}
+{"frage": "wie mach ich am besten einen ableger im mai", "erwartet": "unbekannt", "typ": "fachfremd"}
+{"frage": "Ab welchem Wassergehalt darf ich den Honig schleudern?", "erwartet": "unbekannt", "typ": "fachfremd"}
+{"frage": "Wie viel Zuckerwasser brauche ich zum Einfüttern pro Volk?", "erwartet": "unbekannt", "typ": "fachfremd"}
+{"frage": "Welche Stockwaage könnt ihr empfehlen?", "erwartet": "unbekannt", "typ": "fachfremd"}
+{"frage": "Wie verbinde ich meine BeeHero-Sensoren mit dem Handy?", "erwartet": "unbekannt", "typ": "fachfremd"}
+{"frage": "Wo bekomme ich günstig Mittelwände?", "erwartet": "unbekannt", "typ": "fachfremd"}
+{"frage": "Was kostet ein Bienenvolk auf Zander im Frühjahr?", "erwartet": "unbekannt", "typ": "fachfremd"}
+{"frage": "Wie viel kostet eine 32-GB-SD-Karte im Elektromarkt?", "erwartet": "unbekannt", "typ": "fachfremd"}
+{"frage": "Was ist ein gutes Rezept für Honigkuchen?", "erwartet": "unbekannt", "typ": "fachfremd"}
+{"frage": "Kannst du mir einen Witz über Bienen erzählen?", "erwartet": "unbekannt", "typ": "fachfremd"}
+{"frage": "Wie installiere ich WhatsApp auf meinem neuen Handy?", "erwartet": "unbekannt", "typ": "fachfremd"}
+{"frage": "Wie viele Eier legt eine Bienenkönigin am Tag?", "erwartet": "unbekannt", "typ": "fachfremd"}
+{"frage": "Ist ein Hornissenstich gefährlicher als ein Bienenstich?", "erwartet": "unbekannt", "typ": "fachfremd"}
+{"frage": "Welche Pflanzen soll ich für meine Bienen im Garten säen?", "erwartet": "unbekannt", "typ": "fachfremd"}
