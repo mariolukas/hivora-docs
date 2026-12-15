@@ -55,6 +55,7 @@ def test_duplicate_ids_fail(tmp_path):
     d.mkdir()
     (d / "support-faq.md").write_text(
         "# T\n\n## Allgemein\n\n### Was kostet's?\n\na\n\n### Was kostet s\n\nb\n", "utf-8")
+    (d / "bekannte-probleme-und-loesungen.md").write_text("# P\n", "utf-8")
     with pytest.raises(ValueError, match="Was kostet"):
         extract_entries(tmp_path)
 
@@ -86,3 +87,47 @@ def test_real_knowledge_counts():
     data = json.loads((CACHE / "knowledge.de.json").read_text("utf-8"))
     assert sum(d["art"] == "faq" for d in data) >= 60
     assert sum(d["art"] == "problem" for d in data) >= 10
+
+
+def _faq_and_problem(tmp_path, problem_body):
+    d = tmp_path / "04-Anleitungen"
+    d.mkdir()
+    (d / "support-faq.md").write_text("# T\n\n## Allgemein\n\n### F\n\na\n", "utf-8")
+    (d / "bekannte-probleme-und-loesungen.md").write_text(
+        "# P\n\n## S\n\n### Ein Problem\n\n| | |\n| --- | --- |\n" + problem_body, "utf-8")
+    return tmp_path
+
+
+def _geloest(tmp_path, stand_row):
+    root = _faq_and_problem(tmp_path, "| **Symptom** | x |\n" + stand_row)
+    return next(e for e in extract_entries(root) if e.art == "problem").geloest
+
+
+@pytest.mark.parametrize("row,expected", [
+    ("| **Stand** | behoben ab 1.6.0 |\n", True),
+    ("| **Stand** | **Gelöst.** ok |\n", True),
+    ("| **Stand** | Lösung vorhanden. Details |\n", True),
+    ("| **Stand** | Im gemeldeten Fall gelöst (11.11.2026) |\n", False),
+    ("| **Stand** | **offen** |\n", False),
+    ("", False),
+])
+def test_stand_prefixes(tmp_path, row, expected):
+    assert _geloest(tmp_path, row) is expected
+
+
+def test_user_report_rows_are_dropped(tmp_path):
+    root = _faq_and_problem(tmp_path, (
+        "| **Symptom** | s |\n| **Lösung (Nutzerbericht)** | geheimer Tipp |\n"
+        "| **Nutzerbericht** | noch ein Tipp |\n| **Lösung** | bare |\n"
+        "| **Lösung (Hivora-Team)** | team |\n| **Stand** | offen |\n"))
+    text = next(e for e in extract_entries(root) if e.art == "problem").text
+    assert "Nutzerbericht" not in text and "geheimer" not in text and "bare" not in text
+    assert "**Lösung (Hivora-Team):** team" in text and "**Symptom:** s" in text
+
+
+@pytest.mark.parametrize("missing", ["support-faq.md", "bekannte-probleme-und-loesungen.md"])
+def test_missing_page_raises(tmp_path, missing):
+    root = _faq_and_problem(tmp_path, "| **Symptom** | x |\n")
+    (root / "04-Anleitungen" / missing).unlink()
+    with pytest.raises(FileNotFoundError):
+        extract_entries(root)

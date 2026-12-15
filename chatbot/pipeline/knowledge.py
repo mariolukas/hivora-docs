@@ -12,7 +12,10 @@ FAQ_PAGE = "04-Anleitungen/support-faq.md"
 PROBLEM_PAGE = "04-Anleitungen/bekannte-probleme-und-loesungen.md"
 
 FORBIDDEN = ("sources:", "[^", "mailbox:", "repo:", "freigabe: intern")
-PROBLEM_FIELDS = ("Symptom", "Ursache", "Hinweis", "Prüfen", "Lösung", "Workaround", "Stand")
+# Exact labels only: user reports ("Nutzerbericht", "Lösung (Nutzerbericht)") are not
+# team-verified and must not enter the entry text.
+PROBLEM_FIELDS = ("Symptom", "Ursache", "Hinweis", "Prüfen", "Lösung (Hivora-Team)",
+                  "Workaround (Hivora-Team)", "Stand")
 SOLVED_PREFIXES = ("gelöst", "behoben", "lösung vorhanden")
 
 _ROW = re.compile(r"^\|\s*\*\*(.+?)\*\*\s*\|\s*(.*?)\s*\|\s*$")
@@ -80,7 +83,7 @@ def _problem(body: str) -> tuple[str, bool] | None:
         return None
     parts, stand = [], ""
     for label, value in rows:
-        if not label.startswith(PROBLEM_FIELDS):
+        if label not in PROBLEM_FIELDS:
             continue
         parts.append(f"**{label}:** {value}")
         if label == "Stand":
@@ -101,19 +104,20 @@ def extract_entries(excerpt: Path) -> list[Entry]:
         entries.append(e)
 
     faq = excerpt / FAQ_PAGE
-    if faq.exists():
-        for h2, h3, body in _sections(faq):
-            add(Entry("faq/" + slug(h3), "faq", _produkt(h2), h3, body,
-                      f"/{FAQ_PAGE}#{slug(h3)}", None))
     prob = excerpt / PROBLEM_PAGE
-    if prob.exists():
-        for h2, h3, body in _sections(prob):
-            parsed = _problem(body)
-            if parsed is None:
-                continue
-            text, solved = parsed
-            add(Entry("problem/" + slug(h3), "problem", _produkt(h2), h3, text,
-                      f"/{PROBLEM_PAGE}#{slug(h3)}", solved))
+    for page in (faq, prob):
+        if not page.exists():
+            raise FileNotFoundError(f"excerpt page missing: {page}")
+    for h2, h3, body in _sections(faq):
+        add(Entry("faq/" + slug(h3), "faq", _produkt(h2), h3, body,
+                  f"/{FAQ_PAGE}#{slug(h3)}", None))
+    for h2, h3, body in _sections(prob):
+        parsed = _problem(body)
+        if parsed is None:
+            continue
+        text, solved = parsed
+        add(Entry("problem/" + slug(h3), "problem", _produkt(h2), h3, text,
+                  f"/{PROBLEM_PAGE}#{slug(h3)}", solved))
     return entries
 
 

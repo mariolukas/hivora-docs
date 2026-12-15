@@ -1,10 +1,74 @@
 [
-  {"in": "Lockstoff ÜBERPRÜFEN!", "out": "lockstoff ueberpruefen"},
-  {"in": "  Was   kostet’s? ", "out": "was kostet s"},
-  {"in": "Größe der Straße", "out": "groesse der strasse"},
-  {"in": "Live-Bild (Rev. B)", "out": "live bild rev b"},
-  {"in": "Ärger, Öl & Übung", "out": "aerger oel uebung"},
-  {"in": "Nachtmodus: 45 Minuten", "out": "nachtmodus 45 minuten"},
-  {"in": "Locktopf „offline“", "out": "locktopf offline"},
-  {"in": "", "out": ""}
+  {
+    "in": "Lockstoff ÜBERPRÜFEN!",
+    "out": "lockstoff ueberpruefen"
+  },
+  {
+    "in": "  Was   kostet’s? ",
+    "out": "was kostet s"
+  },
+  {
+    "in": "Größe der Straße",
+    "out": "groesse der strasse"
+  },
+  {
+    "in": "Live-Bild (Rev. B)",
+    "out": "live bild rev b"
+  },
+  {
+    "in": "Ärger, Öl & Übung",
+    "out": "aerger oel uebung"
+  },
+  {
+    "in": "Nachtmodus: 45 Minuten",
+    "out": "nachtmodus 45 minuten"
+  },
+  {
+    "in": "Locktopf „offline“",
+    "out": "locktopf offline"
+  },
+  {
+    "in": "",
+    "out": ""
+  },
+  {
+    "in": "Müll",
+    "out": "muell"
+  },
+  {
+    "in": "Café Crème",
+    "out": "café crème"
+  },
+  {
+    "in": "foo_bar",
+    "out": "foo bar"
+  },
+  {
+    "in": "a\tb\nc",
+    "out": "a b c"
+  },
+  {
+    "in": "Version 1.5.0",
+    "out": "version 1 5 0"
+  },
+  {
+    "in": "don't",
+    "out": "don t"
+  },
+  {
+    "in": "Привет Мир 42",
+    "out": "привет мир 42"
+  },
+  {
+    "in": "日本語 テスト",
+    "out": "日本語 テスト"
+  },
+  {
+    "in": "١٢٣ x",
+    "out": "١٢٣ x"
+  },
+  {
+    "in": "Größe",
+    "out": "groesse"
+  }
 ]
