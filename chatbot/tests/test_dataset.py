@@ -102,3 +102,74 @@ def test_build_skips_failed_entry_without_checkpoint(tmp_path):
     assert rows[0]["text"] == "Wie lange hält die Powerbank?"  # title (plus typos) only
     assert stats["failed"] == ["faq/x"]
     assert not cp.exists()
+
+
+# --- strict generation (round 2) ---
+
+def entries3():
+    return [
+        Entry("faq/akku", "faq", "sense", "Wie lange hält die Powerbank?", "Etwa zwei Wochen am Locktopf.", "/q#a", None),
+        Entry("faq/akku-nacht", "faq", "sense", "Powerbank schaltet nachts ab", "Die Powerbank schaltet bei wenig Strom ab.", "/q#b", None),
+        Entry("faq/app", "faq", "app", "Kostet die App etwas?", "Nein, HornetLog ist kostenlos.", "/q#c", None),
+    ]
+
+
+def test_nachbarn_ranks_by_token_overlap_and_excludes_self():
+    nb = dataset.nachbarn(entries3(), k=2)
+    assert nb["faq/akku"][0] == "Powerbank schaltet nachts ab"
+    assert "Wie lange hält die Powerbank?" not in nb["faq/akku"]
+    assert len(nb["faq/app"]) == 2
+
+
+def test_fragen_streng_prompt_names_product_and_neighbours():
+    seen = {}
+
+    def complete(system, user, config=None):
+        seen["system"], seen["user"] = system, user
+        return '["Wie lange läuft der Locktopf mit einer Powerbank?"]'
+
+    e = entries3()[0]
+    out = dataset.fragen_streng(e, 5, ["Powerbank schaltet nachts ab"], complete)
+    assert out == ["Wie lange läuft der Locktopf mit einer Powerbank?"]
+    assert "Powerbank schaltet nachts ab" in seen["user"]
+    assert dataset.PRODUKTE["sense"] in seen["user"]
+    assert "für sich allein" in seen["system"]
+
+
+def test_luecken_prompt_lists_all_titles():
+    seen = {}
+
+    def complete(system, user, config=None):
+        seen["user"] = user
+        return '["Gibt es die App auf Klingonisch?"]'
+
+    out = dataset.luecken(entries3(), 3, complete)
+    assert out == ["Gibt es die App auf Klingonisch?"]
+    for e in entries3():
+        assert e.titel in seen["user"]
+
+
+def test_build_dataset_strict_uses_strict_generators_and_extra_negatives():
+    def complete(system, user, config=None):
+        if "fachfremde" in user:
+            return '["Wie wird das Wetter?"]'
+        if "nicht beantwortet" in user:
+            return '["Gibt es die App auf Klingonisch?"]'
+        return '["Frage A zum Locktopf", "Frage B zum Locktopf"]' if "Locktopf" in user else '["Frage zur App"]'
+
+    stats = {}
+    rows = dataset.build_dataset(entries3(), [], n_para=2, n_typo=0, n_neg=1, n_luecken=1,
+                                 complete=complete, streng=True, stats=stats)
+    neg = {r["text"] for r in rows if r["id"] == "unbekannt"}
+    assert neg == {"Wie wird das Wetter?", "Gibt es die App auf Klingonisch?"}
+    assert stats["luecken"] == 1
+    assert {"text": "Wie lange hält die Powerbank?", "id": "faq/akku"} in rows  # title kept
+
+
+def test_leak_guard_is_order_insensitive_and_catches_subsets():
+    # same words in another order, plus one extra word: Jaccard 0.8 -> dropped
+    testset = [{"frage": "hält die powerbank wie lange", "erwartet": "faq/x", "typ": "direkt"}]
+    rows = dataset.build_dataset(
+        [entry()], testset, n_para=1, n_typo=0, n_neg=0,
+        complete=fake('["Wann ist der Akku leer?"]'))
+    assert "Wie lange hält die Powerbank?" not in [r["text"] for r in rows]

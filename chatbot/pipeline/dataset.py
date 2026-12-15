@@ -32,6 +32,46 @@ NEG_SYSTEM = (
 )
 
 
+# Round 2: stricter prompts. Every question must stand alone and name the device or feature.
+PRODUKTE = {
+    "app": "die kostenlose App HornetLog (Hornissen-App) zum Melden von Sichtungen",
+    "sense": "Hivora Sense, der selbst gebaute Kamera-Locktopf (ESP32-Kamera, Gerätesoftware, "
+             "WLAN, SD-Karte, Powerbank, 3D-Druckteile)",
+    "cloud": "die Webseite hivora.eu mit Benutzerkonto",
+    "allgemein": "Hivora allgemein (App HornetLog, Kamera-Locktopf Hivora Sense, Webseite hivora.eu)",
+}
+STRENG_SYSTEM = (
+    "Du erzeugst Trainingsdaten für den Support-Chatbot von Hivora. Zu Hivora gehören die "
+    "kostenlose App HornetLog zum Melden der Asiatischen Hornisse, der selbst gebaute "
+    "Kamera-Locktopf Hivora Sense und die Webseite hivora.eu mit Benutzerkonto. Du bekommst "
+    "EINEN Wissenseintrag und schreibst Fragen und Problembeschreibungen echter Nutzer, die "
+    "genau dieser Eintrag beantwortet.\n"
+    "Regeln:\n"
+    "1. Jede Frage ist für sich allein verständlich, ohne vorheriges Gespräch. Keine Bezüge wie "
+    "„da“, „das dort“, „dieser Weg“, „die Sichtung“ ohne zu sagen, worum es geht.\n"
+    "2. Jede Frage nennt das Gerät oder die Funktion: App/HornetLog, Locktopf (Laien sagen auch "
+    "Topf, Kameratopf, Kamera, Gerät, Falle), Webseite/Konto, Karte, Sichtung/Meldung, Nest, "
+    "Software/Firmware, Powerbank/Akku, SD-Karte, WLAN, Live-Bild usw.\n"
+    "3. Decke die Situationen, Ursachen, Schritte und Details aus dem Eintragstext ab, nicht nur "
+    "Umformulierungen des Titels. Schildere auch Symptome aus Nutzersicht („bei mir passiert …“).\n"
+    "4. Mische die Tonlage: ein Drittel ganze, höfliche Sätze, ein Drittel umgangssprachlich und "
+    "knapp (gern klein geschrieben, ohne Satzzeichen), ein Drittel Stichworte oder sehr kurze "
+    "Fragen. Ab und zu ein Tippfehler. Nutze Alltagswörter statt der Wörter aus dem Titel.\n"
+    "5. Keine Frage darf besser zu einem der genannten anderen Einträge passen.\n"
+    "6. Erfinde nichts, was dem Eintrag widerspricht.\n"
+    "Antworte nur mit einer JSON-Liste von Strings, ohne weiteren Text."
+)
+LUECKEN_SYSTEM = (
+    "Du erzeugst Trainingsdaten für den Support-Chatbot von Hivora (App HornetLog zum Melden "
+    "der Asiatischen Hornisse, Kamera-Locktopf Hivora Sense, Webseite hivora.eu). Der Chatbot "
+    "kennt nur die aufgelisteten Einträge. Schreibe realistische Nutzerfragen zu Hivora, zur App, "
+    "zum Locktopf oder zur Webseite, die KEINER dieser Einträge beantwortet (zum Beispiel "
+    "Sprachen, Grenzen, Preise von Zubehör, Pflege, Zubehör, Datenexport, Funktionen, die es "
+    "nicht gibt). Jede Frage ist für sich allein verständlich. Mische ganze Sätze, Umgangssprache "
+    "und kurze Fragen. Antworte nur mit einer JSON-Liste von Strings, ohne weiteren Text."
+)
+
+
 def _llm():
     """Import tools/llm.py lazily: only real generation needs it, tests use fakes."""
     import llm
@@ -86,6 +126,42 @@ def fachfremd(n: int, complete=None, avoid: list[str] = ()) -> list[str]:
         user += "\n\nDiese gibt es schon, nicht wiederholen:\n"
         user += json.dumps(list(avoid)[-40:], ensure_ascii=False)
     return _clean(_first_list(_complete(complete)(NEG_SYSTEM, user)), {normalize(a) for a in avoid})
+
+
+def nachbarn(entries, k: int = 6) -> dict[str, list[str]]:
+    """Titles of the k entries with the highest token overlap (titel + text), per entry id."""
+    toks = {e.id: _tokens(e.titel + " " + e.text) for e in entries}
+    out = {}
+    for e in entries:
+        ranked = sorted((o for o in entries if o.id != e.id),
+                        key=lambda o: (-_jaccard(toks[e.id], toks[o.id]), o.id))
+        out[e.id] = [o.titel for o in ranked[:k]]
+    return out
+
+
+def fragen_streng(entry: Entry, n: int, nachbar_titel: list[str], complete=None,
+                  avoid: list[str] = ()) -> list[str]:
+    """Stand-alone user questions for one entry (round-2 prompt)."""
+    user = (f"Produkt: {PRODUKTE.get(entry.produkt, PRODUKTE['allgemein'])}\n"
+            f"Eintrag: {entry.titel}\n\n{entry.text}\n\n"
+            "Andere Einträge, die NICHT gemeint sind:\n"
+            + "".join(f"- {t}\n" for t in nachbar_titel)
+            + f"\nSchreibe {n} verschiedene Fragen zu diesem Eintrag als JSON-Liste von Strings.")
+    if avoid:
+        user += "\n\nDiese Formulierungen gibt es schon, nicht wiederholen:\n"
+        user += json.dumps(list(avoid), ensure_ascii=False)
+    return _clean(_first_list(_complete(complete)(STRENG_SYSTEM, user)), {normalize(a) for a in avoid})
+
+
+def luecken(entries, n: int, complete=None, avoid: list[str] = ()) -> list[str]:
+    """In-domain questions that no entry answers (labelled unbekannt)."""
+    user = ("Einträge:\n" + "".join(f"- {e.titel}\n" for e in entries)
+            + f"\nSchreibe {n} Fragen, die von diesen Einträgen nicht beantwortet werden, "
+            "als JSON-Liste von Strings.")
+    if avoid:
+        user += "\n\nDiese gibt es schon, nicht wiederholen:\n"
+        user += json.dumps(list(avoid)[-60:], ensure_ascii=False)
+    return _clean(_first_list(_complete(complete)(LUECKEN_SYSTEM, user)), {normalize(a) for a in avoid})
 
 
 def _swap(text, rng):
@@ -176,15 +252,28 @@ def _gather(n: int, ask, tries: int = 4) -> list[str]:
     return got[:n]
 
 
+LUECKEN_KEY = "unbekannt/luecken"
+
+
 def build_dataset(entries, testset, n_para=30, n_typo=5, n_neg=150, seed=15,
                   complete=None, checkpoint: Path | None = None,
-                  stats: dict | None = None, log=lambda msg: None) -> list[dict]:
+                  stats: dict | None = None, log=lambda msg: None,
+                  streng: bool = False, n_luecken: int = 0) -> list[dict]:
     """Rows {"text", "id"}; id "unbekannt" marks negatives. Generated texts are
-    checkpointed per entry, so an interrupted run resumes without new LLM calls."""
+    checkpointed per entry, so an interrupted run resumes without new LLM calls.
+    `streng` switches to the round-2 prompt (stand-alone questions, neighbour titles);
+    `n_luecken` adds in-domain questions no entry answers (labelled unbekannt)."""
+    nb = nachbarn(entries) if streng else {}
+
+    def para(e, m, have):
+        if streng:
+            return fragen_streng(e, m, nb[e.id], complete, have)
+        return paraphrasen(e, m, complete, have)
+
     rng = random.Random(seed)
     done = _load_checkpoint(checkpoint)
     stats = {} if stats is None else stats
-    stats.update(generated=0, dup=0, leak=0, per_entry={}, negatives=0, failed=[])
+    stats.update(generated=0, dup=0, leak=0, per_entry={}, negatives=0, luecken=0, failed=[])
     test_tokens = [_tokens(t["frage"]) for t in testset]
     seen: set[str] = set()
     rows: list[dict] = []
@@ -204,7 +293,7 @@ def build_dataset(entries, testset, n_para=30, n_typo=5, n_neg=150, seed=15,
 
     for k, e in enumerate(entries, 1):
         if e.id not in done:
-            done[e.id] = _gather(n_para, lambda m, have: paraphrasen(e, m, complete, have))
+            done[e.id] = _gather(n_para, lambda m, have: para(e, m, have))
             log(f"[{k}/{len(entries)}] {e.id}: {len(done[e.id])} paraphrases")
             if done[e.id]:
                 _save(checkpoint, e.id, done[e.id])
@@ -229,7 +318,17 @@ def build_dataset(entries, testset, n_para=30, n_typo=5, n_neg=150, seed=15,
         stats["generated"] += len(done.get(UNKNOWN, []))
         for t in done.get(UNKNOWN, []):
             add(t, UNKNOWN)
-        stats["negatives"] = sum(r["id"] == UNKNOWN for r in rows)
+    if n_luecken:
+        if LUECKEN_KEY not in done:
+            done[LUECKEN_KEY] = _gather(n_luecken, lambda m, have: luecken(entries, m, complete, have))
+            log(f"luecken: {len(done[LUECKEN_KEY])}")
+            if done[LUECKEN_KEY]:
+                _save(checkpoint, LUECKEN_KEY, done[LUECKEN_KEY])
+            else:
+                stats["failed"].append(LUECKEN_KEY)
+        stats["generated"] += len(done.get(LUECKEN_KEY, []))
+        stats["luecken"] = sum(add(t, UNKNOWN) for t in done.get(LUECKEN_KEY, []))
+    stats["negatives"] = sum(r["id"] == UNKNOWN for r in rows)
     return rows
 
 
@@ -248,15 +347,21 @@ def robust_complete(system: str, user: str, config=None, tries: int = 3) -> str:
     return ""
 
 
-def main(knowledge: Path, testset: Path, out_dir: Path) -> None:
+def main(knowledge: Path, testset: Path, out_dir: Path, streng: bool = False) -> None:
+    """`streng`: round-2 prompts, 40 questions + 8 typos per entry, in-domain negatives;
+    checkpoint .cache/dataset-raw-streng.jsonl (round 1: .cache/dataset-raw.jsonl)."""
     import time
     entries = [Entry(**e) for e in json.loads(knowledge.read_text(encoding="utf-8"))]
     tests = load_testset(testset)
     out_dir.mkdir(parents=True, exist_ok=True)
     stats: dict = {}
     t0 = time.time()
-    rows = build_dataset(entries, tests, complete=robust_complete, checkpoint=out_dir.parent.parent / ".cache" / "dataset-raw.jsonl",
-                         stats=stats, log=lambda m: print(m, flush=True))
+    cache = Path(__file__).resolve().parent.parent / ".cache"
+    kw = dict(streng=True, n_para=40, n_typo=8, n_luecken=150,
+              checkpoint=cache / "dataset-raw-streng.jsonl") if streng else dict(
+              checkpoint=cache / "dataset-raw.jsonl")
+    rows = build_dataset(entries, tests, complete=robust_complete, stats=stats,
+                         log=lambda m: print(m, flush=True), **kw)
     stats["seconds"] = round(time.time() - t0)
     stats["rows"] = len(rows)
     (out_dir / "train.de.jsonl").write_text(
@@ -267,4 +372,4 @@ def main(knowledge: Path, testset: Path, out_dir: Path) -> None:
 
 
 if __name__ == "__main__":
-    main(Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3]))
+    main(Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3]), "--streng" in sys.argv[4:])
