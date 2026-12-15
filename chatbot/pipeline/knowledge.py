@@ -14,7 +14,7 @@ PROBLEM_PAGE = "04-Anleitungen/bekannte-probleme-und-loesungen.md"
 FORBIDDEN = ("sources:", "[^", "mailbox:", "repo:", "freigabe: intern")
 # Exact labels only: user reports ("Nutzerbericht", "Lösung (Nutzerbericht)") are not
 # team-verified and must not enter the entry text.
-PROBLEM_FIELDS = ("Symptom", "Ursache", "Hinweis", "Prüfen", "Lösung (Hivora-Team)",
+PROBLEM_FIELDS = ("Symptom", "Ursache", "Hinweis", "Prüfen", "Lösung", "Lösung (Hivora-Team)",
                   "Workaround (Hivora-Team)", "Stand")
 SOLVED_PREFIXES = ("gelöst", "behoben", "lösung vorhanden")
 

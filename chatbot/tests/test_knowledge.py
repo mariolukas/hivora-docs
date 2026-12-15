@@ -121,7 +121,8 @@ def test_user_report_rows_are_dropped(tmp_path):
         "| **Nutzerbericht** | noch ein Tipp |\n| **Lösung** | bare |\n"
         "| **Lösung (Hivora-Team)** | team |\n| **Stand** | offen |\n"))
     text = next(e for e in extract_entries(root) if e.art == "problem").text
-    assert "Nutzerbericht" not in text and "geheimer" not in text and "bare" not in text
+    assert "Nutzerbericht" not in text and "geheimer" not in text
+    assert "**Lösung:** bare" in text
     assert "**Lösung (Hivora-Team):** team" in text and "**Symptom:** s" in text
 
 
