@@ -4,7 +4,7 @@ VAULT ?= ../../hivora-obsidian/Hivora
 EXCERPT ?= .cache/excerpt
 PY ?= ../.venv/bin/python
 
-.PHONY: excerpt knowledge test dataset dataset-streng trainset train export testset poc poc-static ralf-sync ralf-fetch dialoge dialog-entwurf
+.PHONY: excerpt knowledge test dataset dataset-streng trainset train export testset poc poc-static poc-static-check ralf-sync ralf-fetch dialoge dialog-entwurf
 
 # LLM settings for the dataset target, see tools/llm.env.example. Values from the
 # environment win. Never commit .llm.env.
@@ -30,7 +30,7 @@ excerpt:
 knowledge:
 	$(PY) -m pipeline.knowledge $(EXCERPT) .cache/knowledge.de.json
 
-test:
+test: poc-static-check
 	$(PY) -m pytest tests
 
 # Round 1 (kept as data/train/runde1.de.jsonl): paraphrases, typos and negatives via the LLM.
@@ -81,17 +81,26 @@ testset:
 # Build the PoC page bundles (poc/public/*.js, committed because RTD has no Node).
 poc: testset
 	$(NODE) poc/build.mjs
+	$(MAKE) poc-static
 
 # Ship the PoC page inside the Sphinx output (docs/_static/ is copied verbatim, RTD has no Node).
 # Wipes the target first; leaves out local draft dialogs; fails if non-public front matter leaked.
 # Built .js may contain the regex `[^` and is not scanned.
 POC_STATIC ?= ../docs/_static/chatbot-poc
+POC_SELECT = git ls-files -co --exclude-standard poc/public | grep -v '\.entwurf\.json$$' | sed 's|^poc/public/||'
 poc-static:
 	rm -rf $(POC_STATIC)
 	mkdir -p $(POC_STATIC)
-	git ls-files -co --exclude-standard poc/public | grep -v '\.entwurf\.json$$' | sed 's|^poc/public/||' | rsync -a --files-from=- poc/public/ $(POC_STATIC)/
+	$(POC_SELECT) | rsync -a --files-from=- poc/public/ $(POC_STATIC)/
 	@if grep -rlE 'sources:|mailbox:|repo:|freigabe: intern' --include='*.json' --include='*.html' $(POC_STATIC); then \
 		echo "poc-static: forbidden string in the files above"; rm -rf $(POC_STATIC); exit 1; fi
+
+# Fails if the committed static copy differs from what poc-static would produce (run by `make test`).
+poc-static-check:
+	@tmp=$$(mktemp -d) && $(POC_SELECT) | rsync -a --files-from=- poc/public/ $$tmp/ && \
+	if diff -r $$tmp $(POC_STATIC) >/dev/null 2>&1; then rm -rf $$tmp; else \
+		diff -rq $$tmp $(POC_STATIC); rm -rf $$tmp; \
+		echo "poc-static-check: $(POC_STATIC) is out of date, run: make -C chatbot poc-static"; exit 1; fi
 
 # Mirror the working tree to R.A.L.F. (keeps .cache/excerpt, drops other caches/venvs;
 # R.A.L.F. keeps its own .venv, node_modules, .cache/* and .llm.env).
