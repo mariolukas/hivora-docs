@@ -236,7 +236,8 @@ variant on the test set, without a threshold: 0.384 (Neo: 0.390).
 `poc/public/index.html` runs the four recognizers against the test set, each in its own Web
 Worker (`poc/src/worker.ts`, one bundle per variant), and sets `window.__pocErgebnis`.
 
-    make poc                 # test.de.json (Python split) + esbuild -> poc/public/*.js (committed)
+    make poc                 # test.de.json (Python split) + esbuild -> poc/public/*.js (committed), then `make poc-static` copies it to docs/_static/chatbot-poc
+    make poc-static-check    # fails if that copy is stale; runs as part of `make test`, skipped without a git work tree
     npx vitest run           # normalize, auswertung, erkenner, embedding parity
     npx playwright test --project=chromium --project=chromium-unthrottled --project=firefox --project=webkit
 

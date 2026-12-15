@@ -97,9 +97,12 @@ poc-static:
 
 # Fails if the committed static copy differs from what poc-static would produce (run by `make test`).
 poc-static-check:
-	@tmp=$$(mktemp -d) && $(POC_SELECT) | rsync -a --files-from=- poc/public/ $$tmp/ && \
-	if diff -r $$tmp $(POC_STATIC) >/dev/null 2>&1; then rm -rf $$tmp; else \
-		diff -rq $$tmp $(POC_STATIC); rm -rf $$tmp; \
+	@if ! git rev-parse --is-inside-work-tree >/dev/null 2>&1; then \
+		echo "poc-static-check skipped: no git work tree"; exit 0; fi; \
+	tmp=$$(mktemp -d) && trap 'rm -rf "$$tmp"' EXIT && \
+	$(POC_SELECT) | rsync -a --files-from=- poc/public/ $$tmp/ && \
+	if ! diff -r $$tmp $(POC_STATIC) >/dev/null 2>&1; then \
+		diff -rq $$tmp $(POC_STATIC); \
 		echo "poc-static-check: $(POC_STATIC) is out of date, run: make -C chatbot poc-static"; exit 1; fi
 
 # Mirror the working tree to R.A.L.F. (keeps .cache/excerpt, drops other caches/venvs;
