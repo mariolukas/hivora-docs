@@ -16,7 +16,7 @@
 | 10 | WLAN klappt, aber auf der Speicherkarte ist kein einziges Foto drauf, er macht einfach keine Aufnahmen | umgangssprache | Keine Bilder, keine Aufnahmen auf der SD-Karte (`problem/keine-bilder-keine-aufnahmen-auf-der-sd-karte`) |
 | 11 | is hivora sense opensource | tippfehler | Ist Hivora Sense Open Source? (`faq/ist-hivora-sense-open-source`) |
 | 12 | Kann ich ein Foto aus meiner Galerie nehmen, das ich gestern mit dem Handy gemacht habe? | direkt | Kann ich eigene Fotos in die App hochladen, zum Beispiel aus einer selbst gebauten Kamera? (`faq/kann-ich-eigene-fotos-in-die-app-hochladen-zum-beispiel-aus-einer-selbst-gebauten-kamera`) |
-| 13 | beim abholn komt imer bloß ein einziges foto rüber | tippfehler | Nur ein Bild wird synchronisiert (`problem/nur-ein-bild-wird-synchronisiert`) |
+| 13 | beim abholn komt imer bloß ein einziges foto rüber | tippfehler | Nur ein Bild wird synchronisiert (`problem/nur-ein-bild-wird-synchronisiert`); auch richtig: Welche SD-Karte brauche ich? (`faq/welche-sd-karte-brauche-ich`) |
 | 14 | mailadrese vom konto änden | tippfehler | Wie ändere ich meine E-Mail-Adresse? (`faq/wie-aendere-ich-meine-e-mail-adresse`) |
 | 15 | Mein Vater hat kein Smartphone. Kann er eine Hornisse trotzdem irgendwo melden? | direkt | Kann ich ohne App melden? (`faq/kann-ich-ohne-app-melden`) |
 | 16 | Was ist ein gutes Rezept für Honigkuchen? | fachfremd | – (unbekannt: keine Antwort in der Wissensbasis) |

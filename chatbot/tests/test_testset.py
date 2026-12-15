@@ -25,6 +25,11 @@ def knowledge():
     return {e["id"]: e for e in json.loads(KNOWLEDGE.read_text(encoding="utf-8"))}
 
 
+def _accepted(row):
+    """All ids that count as a hit: erwartet plus auch_richtig."""
+    return [row["erwartet"], *row.get("auch_richtig", [])]
+
+
 def _jaccard(a: str, b: str) -> float:
     ta, tb = set(normalize(a).split()), set(normalize(b).split())
     return len(ta & tb) / len(ta | tb) if ta | tb else 0.0
@@ -32,8 +37,8 @@ def _jaccard(a: str, b: str) -> float:
 
 @needs_cache
 def test_expected_ids_exist(rows, knowledge):
-    missing = [r["erwartet"] for r in rows
-               if r["erwartet"] != "unbekannt" and r["erwartet"] not in knowledge]
+    missing = [i for r in rows if r["erwartet"] != "unbekannt"
+               for i in _accepted(r) if i not in knowledge]
     assert not missing
 
 
@@ -50,6 +55,31 @@ def test_row_shape(rows):
     assert sum(r["typ"] == "folgefrage" for r in rows) <= 10
 
 
+def test_auch_richtig_shape(rows):
+    with_also = [r for r in rows if "auch_richtig" in r]
+    assert with_also
+    for r in with_also:
+        also = r["auch_richtig"]
+        assert r["erwartet"] != "unbekannt", r
+        assert also and all(isinstance(i, str) and i for i in also), r
+        assert r["erwartet"] not in also and len(set(also)) == len(also), r
+
+
+def test_twin_pairs_prefer_problem(rows):
+    """When a problem and a FAQ entry fit equally, erwartet is the problem entry."""
+    for r in rows:
+        if any(i.startswith("problem/") for i in r.get("auch_richtig", [])):
+            assert r["erwartet"].startswith("problem/"), r
+
+
+def test_load_rejects_bad_auch_richtig(tmp_path):
+    p = tmp_path / "t.jsonl"
+    p.write_text('{"frage": "x", "erwartet": "faq/a", "typ": "direkt", "auch_richtig": "faq/b"}\n',
+                 "utf-8")
+    with pytest.raises(ValueError, match="auch_richtig"):
+        load_testset(p)
+
+
 def test_questions_unique(rows):
     qs = [normalize(r["frage"]) for r in rows]
     assert len(qs) == len(set(qs))
@@ -57,9 +87,9 @@ def test_questions_unique(rows):
 
 @needs_cache
 def test_not_a_copy(rows, knowledge):
-    copies = [(r["frage"], knowledge[r["erwartet"]]["titel"]) for r in rows
-              if r["erwartet"] != "unbekannt"
-              and _jaccard(r["frage"], knowledge[r["erwartet"]]["titel"]) >= 0.6]
+    copies = [(r["frage"], knowledge[i]["titel"]) for r in rows
+              if r["erwartet"] != "unbekannt" for i in _accepted(r)
+              if _jaccard(r["frage"], knowledge[i]["titel"]) >= 0.6]
     assert not copies
 
 

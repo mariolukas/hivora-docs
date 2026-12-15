@@ -1,4 +1,4 @@
-"""Load the hand-written test questions and split them into calibration and measurement halves."""
+"""Load the hand-written test questions (optional "auch_richtig": equally good ids) and split them into calibration and measurement halves."""
 import hashlib
 import json
 from pathlib import Path
@@ -20,6 +20,10 @@ def load_testset(path: Path) -> list[dict]:
             raise ValueError(f"{path}:{n}: unknown typ {row['typ']!r}")
         if row["typ"] == "folgefrage" and not row.get("kontext"):
             raise ValueError(f"{path}:{n}: folgefrage needs 'kontext'")
+        also = row.get("auch_richtig")
+        if also is not None and (not isinstance(also, list) or not also
+                                 or not all(isinstance(i, str) and i for i in also)):
+            raise ValueError(f"{path}:{n}: 'auch_richtig' must be a non-empty list of ids")
         rows.append(row)
     return rows
 

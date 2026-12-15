@@ -18,6 +18,10 @@ Set `VAULT` to point at another vault, or `EXCERPT` to use an existing excerpt
 Tests that need `.cache/excerpt` or `.cache/knowledge.de.json` are skipped with
 a reason when the cache is missing.
 
+## Test set
+
+`data/test/fragen.de.jsonl`: one question per line with `frage`, `erwartet` (preferred entry id or `unbekannt`), `typ`, optional `kontext` (folgefrage only) and optional `auch_richtig` (ids that answer equally well; the PoC evaluation counts a hit on any id in `erwartet` ∪ `auch_richtig`).
+
 ## Normalization contract
 
 `normalize` (shared with the TypeScript client via `tests/fixtures/normalize.json`):

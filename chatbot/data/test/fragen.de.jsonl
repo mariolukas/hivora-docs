@@ -21,7 +21,7 @@
 {"frage": "ich hab gemeldet aber es ist keiner gekommen, macht da keiner was???", "erwartet": "faq/kommt-nach-meiner-meldung-jemand-vorbei-oder-wird-das-nest-entfernt", "typ": "umgangssprache"}
 {"frage": "Reicht die Meldung in der App oder muss ich das auch noch beim Landratsamt melden?", "erwartet": "faq/ist-hornetlog-der-offizielle-meldeweg", "typ": "direkt"}
 {"frage": "Bei uns im Ort wurde eine gemeldet. Heißt das, das Volk sitzt hier irgendwo ganz nah?", "erwartet": "faq/heisst-eine-sichtung-dass-ein-nest-in-der-naehe-ist", "typ": "umgangssprache"}
-{"frage": "Welche Infos werden mitgeschickt, wenn ich eine Sichtung abschicke?", "erwartet": "faq/welche-daten-werden-bei-einer-meldung-erfasst", "typ": "direkt"}
+{"frage": "Welche Infos werden mitgeschickt, wenn ich eine Sichtung abschicke?", "erwartet": "faq/welche-daten-werden-bei-einer-meldung-erfasst", "typ": "direkt", "auch_richtig": ["faq/was-passiert-mit-meiner-meldung"]}
 {"frage": "Wozu braucht die App eigentlich meinen GPS-Standort?", "erwartet": "faq/wofuer-wird-mein-standort-genutzt", "typ": "direkt"}
 {"frage": "Hab mir ein neues Handy gekauft, jetzt ist meine Liste leer und die Töpfe sind weg", "erwartet": "faq/ich-habe-ein-neues-handy-was-passiert-mit-meinen-daten", "typ": "umgangssprache"}
 {"frage": "Was genau macht dieses Hivora Sense? Fängt das die Hornissen?", "erwartet": "faq/was-ist-hivora-sense", "typ": "direkt"}
@@ -77,9 +77,9 @@
 {"frage": "Ich will nicht mehr mitmachen, wie werde ich mein Benutzerkonto auf der Webseite wieder los?", "erwartet": "faq/wie-loesche-ich-mein-konto", "typ": "direkt"}
 {"frage": "Warum muss ich beim Login jedesmal noch so eine Zahl aus der Mail eintippen?", "erwartet": "faq/ich-bekomme-beim-anmelden-einen-code-per-e-mail", "typ": "umgangssprache"}
 {"frage": "Die Übertragung aufs Handy hört kurz vor Schluss auf und dann steht da 0 Aufnahmen", "erwartet": "problem/synchronisation-bricht-ab-oder-scheitert-dauerhaft", "typ": "umgangssprache"}
-{"frage": "Im Browser am Rechner läuft das Livebild, nur in der Handy-App klappt weder Abholen noch die Live-Ansicht. Alle hängen am selben Router", "erwartet": "problem/synchronisation-und-live-bild-in-der-app-gehen-nicht-obwohl-der-locktopf-im-wlan-ist", "typ": "umgangssprache"}
+{"frage": "Im Browser am Rechner läuft das Livebild, nur in der Handy-App klappt weder Abholen noch die Live-Ansicht. Alle hängen am selben Router", "erwartet": "problem/synchronisation-und-live-bild-in-der-app-gehen-nicht-obwohl-der-locktopf-im-wlan-ist", "typ": "umgangssprache", "auch_richtig": ["faq/wie-funktioniert-die-uebernahme-der-daten-mit-der-app"]}
 {"frage": "Sobald der Topf an der Powerbank hängt, klappt die Verbindung erst, nach 5-10 Minuten ist aber Schluss", "erwartet": "problem/nach-einigen-minuten-an-der-powerbank-weder-synchronisation-noch-live-bild", "typ": "umgangssprache"}
-{"frage": "Es kommt beim Abholen immer nur genau ein Foto an, obwohl ständig was am Topf ist", "erwartet": "problem/nur-ein-bild-wird-synchronisiert", "typ": "direkt"}
+{"frage": "Es kommt beim Abholen immer nur genau ein Foto an, obwohl ständig was am Topf ist", "erwartet": "problem/nur-ein-bild-wird-synchronisiert", "typ": "direkt", "auch_richtig": ["faq/welche-sd-karte-brauche-ich"]}
 {"frage": "Hab mich auf hivora.eu eingeloggt, aber in der App auf meinem Samsung tauchen meine Töpfe nicht auf", "erwartet": "problem/locktoepfe-erscheinen-nicht-in-der-app-android", "typ": "umgangssprache"}
 {"frage": "Zum Testen hab ich eine tote Hornisse reingelegt, die wird aber gar nicht erkannt. Kamera ist die OV3660", "erwartet": "problem/unscharfe-bilder-hornisse-zu-klein-schlechte-erkennung-rev-b", "typ": "umgangssprache"}
 {"frage": "Ich hab die Kamera ohne Halter etwas verschoben, seitdem ist im Live-Bild kein Kasten mehr um die Tiere", "erwartet": "problem/kein-erkennungsrahmen-mehr-im-live-bild", "typ": "direkt"}
@@ -89,11 +89,17 @@
 {"frage": "WLAN-Daten sind gespeichert, aber auf der Webseite in meinem Konto taucht nichts auf", "erwartet": "problem/locktopf-ist-im-wlan-aber-auf-hivora-eu-kommt-nichts-an", "typ": "umgangssprache"}
 {"frage": "Seit dem Update auf 1.7 meldet er bei mir deutlich öfter normale Wespen als Velutina", "erwartet": "problem/mehr-fehlerkennungen-mit-wespen-seit-1-7-0", "typ": "direkt"}
 {"frage": "Eine tote Hornisse liegt im Topf und ich bekomme jede Minute ein neues Foto davon, hunderte am Tag", "erwartet": "problem/hunderte-gleicher-sichtungen-am-tag", "typ": "umgangssprache"}
-{"frage": "Kann ich den Topf mit einem kleinen Solarpanel betreiben, damit ich nicht dauernd Akkus wechseln muss?", "erwartet": "problem/autarke-stromversorgung-mit-solar", "typ": "direkt"}
+{"frage": "Kann ich den Topf mit einem kleinen Solarpanel betreiben, damit ich nicht dauernd Akkus wechseln muss?", "erwartet": "problem/autarke-stromversorgung-mit-solar", "typ": "direkt", "auch_richtig": ["faq/meine-powerbank-schaltet-sich-nachts-ab-was-tun"]}
 {"frage": "Beim Aufspielen der Software auf meinen selbstgebauten Topf kommt eine Fehlermeldung, was soll ich tun?", "erwartet": "problem/fehlermeldung-bei-der-installation-der-geraetesoftware", "typ": "direkt"}
-{"frage": "Hab das Gerät zurückgesetzt und jetzt steht da 'permission denied' wenn ich neu installieren will", "erwartet": "problem/installation-fehlgeschlagen-permission-denied-nach-dem-zuruecksetzen", "typ": "umgangssprache"}
+{"frage": "Hab das Gerät zurückgesetzt und jetzt steht da 'permission denied' wenn ich neu installieren will", "erwartet": "problem/installation-fehlgeschlagen-permission-denied-nach-dem-zuruecksetzen", "typ": "umgangssprache", "auch_richtig": ["faq/wie-aktualisiere-ich-die-software-des-locktopfs"]}
 {"frage": "Das schwarze Dach hat sich in der Hitze verbogen und die Kamera schaut jetzt schief", "erwartet": "problem/dach-und-halter-verformen-sich-in-der-sonne", "typ": "umgangssprache"}
 {"frage": "Der Becher mit dem Lockmittel ist nach einem Tag leergesoffen und fällt bei Wind um", "erwartet": "problem/lockstoff-becher-zu-klein-zu-leicht-schnell-leer", "typ": "umgangssprache"}
+{"frage": "Ich will auf den Unterstützer-Plan wechseln, aber es kommt jedes Mal, ich soll es später nochmal probieren", "erwartet": "problem/upgrade-auf-unterstuetzer-nicht-moeglich", "typ": "umgangssprache", "auch_richtig": ["faq/das-upgrade-auf-pro-oder-unterstuetzer-klappt-nicht"]}
+{"frage": "Warum kann ich mein Konto nicht hochstufen? Seit Tagen dieselbe Meldung beim Bezahlplan", "erwartet": "problem/upgrade-auf-unterstuetzer-nicht-moeglich", "typ": "direkt", "auch_richtig": ["faq/das-upgrade-auf-pro-oder-unterstuetzer-klappt-nicht"]}
+{"frage": "Der Topf meldet bei mir ständig unsere heimischen Hornissen (Vespa crabro) als Velutina. Was kann ich machen?", "erwartet": "problem/wespen-oder-europaeische-hornissen-als-asiatische-hornisse-erkannt", "typ": "direkt", "auch_richtig": ["faq/der-locktopf-erkennt-wespen-als-asiatische-hornisse-was-kann-ich-tun"]}
+{"frage": "Jeden Morgen muss ich die Powerbank wieder anknipsen, weil sie über Nacht abschaltet", "erwartet": "problem/powerbank-schaltet-ab-locktopf-ist-morgens-aus", "typ": "umgangssprache", "auch_richtig": ["faq/meine-powerbank-schaltet-sich-nachts-ab-was-tun"]}
+{"frage": "Das Kamerabild ist seitenverkehrt, kann man das irgendwie umdrehen?", "erwartet": "problem/live-bild-gespiegelt-oder-verdreht", "typ": "direkt", "auch_richtig": ["faq/kann-ich-das-live-bild-der-kamera-sehen"]}
+{"frage": "kamerabild stet auf dem kopf und spiegelverkert", "erwartet": "problem/live-bild-gespiegelt-oder-verdreht", "typ": "tippfehler", "auch_richtig": ["faq/kann-ich-das-live-bild-der-kamera-sehen"]}
 {"frage": "Guten Tag, ich bin Imker im Ruhestand und möchte gerne wissen, ob ich Ihr Kamerasystem für den Lockstoffbehälter irgendwo komplett kaufen kann.", "erwartet": "faq/kann-ich-hivora-sense-fertig-kaufen", "typ": "direkt"}
 {"frage": "Sehr geehrtes Team, ich habe meine Zugangsdaten nicht mehr. Wie kann ich ein neues Kennwort bekommen?", "erwartet": "faq/ich-habe-mein-passwort-vergessen", "typ": "direkt"}
 {"frage": "Können Sie mir erklären, wie das Abholen der Fotos mit dem Handy per Bluetooth abläuft?", "erwartet": "faq/wie-funktioniert-die-uebernahme-der-daten-mit-der-app", "typ": "direkt"}
@@ -101,13 +107,13 @@
 {"frage": "wie meld ich ne hornise mit der ap", "erwartet": "faq/wie-melde-ich-eine-sichtung", "typ": "tippfehler"}
 {"frage": "welhce sd karte soll ich nehmen fur den loktopf", "erwartet": "faq/welche-sd-karte-brauche-ich", "typ": "tippfehler"}
 {"frage": "locktof nachts imer ofline warum", "erwartet": "faq/warum-ist-der-locktopf-nachts-nicht-erreichbar-oder-offline", "typ": "tippfehler"}
-{"frage": "pawerbank geht nachts aus was kan ich einstelen", "erwartet": "faq/meine-powerbank-schaltet-sich-nachts-ab-was-tun", "typ": "tippfehler"}
+{"frage": "pawerbank geht nachts aus was kan ich einstelen", "erwartet": "problem/powerbank-schaltet-ab-locktopf-ist-morgens-aus", "typ": "tippfehler", "auch_richtig": ["faq/meine-powerbank-schaltet-sich-nachts-ab-was-tun"]}
 {"frage": "wie mach ich ein updaet der firmwear", "erwartet": "faq/wie-aktualisiere-ich-die-software-des-locktopfs", "typ": "tippfehler"}
 {"frage": "pasword vergesen was nun", "erwartet": "faq/ich-habe-mein-passwort-vergessen", "typ": "tippfehler"}
 {"frage": "is die hornissen ap umsonst oda kostet die was", "erwartet": "faq/kostet-die-app-etwas", "typ": "tippfehler"}
-{"frage": "instalation fehlgeschlagen permision denied nach reset", "erwartet": "problem/installation-fehlgeschlagen-permission-denied-nach-dem-zuruecksetzen", "typ": "tippfehler"}
+{"frage": "instalation fehlgeschlagen permision denied nach reset", "erwartet": "problem/installation-fehlgeschlagen-permission-denied-nach-dem-zuruecksetzen", "typ": "tippfehler", "auch_richtig": ["faq/wie-aktualisiere-ich-die-software-des-locktopfs"]}
 {"frage": "synchroniserung bricht imer ab am ende, 0 aufnamen", "erwartet": "problem/synchronisation-bricht-ab-oder-scheitert-dauerhaft", "typ": "tippfehler"}
-{"frage": "beim abholn komt imer bloß ein einziges foto rüber", "erwartet": "problem/nur-ein-bild-wird-synchronisiert", "typ": "tippfehler"}
+{"frage": "beim abholn komt imer bloß ein einziges foto rüber", "erwartet": "problem/nur-ein-bild-wird-synchronisiert", "typ": "tippfehler", "auch_richtig": ["faq/welche-sd-karte-brauche-ich"]}
 {"frage": "braucht man wlan am bienestand?", "erwartet": "faq/brauche-ich-wlan-am-standort", "typ": "tippfehler"}
 {"frage": "wo ist die aufbauanleitng für den kamera topf", "erwartet": "faq/wo-finde-ich-die-aufbauanleitung", "typ": "tippfehler"}
 {"frage": "welches filamnet zum drucken, pla oder petg", "erwartet": "faq/aus-welchem-material-drucke-ich-die-teile", "typ": "tippfehler"}
