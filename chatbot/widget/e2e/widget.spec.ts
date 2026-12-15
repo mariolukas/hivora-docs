@@ -18,8 +18,10 @@ function protokoll(page: Page): string[] {
 
 async function oeffne(page: Page) {
   await page.getByRole("button", { name: "Chat öffnen" }).click();
-  const panel = page.getByRole("dialog", { name: "Hivora-Assistent (Vorschau)" });
+  const panel = page.getByRole("dialog", { name: "Hivora-Assistent", exact: true });
   await expect(panel).toBeVisible();
+  await expect(panel.locator("[data-beta]")).toHaveText("Beta");
+  await expect(panel.locator("[data-hinweis]")).toHaveText("Beta – Antworten können falsch sein. Im Zweifel gilt die Dokumentation.");
   await expect(panel.locator(".hv-chip").first()).toBeVisible({ timeout: 60_000 }); // loaded
   return panel;
 }
@@ -154,7 +156,7 @@ test("a failed start is retried when the panel is opened again", async ({ page }
   await page.route("**/artefakte/stufen.json", (r) => (++versuche === 1 ? r.fulfill({ status: 503, body: "" }) : r.fallback()));
   await page.goto(PAGE);
   await page.getByRole("button", { name: "Chat öffnen" }).click();
-  const panel = page.getByRole("dialog", { name: "Hivora-Assistent (Vorschau)" });
+  const panel = page.getByRole("dialog", { name: "Hivora-Assistent", exact: true });
   await expect(panel.locator("[data-fehler]")).toContainText("Ich konnte mein Wissen gerade nicht laden");
   await panel.getByRole("button", { name: "Chat schließen" }).click();
   await page.getByRole("button", { name: "Chat öffnen" }).click();
@@ -162,4 +164,13 @@ test("a failed start is retried when the panel is opened again", async ({ page }
   expect(versuche).toBe(2);
   await frage(page, "powerbank geht aus");
   await expect(panel.locator("[data-eintrag]").last()).toBeVisible({ timeout: 60_000 });
+});
+
+test("live build (no HIVORA_CHATBOT_ENTWURF): no draft dialog and no Entwurf label", async ({ page, request }) => {
+  const entwurf = await request.get("/_static/chatbot/artefakte/dialoge.entwurf.json");
+  test.skip(entwurf.ok(), "this build includes local draft dialogs (HIVORA_CHATBOT_ENTWURF=1)");
+  await page.goto(PAGE);
+  const panel = await oeffne(page);
+  await expect(panel).not.toContainText("Entwurf");
+  await expect(panel.locator("[data-entwurf]")).toHaveCount(0);
 });

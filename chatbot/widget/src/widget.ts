@@ -73,9 +73,12 @@ const schliessen = el("button", { class: "hv-chat-zu", type: "button", "aria-lab
 const panel = el("div", { class: "hv-chat-panel", id: "hv-chat-panel", role: "dialog", "aria-labelledby": titelId, hidden: "" },
   el("div", { class: "hv-chat-kopf" },
     el("div", {},
-      el("h2", { id: titelId }, "Hivora-Assistent (Vorschau)"),
+      el("div", { class: "hv-titelzeile" },
+        el("h2", { id: titelId }, "Hivora-Assistent"),
+        el("span", { class: "hv-beta", "data-beta": "" }, "Beta")),
       el("p", {}, "Automatischer Assistent – antwortet aus der Dokumentation.")),
     schliessen),
+  el("p", { class: "hv-chat-hinweis", "data-hinweis": "" }, "Beta – Antworten können falsch sein. Im Zweifel gilt die Dokumentation."),
   verlauf, chips, form);
 document.body.appendChild(panel);
 

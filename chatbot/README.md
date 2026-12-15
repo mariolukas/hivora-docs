@@ -340,7 +340,7 @@ is next to this checkout, the draft page) marked `öffentlich` into a temporary 
 ## Docs widget (local preview)
 
 A first slice of the widget in design 9.3: a floating robot button at the bottom right of every
-German docs page that opens the "Hivora-Assistent (Vorschau)" panel. It is **opt-in**: `docs/conf.py`
+German docs page that opens the "Hivora-Assistent" panel (marked „Beta“, with a notice that answers can be wrong). It is **opt-in**: `docs/conf.py`
 links `_static/chatbot/loader.js` only when the build runs with `HIVORA_CHATBOT=1` and
 `language == "de"`. Read the Docs never sets the variable, so docs.hivora.eu shows no button.
 

@@ -81,6 +81,19 @@ def test_no_draft_dialogs_without_the_draft_variable(mit):
     assert not list(mit.glob("**/*.entwurf.json"))
 
 
+def test_live_beta_build_has_no_draft_dialog(mit):
+    """docs.hivora.eu beta = HIVORA_CHATBOT=1 without HIVORA_CHATBOT_ENTWURF: no draft at all."""
+    assert not (mit / "_static/chatbot/artefakte/dialoge.entwurf.json").exists()
+    assert not list(mit.glob("**/dialoge.entwurf.json"))
+    if ENTWURF.is_file():  # a local draft exists: none of its dialog ids may leak into the output
+        import json
+
+        ids = [d["id"] for d in json.loads(ENTWURF.read_text(encoding="utf-8"))]
+        for f in (mit / "_static/chatbot").rglob("*.json"):
+            text = f.read_text(encoding="utf-8")
+            assert not any(i in text for i in ids), f
+
+
 def test_no_loader_in_other_languages(tmp_path):
     out = build(tmp_path / "html", {"HIVORA_CHATBOT": "1"}, "-D", "language=en")
     assert "chatbot/loader.js" not in (out / "index.html").read_text(encoding="utf-8")

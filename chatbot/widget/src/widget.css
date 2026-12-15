@@ -21,6 +21,16 @@
 }
 .hv-chat-kopf h2 { margin: 0; font-size: 16px; font-weight: 600; color: var(--sy-c-heading, inherit); }
 .hv-chat-kopf p { margin: 2px 0 0; font-size: 12.5px; opacity: .75; }
+.hv-titelzeile { display: flex; align-items: center; gap: 8px; }
+.hv-beta {
+  display: inline-block; padding: 1px 7px; border-radius: 999px; font-size: 11px; font-weight: 600;
+  letter-spacing: .02em; text-transform: uppercase; line-height: 1.5;
+  border: 1px solid var(--accent-9, #f5930a); color: var(--accent-11, #92400e);
+}
+.hv-chat-hinweis {
+  margin: 0; padding: 6px 14px; font-size: 12.5px; opacity: .75;
+  border-bottom: 1px solid var(--sy-c-border, #e5e7eb);
+}
 .hv-chat-zu {
   border: 0; background: transparent; color: inherit; font-size: 18px; line-height: 1;
   width: 32px; height: 32px; border-radius: 8px; cursor: pointer; flex: none;
