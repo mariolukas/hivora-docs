@@ -9,5 +9,5 @@
     "skipLibCheck": true,
     "allowImportingTsExtensions": false
   },
-  "include": ["poc/src"]
+  "include": ["poc/src", "widget/src"]
 }

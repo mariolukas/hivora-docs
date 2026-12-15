@@ -14,3 +14,5 @@ chatbot/node_modules/
 .llm.env
 # Draft dialogs from `make dialog-entwurf` (local only, never shipped)
 chatbot/poc/public/artefakte/*.entwurf.json
+# Never commit draft dialogs next to the widget (the preview build copies them into its output only)
+docs/_static/chatbot/**/*.entwurf.json

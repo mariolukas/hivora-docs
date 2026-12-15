@@ -4,7 +4,7 @@ VAULT ?= ../../hivora-obsidian/Hivora
 EXCERPT ?= .cache/excerpt
 PY ?= ../.venv/bin/python
 
-.PHONY: excerpt knowledge test dataset dataset-streng trainset train export testset poc poc-static poc-static-check ralf-sync ralf-fetch dialoge dialog-entwurf
+.PHONY: excerpt knowledge test dataset dataset-streng trainset train export testset poc poc-static poc-static-check widget widget-check ralf-sync ralf-fetch dialoge dialog-entwurf
 
 # LLM settings for the dataset target, see tools/llm.env.example. Values from the
 # environment win. Never commit .llm.env.
@@ -30,7 +30,7 @@ excerpt:
 knowledge:
 	$(PY) -m pipeline.knowledge $(EXCERPT) .cache/knowledge.de.json
 
-test: poc-static-check
+test: poc-static-check widget-check
 	$(PY) -m pytest tests
 
 # Round 1 (kept as data/train/runde1.de.jsonl): paraphrases, typos and negatives via the LLM.
@@ -104,6 +104,37 @@ poc-static-check:
 	if ! diff -r $$tmp $(POC_STATIC) >/dev/null 2>&1; then \
 		diff -rq $$tmp $(POC_STATIC); \
 		echo "poc-static-check: $(POC_STATIC) is out of date, run: make -C chatbot poc-static"; exit 1; fi
+
+# Docs chat widget (design 9.3): bundles + the hybrid artifacts into docs/_static/chatbot/
+# (committed, RTD has no Node). Same selection as poc-static (never *.entwurf.json), limited to
+# what the widget loads; stufen.json carries the two calibrated tier thresholds. The loader is
+# only linked into a build with HIVORA_CHATBOT=1 (docs/conf.py); draft dialogs reach a local
+# build output via HIVORA_CHATBOT_ENTWURF=1, never this folder. Stale files are not removed
+# here; widget-check reports them.
+WIDGET_STATIC ?= ../docs/_static/chatbot
+STUFEN ?= poc/ergebnisse/offline/stufen-hybrid.json
+WIDGET_SELECT = $(POC_SELECT) | grep -E '^artefakte/(hybrid/|emb/|knowledge\.de\.json$$|dialoge\.de\.json$$)'
+STUFEN_PY = import json, sys; s = json.load(open(sys.argv[1])); \
+	open(sys.argv[2], "w").write(json.dumps({"hoch": s["hoch"], "tief": s["tief"], "quelle": sys.argv[1]}) + "\n")
+widget:
+	mkdir -p $(WIDGET_STATIC)/artefakte
+	$(NODE) widget/build.mjs $(WIDGET_STATIC)
+	$(WIDGET_SELECT) | rsync -a --files-from=- poc/public/ $(WIDGET_STATIC)/
+	$(PY) -c '$(STUFEN_PY)' $(STUFEN) $(WIDGET_STATIC)/artefakte/stufen.json
+	@if find $(WIDGET_STATIC) -name '*.entwurf.json' | grep -q .; then \
+		echo "widget: draft dialogs must not be in $(WIDGET_STATIC)"; exit 1; fi
+	@if grep -rlE 'sources:|mailbox:|repo:|freigabe: intern' --include='*.json' $(WIDGET_STATIC); then \
+		echo "widget: forbidden string in the files above"; exit 1; fi
+
+# Fails if the committed widget folder differs from what `make widget` would produce (run by `make test`).
+widget-check:
+	@if ! git rev-parse --is-inside-work-tree >/dev/null 2>&1; then \
+		echo "widget-check skipped: no git work tree"; exit 0; fi; \
+	tmp=$$(mktemp -d) && trap 'rm -rf "$$tmp"' EXIT && \
+	$(MAKE) -s widget WIDGET_STATIC=$$tmp/chatbot >/dev/null && \
+	if ! diff -r $$tmp/chatbot $(WIDGET_STATIC) >/dev/null 2>&1; then \
+		diff -rq $$tmp/chatbot $(WIDGET_STATIC); \
+		echo "widget-check: $(WIDGET_STATIC) is out of date, run: make -C chatbot widget"; exit 1; fi
 
 # Mirror the working tree to R.A.L.F. (keeps .cache/excerpt, drops other caches/venvs;
 # R.A.L.F. keeps its own .venv, node_modules, .cache/* and .llm.env).

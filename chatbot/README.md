@@ -296,3 +296,36 @@ score is >= `HYBRID_SCHWELLE` (0.38, the calibrated hybrid threshold in `poc/erg
 `tests/test_dialogs.py::test_excerpt_keeps_yaml_block` puts the fixture page (and, if the vault
 is next to this checkout, the draft page) marked `öffentlich` into a temporary vault, runs
 `hivora-excerpt` from `../hivora-agentur` on it and compares the yaml block byte for byte.
+
+## Docs widget (local preview)
+
+A first slice of the widget in design 9.3: a floating robot button at the bottom right of every
+German docs page that opens the "Hivora-Assistent (Vorschau)" panel. It is **opt-in**: `docs/conf.py`
+links `_static/chatbot/loader.js` only when the build runs with `HIVORA_CHATBOT=1` and
+`language == "de"`. Read the Docs never sets the variable, so docs.hivora.eu shows no button; a
+build without it differs from before only by the copied `_static/chatbot/` folder
+(`tests/test_chatbot_gating.py`).
+
+    make widget         # esbuild -> docs/_static/chatbot/{loader,widget}.js, widget.css, worker-hybrid.js
+                        # + artefakte/ (hybrid, emb, knowledge, dialoge.de.json) + artefakte/stufen.json
+    make widget-check   # fails if that folder is stale (part of `make test`)
+    HIVORA_CHATBOT=1 HIVORA_CHATBOT_ENTWURF=1 ../.venv/bin/sphinx-build -W -a -b html ../docs ../docs/_build/html
+    npx playwright test -c playwright.widget.config.ts   # e2e against ../docs/_build/html (Chromium)
+
+- `widget/src/loader.ts` (~2 KB) only draws the button. The first click loads `widget.css`/`widget.js`,
+  which load `worker-hybrid.js` (`poc/src/worker.ts` built for the hybrid, unchanged) and the
+  artifacts, all relative to the loader's URL. No other origin is contacted.
+- `widget/src/logik.ts` holds the tested logic: `stufe` (same rule as `pipeline/stufen.py`; the
+  thresholds `hoch`/`tief` come from `poc/ergebnisse/offline/stufen-hybrid.json` via
+  `artefakte/stufen.json`, never from code), link building, the design 7.2 framing and the Markdown
+  subset renderer (no raw HTML; links only to docs.hivora.eu, hivora.eu, the forum and mail).
+- Answers are entry texts verbatim. An open problem (`geloest: false`) gets the preface "Das ist ein
+  bekanntes Problem, das Hivora-Team ist dran." and its `**Lösung…**` paragraphs are left out; a
+  user report would be shown as "Andere Nutzer berichten: …". Below each answer: a link to the entry's
+  docs location (`links: ["docname#anker"]`, made relative via Sphinx `data-content_root`) or, as long
+  as the pipeline exports no links, the docs search for the entry title.
+- Dialogs run on `poc/src/dialog.ts` exactly like the PoC page. `dialoge.entwurf.json` never enters
+  `docs/_static/chatbot/` (gitignored there as a guard); with `HIVORA_CHATBOT_ENTWURF=1` the
+  `build-finished` hook in `docs/conf.py` copies it into that build's output only, and the panel
+  labels it "Entwurf".
+- State is held in memory only (a page change starts a new conversation).

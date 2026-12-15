@@ -1,0 +1,285 @@
+// Chat panel of the docs widget (design 9.3), loaded by loader.ts on the first click.
+// Answers are knowledge entries shown verbatim (design 7.1/7.2); nothing is generated. Free text
+// goes to the hybrid recognizer (poc/src/worker.ts built for "hybrid") and is tiered with the
+// calibrated thresholds from artefakte/stufen.json. Dialogs run on poc/src/dialog.ts like the PoC
+// page. State lives in memory only; only same-origin static files are fetched.
+import { antworte, starte, type Ausgabe, type Dialog, type Zustand } from "../../poc/src/dialog";
+import type { Treffer } from "../../poc/src/erkenner";
+import { markdown, quelleLink, rahmen, stufe, suchLink, type Block, type Eintrag, type Inline, type Schwellen } from "./logik";
+
+type Quelle = { dialog: Dialog; entwurf: boolean };
+
+const knopf = document.getElementById("hv-chat-knopf") as HTMLButtonElement;
+const BASIS = knopf.dataset.basis!;
+const ARTEFAKTE = `${BASIS}artefakte/`;
+/** Common questions offered as quick replies (shown only if the entry exists). */
+const HAEUFIG = [
+  "faq/wo-finde-ich-die-aufbauanleitung",
+  "faq/wie-richte-ich-das-wlan-des-locktopfs-ein",
+  "faq/kostet-die-app-etwas",
+];
+const DIALOG_NAMEN: Record<string, string> = { "dialog/locktopf-wird-offline-angezeigt": "Locktopf ist offline" };
+
+/** Prefix that turns a docs-relative path into one relative to this page (Sphinx data-content_root). */
+const root = (): string => document.documentElement.dataset.content_root ?? new URL("../../", BASIS).href;
+
+// -- Hybrid recognizer in its worker (protocol of poc/src/worker.ts) ---------------------------
+class Hybrid {
+  private w: Worker | null = null;
+  private bereit: Promise<void> | null = null;
+  private warten: ((t: Treffer[]) => void)[] = [];
+
+  laden(): Promise<void> {
+    this.bereit ??= new Promise((ok, fehler) => {
+      const w = new Worker(`${BASIS}worker-hybrid.js`);
+      this.w = w;
+      w.onerror = (e) => fehler(new Error(`worker: ${e.message}`));
+      w.onmessage = (ev) => {
+        const m = ev.data;
+        if (m.typ === "geladen") ok();
+        else if (m.typ === "treffer") this.warten.shift()?.(m.treffer);
+        else if (m.typ === "fehler") fehler(new Error(m.meldung));
+      };
+      w.postMessage({ typ: "laden", basis: ARTEFAKTE });
+    });
+    return this.bereit;
+  }
+
+  async erkenne(text: string): Promise<Treffer[]> {
+    await this.laden();
+    return new Promise((ok) => { this.warten.push(ok); this.w!.postMessage({ typ: "erkenne", text }); });
+  }
+}
+
+async function json<T>(name: string, optional = false): Promise<T | null> {
+  const r = await fetch(`${ARTEFAKTE}${name}`);
+  if (r.ok) return (await r.json()) as T;
+  if (optional) return null;
+  throw new Error(`${name}: HTTP ${r.status}`);
+}
+
+// -- DOM helpers ---------------------------------------------------------------------------------
+function el<K extends keyof HTMLElementTagNameMap>(tag: K, attr: Record<string, string> = {}, ...kinder: (Node | string)[]): HTMLElementTagNameMap[K] {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attr)) {
+    if (k === "class") e.className = v;
+    else e.setAttribute(k, v);
+  }
+  e.append(...kinder);
+  return e;
+}
+
+function inlineNodes(teile: Inline[]): Node[] {
+  return teile.map((t) => {
+    if (t.typ === "b") return el("strong", {}, t.text);
+    if (t.typ === "i") return el("em", {}, t.text);
+    if (t.typ === "a") return el("a", { href: t.href, rel: "noopener", target: "_blank" }, t.text);
+    return document.createTextNode(t.text);
+  });
+}
+
+function bloecke(b: Block[]): Node[] {
+  return b.map((x) => (x.typ === "p"
+    ? el("p", {}, ...inlineNodes(x.inhalt))
+    : el(x.typ, {}, ...x.punkte.map((p) => el("li", {}, ...inlineNodes(p))))));
+}
+
+// -- Panel ---------------------------------------------------------------------------------------
+const titelId = "hv-chat-titel";
+const verlauf = el("div", { class: "hv-chat-verlauf", role: "log", "aria-live": "polite", "aria-label": "Gesprächsverlauf" });
+const chips = el("div", { class: "hv-chat-chips" });
+const feld = el("input", { class: "hv-chat-feld", type: "text", "aria-label": "Deine Frage", placeholder: "Frag etwas …", autocomplete: "off", maxlength: "500" });
+const senden = el("button", { class: "hv-chat-senden", type: "submit", "aria-label": "Senden" }, "➤");
+const form = el("form", { class: "hv-chat-form" }, feld, senden);
+const schliessen = el("button", { class: "hv-chat-zu", type: "button", "aria-label": "Chat schließen" }, "✕");
+const panel = el("div", { class: "hv-chat-panel", id: "hv-chat-panel", role: "dialog", "aria-labelledby": titelId, hidden: "" },
+  el("div", { class: "hv-chat-kopf" },
+    el("div", {},
+      el("h2", { id: titelId }, "Hivora-Assistent (Vorschau)"),
+      el("p", {}, "Automatischer Assistent – antwortet aus der Dokumentation.")),
+    schliessen),
+  verlauf, chips, form);
+document.body.appendChild(panel);
+
+const hybrid = new Hybrid();
+let wissen = new Map<string, Eintrag>();
+let schwellen: Schwellen | null = null;
+let dialoge: Quelle[] = [];
+let aktiv: Quelle | null = null;
+let zustand: Zustand | null = null;
+let offeneFrage: Ausgabe | null = null;
+let start: Promise<void> | null = null;
+let beschaeftigt = false;
+
+function blase(wer: "bot" | "du", attr: Record<string, string>, ...inhalt: (Node | string)[]): HTMLElement {
+  const b = el("div", { class: `hv-blase hv-${wer}`, ...attr }, ...inhalt);
+  verlauf.appendChild(b);
+  verlauf.scrollTop = verlauf.scrollHeight;
+  return b;
+}
+
+function knoepfe(liste: { text: string; los: () => void; marke?: string }[]): void {
+  chips.replaceChildren(...liste.map(({ text, los, marke }) => {
+    const b = el("button", { type: "button", class: "hv-chip" }, text);
+    if (marke) b.append(" ", el("span", { class: "hv-marke" }, marke));
+    b.addEventListener("click", () => { if (!beschaeftigt) los(); });
+    return b;
+  }));
+}
+
+function zeigeEintrag(id: string): void {
+  const e = wissen.get(id);
+  if (!e) { blase("bot", {}, "Dazu fehlt mir gerade der Eintrag."); return; }
+  const r = rahmen(e);
+  const link = quelleLink(e, root());
+  blase("bot", { "data-eintrag": id, "data-quelle": link.art },
+    el("strong", { class: "hv-titel" }, e.titel),
+    ...(r.vorsatz ? [el("p", { class: "hv-vorsatz" }, r.vorsatz)] : []),
+    el("div", { class: "hv-text" }, ...bloecke(markdown(r.text))),
+    el("a", { class: "hv-quelle", href: link.href }, `${link.text} →`));
+}
+
+function startKnoepfe(): void {
+  const liste: { text: string; los: () => void; marke?: string }[] = [];
+  for (const q of dialoge.slice(0, 1)) {
+    const name = DIALOG_NAMEN[q.dialog.id] ?? (q.dialog.titel ?? q.dialog.id).replace(/^Dialog:\s*/, "");
+    liste.push({ text: `${name} – geführte Fehlersuche`, los: () => beginneDialog(q), marke: q.entwurf ? "Entwurf" : undefined });
+  }
+  for (const id of HAEUFIG) {
+    const e = wissen.get(id);
+    if (e) liste.push({ text: e.titel, los: () => { blase("du", {}, e.titel); zeigeEintrag(id); } });
+  }
+  knoepfe(liste);
+}
+
+function zeigeDialog(a: Ausgabe): void {
+  if (a.eintrag) zeigeEintrag(a.eintrag);
+  if (a.frage) {
+    offeneFrage = a;
+    blase("bot", { "data-frage": "" }, a.frage);
+    knoepfe((a.optionen ?? []).map((o) => ({ text: o, los: () => void eingabe(o) })));
+  }
+  if (a.ende) {
+    offeneFrage = null;
+    aktiv = null;
+    blase("bot", { "data-ende": "" }, "Damit ist die Fehlersuche zu Ende. Du kannst gern weiter fragen.");
+    startKnoepfe();
+  }
+}
+
+function beginneDialog(q: Quelle): void {
+  aktiv = q;
+  const titel = (q.dialog.titel ?? q.dialog.id).replace(/^Dialog:\s*/, "");
+  blase("du", {}, `${DIALOG_NAMEN[q.dialog.id] ?? titel} – geführte Fehlersuche`);
+  const kopf = el("p", { class: "hv-dialogkopf" }, `Geführte Fehlersuche: ${titel}`);
+  if (q.entwurf) kopf.append(" ", el("span", { class: "hv-marke", "data-entwurf": "" }, "Entwurf"));
+  blase("bot", { "data-dialog": q.dialog.id }, kopf);
+  const r = starte(q.dialog, zustand?.angaben ?? {});
+  zustand = r.zustand;
+  zeigeDialog(r.ausgabe);
+}
+
+function vorschlag(ids: string[]): void {
+  const liste = el("div", { class: "hv-vorschlaege" });
+  for (const id of ids) {
+    const e = wissen.get(id);
+    if (!e) continue;
+    const b = el("button", { type: "button", class: "hv-chip" }, e.titel);
+    b.addEventListener("click", () => { if (beschaeftigt) return; blase("du", {}, e.titel); zeigeEintrag(id); });
+    liste.append(b);
+  }
+  blase("bot", { "data-vorschlag": "" }, el("p", {}, "Meintest du …?"), liste);
+}
+
+function unbekannt(frage: string): void {
+  blase("bot", { "data-unbekannt": "" },
+    el("p", {}, "Das weiß ich leider nicht. Vielleicht findest du es in der Dokumentation:"),
+    el("a", { class: "hv-quelle", href: suchLink(frage, root()) }, `Dokumentation durchsuchen: „${frage}“ →`));
+}
+
+async function eingabe(text: string): Promise<void> {
+  const t = text.trim();
+  if (!t || beschaeftigt) return;
+  blase("du", {}, t);
+  if (aktiv && zustand) {
+    const r = antworte(aktiv.dialog, zustand, t);
+    if (r) { zustand = r.zustand; zeigeDialog(r.ausgabe); return; }
+  }
+  beschaeftigt = true;
+  feld.disabled = true;
+  const tippt = blase("bot", { class: "hv-blase hv-bot hv-tippt", "aria-hidden": "true" }, "…");
+  try {
+    await start;
+    const s = stufe(await hybrid.erkenne(t), schwellen!);
+    tippt.remove();
+    // Outside a dialog the topic chips give way to the conversation; they return after "weiß ich nicht".
+    if (!aktiv) { if (s.stufe === "unbekannt") startKnoepfe(); else knoepfe([]); }
+    if (s.stufe === "direkt") zeigeEintrag(s.ids[0]);
+    else if (s.stufe === "vorschlag") vorschlag(s.ids);
+    else unbekannt(t);
+  } catch (e) {
+    tippt.remove();
+    blase("bot", { "data-fehler": "" }, `Da ist etwas schiefgegangen (${(e as Error).message}).`);
+  } finally {
+    beschaeftigt = false;
+    feld.disabled = false;
+    feld.focus();
+  }
+  if (aktiv && zustand && offeneFrage?.frage) {
+    blase("bot", { "data-frage": "" }, `Zurück zu meiner Frage: ${offeneFrage.frage}`);
+    knoepfe((offeneFrage.optionen ?? []).map((o) => ({ text: o, los: () => void eingabe(o) })));
+  }
+}
+
+async function laden(): Promise<void> {
+  const [st, eintraege, oeffentlich, entwurf] = await Promise.all([
+    json<Schwellen>("stufen.json"),
+    json<Eintrag[]>("knowledge.de.json"),
+    json<Dialog[]>("dialoge.de.json"),
+    json<Dialog[]>("dialoge.entwurf.json", true),
+  ]);
+  schwellen = { hoch: st!.hoch, tief: st!.tief };
+  wissen = new Map(eintraege!.map((e) => [e.id, e]));
+  dialoge = [
+    ...(oeffentlich ?? []).map((dialog) => ({ dialog, entwurf: false })),
+    ...(entwurf ?? []).map((dialog) => ({ dialog, entwurf: true })),
+  ];
+  await hybrid.laden();
+}
+
+function oeffnen(): void {
+  panel.hidden = false;
+  knopf.setAttribute("aria-expanded", "true");
+  knopf.setAttribute("aria-label", "Chat schließen");
+  if (!start) {
+    blase("bot", { "data-gruss": "" }, "Hallo! Ich bin der automatische Hivora-Assistent und antworte mit Texten aus der Dokumentation. Frag einfach – oder wähle ein Thema:");
+    const lade = blase("bot", { "data-laedt": "" }, "Einen Moment, ich lade mein Wissen …");
+    start = laden().then(() => { lade.remove(); startKnoepfe(); }, (e) => {
+      lade.textContent = `Der Assistent konnte nicht geladen werden (${(e as Error).message}).`;
+      throw e;
+    });
+    start.catch(() => undefined);
+  }
+  feld.focus();
+}
+
+function zu(): void {
+  panel.hidden = true;
+  knopf.setAttribute("aria-expanded", "false");
+  knopf.setAttribute("aria-label", "Chat öffnen");
+  knopf.focus();
+}
+
+form.addEventListener("submit", (ev) => {
+  ev.preventDefault();
+  const t = feld.value;
+  feld.value = "";
+  void eingabe(t);
+});
+schliessen.addEventListener("click", zu);
+document.addEventListener("keydown", (ev) => { if (ev.key === "Escape" && !panel.hidden) { ev.stopPropagation(); zu(); } });
+knopf.setAttribute("aria-controls", panel.id);
+
+window.__hivoraChat = { umschalten: () => (panel.hidden ? oeffnen() : zu()) };
+
+declare global { interface Window { __hivoraChat?: { umschalten(): void } } }

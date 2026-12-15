@@ -83,5 +83,38 @@ def _default_baseurl(app, config):
         config.html_baseurl = f"https://docs.hivora.eu/{config.language}/latest/"
 
 
+# -- Chat widget (local preview only) ------------------------------------------
+# The loader (a floating button, see chatbot/widget/) is added only when the
+# build runs with HIVORA_CHATBOT=1 and in German. Read the Docs never sets the
+# variable, so docs.hivora.eu shows no button. With HIVORA_CHATBOT_ENTWURF=1 the
+# gitignored draft dialogs (make -C chatbot dialog-entwurf) are copied into this
+# build's output only, never into docs/_static.
+_CHATBOT_ENTWURF = (
+    Path(__file__).parent.parent / "chatbot" / "poc" / "public" / "artefakte" / "dialoge.entwurf.json"
+)
+
+
+def _chatbot_enabled(config) -> bool:
+    return os.environ.get("HIVORA_CHATBOT") == "1" and config.language == "de"
+
+
+def _chatbot_loader(app, config):
+    if _chatbot_enabled(config):
+        config.html_js_files = [*config.html_js_files, ("chatbot/loader.js", {"defer": "defer"})]
+
+
+def _chatbot_entwurf(app, exception):
+    if exception or app.builder.format != "html" or not _chatbot_enabled(app.config):
+        return
+    if os.environ.get("HIVORA_CHATBOT_ENTWURF") == "1" and _CHATBOT_ENTWURF.is_file():
+        import shutil
+
+        target = Path(app.outdir) / "_static" / "chatbot" / "artefakte" / _CHATBOT_ENTWURF.name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(_CHATBOT_ENTWURF, target)
+
+
 def setup(app):
     app.connect("config-inited", _default_baseurl)
+    app.connect("config-inited", _chatbot_loader)
+    app.connect("build-finished", _chatbot_entwurf)
