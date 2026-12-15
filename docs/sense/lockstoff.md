@@ -21,12 +21,47 @@ Du brauchst drei Zutaten zu **gleichen Teilen (1 : 1 : 1)**:
 
 ## Lockstoff anmischen und einfüllen
 
-1. Misch Schwarzbier, Weißwein und Himbeersirup zu gleichen Teilen in
-   einem sauberen Gefäß.
-2. Dreh den Becher von Hivora Sense aus dem Deckel, füll den
-   Lockstoff ein und dreh den Becher wieder ein. Die Schritte mit Bildern
-   stehen in der {doc}`/sense/montage`: {ref}`montage-becher-abdrehen`,
-   {ref}`montage-lockstoff-einfuellen` und {ref}`montage-becher-eindrehen`.
+Füll den Lockstoff erst ein, wenn Hivora Sense fertig montiert ist
+({doc}`/sense/montage`) und die Software eingerichtet ist
+({doc}`/sense/software`).
+
+Misch Schwarzbier, Weißwein und Himbeersirup zu gleichen Teilen in einem
+sauberen Gefäß.
+
+(lockstoff-becher-abdrehen)=
+### Becher abdrehen
+
+Halte den Becherdeckel mit Deckelring und Ständer fest. Dreh den
+Becher gegen den Uhrzeigersinn (von unten gesehen) aus dem Deckel. Der Docht
+bleibt im Deckel.
+
+```{image} /_assets/sense/montage/schritt-17.webp
+:alt: Rendering: der fertige Hivora Sense, Becher und Standfuß orange hervorgehoben, ein Pfeil nach unten und ein Drehpfeil zeigen, wie der Becher aus dem Deckel gedreht wird
+:width: 70%
+```
+
+(lockstoff-einfuellen)=
+### Lockstoff einfüllen
+
+Füll den Lockstoff in den Becher von Hivora Sense. Der Becher bleibt dabei im
+Standfuß.
+
+```{image} /_assets/sense/montage/schritt-18.webp
+:alt: Rendering: aus einer Flasche fließt dunkelroter Lockstoff in den Becher im Standfuß
+:width: 70%
+```
+
+(lockstoff-becher-eindrehen)=
+### Becher wieder eindrehen
+
+Dreh den Becher im Uhrzeigersinn (von unten gesehen) wieder in den
+Becherdeckel. Der Docht taucht in den Lockstoff. Hivora Sense ist jetzt
+einsatzbereit.
+
+```{image} /_assets/sense/montage/schritt-19.webp
+:alt: Rendering: der fertige Hivora Sense, Becher und Standfuß orange hervorgehoben, ein Pfeil nach oben und ein Drehpfeil zeigen, wie der Becher in den Deckel gedreht wird
+:width: 70%
+```
 
 ## Lockstoff im Sommer häufiger nachfüllen
 

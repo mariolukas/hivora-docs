@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Hivora\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 09:03+0100\n"
+"POT-Creation-Date: 2026-12-15 10:37+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: en <LL@li.org>\n"
@@ -59,6 +59,16 @@ msgid "Lockstoff anmischen und einfüllen"
 msgstr "Mix and fill in the bait"
 
 #: ../../sense/lockstoff.md:24
+#, python-brace-format
+msgid ""
+"Füll den Lockstoff erst ein, wenn Hivora Sense fertig montiert ist "
+"({doc}`/sense/montage`) und die Software eingerichtet ist "
+"({doc}`/sense/software`)."
+msgstr ""
+"Fill in the bait only once Hivora Sense is fully assembled "
+"({doc}`/sense/montage`) and the software is set up ({doc}`/sense/software`)."
+
+#: ../../sense/lockstoff.md:28
 msgid ""
 "Misch Schwarzbier, Weißwein und Himbeersirup zu gleichen Teilen in einem "
 "sauberen Gefäß."
@@ -66,24 +76,74 @@ msgstr ""
 "Mix the dark beer, white wine and raspberry syrup in equal parts in a clean "
 "container."
 
-#: ../../sense/lockstoff.md:26
-#, python-brace-format
-msgid ""
-"Dreh den Becher von Hivora Sense aus dem Deckel, füll den Lockstoff ein und "
-"dreh den Becher wieder ein. Die Schritte mit Bildern stehen in der "
-"{doc}`/sense/montage`: {ref}`montage-becher-abdrehen`, {ref}`montage-"
-"lockstoff-einfuellen` und {ref}`montage-becher-eindrehen`."
-msgstr ""
-"Unscrew the cup of Hivora Sense from the lid, pour in the bait and screw the"
-" cup back in. The steps with pictures are in {doc}`/sense/montage`: "
-"{ref}`montage-becher-abdrehen`, {ref}`montage-lockstoff-einfuellen` and "
-"{ref}`montage-becher-eindrehen`."
+#: ../../sense/lockstoff.md:32
+msgid "Becher abdrehen"
+msgstr "Unscrew the cup"
 
-#: ../../sense/lockstoff.md:31
+#: ../../sense/lockstoff.md:34
+msgid ""
+"Halte den Becherdeckel mit Deckelring und Ständer fest. Dreh den Becher "
+"gegen den Uhrzeigersinn (von unten gesehen) aus dem Deckel. Der Docht bleibt"
+" im Deckel."
+msgstr ""
+"Hold the cup lid with the lid ring and stand still. Turn the cup "
+"anticlockwise (seen from below) to unscrew it from the lid. The wick stays "
+"in the lid."
+
+#: ../../sense/lockstoff.md:38
+msgid ""
+"Rendering: der fertige Hivora Sense, Becher und Standfuß orange "
+"hervorgehoben, ein Pfeil nach unten und ein Drehpfeil zeigen, wie der Becher"
+" aus dem Deckel gedreht wird"
+msgstr ""
+"Rendering: the finished Hivora Sense, cup and base highlighted in orange, a "
+"downward arrow and a rotation arrow show how the cup is unscrewed from the "
+"lid"
+
+#: ../../sense/lockstoff.md:44
+msgid "Lockstoff einfüllen"
+msgstr "Fill in the bait"
+
+#: ../../sense/lockstoff.md:46
+msgid ""
+"Füll den Lockstoff in den Becher von Hivora Sense. Der Becher bleibt dabei "
+"im Standfuß."
+msgstr ""
+"Pour the bait into the cup of Hivora Sense. The cup stays in the base."
+
+#: ../../sense/lockstoff.md:49
+msgid ""
+"Rendering: aus einer Flasche fließt dunkelroter Lockstoff in den Becher im "
+"Standfuß"
+msgstr "Rendering: dark red bait flows from a bottle into the cup in the base"
+
+#: ../../sense/lockstoff.md:55
+msgid "Becher wieder eindrehen"
+msgstr "Screw the cup back in"
+
+#: ../../sense/lockstoff.md:57
+msgid ""
+"Dreh den Becher im Uhrzeigersinn (von unten gesehen) wieder in den "
+"Becherdeckel. Der Docht taucht in den Lockstoff. Hivora Sense ist jetzt "
+"einsatzbereit."
+msgstr ""
+"Turn the cup clockwise (seen from below) to screw it back into the cup lid. "
+"The wick dips into the bait. Hivora Sense is now ready for use."
+
+#: ../../sense/lockstoff.md:61
+msgid ""
+"Rendering: der fertige Hivora Sense, Becher und Standfuß orange "
+"hervorgehoben, ein Pfeil nach oben und ein Drehpfeil zeigen, wie der Becher "
+"in den Deckel gedreht wird"
+msgstr ""
+"Rendering: the finished Hivora Sense, cup and base highlighted in orange, an"
+" upward arrow and a rotation arrow show how the cup is screwed into the lid"
+
+#: ../../sense/lockstoff.md:66
 msgid "Lockstoff im Sommer häufiger nachfüllen"
 msgstr "Top up the bait more often in summer"
 
-#: ../../sense/lockstoff.md:33
+#: ../../sense/lockstoff.md:68
 msgid ""
 "Vor allem ab dem Hochsommer trinken Wespen einen kleinen Becher teils "
 "innerhalb eines Tages leer. Prüfe den Füllstand von Hivora Sense dann "
@@ -92,11 +152,11 @@ msgstr ""
 "Especially from midsummer on, wasps can empty a small cup within a day. "
 "Check the level of Hivora Sense more often then and top up the bait."
 
-#: ../../sense/lockstoff.md:37
+#: ../../sense/lockstoff.md:72
 msgid "Warum Wein im Lockstoff steckt"
 msgstr "Why the lure contains wine"
 
-#: ../../sense/lockstoff.md:39
+#: ../../sense/lockstoff.md:74
 msgid ""
 "Die Mischung aus dunklem Bier, lieblichem Wein und Fruchtsirup zu gleichen "
 "Teilen ist ein verbreitetes Rezept für Locktöpfe, zum Beispiel bei der "
@@ -116,11 +176,11 @@ msgstr ""
 " It cannot rule out bees completely: at Hohenheim, many honey bees kept "
 "visiting the containers even with more alcohol."
 
-#: ../../sense/lockstoff.md:46
+#: ../../sense/lockstoff.md:81
 msgid "Wenn Honigbienen den Becher anfliegen"
 msgstr "If honey bees visit the cup"
 
-#: ../../sense/lockstoff.md:48
+#: ../../sense/lockstoff.md:83
 msgid ""
 "Stell Hivora Sense an einen anderen Platz, am besten etwa 20 m von "
 "Bienenbeuten entfernt ([bienen.ch](https://bienen.ch/wp-"
@@ -130,7 +190,7 @@ msgstr ""
 "([bienen.ch](https://bienen.ch/wp-"
 "content/uploads/2024/08/anleitung_nestsuche_mit_dochtglaesern.pdf))."
 
-#: ../../sense/lockstoff.md:50
+#: ../../sense/lockstoff.md:85
 msgid ""
 "Fliegen weiter Bienen an, erhöhe den Anteil an Alkohol, zum Beispiel mit "
 "etwas Obstbrand ([bienen.ch](https://bienen.ch/wp-"
@@ -140,7 +200,7 @@ msgstr ""
 "little fruit brandy ([bienen.ch](https://bienen.ch/wp-"
 "content/uploads/2024/08/anleitung_nestsuche_mit_dochtglaesern.pdf))."
 
-#: ../../sense/lockstoff.md:52
+#: ../../sense/lockstoff.md:87
 msgid ""
 "Im Frühjahr, wenn wenig Tracht blüht, kommen besonders viele Bienen. Eine "
 "Pause von einigen Tagen kann helfen, bis die Bienen andere Futterquellen "
@@ -152,11 +212,11 @@ msgstr ""
 "([University of Hohenheim](https://bienenkunde.uni-"
 "hohenheim.de/fileadmin/einrichtungen/bienenkunde/PDF/Vespa_Velutina/Bericht_Selektive_Fallen_Fruehjahr_2025.pdf))."
 
-#: ../../sense/lockstoff.md:56
+#: ../../sense/lockstoff.md:91
 msgid "Abwandlungen des Rezepts"
 msgstr "Variations of the recipe"
 
-#: ../../sense/lockstoff.md:58
+#: ../../sense/lockstoff.md:93
 msgid ""
 "Das Rezept oben ist das Rezept für Hivora Sense. Andere Quellen verwenden "
 "Abwandlungen, etwa Rotwein statt Weißwein, einen Schuss Essig oder Obstbrand"
@@ -173,11 +233,11 @@ msgstr ""
 "leaflet explicitly says that ingredients and mixing ratio can be "
 "experimented with."
 
-#: ../../sense/lockstoff.md:64
+#: ../../sense/lockstoff.md:99
 msgid "Sicherheit und rechtliche Hinweise"
 msgstr "Safety and legal notes"
 
-#: ../../sense/lockstoff.md:66
+#: ../../sense/lockstoff.md:101
 msgid ""
 "Hivora Sense fängt oder tötet keine Tiere, es beobachtet nur. Der Lockstoff "
 "lockt die Hornissen vor die Kamera."
@@ -185,7 +245,7 @@ msgstr ""
 "Hivora Sense does not catch or kill any animals, it only observes. The lure "
 "attracts the hornets in front of the camera."
 
-#: ../../sense/lockstoff.md:68
+#: ../../sense/lockstoff.md:103
 msgid ""
 "Der Lockstoff enthält Alkohol. Bewahre ihn außerhalb der Reichweite von "
 "Kindern und Haustieren auf und beschrifte das Gefäß."
@@ -193,7 +253,7 @@ msgstr ""
 "The lure contains alcohol. Keep it out of the reach of children and pets and"
 " label the container."
 
-#: ../../sense/lockstoff.md:70
+#: ../../sense/lockstoff.md:105
 msgid ""
 "Hornissen können stechen. Befülle den Becher ruhig und ohne Hast ([National "
 "Bee "
@@ -202,11 +262,11 @@ msgstr ""
 "Hornets can sting. Fill the cup calmly and without haste ([National Bee "
 "Unit](https://www.kentwildlifetrust.org.uk/sites/default/files/2023-09/Asian%20Hornet%20Monitoring.pdf))."
 
-#: ../../sense/lockstoff.md:73
+#: ../../sense/lockstoff.md:108
 msgid "Quellen"
 msgstr "Sources"
 
-#: ../../sense/lockstoff.md:75
+#: ../../sense/lockstoff.md:110
 msgid ""
 "[Universität Hohenheim, Bericht Selektive Fallen Frühjahr "
 "2025](https://bienenkunde.uni-"
@@ -216,7 +276,7 @@ msgstr ""
 "2025](https://bienenkunde.uni-"
 "hohenheim.de/fileadmin/einrichtungen/bienenkunde/PDF/Vespa_Velutina/Bericht_Selektive_Fallen_Fruehjahr_2025.pdf)"
 
-#: ../../sense/lockstoff.md:76
+#: ../../sense/lockstoff.md:111
 msgid ""
 "[bienen.ch, Nestsuche mit Dochtgläsern](https://bienen.ch/wp-"
 "content/uploads/2024/08/anleitung_nestsuche_mit_dochtglaesern.pdf)"
@@ -224,7 +284,7 @@ msgstr ""
 "[bienen.ch, nest search with wick glasses](https://bienen.ch/wp-"
 "content/uploads/2024/08/anleitung_nestsuche_mit_dochtglaesern.pdf)"
 
-#: ../../sense/lockstoff.md:77
+#: ../../sense/lockstoff.md:112
 msgid ""
 "[National Bee Unit, Asian Hornet "
 "Monitoring](https://www.kentwildlifetrust.org.uk/sites/default/files/2023-09/Asian%20Hornet%20Monitoring.pdf)"

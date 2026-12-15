@@ -331,6 +331,9 @@ Sichtungen erscheinen fortan automatisch in der Liste der Sichtungen.
 Die Einrichtung ist nun vollständig abgeschlossen und der Locktopf ist
 vollumfänglich einsatzbereit.
 
+Zum Schluss mischst du den Lockstoff an und füllst ihn ein, siehe
+{doc}`/sense/lockstoff`.
+
 ## Update Software
 
 Neue Firmware-Versionen enthalten neben Fehlerbehebungen immer auch das

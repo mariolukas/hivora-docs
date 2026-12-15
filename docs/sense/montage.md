@@ -13,7 +13,7 @@ stand: "2026-12-11"
 :width: 70%
 ```
 
-Diese Anleitung führt dich in 19 Schritten durch die Montage von Hivora Sense.
+Diese Anleitung führt dich in 16 Schritten durch die Montage von Hivora Sense.
 In jedem Bild ist das Teil, das du gerade anbringst oder bewegst, orange
 hervorgehoben. Bereits montierte Teile sind grau.
 
@@ -22,7 +22,6 @@ Bevor du beginnst, brauchst du:
 - alle Druckteile und Kaufteile aus {doc}`/sense/material`, gedruckt nach
   {doc}`/sense/3d-druck`
 - die vorbereitete Kamera-Elektronik aus {doc}`/sense/kamera-vorbereiten`
-- den Lockstoff nach {doc}`/sense/lockstoff` (erst für die letzten Schritte)
 
 ## Alle Teile von Hivora Sense im Überblick
 
@@ -215,43 +214,9 @@ unten.
 :width: 70%
 ```
 
-(montage-becher-abdrehen)=
-## Schritt 17: Becher abdrehen
-
-Halte den Becherdeckel mit Deckelring und Ständer fest. Dreh den
-Becher gegen den Uhrzeigersinn (von unten gesehen) aus dem Deckel. Der Docht
-bleibt im Deckel.
-
-```{image} /_assets/sense/montage/schritt-17.webp
-:alt: Rendering: der fertige Hivora Sense, Becher und Standfuß orange hervorgehoben, ein Pfeil nach unten und ein Drehpfeil zeigen, wie der Becher aus dem Deckel gedreht wird
-:width: 70%
-```
-
-(montage-lockstoff-einfuellen)=
-## Schritt 18: Lockstoff einfüllen
-
-Du brauchst: den Lockstoff.
-
-Misch den Lockstoff nach der Anleitung unter {doc}`/sense/lockstoff` an
-und füll ihn in den Becher von Hivora Sense. Der Becher bleibt dabei im
-Standfuß.
-
-```{image} /_assets/sense/montage/schritt-18.webp
-:alt: Rendering: aus einer Flasche fließt dunkelroter Lockstoff in den Becher im Standfuß
-:width: 70%
-```
-
-(montage-becher-eindrehen)=
-## Schritt 19: Becher wieder eindrehen
-
-Dreh den Becher im Uhrzeigersinn (von unten gesehen) wieder in den
-Becherdeckel. Der Docht taucht in den Lockstoff. Hivora Sense ist jetzt fertig
-montiert. Wie du die Firmware installierst, steht unter {doc}`/sense/software`.
-
-```{image} /_assets/sense/montage/schritt-19.webp
-:alt: Rendering: der fertige Hivora Sense, Becher und Standfuß orange hervorgehoben, ein Pfeil nach oben und ein Drehpfeil zeigen, wie der Becher in den Deckel gedreht wird
-:width: 70%
-```
+Hivora Sense ist jetzt fertig montiert. Als Nächstes installierst du die
+Firmware, siehe {doc}`/sense/software`. Den Lockstoff füllst du erst danach
+ein, siehe {doc}`/sense/lockstoff`.
 
 :::{tip}
 Hivora Sense ist recht hoch und kann bei Wind oder durch Tiere umfallen. Der
