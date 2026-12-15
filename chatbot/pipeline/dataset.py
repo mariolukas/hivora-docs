@@ -4,8 +4,6 @@ import random
 import sys
 from pathlib import Path
 
-import llm  # tools/llm.py in the repo root (see tests/conftest.py)
-
 from .knowledge import Entry
 from .normalize import normalize
 from .testset import UNKNOWN, load_testset
@@ -32,6 +30,16 @@ NEG_SYSTEM = (
     "Hivora-Technik. Mische du-Form und Sie-Form, kurze und lange Fragen, "
     "Umgangssprache. Antworte nur mit einer JSON-Liste von Strings, ohne weiteren Text."
 )
+
+
+def _llm():
+    """Import tools/llm.py lazily: only real generation needs it, tests use fakes."""
+    import llm
+    return llm
+
+
+def _complete(complete):
+    return complete if complete is not None else _llm().complete
 
 
 def _first_list(answer: str) -> list:
@@ -63,21 +71,21 @@ def _clean(items: list, seen: set[str] | None = None) -> list[str]:
     return out
 
 
-def paraphrasen(entry: Entry, n: int, complete=llm.complete, avoid: list[str] = ()) -> list[str]:
+def paraphrasen(entry: Entry, n: int, complete=None, avoid: list[str] = ()) -> list[str]:
     user = (f"Eintrag: {entry.titel}\n\n{entry.text}\n\n"
             f"Schreibe {n} verschiedene Fragen dazu als JSON-Liste von Strings.")
     if avoid:
         user += "\n\nDiese Formulierungen gibt es schon, sie dürfen nicht noch einmal vorkommen:\n"
         user += json.dumps(list(avoid), ensure_ascii=False)
-    return _clean(_first_list(complete(PARA_SYSTEM, user)), {normalize(a) for a in avoid})
+    return _clean(_first_list(_complete(complete)(PARA_SYSTEM, user)), {normalize(a) for a in avoid})
 
 
-def fachfremd(n: int, complete=llm.complete, avoid: list[str] = ()) -> list[str]:
+def fachfremd(n: int, complete=None, avoid: list[str] = ()) -> list[str]:
     user = f"Schreibe {n} verschiedene fachfremde Fragen als JSON-Liste von Strings."
     if avoid:
         user += "\n\nDiese gibt es schon, nicht wiederholen:\n"
         user += json.dumps(list(avoid)[-40:], ensure_ascii=False)
-    return _clean(_first_list(complete(NEG_SYSTEM, user)), {normalize(a) for a in avoid})
+    return _clean(_first_list(_complete(complete)(NEG_SYSTEM, user)), {normalize(a) for a in avoid})
 
 
 def _swap(text, rng):
@@ -169,7 +177,7 @@ def _gather(n: int, ask, tries: int = 4) -> list[str]:
 
 
 def build_dataset(entries, testset, n_para=30, n_typo=5, n_neg=150, seed=15,
-                  complete=llm.complete, checkpoint: Path | None = None,
+                  complete=None, checkpoint: Path | None = None,
                   stats: dict | None = None, log=lambda msg: None) -> list[dict]:
     """Rows {"text", "id"}; id "unbekannt" marks negatives. Generated texts are
     checkpointed per entry, so an interrupted run resumes without new LLM calls."""
@@ -229,6 +237,7 @@ def robust_complete(system: str, user: str, config=None, tries: int = 3) -> str:
     """llm.complete with a short timeout, a livelier temperature (a low one made the
     model loop for tens of thousands of tokens) and retries; "" after the last failure."""
     import dataclasses
+    llm = _llm()
     config = config or dataclasses.replace(llm.LLMConfig.from_env(), temperature=0.7,
                                            timeout=240.0)
     for attempt in range(tries):

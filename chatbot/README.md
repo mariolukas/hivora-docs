@@ -30,3 +30,5 @@ of characters that are not a Unicode letter or digit (`[^\p{L}\p{N}]+`, with `_`
 tabs and newlines included) by one space and trim. Other accented letters stay
 letters (`café` stays `café`). Combining marks that remain after NFC count as
 separators. In TypeScript use `/[^\p{L}\p{N}]+/gu`.
+
+Generation (`make dataset`) needs `tools/llm.py` from the main checkout until it lands on main; the tests do not.
