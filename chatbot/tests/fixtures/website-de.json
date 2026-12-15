@@ -1,0 +1,24 @@
+{
+  "sense": {
+    "faq1Q": "Was ist Hivora Sense?",
+    "faq1A": "Hivora Sense wertet die Daten deiner Stöcke aus und meldet Auffälligkeiten.",
+    "faq2Q": "Was bedeutet „Schwarmstärke“ genau?",
+    "faq2A": "Die Schwarmstärke ist die geschätzte Anzahl der Bienen in deinem Volk."
+  },
+  "landing": {
+    "faq1Q": "Was ist Hivora – und für wen?",
+    "faq1A": "Hivora ist eine Plattform für Imkerinnen und Imker.",
+    "faq2Q": "Wie funktioniert die Überwachung über Mobilfunk – auch im Außenbereich?",
+    "faq2A": "Die Sensoren senden ihre Messwerte über das Mobilfunknetz an die Cloud.",
+    "faq3Q": "Gibt es „Gratis“-Angebote für Einsteiger…?",
+    "faq3A": "Ja, ein Einstieg ist ohne Kosten möglich."
+  },
+  "pricing": {
+    "faq1Q": "Was kostet ein Sensor – einmalig oder im Abo?",
+    "faq1A": "Der Sensor kostet einmalig, die Cloud-Nutzung ist ein Abo.",
+    "faq2Q": "Gibt es Rabatte für Großimkereien und Mehrfachbestellungen?",
+    "faq2A": "Ab drei Geräten gibt es einen Mengenrabatt.",
+    "faqPilotQ": "Gilt die Pilotkondition auch für mich?",
+    "faqPilotA": "Die Pilotkondition ist befristet und steht auf der Preisseite."
+  }
+}

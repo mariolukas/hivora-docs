@@ -1,0 +1,33 @@
+{
+  "paare": [
+    [
+      "landing.faq1",
+      "Was ist Hivora – und für wen?"
+    ],
+    [
+      "landing.faq2",
+      "Wie funktioniert die Überwachung über Mobilfunk – auch im Außenbereich?"
+    ],
+    [
+      "landing.faq3",
+      "Gibt es „Gratis“-Angebote für Einsteiger…?"
+    ],
+    [
+      "sense.faq1",
+      "Was ist Hivora Sense?"
+    ],
+    [
+      "sense.faq2",
+      "Was bedeutet „Schwarmstärke“ genau?"
+    ],
+    [
+      "pricing.faq1",
+      "Was kostet ein Sensor – einmalig oder im Abo?"
+    ],
+    [
+      "pricing.faq2",
+      "Gibt es Rabatte für Großimkereien und Mehrfachbestellungen?"
+    ]
+  ],
+  "hash": "2afd47f6ba4baaa6de5a3c82ff2167eb7d7510ef29cdb0eb58159d84fb64356f"
+}

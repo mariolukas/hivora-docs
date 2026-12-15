@@ -2,6 +2,11 @@
 VAULT ?= ../../hivora-obsidian/Hivora
 # On R.A.L.F. use: make EXCERPT=/srv/hivora/public-excerpt knowledge
 EXCERPT ?= .cache/excerpt
+# Checkout of hivora-cloud (website FAQ in docker/hivora-frontend/src/i18n/locales/de.json).
+# The tests read it via HIVORA_CLOUD and skip when it is missing.
+CLOUD ?= ../../hivora-cloud
+HIVORA_CLOUD ?= $(CLOUD)
+export HIVORA_CLOUD
 PY ?= ../.venv/bin/python
 
 .PHONY: check excerpt knowledge test dataset dataset-streng trainset train export testset core core-check poc poc-static poc-static-check widget widget-check ralf-sync ralf-fetch dialoge dialog-entwurf
