@@ -41,7 +41,7 @@ def export(out: Path, knowledge: Path, train: Path, model, vault_commit: str | N
     or anything with the same attributes). The Neo model (`model.neo.de.json`), if already
     present in `out`, is listed in the manifest. Raises ValueError on non-public markers.
     `projektion` (dims x k, e.g. from `embed.lda_projektion`) is baked into the vocabulary;
-    `hybrid` (parameters of the hybrid recognizer) is written to hybrid.json.
+    `hybrid` (C, ew, min_df, ns) trains the hybrid recognizer -> hybrid/*.
     """
     out = Path(out)
     entries = json.loads(Path(knowledge).read_text(encoding="utf-8"))
@@ -72,7 +72,14 @@ def export(out: Path, knowledge: Path, train: Path, model, vault_commit: str | N
     _write_text(emb / "train-ids.json", json.dumps([r["id"] for r in rows], ensure_ascii=False))
 
     if hybrid is not None:
-        _write_text(out / "hybrid.json", json.dumps(hybrid))
+        from . import hybrid as hyb
+        # The hybrid sees exactly the sentence vectors the browser computes (dequantized emb/*).
+        m = hyb.trainiere(rows, entries, lambda ts: embed_texts(model.tokenizer, deq, ts),
+                          ns=tuple(hybrid.get("ns", hyb.NS)), min_df=hybrid.get("min_df", 2),
+                          C=hybrid.get("C", 10.0), ew=hybrid.get("ew", 0.5))
+        meta, _ = m.als_json()
+        assert_public(json.dumps(meta, ensure_ascii=False))
+        hyb.exportiere(m, out)
 
     files = sorted(p for p in out.rglob("*") if p.is_file() and p.name != "manifest.json")
     sizes = {p.relative_to(out).as_posix(): p.stat().st_size for p in files}
@@ -106,7 +113,7 @@ def main() -> None:
     ap.add_argument("--model", type=Path, required=True, help="saved distilled StaticModel directory")
     ap.add_argument("--lda", type=float, default=None, metavar="SHRINKAGE",
                     help="bake an LDA projection fitted on the training rows into the vocabulary")
-    ap.add_argument("--hybrid", type=Path, default=None, help="hybrid parameters (JSON) -> hybrid.json")
+    ap.add_argument("--hybrid", type=Path, default=None, help="hybrid parameters (JSON) -> hybrid/*")
     a = ap.parse_args()
     model = StaticModel.from_pretrained(a.model)
     proj = None

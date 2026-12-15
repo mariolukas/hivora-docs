@@ -185,3 +185,9 @@ def test_capped_body_sets_max_tokens():
     assert body["max_tokens"] == 123 and body["model"] == "m"
     assert body["chat_template_kwargs"] == {"enable_thinking": False}
     assert body["messages"] == [{"role": "system", "content": "sys"}, {"role": "user", "content": "usr"}]
+
+
+def test_vereinige_keeps_first_occurrence_after_normalize():
+    a = [{"text": "Wie lange hält's?", "id": "faq/x"}, {"text": "Wetter?", "id": "unbekannt"}]
+    b = [{"text": "wie lange hält s", "id": "faq/y"}, {"text": "Neu", "id": "faq/y"}]
+    assert dataset.vereinige([a, b]) == [a[0], a[1], b[1]]

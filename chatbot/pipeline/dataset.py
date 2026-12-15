@@ -378,6 +378,19 @@ def _capped_complete(system: str, user: str, config) -> str:
     return llm.clean(content)
 
 
+def vereinige(listen: list[list[dict]]) -> list[dict]:
+    """Concatenate row lists; a text (after normalize) is kept only at its first occurrence."""
+    seen: set[str] = set()
+    out = []
+    for rows in listen:
+        for r in rows:
+            key = normalize(r["text"])
+            if key not in seen:
+                seen.add(key)
+                out.append(r)
+    return out
+
+
 def robust_complete(system: str, user: str, config=None, tries: int = 3) -> str:
     """llm.complete with a short timeout, a livelier temperature (a low one made the
     model loop for tens of thousands of tokens) and retries; "" after the last failure."""
@@ -417,5 +430,15 @@ def main(knowledge: Path, testset: Path, out_dir: Path, streng: bool = False) ->
     print(json.dumps({k: v for k, v in stats.items() if k != "per_entry"}))
 
 
+def _jsonl(path: Path) -> list[dict]:
+    return [json.loads(x) for x in path.read_text(encoding="utf-8").splitlines() if x.strip()]
+
+
 if __name__ == "__main__":
-    main(Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3]), "--streng" in sys.argv[4:])
+    if sys.argv[1] == "--vereinige":  # --vereinige <out> <in>...
+        rows = vereinige([_jsonl(Path(p)) for p in sys.argv[3:]])
+        Path(sys.argv[2]).write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows),
+                                     encoding="utf-8")
+        print(f"{len(rows)} rows -> {sys.argv[2]}")
+    else:
+        main(Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3]), "--streng" in sys.argv[4:])

@@ -1,27 +1,34 @@
-"""Hybrid recognizer, Python reference of poc/src/hybrid.ts (used for tuning and parity tests).
+"""Hybrid recognizer: multinomial logistic regression over char n-gram TF-IDF + sentence embedding.
 
-Two experts per query:
-- char n-gram TF-IDF: one document per entry (title x `titel_gewicht`, entry text, its training
-  rows), cosine to the query; "unbekannt" gets the max cosine to any single negative row;
-- static embedding: 1-NN max cosine per id over the pre-embedded training rows (emb/*).
-Each expert's scores go through a softmax with its own temperature (`t1`, `t2`), the two
-distributions are mixed with weight `a` (char) and `1 - a` (embedding). The score of an id is its
-mixed probability, so a confident, unambiguous answer scores high and a split one scores low.
-Parameters live in artefakte/hybrid.json.
+Python reference of poc/src/hybrid.ts (parity via tests/fixtures/hybrid.json).
+
+Features of a text:
+- char n-grams (n in `ns`) of every normalize()d word padded with one space on each side;
+  TF-IDF with sublinear tf (1 + ln tf), smooth idf ln((1 + n) / (1 + df)) + 1 over the training
+  documents, L2-normalized; vocabulary = grams in >= `min_df` documents;
+- the embedding variant's sentence vector (emb/*, i.e. the LDA-projected static embedding),
+  times `ew`.
+Training documents: every training row plus one "titel text" document per entry; "unbekannt" is an
+ordinary class. Score of an id = softmax probability, so a split decision scores low.
+
+Artifacts: hybrid/modell.json (klassen, grams, idf, ns, ew, bias, skala per class, dims) and
+hybrid/gewichte.i8.bin (int8, row-major, klassen x (len(grams) + dims), row k times skala[k]).
 """
 from __future__ import annotations
 
+import json
 import math
-from collections import Counter, defaultdict
+from collections import Counter
+from pathlib import Path
+
+import numpy as np
 
 from .normalize import normalize
 
-UNBEKANNT = "unbekannt"
 NS = (3, 4, 5)
 
 
 def grams(text: str, ns=NS) -> Counter:
-    """Char n-grams of every normalized word padded with one space on each side."""
     c: Counter = Counter()
     for w in normalize(text).split():
         w = f" {w} "
@@ -31,60 +38,97 @@ def grams(text: str, ns=NS) -> Counter:
     return c
 
 
-class CharIndex:
-    def __init__(self, docs: dict[str, str], neg: list[str], ns=NS):
-        self.ns = tuple(ns)
-        tfs = {k: grams(t, self.ns) for k, t in docs.items()}
-        df = Counter(g for tf in tfs.values() for g in tf)
-        n = len(tfs)
-        self.idf = {g: math.log((1 + n) / (1 + d)) + 1 for g, d in df.items()}
-        self.ids = list(docs)
-        self.post: dict[str, list[tuple[str, float]]] = defaultdict(list)
-        for k, tf in tfs.items():
-            for g, x in self._vec(tf).items():
-                self.post[g].append((k, x))
-        self.neg = [self._vec(grams(t, self.ns)) for t in neg]
-
-    def _vec(self, tf: Counter) -> dict[str, float]:
-        v = {g: (1 + math.log(c)) * self.idf[g] for g, c in tf.items() if g in self.idf}
-        norm = math.sqrt(sum(x * x for x in v.values()))
-        return {g: x / norm for g, x in v.items()} if norm else {}
-
-    def scores(self, text: str) -> dict[str, float]:
-        q = self._vec(grams(text, self.ns))
-        s = {k: 0.0 for k in self.ids}
-        for g, x in q.items():
-            for k, y in self.post.get(g, ()):
-                s[k] += x * y
-        s[UNBEKANNT] = max((sum(x * nv.get(g, 0.0) for g, x in q.items()) for nv in self.neg),
-                           default=0.0)
-        return s
+def vokabular(docs: list[str], ns=NS, min_df: int = 2) -> tuple[list[str], np.ndarray]:
+    df: Counter = Counter()
+    for d in docs:
+        df.update(grams(d, ns).keys())
+    vocab = sorted(g for g, n in df.items() if n >= min_df)
+    idf = np.array([math.log((1 + len(docs)) / (1 + df[g])) + 1 for g in vocab])
+    return vocab, idf
 
 
-def softmax(scores: dict[str, float], t: float) -> dict[str, float]:
-    m = max(scores.values())
-    e = {k: math.exp((v - m) / t) for k, v in scores.items()}
-    z = sum(e.values())
-    return {k: v / z for k, v in e.items()}
+def tfidf(text: str, index: dict[str, int], idf: np.ndarray, ns=NS) -> tuple[np.ndarray, np.ndarray]:
+    """Sparse L2-normalized TF-IDF vector as (sorted indices, values)."""
+    pairs = sorted((index[g], (1 + math.log(c)) * idf[index[g]])
+                   for g, c in grams(text, ns).items() if g in index)
+    idx = np.array([i for i, _ in pairs], dtype=np.int64)
+    val = np.array([v for _, v in pairs], dtype=np.float64)
+    norm = float(np.sqrt((val * val).sum()))
+    return idx, (val / norm if norm else val)
 
 
-def mische(p1: dict[str, float], p2: dict[str, float], a: float) -> dict[str, float]:
-    return {k: a * p1.get(k, 0.0) + (1 - a) * p2.get(k, 0.0) for k in p1.keys() | p2.keys()}
-
-
-def kombiniere(char: dict[str, float], emb: dict[str, float], params: dict, k: int = 5):
-    """Top-k (id, score) of the mixed softmax distributions, best first (ties by id)."""
-    p = mische(softmax(char, params["t1"]), softmax(emb, params["t2"]), params["a"])
+def top(p: dict[str, float], k: int = 5) -> list[tuple[str, float]]:
     return sorted(p.items(), key=lambda x: (-x[1], x[0]))[:k]
 
 
-def klassen_docs(entries: list[dict], rows: list[dict], titel_gewicht: int = 2):
-    """One document per entry id and the list of negative rows."""
-    docs = {e["id"]: " ".join([e["titel"]] * titel_gewicht + [e["text"]]) for e in entries}
-    neg = []
-    for r in rows:
-        if r["id"] == UNBEKANNT:
-            neg.append(r["text"])
-        elif r["id"] in docs:
-            docs[r["id"]] += " " + r["text"]
-    return docs, neg
+class HybridModell:
+    def __init__(self, klassen, vocab, idf, W, b, ew, ns=NS):
+        self.klassen, self.vocab, self.idf = list(klassen), list(vocab), np.asarray(idf, dtype=np.float64)
+        self.W, self.b = np.asarray(W, dtype=np.float64), np.asarray(b, dtype=np.float64)
+        self.ew, self.ns = float(ew), tuple(ns)
+        self.index = {g: i for i, g in enumerate(self.vocab)}
+
+    def wahrscheinlichkeiten(self, text: str, emb: np.ndarray | None) -> dict[str, float]:
+        f = len(self.vocab)
+        idx, val = tfidf(text, self.index, self.idf, self.ns)
+        z = self.b + self.W[:, idx] @ val
+        if emb is not None:
+            z = z + self.W[:, f:] @ (np.asarray(emb, dtype=np.float64) * self.ew)
+        z = np.exp(z - z.max())
+        z /= z.sum()
+        return dict(zip(self.klassen, z.tolist()))
+
+    def als_json(self) -> tuple[dict, np.ndarray]:
+        peak = np.abs(self.W).max(axis=1)
+        skala = np.where(peak > 0, peak / 127.0, 1.0)
+        q = np.clip(np.rint(self.W / skala[:, None]), -127, 127).astype(np.int8)
+        meta = {"klassen": self.klassen, "grams": self.vocab, "idf": self.idf.tolist(),
+                "ns": list(self.ns), "ew": self.ew, "bias": self.b.tolist(),
+                "skala": skala.tolist(), "dims": int(self.W.shape[1] - len(self.vocab))}
+        return meta, q
+
+    @classmethod
+    def aus_json(cls, meta: dict, q: np.ndarray) -> "HybridModell":
+        c = len(meta["klassen"])
+        W = q.reshape(c, -1).astype(np.float64) * np.asarray(meta["skala"])[:, None]
+        return cls(meta["klassen"], meta["grams"], meta["idf"], W, meta["bias"], meta["ew"], meta["ns"])
+
+
+def trainiere(rows: list[dict], entries: list[dict], embed, ns=NS, min_df: int = 2,
+              C: float = 10.0, ew: float = 0.5) -> HybridModell:
+    """`embed(texts) -> (n, dims)` must be what the browser computes (dequantized emb/*)."""
+    from scipy.sparse import csr_matrix, hstack
+    from sklearn.linear_model import LogisticRegression
+
+    texts = [r["text"] for r in rows] + [f'{e["titel"]} {e["text"]}' for e in entries]
+    ids = [r["id"] for r in rows] + [e["id"] for e in entries]
+    vocab, idf = vokabular(texts, ns, min_df)
+    index = {g: i for i, g in enumerate(vocab)}
+    data, ind, ptr = [], [], [0]
+    for t in texts:
+        i, v = tfidf(t, index, idf, ns)
+        ind.extend(i.tolist())
+        data.extend(v.tolist())
+        ptr.append(len(ind))
+    xc = csr_matrix((data, ind, ptr), shape=(len(texts), len(vocab)))
+    x = hstack([xc, csr_matrix(np.asarray(embed(texts), dtype=np.float64) * ew)]).tocsr()
+    clf = LogisticRegression(alpha=1.0 / C, max_iter=5000).fit(x, ids)
+    W, b = clf.coef_, clf.intercept_
+    if len(clf.classes_) == 2:  # sklearn keeps one row; softmax([-z/2, z/2]) == sigmoid(z)
+        W, b = np.vstack([-W / 2, W / 2]), np.concatenate([-b / 2, b / 2])
+    return HybridModell([str(k) for k in clf.classes_], vocab, idf, W, b, ew, ns)
+
+
+def exportiere(m: HybridModell, out: Path) -> list[str]:
+    meta, q = m.als_json()
+    d = Path(out) / "hybrid"
+    d.mkdir(parents=True, exist_ok=True)
+    (d / "modell.json").write_text(json.dumps(meta, ensure_ascii=False), encoding="utf-8")
+    (d / "gewichte.i8.bin").write_bytes(q.tobytes())
+    return ["hybrid/gewichte.i8.bin", "hybrid/modell.json"]
+
+
+def lade(out: Path) -> HybridModell:
+    d = Path(out) / "hybrid"
+    meta = json.loads((d / "modell.json").read_text(encoding="utf-8"))
+    return HybridModell.aus_json(meta, np.frombuffer((d / "gewichte.i8.bin").read_bytes(), dtype=np.int8))

@@ -4,7 +4,7 @@ VAULT ?= ../../hivora-obsidian/Hivora
 EXCERPT ?= .cache/excerpt
 PY ?= ../.venv/bin/python
 
-.PHONY: excerpt knowledge test dataset train export testset poc ralf-sync ralf-fetch
+.PHONY: excerpt knowledge test dataset dataset-streng trainset train export testset poc ralf-sync ralf-fetch
 
 # LLM settings for the dataset target, see tools/llm.env.example. Values from the
 # environment win. Never commit .llm.env.
@@ -16,7 +16,9 @@ NODE ?= node
 ARTEFAKTE ?= poc/public/artefakte
 # Base model for the static-embedding variant (WordPiece, vocabulary <= 64k, checked in embed.py).
 BASE ?= deutsche-telekom/gbert-large-paraphrase-cosine
-DIMS ?= 256
+DIMS ?= 512
+# Shrinkage of the LDA projection baked into the embedding vocabulary (see README).
+LDA ?= 0.3
 # Provenance for manifest.json. The excerpt carries none and R.A.L.F. has no vault checkout or
 # .git, so pass VAULT_COMMIT / DOCS_COMMIT explicitly there.
 VAULT_COMMIT ?= $(shell git -C ../../hivora-obsidian rev-parse --short HEAD 2>/dev/null || echo unbekannt)
@@ -31,9 +33,21 @@ knowledge:
 test:
 	$(PY) -m pytest tests
 
-# Paraphrases, typos and negatives via the configured LLM -> data/train/ (long run, resumable).
+# Round 1 (kept as data/train/runde1.de.jsonl): paraphrases, typos and negatives via the LLM.
 dataset: knowledge
-	PYTHONPATH=../tools $(PY) -m pipeline.dataset .cache/knowledge.de.json data/test/fragen.de.jsonl data/train
+	PYTHONPATH=../tools $(PY) -m pipeline.dataset .cache/knowledge.de.json data/test/fragen.de.jsonl .cache/train-runde1
+
+# Round 2: stand-alone questions naming the device, in-domain negatives (resumable, ~25 min).
+# The round-1 negatives are reused by seeding the checkpoint with their line.
+dataset-streng: knowledge
+	grep '"id": "unbekannt"' .cache/dataset-raw.jsonl >> .cache/dataset-raw-streng.jsonl || true
+	PYTHONPATH=../tools $(PY) -m pipeline.dataset .cache/knowledge.de.json data/test/fragen.de.jsonl .cache/train-streng --streng
+	cp .cache/train-streng/train.de.jsonl data/train/streng.de.jsonl
+	cp .cache/train-streng/stats.json data/train/stats-streng.json
+
+# Training rows = round 2 + round 1, deduplicated after normalize().
+trainset:
+	$(PY) -m pipeline.dataset --vereinige data/train/train.de.jsonl data/train/streng.de.jsonl data/train/runde1.de.jsonl
 
 # Train the Neo model (-> $(ARTEFAKTE)/model.neo.de.json) and distill the embedding model
 # (-> .cache/emb-model). The MiniSearch baseline is indexed in the browser, nothing to train.
@@ -44,7 +58,8 @@ train:
 # Write all static artifacts + manifest.json (asserts that nothing non-public is shipped).
 export: knowledge
 	VAULT_COMMIT=$(VAULT_COMMIT) DOCS_COMMIT=$(DOCS_COMMIT) $(PY) -m pipeline.export $(ARTEFAKTE) \
-		--knowledge .cache/knowledge.de.json --train data/train/train.de.jsonl --model .cache/emb-model
+		--knowledge .cache/knowledge.de.json --train data/train/train.de.jsonl --model .cache/emb-model \
+		--lda $(LDA) --hybrid data/hybrid-parameter.json
 
 # Test set for the PoC page: rows plus their calibration/measurement half (Python split).
 testset:

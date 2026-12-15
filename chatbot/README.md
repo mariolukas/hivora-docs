@@ -35,17 +35,22 @@ Generation (`make dataset`) needs `tools/llm.py` from the main checkout until it
 
 ## Variants and artifacts
 
-Three intent-recognition variants are compared in the PoC page. Two ship a model, the third
-is built in the browser:
+Four intent-recognition variants are compared in the PoC page:
 
 | Variant | Artifact | Built by |
 | --- | --- | --- |
 | NLP.js Neo | `model.neo.de.json` | `make train` (`trainer-neo/train.mjs`) |
-| Model2Vec static embeddings | `emb/*` | `make train` (distill) + `make export` |
-| MiniSearch baseline | none | indexed in the browser from `knowledge.de.json` and `train.de.json` |
+| Model2Vec static embeddings | `emb/*` | `make train` (distill) + `make export` (LDA projection) |
+| Hybrid (logistic regression, char n-grams + embedding) | `hybrid/*` + `emb/*` | `make export` |
+| MiniSearch baseline | none | indexed in the browser from `knowledge.de.json` (titel + text) |
 
-    make train      # Neo model + distilled embedding model (.cache/emb-model)
-    make export     # writes poc/public/artefakte/ incl. manifest.json
+    make dataset-streng  # round-2 training questions via the LLM (data/train/streng.de.jsonl)
+    make trainset        # data/train/train.de.jsonl = streng + runde1, deduplicated
+    make train           # Neo model + distilled embedding model (.cache/emb-model)
+    make export          # writes poc/public/artefakte/ incl. manifest.json (trains the hybrid)
+
+`make export` needs `scikit-learn` (`requirements-train.txt`) for the hybrid. In round 2 it ran on
+the Mac (the distilled model was copied from R.A.L.F. with rsync); ralf's venv has no scikit-learn.
 
 `poc/public/artefakte/` is committed. `export.py` runs `assert_public` on every text artifact
 (`sources:`, `[^`, `mailbox:`, `repo:`, `freigabe: intern` are rejected) and fails if a size
@@ -72,6 +77,30 @@ R.A.L.F. has no vault checkout or `.git`, so pass `VAULT_COMMIT=<sha> DOCS_COMMI
 The distillation needs `torch` and `transformers` (`requirements-train.txt`, CPU build is
 enough); the tests do not.
 
+### Training data (round 2)
+
+Round 1 (`data/train/runde1.de.jsonl`, 3038 rows) had many paraphrases that only make sense in
+context ("Was kann ich da sehen?"). Round 2 (`data/train/streng.de.jsonl`, `make dataset-streng`)
+uses a stricter prompt (`STRENG_SYSTEM` in `pipeline/dataset.py`): every question stands alone,
+names the device or feature (with lay words such as Topf, Kameratopf, Ding), covers the situations
+of the entry text and mixes registers; the prompt lists the six most similar other entry titles
+(token overlap) as "not meant". Per entry: title, 40 questions, 8 typo variants. Negatives: the
+118 round-1 off-topic questions plus 112 in-domain questions no entry answers (`LUECKEN_SYSTEM`).
+Requests go out without Gemma's thinking (`chat_template_kwargs.enable_thinking = false`) and with
+`max_tokens = 2500`: with thinking on, ~85 % of the tokens were hidden reasoning and one request
+looped for 18k tokens. A truncated answer keeps its complete string literals.
+`data/train/train.de.jsonl` = round 2 + round 1, deduplicated after `normalize()` (7111 rows).
+
+`pipeline/filter.py` (drop rows whose k nearest neighbours under the full
+`gbert-large-paraphrase-cosine` belong to another entry) was tried and is not used: it changed
+round-1 results by noise only and removed in-domain negatives, which lowered unknown detection.
+
+### Offline evaluation
+
+`pipeline/evaluate.py` reproduces `poc/src/auswertung.ts` (same cases in `tests/test_evaluate.py`).
+Experiments used the calibration half only (threshold calibrated and scored on that half, so the
+numbers are optimistic); measurement-half numbers come only from the browser run.
+
 ### Neo (NLP.js Neo 5.1.2)
 
 API used (verified against `@nlpjs-neo/nlp@5.1.2` type definitions; the README only shows
@@ -91,11 +120,23 @@ perceptron weights below 0.75 and rounds floats to one decimal. Top-1 on
 `data/test/fragen.de.jsonl` is identical before and after (0.390; counting `None` as
 `unbekannt`).
 
+Round 2 (7111 rows): the dense perceptrons (87 x 2986 numbers, mostly zero) alone were over 500 KB,
+so `compact()` stores each perceptron sparse as `{n, i, v}`; `expand()` (train.mjs) and
+`expandiere()` (`poc/src/neo.ts`) restore the dense arrays before `nlp.import`. The weights kept are
+the same as before (floor 0.75); `kompaktUnter` would raise the floor in steps if a model still did
+not fit under 490 000 bytes.
+
 ### Static embeddings (Model2Vec)
 
 Base model: `deutsche-telekom/gbert-large-paraphrase-cosine` (WordPiece, 31102 tokens,
 checked by `embed.check_base`, which rejects non-WordPiece tokenizers and vocabularies above
-64k). Distilled with `model2vec.distill(pca_dims=256)`.
+64k). Distilled with `model2vec.distill(pca_dims=512)` (round 1: 256).
+
+Round 2 bakes a supervised projection into the vocabulary: `embed.lda_projektion` fits a linear
+discriminant analysis (shrinkage 0.3, `LDA` in the Makefile) on the training sentence vectors and
+`export` stores `matrix @ W` (512 -> 86 dims). A sentence vector is the mean of its token rows,
+so the browser contract below is unchanged. On the calibration half this raised 1-NN top-1 without
+a threshold from 0.47 (256 dims, round-1 data) to 0.71 (512 dims + LDA, round-1 data).
 
 Browser contract: tokenize with `emb/tokenizer.json` (`@huggingface/tokenizers`, no special
 tokens; its own normalizer applies), take the rows of `vocab-emb.i8.bin` (int8, row-major,
@@ -109,7 +150,36 @@ matrix so they match what the browser computes.
 `tools/tokenizer_parity.mjs` prints the ids the browser tokenizer gives for a sentence, to
 compare against the Python tokenizer.
 
-### Sizes (run of 2026-12-15, 86 entries, 3038 training rows, dims 256)
+### Hybrid
+
+`pipeline/hybrid.py` (reference) and `poc/src/hybrid.ts` (parity via `tests/fixtures/hybrid.json`):
+multinomial logistic regression (scikit-learn, `C = 10`) over
+- char 3/4/5-grams of every `normalize()`d word padded with spaces, TF-IDF with sublinear tf, smooth
+  idf and L2 norm, vocabulary = grams in >= 2 training documents (14204), and
+- the embedding variant's sentence vector (the shipped `emb/*`, 86 dims) times 0.5.
+Training documents are the training rows plus one "titel text" document per entry; `unbekannt` is
+an ordinary class. The score is the softmax probability. Parameters: `data/hybrid-parameter.json`.
+`hybrid/gewichte.i8.bin` holds int8 weights (87 x 14290, one scale per class in `modell.json`).
+Chosen on the calibration half among char-TF-IDF centroids, mixtures of softmax experts and
+logistic regression variants (see the round-2 report).
+
+### Sizes (run of 2026-12-15, round 2: 86 entries, 7111 training rows, dims 512 -> LDA 86)
+
+| File | Raw bytes | Gzip bytes |
+| --- | --- | --- |
+| `model.neo.de.json` | 478113 (gate < 500000) | 136184 |
+| `emb/vocab-emb.i8.bin` | 2674514 | 1905100 |
+| `emb/train-vecs.i8.bin` | 611546 | 494359 |
+| `emb/tokenizer.json` | 478407 | 198855 |
+| `emb/train-ids.json` | 368745 | 5839 |
+| `hybrid/gewichte.i8.bin` | 1243230 | 375829 |
+| `hybrid/modell.json` | 395937 | 68159 |
+| `knowledge.de.json` | 60688 | 17137 |
+| `train.de.json` | 915611 | 112394 |
+
+`emb/*` gzip sum: 2.6 MB (gate < 15 MB).
+
+### Sizes, round 1 (86 entries, 3038 training rows, dims 256)
 
 | File | Raw bytes | Gzip bytes |
 | --- | --- | --- |
@@ -129,7 +199,7 @@ variant on the test set, without a threshold: 0.384 (Neo: 0.390).
 
 ## PoC page
 
-`poc/public/index.html` runs the three recognizers against the test set, each in its own Web
+`poc/public/index.html` runs the four recognizers against the test set, each in its own Web
 Worker (`poc/src/worker.ts`, one bundle per variant), and sets `window.__pocErgebnis`.
 
     make poc                 # test.de.json (Python split) + esbuild -> poc/public/*.js (committed)
@@ -146,6 +216,6 @@ score is below the threshold, or the top id is `unbekannt`. Results land in `poc
 
 The 4x CPU throttle (project `chromium`) reaches the page only: CDP refuses
 `Emulation.setCPUThrottlingRate` on worker targets, so worker timings of `chromium` and
-`chromium-unthrottled` are the same. `bytes` are decoded body sizes (the dev server does not compress;
+`chromium-unthrottled` are the same. Round-1 results are kept in `poc/ergebnisse/runde1/`. `bytes` are decoded body sizes (the dev server does not compress;
 see `manifest.json` for gzip sizes). Timings are the mean of 10 repeated runs per question, because
 timer resolution is 0.1 to 1 ms.

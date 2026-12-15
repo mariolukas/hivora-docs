@@ -1,70 +1,78 @@
+import json
 import math
+from pathlib import Path
 
+import numpy as np
 import pytest
 
 from pipeline import hybrid
 
+FIXTURE = Path(__file__).parent / "fixtures" / "hybrid.json"
+
 
 def test_grams_pad_words_after_normalize():
-    g = hybrid.grams("Größe!", (3,))
-    assert g == {" gr": 1, "gro": 1, "roe": 1, "oes": 1, "ess": 1, "sse": 1, "se ": 1}
+    assert hybrid.grams("Größe!", (3,)) == {" gr": 1, "gro": 1, "roe": 1, "oes": 1, "ess": 1, "sse": 1, "se ": 1}
+    assert hybrid.grams("ab ab", (3, 4)) == {" ab": 2, "ab ": 2, " ab ": 2}
 
 
-def test_grams_counts_repeats_and_skips_short_n():
-    g = hybrid.grams("ab ab", (3, 4))
-    assert g == {" ab": 2, "ab ": 2, " ab ": 2}
+def test_vokabular_min_df_and_smooth_idf():
+    vocab, idf = hybrid.vokabular(["abc", "abd", "xyz"], ns=(3,), min_df=2)
+    assert vocab == [" ab"]  # only gram in >= 2 docs
+    assert idf[0] == pytest.approx(math.log(4 / 3) + 1)
 
 
-def test_index_cosine_and_negative_row_max():
-    docs = {"a": "powerbank akku", "b": "wlan router"}
-    neg = ["wetter morgen", "powerbank wetter"]
-    ix = hybrid.CharIndex(docs, neg, (3,))
-    s = ix.scores("powerbank")
-    assert s["a"] > 0.5 and s["b"] == 0
-    assert 0 < s["unbekannt"] < 1
-    assert hybrid.CharIndex(docs, [], (3,)).scores("powerbank")["unbekannt"] == 0
-    assert ix.scores("xyz qqq") == {"a": 0.0, "b": 0.0, "unbekannt": 0.0}
+def test_tfidf_sublinear_and_l2():
+    vocab, idf = [" ab", "ab "], np.array([1.0, 2.0])
+    idx, val = hybrid.tfidf("ab ab", {g: i for i, g in enumerate(vocab)}, idf, ns=(3,))
+    raw = np.array([1 + math.log(2), (1 + math.log(2)) * 2])
+    assert list(idx) == [0, 1]
+    assert val == pytest.approx(raw / np.linalg.norm(raw))
+    idx, val = hybrid.tfidf("zzz", {g: i for i, g in enumerate(vocab)}, idf, ns=(3,))
+    assert len(idx) == 0
 
 
-def test_idf_smooth():
-    ix = hybrid.CharIndex({"a": "abc", "b": "abd"}, [], (3,))
-    assert ix.idf[" ab"] == pytest.approx(math.log(3 / 3) + 1)
-    assert ix.idf["abc"] == pytest.approx(math.log(3 / 2) + 1)
+def toy():
+    entries = [{"id": "faq/akku", "titel": "Powerbank leer", "text": "Lade die Powerbank am Locktopf."},
+               {"id": "faq/wlan", "titel": "WLAN einrichten", "text": "Öffne die Einstellungen des Locktopfs."}]
+    rows = [{"text": t, "id": "faq/akku"} for t in ("powerbank leer", "akku leer locktopf", "powerbank geht aus")]
+    rows += [{"text": t, "id": "faq/wlan"} for t in ("wlan einrichten", "wlan passwort locktopf", "wlan geht nicht")]
+    rows += [{"text": t, "id": "unbekannt"} for t in ("wetter morgen", "fussball heute", "kochen rezept")]
+    return entries, rows
 
 
-def test_softmax_and_mix():
-    p = hybrid.softmax({"a": 1.0, "b": 0.0}, 1.0)
-    assert p["a"] == pytest.approx(math.e / (math.e + 1))
-    m = hybrid.mische({"a": 1.0, "b": 0.0}, {"a": 0.0, "b": 1.0}, 0.25)
-    assert m == {"a": 0.25, "b": 0.75}
+def fake_embed(texts):
+    v = np.array([[t.count("a"), t.count("e"), 1.0] for t in texts], dtype=np.float32)
+    return v / np.linalg.norm(v, axis=1, keepdims=True)
 
 
-def test_erkenne_combines_and_returns_top5():
-    params = {"a": 0.5, "t1": 0.05, "t2": 0.05}
-    char = {"a": 0.9, "b": 0.1, "unbekannt": 0.0}
-    emb = {"a": 0.8, "b": 0.7, "unbekannt": 0.2}
-    out = hybrid.kombiniere(char, emb, params)
-    assert out[0][0] == "a" and 0 < out[0][1] <= 1
-    assert [i for i, _ in out] == ["a", "b", "unbekannt"]
-    assert sum(s for _, s in out) == pytest.approx(1.0)
+def test_trainiere_recognizes_training_topics_and_unknown():
+    entries, rows = toy()
+    m = hybrid.trainiere(rows, entries, fake_embed, ns=(3,), min_df=1, C=10.0, ew=0.5)
+    assert m.klassen == ["faq/akku", "faq/wlan", "unbekannt"]
+    p = m.wahrscheinlichkeiten("powerbank leer?", fake_embed(["powerbank leer?"])[0])
+    assert max(p, key=p.get) == "faq/akku"
+    assert sum(p.values()) == pytest.approx(1.0)
 
 
-def test_klassen_docs_uses_titles_text_and_rows():
-    entries = [{"id": "faq/a", "titel": "Titel A", "text": "Text A"}]
-    rows = [{"text": "frage a", "id": "faq/a"}, {"text": "wetter", "id": "unbekannt"}]
-    docs, neg = hybrid.klassen_docs(entries, rows, titel_gewicht=2)
-    assert docs == {"faq/a": "Titel A Titel A Text A frage a"}
-    assert neg == ["wetter"]
+def test_export_roundtrip_int8(tmp_path):
+    entries, rows = toy()
+    m = hybrid.trainiere(rows, entries, fake_embed, ns=(3,), min_df=1, C=10.0, ew=0.5)
+    files = hybrid.exportiere(m, tmp_path)
+    assert sorted(files) == ["hybrid/gewichte.i8.bin", "hybrid/modell.json"]
+    m2 = hybrid.lade(tmp_path)
+    for q in ("wlan passwort", "wetter", "powerbank"):
+        e = fake_embed([q])[0]
+        a, b = m.wahrscheinlichkeiten(q, e), m2.wahrscheinlichkeiten(q, e)
+        assert max(a, key=a.get) == max(b, key=b.get)
+        assert a == pytest.approx(b, abs=0.02)
 
 
 def test_shared_fixture_matches_python():
     """tests/fixtures/hybrid.json is the parity contract for poc/src/hybrid.ts."""
-    import json
-    from pathlib import Path
-    fx = json.loads((Path(__file__).parent / "fixtures" / "hybrid.json").read_text(encoding="utf-8"))
-    ix = hybrid.CharIndex(fx["docs"], fx["neg"], tuple(fx["ns"]))
+    fx = json.loads(FIXTURE.read_text(encoding="utf-8"))
+    m = hybrid.HybridModell.aus_json(fx["modell"], np.array(fx["gewichte"], dtype=np.int8))
     for c in fx["cases"]:
-        assert ix.scores(c["q"]) == pytest.approx(c["char"], abs=1e-9)
-        out = hybrid.kombiniere(c["char"], c["emb"], fx["params"])
-        assert [i for i, _ in out] == [i for i, _ in c["out"]]
-        assert [s for _, s in out] == pytest.approx([s for _, s in c["out"]], abs=1e-9)
+        p = m.wahrscheinlichkeiten(c["q"], np.array(c["emb"], dtype=np.float32))
+        assert hybrid.top(p) == [tuple(x) for x in c["out"]] or (
+            [i for i, _ in hybrid.top(p)] == [i for i, _ in c["out"]]
+            and [s for _, s in hybrid.top(p)] == pytest.approx([s for _, s in c["out"]], abs=1e-9))

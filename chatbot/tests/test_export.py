@@ -101,14 +101,16 @@ def test_lda_projection_separates_classes():
     assert acc > 0.95
 
 
-def test_export_applies_projection_and_writes_hybrid_params(tmp_path):
+def test_export_applies_projection_and_trains_hybrid(tmp_path):
     k, t = _write_inputs(tmp_path)
     out = tmp_path / "out"
     proj = np.eye(8, 3, dtype=np.float32)
     export(out, knowledge=k, train=t, model=FakeModel(), vault_commit="a", docs_commit="b",
-           projektion=proj, hybrid={"a": 0.5, "t1": 0.05, "t2": 0.05, "ns": [3, 4, 5], "titelGewicht": 2})
+           projektion=proj, hybrid={"C": 10.0, "ew": 0.5, "min_df": 1, "ns": [3, 4, 5]})
     scale = json.loads((out / "emb/scale.json").read_text())
     assert scale["dims"] == 3
     assert (out / "emb/vocab-emb.i8.bin").stat().st_size == 6 * 3
-    assert json.loads((out / "hybrid.json").read_text())["a"] == 0.5
-    assert "hybrid.json" in json.loads((out / "manifest.json").read_text())["groessen"]
+    meta = json.loads((out / "hybrid/modell.json").read_text())
+    assert meta["klassen"] == ["faq/a", "unbekannt"] and meta["dims"] == 3
+    groessen = json.loads((out / "manifest.json").read_text())["groessen"]
+    assert groessen["hybrid/gewichte.i8.bin"] == 2 * (len(meta["grams"]) + 3)
