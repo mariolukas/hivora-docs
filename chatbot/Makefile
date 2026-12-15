@@ -45,9 +45,13 @@ dataset-streng: knowledge
 	cp .cache/train-streng/train.de.jsonl data/train/streng.de.jsonl
 	cp .cache/train-streng/stats.json data/train/stats-streng.json
 
-# Training rows = round 2 + round 1, deduplicated after normalize().
+# Training rows = round 2 + round 1, deduplicated after normalize(); negatives with a
+# reference-embedder cosine >= 0.80 to any test question are dropped (R.A.L.F.: torch).
+HF_CACHE ?= $(HOME)/.cache/hf-chatbot
 trainset:
-	$(PY) -m pipeline.dataset --vereinige data/train/train.de.jsonl data/train/streng.de.jsonl data/train/runde1.de.jsonl
+	$(PY) -m pipeline.dataset --vereinige .cache/train-merged.jsonl data/train/streng.de.jsonl data/train/runde1.de.jsonl
+	HF_HOME=$(HF_CACHE) $(PY) -m pipeline.leakcheck .cache/train-merged.jsonl \
+		data/test/fragen.de.jsonl data/train/leakcheck.json --drop 0.80 --out data/train/train.de.jsonl
 
 # Train the Neo model (-> $(ARTEFAKTE)/model.neo.de.json) and distill the embedding model
 # (-> .cache/emb-model). The MiniSearch baseline is indexed in the browser, nothing to train.

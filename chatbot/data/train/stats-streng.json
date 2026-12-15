@@ -1,7 +1,9 @@
 {
- "generated": 3755,
+ "generated": 3758,
  "dup": 143,
  "leak": 2,
+ "leak_unbekannt": 3,
+ "max_jaccard_unbekannt": 0.4,
  "per_entry": {
   "faq/was-ist-hornetlog": 46,
   "faq/kostet-die-app-etwas": 47,
@@ -91,8 +93,8 @@
   "problem/upgrade-auf-unterstuetzer-nicht-moeglich": 46
  },
  "negatives": 230,
- "luecken": 112,
+ "luecken": 114,
  "failed": [],
- "seconds": 1385,
+ "seconds": 34,
  "rows": 4298
 }

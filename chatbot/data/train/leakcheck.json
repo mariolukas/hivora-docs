@@ -1,0 +1,183 @@
+{
+ "negative": 232,
+ "max_cos": 0.8564,
+ "schwelle": 0.8,
+ "gedroppt": 6,
+ "naechste": [
+  {
+   "text": "Kann ich den Locktopf auch mit einer Solarzelle betreiben?",
+   "frage": "Kann ich den Topf mit einem kleinen Solarpanel betreiben, damit ich nicht dauernd Akkus wechseln muss?",
+   "erwartet": "problem/autarke-stromversorgung-mit-solar",
+   "cos": 0.8564,
+   "zu_nah": true
+  },
+  {
+   "text": "Kann ich den Locktopf auch im Winter draußen lassen?",
+   "frage": "Kann der Topf den Winter über draußen bleiben oder muss ich ihn reinholen?",
+   "erwartet": "unbekannt",
+   "cos": 0.8515,
+   "zu_nah": true
+  },
+  {
+   "text": "Wie lange hält eine voll aufgeladene Powerbank beim Locktopf?",
+   "frage": "Wie viele Tage hält eine 20000er Powerbank am Locktopf durch?",
+   "erwartet": "faq/meine-powerbank-schaltet-sich-nachts-ab-was-tun",
+   "cos": 0.8444,
+   "zu_nah": true
+  },
+  {
+   "text": "Kann man den Locktopf auch im Winter draußen lassen?",
+   "frage": "Kann der Topf den Winter über draußen bleiben oder muss ich ihn reinholen?",
+   "erwartet": "unbekannt",
+   "cos": 0.8312,
+   "zu_nah": true
+  },
+  {
+   "text": "Was mache ich, wenn die Kamera im Live-Bild nur flackert?",
+   "frage": "Muss ich irgendwas einschalten, damit die Kamera loslegt und knipst?",
+   "erwartet": "faq/was-muss-ich-einstellen-damit-der-locktopf-fotos-macht",
+   "cos": 0.8059,
+   "zu_nah": true
+  },
+  {
+   "text": "Was mache ich, wenn die Kamera im Live-Bild flackert?",
+   "frage": "Muss ich irgendwas einschalten, damit die Kamera loslegt und knipst?",
+   "erwartet": "faq/was-muss-ich-einstellen-damit-der-locktopf-fotos-macht",
+   "cos": 0.8007,
+   "zu_nah": true
+  },
+  {
+   "text": "Kann ich den Locktopf auch an einem öffentlichen WLAN betreiben?",
+   "frage": "Wie bring ich den Topf in mein WLAN daheim?",
+   "erwartet": "faq/wie-richte-ich-das-wlan-des-locktopfs-ein",
+   "cos": 0.7755,
+   "zu_nah": false
+  },
+  {
+   "text": "Was mache ich, wenn die Kamera nicht mehr funktioniert?",
+   "frage": "Muss ich irgendwas einschalten, damit die Kamera loslegt und knipst?",
+   "erwartet": "faq/was-muss-ich-einstellen-damit-der-locktopf-fotos-macht",
+   "cos": 0.7407,
+   "zu_nah": false
+  },
+  {
+   "text": "Wie lange hält die Batterie beim Locktopf?",
+   "frage": "Wie viele Tage hält eine 20000er Powerbank am Locktopf durch?",
+   "erwartet": "faq/meine-powerbank-schaltet-sich-nachts-ab-was-tun",
+   "cos": 0.737,
+   "zu_nah": false
+  },
+  {
+   "text": "Was ist das beste Rezept für Apfelkuchen?",
+   "frage": "Was ist ein gutes Rezept für Honigkuchen?",
+   "erwartet": "unbekannt",
+   "cos": 0.7365,
+   "zu_nah": false
+  },
+  {
+   "text": "Kann ich den Locktopf auch mit einer Batterie betreiben?",
+   "frage": "Kann ich den Topf mit einem kleinen Solarpanel betreiben, damit ich nicht dauernd Akkus wechseln muss?",
+   "erwartet": "problem/autarke-stromversorgung-mit-solar",
+   "cos": 0.7331,
+   "zu_nah": false
+  },
+  {
+   "text": "Wie viele Bienen leben in einem Volk?",
+   "frage": "Wie viele Eier legt eine Bienenkönigin am Tag?",
+   "erwartet": "unbekannt",
+   "cos": 0.7315,
+   "zu_nah": false
+  },
+  {
+   "text": "Kann ich die Bilder auch auf meinem PC anschauen?",
+   "frage": "Ohne Internet am Stand: kann ich mir die Fotos direkt vor Ort am Laptop anschauen?",
+   "erwartet": "faq/wie-sehe-ich-die-bilder-wenn-der-locktopf-ohne-internet-laeuft",
+   "cos": 0.7305,
+   "zu_nah": false
+  },
+  {
+   "text": "Kann ich die Kamera auch mit einem anderen Winkel montieren?",
+   "frage": "Das Kamerabild ist seitenverkehrt, kann man das irgendwie umdrehen?",
+   "erwartet": "problem/live-bild-gespiegelt-oder-verdreht",
+   "cos": 0.7305,
+   "zu_nah": false
+  },
+  {
+   "text": "Wie viele Bilder passen auf eine 64GB SD-Karte?",
+   "frage": "Wie groß darf die Speicherkarte sein? Hab noch eine 128er rumliegen",
+   "erwartet": "faq/welche-sd-karte-brauche-ich",
+   "cos": 0.7257,
+   "zu_nah": false
+  },
+  {
+   "text": "Wie installiere ich eine App auf meinem Handy?",
+   "frage": "Wie installiere ich WhatsApp auf meinem neuen Handy?",
+   "erwartet": "unbekannt",
+   "cos": 0.725,
+   "zu_nah": false
+  },
+  {
+   "text": "Was mache ich, wenn die Kamera im Live-Bild grau ist?",
+   "frage": "Muss ich irgendwas einschalten, damit die Kamera loslegt und knipst?",
+   "erwartet": "faq/was-muss-ich-einstellen-damit-der-locktopf-fotos-macht",
+   "cos": 0.715,
+   "zu_nah": false
+  },
+  {
+   "text": "Kann man den Locktopf auch mit einer Batterie betreiben?",
+   "frage": "Kann ich den Topf mit einem kleinen Solarpanel betreiben, damit ich nicht dauernd Akkus wechseln muss?",
+   "erwartet": "problem/autarke-stromversorgung-mit-solar",
+   "cos": 0.7136,
+   "zu_nah": false
+  },
+  {
+   "text": "Wie viele Bilder speichert die SD-Karte maximal?",
+   "frage": "Wie groß darf die Speicherkarte sein? Hab noch eine 128er rumliegen",
+   "erwartet": "faq/welche-sd-karte-brauche-ich",
+   "cos": 0.7057,
+   "zu_nah": false
+  },
+  {
+   "text": "Warum ist mein WLAN so lahm?",
+   "frage": "Wie bring ich den Topf in mein WLAN daheim?",
+   "erwartet": "faq/wie-richte-ich-das-wlan-des-locktopfs-ein",
+   "cos": 0.7055,
+   "zu_nah": false
+  },
+  {
+   "text": "Was mache ich, wenn die Kamera ein Objekt im Gehäuse erkennt?",
+   "frage": "Muss ich irgendwas einschalten, damit die Kamera loslegt und knipst?",
+   "erwartet": "faq/was-muss-ich-einstellen-damit-der-locktopf-fotos-macht",
+   "cos": 0.7041,
+   "zu_nah": false
+  },
+  {
+   "text": "Wie viel Honig kann man pro Jahr ernten?",
+   "frage": "Wie viele Eier legt eine Bienenkönigin am Tag?",
+   "erwartet": "unbekannt",
+   "cos": 0.7039,
+   "zu_nah": false
+  },
+  {
+   "text": "Wie viele Bilder passen insgesamt auf eine 64GB SD-Karte?",
+   "frage": "Wie groß darf die Speicherkarte sein? Hab noch eine 128er rumliegen",
+   "erwartet": "faq/welche-sd-karte-brauche-ich",
+   "cos": 0.7,
+   "zu_nah": false
+  },
+  {
+   "text": "Kann man den Locktopf auch mit einem Akku betreiben?",
+   "frage": "Kann ich den Topf mit einem kleinen Solarpanel betreiben, damit ich nicht dauernd Akkus wechseln muss?",
+   "erwartet": "problem/autarke-stromversorgung-mit-solar",
+   "cos": 0.6967,
+   "zu_nah": false
+  },
+  {
+   "text": "Wird es am Wochenende regnen?",
+   "frage": "Wie wird das Wetter am Wochenende?",
+   "erwartet": "unbekannt",
+   "cos": 0.6956,
+   "zu_nah": false
+  }
+ ]
+}

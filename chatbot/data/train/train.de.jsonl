@@ -4068,7 +4068,6 @@
 {"text": "kann ich das proabo auch kostenlos kriegen in der testphase?", "id": "problem/upgrade-auf-unterstuetzer-nicht-moeglich"}
 {"text": "Wie krieg ich den Fleck aus meinem T-Shirt?", "id": "unbekannt"}
 {"text": "Was soll ich heute Abend kochen?", "id": "unbekannt"}
-{"text": "Regnet es morgen in Hamburg?", "id": "unbekannt"}
 {"text": "Haben Sie gestern das Fußballspiel gesehen?", "id": "unbekannt"}
 {"text": "Mein Laptop geht nicht mehr an, was tun?", "id": "unbekannt"}
 {"text": "Was hältst du von der aktuellen Politik?", "id": "unbekannt"}
@@ -4109,7 +4108,6 @@
 {"text": "Warum ist meine Internetverbindung so schlecht?", "id": "unbekannt"}
 {"text": "Hast du ein Rezept für Schokoladenkuchen?", "id": "unbekannt"}
 {"text": "Was ist die Hauptstadt von Spanien?", "id": "unbekannt"}
-{"text": "Wie installiere ich eine App auf meinem Handy?", "id": "unbekannt"}
 {"text": "Wie lange dauert ein Flug nach New York?", "id": "unbekannt"}
 {"text": "Was ist das beste Werkzeug für den Garten?", "id": "unbekannt"}
 {"text": "Warum ist mein Akku so schnell leer?", "id": "unbekannt"}
@@ -4184,118 +4182,114 @@
 {"text": "Wie krieg ich die Wäsche schneller trocken?", "id": "unbekannt"}
 {"text": "Was ist der Unterschied zwischen einem Hund und einem Wolf?", "id": "unbekannt"}
 {"text": "Wie viele Spieler sind beim Eishockey im Team?", "id": "unbekannt"}
-{"text": "Was kostet das Zubehör?", "id": "unbekannt"}
-{"text": "Gibt es auch einen Versand nach Österreich?", "id": "unbekannt"}
-{"text": "Wie lange dauert die Lieferung?", "id": "unbekannt"}
-{"text": "Kann ich die Kamera auch an einer Wand befestigen?", "id": "unbekannt"}
-{"text": "Welche Farben gibt es für das Gehäuse?", "id": "unbekannt"}
-{"text": "Bieten Sie auch Reparatur-Services an?", "id": "unbekannt"}
-{"text": "Ist das Set auch für Kinder geeignet?", "id": "unbekannt"}
-{"text": "Kann ich die App auch auf dem Tablet nutzen?", "id": "unbekannt"}
-{"text": "Gibt es eine Anleitung auf Deutsch?", "id": "unbekannt"}
-{"text": "Wie viele Geräte kann ich mit einem Account verknüpfen?", "id": "unbekannt"}
-{"text": "Können wir das Projekt in der Schule nutzen?", "id": "unbekannt"}
-{"text": "Gibt es eine Sammelbestellung für Vereine?", "id": "unbekannt"}
-{"text": "Wie hoch ist die Reichweite der Kamera?", "id": "unbekannt"}
-{"text": "Ist das Gehäuse wasserfest?", "id": "unbekannt"}
-{"text": "Kann ich die Software auch auf einem Raspberry Pi installieren?", "id": "unbekannt"}
-{"text": "Was kostet das Pro-Abo monatlich?", "id": "unbekannt"}
-{"text": "Gibt es eine Garantie auf die Hardware?", "id": "unbekannt"}
-{"text": "Kann man die Kamera auch mit einer Powerbank betreiben?", "id": "unbekannt"}
-{"text": "Welche Abmessungen hat der Locktopf genau?", "id": "unbekannt"}
-{"text": "Gibt es ein Abo-Modell für die KI-Erkennung?", "id": "unbekannt"}
-{"text": "Kann ich die Daten auch als CSV exportieren?", "id": "unbekannt"}
-{"text": "Wie lange hält die Batterie bei Kälte?", "id": "unbekannt"}
-{"text": "Gibt es eine App für das iPhone?", "id": "unbekannt"}
-{"text": "Kann ich den Locktopf selbst zusammenbauen?", "id": "unbekannt"}
-{"text": "Sind die Teile auch bei Amazon erhältlich?", "id": "unbekannt"}
-{"text": "Was passiert, wenn die SD-Karte voll ist?", "id": "unbekannt"}
-{"text": "Gibt es eine Schnittstelle für Smart Home Systeme?", "id": "unbekannt"}
-{"text": "Kann ich die Benachrichtigungen per SMS erhalten?", "id": "unbekannt"}
-{"text": "Wie schwer ist das Set?", "id": "unbekannt"}
-{"text": "Bietet Hivora auch Schulungen vor Ort an?", "id": "unbekannt"}
-{"text": "Wie lange ist die Garantie auf die Hardware?", "id": "unbekannt"}
-{"text": "Kann ich die Kamera auch an einem Baum montieren?", "id": "unbekannt"}
-{"text": "Gibt es das Gehäuse auch in anderen Farben?", "id": "unbekannt"}
-{"text": "Was kostet der Versand innerhalb Deutschlands?", "id": "unbekannt"}
-{"text": "Bietet Hivora auch einen Reparaturservice an?", "id": "unbekannt"}
-{"text": "Kann ich die Daten als PDF exportieren?", "id": "unbekannt"}
-{"text": "Gibt es eine Anleitung auf Englisch?", "id": "unbekannt"}
-{"text": "Wie hoch ist die Reichweite des WLAN-Signals beim Locktopf?", "id": "unbekannt"}
-{"text": "Ist das Gehäuse wetterfest?", "id": "unbekannt"}
-{"text": "Kann ich den Locktopf auch mit Solarstrom betreiben?", "id": "unbekannt"}
-{"text": "Wie groß ist das Gehäuse genau?", "id": "unbekannt"}
+{"text": "Kann ich den Locktopf auch im Wald aufhängen?", "id": "unbekannt"}
+{"text": "Was mache ich, wenn der Locktopf im Baum feststeckt?", "id": "unbekannt"}
+{"text": "Gibt es eine Versandkostenpauschale für die Bauteile?", "id": "unbekannt"}
+{"text": "Wie lange hält die Kamera im Dauerbetrieb?", "id": "unbekannt"}
+{"text": "Kann man den Locktopf auch an einer Steckdose betreiben?", "id": "unbekannt"}
+{"text": "Gibt es ein Abo für die Cloud-Speicherung der Bilder?", "id": "unbekannt"}
+{"text": "Wie erkenne ich, ob der Locktopf noch funktioniert, wenn ich nicht vor Ort bin?", "id": "unbekannt"}
+{"text": "Kann ich mehrere Locktöpfe gleichzeitig mit einem Account verwalten?", "id": "unbekannt"}
+{"text": "Was mache ich, wenn ein Tier (z.B. ein Vogel) in den Locktopf fliegt?", "id": "unbekannt"}
+{"text": "Bieten Sie auch fertige Gehäuse aus Kunststoff an?", "id": "unbekannt"}
+{"text": "Wie hoch ist die Fehlerrate bei der Erkennung von Nestern?", "id": "unbekannt"}
+{"text": "Kann ich die Kamera-Perspektive digital anpassen?", "id": "unbekannt"}
+{"text": "Ist das System auch für die Jagd auf andere Insekten geeignet?", "id": "unbekannt"}
+{"text": "Wie schnell wird ein Foto hochgeladen, wenn das Internet langsam ist?", "id": "unbekannt"}
+{"text": "Kann ich die Benachrichtigungen auf meinem Handy ausschalten?", "id": "unbekannt"}
+{"text": "Gibt es eine Anleitung für den Anschluss an ein Netzteil?", "id": "unbekannt"}
+{"text": "Kann ich die Bilder auch auf meinem PC anschauen?", "id": "unbekannt"}
+{"text": "Wie lange dauert die Lieferung der Hardware?", "id": "unbekannt"}
+{"text": "Gibt es eine Garantie auf die Kamera-Module?", "id": "unbekannt"}
+{"text": "Kann man den Locktopf auch in der Wohnung aufstellen?", "id": "unbekannt"}
+{"text": "Was tun, wenn das Gehäuse nach dem 3D-Druck bricht?", "id": "unbekannt"}
+{"text": "Ist die App auch mit Apple Watch kompatibel?", "id": "unbekannt"}
+{"text": "Wie viele Hornissen kann das System maximal pro Tag erkennen?", "id": "unbekannt"}
+{"text": "Kann ich die Sensitivität der Erkennung selbst einstellen?", "id": "unbekannt"}
+{"text": "Wie sieht das Design der App aus?", "id": "unbekannt"}
+{"text": "Gibt es eine Liste mit kompatiblen Lockstoffen?", "id": "unbekannt"}
+{"text": "Kann ich die Hardware auch als Bausatz ohne Anleitung kaufen?", "id": "unbekannt"}
+{"text": "Was mache ich, wenn die Kamera im Live-Bild nur schwarz zeigt?", "id": "unbekannt"}
+{"text": "Kann ich den Standort des Locktopfs für meine Freunde freigeben?", "id": "unbekannt"}
+{"text": "Wie lange dauert es, bis ein neues Update für die App kommt?", "id": "unbekannt"}
+{"text": "Können wir die Hardware auch in der Schule als Projekt nutzen?", "id": "unbekannt"}
+{"text": "Gibt es eine Liste mit kompatiblen 3D-Druckern?", "id": "unbekannt"}
+{"text": "Kann ich den Locktopf auch in den Garten hängen, wenn es regnet?", "id": "unbekannt"}
+{"text": "Was kostet ein Ersatzgehäuse, wenn ich mein eigenes drucke?", "id": "unbekannt"}
+{"text": "Wie viele Leute können gleichzeitig auf das Konto zugreifen?", "id": "unbekannt"}
+{"text": "Kann ich die Bilder auch als PDF exportieren?", "id": "unbekannt"}
+{"text": "Was mache ich, wenn die Kamera ein Objekt im Gehäuse erkennt?", "id": "unbekannt"}
+{"text": "Gibt es einen Rabatt für Schulen oder Vereine?", "id": "unbekannt"}
+{"text": "Wie oft wird das System aktualisiert?", "id": "unbekannt"}
+{"text": "Kann man die Kamera auch nach oben gerichtet aufstellen?", "id": "unbekannt"}
+{"text": "Was passiert, wenn ich den Standort des Locktopfs mitten im Wald habe?", "id": "unbekannt"}
+{"text": "Kann ich die Bilder auch auf Instagram teilen?", "id": "unbekannt"}
+{"text": "Wie groß ist das Gehäuse vom Locktopf ungefähr?", "id": "unbekannt"}
+{"text": "Gibt es eine Anleitung für die Montage an der Hauswand?", "id": "unbekannt"}
+{"text": "Wie viel Strom verbraucht das Gerät pro Tag?", "id": "unbekannt"}
+{"text": "Kann man den Locktopf auch mit einer Batterie betreiben?", "id": "unbekannt"}
+{"text": "Was ist, wenn ich die App auf zwei Handys gleichzeitig nutze?", "id": "unbekannt"}
+{"text": "Gibt es einen Unterschied zwischen den Kamera-Modulen?", "id": "unbekannt"}
+{"text": "Wie lange dauert es, bis die KI ein Bild verarbeitet hat?", "id": "unbekannt"}
+{"text": "Kann ich die Benachrichtigungen auf meinem Desktop bekommen?", "id": "unbekannt"}
+{"text": "Was passiert, wenn ich die SD-Karte austausche?", "id": "unbekannt"}
+{"text": "Kann ich das Gehäuse auch lackieren?", "id": "unbekannt"}
+{"text": "Wie hoch ist die maximale Reichweite für das WLAN?", "id": "unbekannt"}
+{"text": "Gibt es eine Anleitung für die Reinigung der Linse?", "id": "unbekannt"}
+{"text": "Wie viele Bilder speichert die SD-Karte maximal?", "id": "unbekannt"}
+{"text": "Gibt es eine deutsche Version der Webseite?", "id": "unbekannt"}
+{"text": "Was mache ich, wenn der Locktopf im Sommer zu heiß wird?", "id": "unbekannt"}
+{"text": "Kann ich die Kamera-Einstellungen über die App ändern?", "id": "unbekannt"}
+{"text": "Kann ich die Kamera-Linse mit Essig reinigen?", "id": "unbekannt"}
+{"text": "Bietet ihr auch eine Hardware-Garantie für die selbst gelöteten Teile an?", "id": "unbekannt"}
+{"text": "Wie hoch ist die Versanddauer nach Deutschland?", "id": "unbekannt"}
+{"text": "Kann ich den Locktopf auch an einem öffentlichen WLAN betreiben?", "id": "unbekannt"}
+{"text": "Gibt es eine Liste mit kompatiblen Gehäuse-Druckern?", "id": "unbekannt"}
+{"text": "Wie viele Bilder passen insgesamt auf eine 64GB SD-Karte?", "id": "unbekannt"}
+{"text": "Kann ich die Benachrichtigungen per SMS bekommen?", "id": "unbekannt"}
+{"text": "Gibt es ein spezielles Material für den Lockstoff?", "id": "unbekannt"}
+{"text": "Wie kann ich den Locktopf vor Diebstahl schützen?", "id": "unbekannt"}
+{"text": "Kann ich die Bilder auch direkt auf mein Google Drive speichern?", "id": "unbekannt"}
+{"text": "Was passiert, wenn ich die SD-Karte während des Betriebs ziehe?", "id": "unbekannt"}
+{"text": "Gibt es eine Anleitung für die Montage an einem Holzzaun?", "id": "unbekannt"}
+{"text": "Kann man den Locktopf auch mit einem Akku betreiben?", "id": "unbekannt"}
+{"text": "Wie lange ist die Garantie auf das Kameramodul?", "id": "unbekannt"}
+{"text": "Was tun, wenn die Kamera im Live-Bild nur grau ist?", "id": "unbekannt"}
 {"text": "Kann ich die App auch auf einem Tablet nutzen?", "id": "unbekannt"}
-{"text": "Sind die Teile auch bei Amazon zu kaufen?", "id": "unbekannt"}
-{"text": "Kann ich Benachrichtigungen per SMS bekommen?", "id": "unbekannt"}
-{"text": "Wie schwer ist das komplette Set?", "id": "unbekannt"}
-{"text": "Bieten Sie auch Schulungen vor Ort an?", "id": "unbekannt"}
-{"text": "Kann ich das Gehäuse 3D-Drucken?", "id": "unbekannt"}
-{"text": "Gibt es Rabatte für Schulen oder Vereine?", "id": "unbekannt"}
-{"text": "Wie lange dauert die Lieferung nach Italien?", "id": "unbekannt"}
-{"text": "Wie lange hält der Akku bei Frost?", "id": "unbekannt"}
-{"text": "Kann man die Software auf einem Raspberry Pi nutzen?", "id": "unbekannt"}
-{"text": "Wie hoch ist der Preis für das Zubehör?", "id": "unbekannt"}
-{"text": "Gibt es ein Abo für die Profi-Funktionen?", "id": "unbekannt"}
-{"text": "Kann ich den Locktopf auch an einem Ventilator befestigen?", "id": "unbekannt"}
-{"text": "Wie lange ist die Lieferzeit für das Zubehör?", "id": "unbekannt"}
-{"text": "Bieten Sie auch eine Versicherung für die Hardware an?", "id": "unbekannt"}
-{"text": "Kann ich die App auch mit meinem Smartwatch steuern?", "id": "unbekannt"}
-{"text": "Gibt es Hivora auch als Desktop-Programm für Windows?", "id": "unbekannt"}
-{"text": "Was kostet ein Ersatz-Gehäuse?", "id": "unbekannt"}
-{"text": "Kann man den Locktopf auch in der Garage aufstellen?", "id": "unbekannt"}
-{"text": "Gibt es auch ein Geschenk-Set?", "id": "unbekannt"}
-{"text": "Wie lange ist die Software nach dem Kauf aktuell?", "id": "unbekannt"}
-{"text": "Können wir die Daten auch für wissenschaftliche Studien nutzen?", "id": "unbekannt"}
-{"text": "Bietet ihr auch Kooperationen mit Naturschutzverbänden an?", "id": "unbekannt"}
-{"text": "Kann ich die Kamera auch mit einem USB-Netzteil betreiben?", "id": "unbekannt"}
-{"text": "Gibt es eine App-Version für die Apple Watch?", "id": "unbekannt"}
-{"text": "Wie hoch ist die maximale Flughöhe der Hornisse, die erkannt wird?", "id": "unbekannt"}
-{"text": "Kann ich den Locktopf auch im Haus aufstellen?", "id": "unbekannt"}
-{"text": "Gibt es eine Liste mit kompatiblen Gehäuse-Farben?", "id": "unbekannt"}
-{"text": "Kann ich die Bilder auch direkt auf Google Drive speichern?", "id": "unbekannt"}
-{"text": "Wie lange hält die Hardware bei Dauerbetrieb?", "id": "unbekannt"}
-{"text": "Bietet ihr auch Beratung für professionelle Imker an?", "id": "unbekannt"}
-{"text": "Kann ich die Kamera auch mit einer externen Antenne nutzen?", "id": "unbekannt"}
-{"text": "Gibt es eine Anleitung in Spanisch?", "id": "unbekannt"}
-{"text": "Ist das Material des Locktopfs schadstofffrei?", "id": "unbekannt"}
-{"text": "Kann ich das Gerät auch im Ausland nutzen?", "id": "unbekannt"}
-{"text": "Was kostet der Support für Firmenkunden?", "id": "unbekannt"}
-{"text": "Gibt es eine App-Erweiterung für Smart Home Systeme?", "id": "unbekannt"}
-{"text": "Kann ich die Kamera auch mit einer Batterie betreiben?", "id": "unbekannt"}
-{"text": "Wie lange ist das Gerät vor Regen geschützt?", "id": "unbekannt"}
-{"text": "Gibt es eine Anleitung für die Installation der Hardware?", "id": "unbekannt"}
-{"text": "Kann ich den Locktopf auch im Wald platzieren?", "id": "unbekannt"}
-{"text": "Kann ich die Kamera auch mit einer Powerbank betreiben?", "id": "unbekannt"}
-{"text": "Bietet Hivora auch eine Versicherung gegen Diebstahl an?", "id": "unbekannt"}
-{"text": "Gibt es eine Anleitung auf Französisch?", "id": "unbekannt"}
-{"text": "Wie hoch sind die Versandkosten nach Österreich?", "id": "unbekannt"}
-{"text": "Kann man die Software auch auf einem Raspberry Pi installieren?", "id": "unbekannt"}
-{"text": "Gibt es ein monatliches Abo für die Premium-Funktionen?", "id": "unbekannt"}
-{"text": "Ist das Gehäuse UV-beständig?", "id": "unbekannt"}
-{"text": "Kann ich den Locktopf auch mit einem USB-C Kabel anschließen?", "id": "unbekannt"}
-{"text": "Wie lange ist die Garantie auf den Hivora Sense?", "id": "unbekannt"}
-{"text": "Bietet Hivora auch Workshops für Schulen an?", "id": "unbekannt"}
-{"text": "Gibt es eine Desktop-Version der App für den Mac?", "id": "unbekannt"}
-{"text": "Kann ich die Bilder auch direkt auf Dropbox hochladen?", "id": "unbekannt"}
-{"text": "Welche Farben sind für das Gehäuse verfügbar?", "id": "unbekannt"}
-{"text": "Ist das Zubehör auch in Einzelteilen zu kaufen?", "id": "unbekannt"}
-{"text": "Gibt es Rabatte für Großbestellungen?", "id": "unbekannt"}
-{"text": "Kann ich die Kamera auch mit einer externen Batterie betreiben?", "id": "unbekannt"}
-{"text": "Wie lange dauert der Versand nach Spanien?", "id": "unbekannt"}
-{"text": "Ist die Hardware auch für den Einsatz im Ausland geeignet?", "id": "unbekannt"}
-{"text": "Kann ich die App auch auf meinem Smartwatch nutzen?", "id": "unbekannt"}
-{"text": "Bietet Hivora auch eine Beratung für professionelle Imker an?", "id": "unbekannt"}
-{"text": "Ist das Material des Locktopfs recycelbar?", "id": "unbekannt"}
-{"text": "Kann ich die Kamera auch mit einem Solarpanel betreiben?", "id": "unbekannt"}
-{"text": "Gibt es eine Anleitung für die Installation der Software?", "id": "unbekannt"}
-{"text": "Wie viel wiegt das komplette Set?", "id": "unbekannt"}
-{"text": "Kann ich die Daten auch als Excel-Datei exportieren?", "id": "unbekannt"}
-{"text": "Bietet Hivora auch Kooperationen mit Forschungsprojekten an?", "id": "unbekannt"}
-{"text": "Gibt es ein Geschenk-Set für Hornissen-Fans?", "id": "unbekannt"}
-{"text": "Ist der Locktopf auch in der Garage nutzbar?", "id": "unbekannt"}
-{"text": "Kann ich die Kamera auch mit einem Netzteil betreiben?", "id": "unbekannt"}
-{"text": "Wie hoch ist die maximale Reichweite der Kamera?", "id": "unbekannt"}
+{"text": "Gibt es eine Anleitung für die Montage an einem Baum?", "id": "unbekannt"}
+{"text": "Wie kann ich die Kamera-Einstellung für die Nacht umstellen?", "id": "unbekannt"}
+{"text": "Kann ich die Bilder auch als Textdatei exportieren?", "id": "unbekannt"}
+{"text": "Was ist, wenn das Gehäuse im Sommer schmilzt?", "id": "unbekannt"}
+{"text": "Gibt es eine Anleitung für die Reinigung des Sensors?", "id": "unbekannt"}
+{"text": "Kann man den Locktopf auch an einer Straßenlaterne befestigen?", "id": "unbekannt"}
+{"text": "Wie lange braucht ein Update für die Installation?", "id": "unbekannt"}
+{"text": "Kann ich die Bilder auch auf meinem Smart TV anschauen?", "id": "unbekannt"}
+{"text": "Was mache ich, wenn die Kamera ein Insekt direkt vor der Linse hat?", "id": "unbekannt"}
+{"text": "Gibt es einen Rabatt für Studenten?", "id": "unbekannt"}
+{"text": "Kann ich die Kamera-Perspektive über die Webseite ändern?", "id": "unbekannt"}
+{"text": "Gibt es eine Anleitung für die Montage an einem Metallpfosten?", "id": "unbekannt"}
+{"text": "Kann ich die Kamera auch mit einem anderen Winkel montieren?", "id": "unbekannt"}
+{"text": "Wie lange hält das Gehäuse bei direkter Sonneneinstrahlung?", "id": "unbekannt"}
+{"text": "Gibt es Ersatzteile für die Schrauben?", "id": "unbekannt"}
+{"text": "Was mache ich, wenn der Locktopf im Regen steht?", "id": "unbekannt"}
+{"text": "Ist die Kamera wasserdicht?", "id": "unbekannt"}
+{"text": "Kann ich die Bilder auch auf meinen PC laden?", "id": "unbekannt"}
+{"text": "Wie kann ich die Kamera-Einstellungen anpassen?", "id": "unbekannt"}
+{"text": "Gibt es eine Anleitung für die Installation der App?", "id": "unbekannt"}
+{"text": "Was mache ich, wenn die Kamera nicht mehr funktioniert?", "id": "unbekannt"}
+{"text": "Kann ich den Locktopf auch in der Schule nutzen?", "id": "unbekannt"}
+{"text": "Wie lange dauert es, bis ein neues Update kommt?", "id": "unbekannt"}
+{"text": "Gibt es eine Anleitung für die Montage an einer Wand?", "id": "unbekannt"}
+{"text": "Kann ich die Bilder auch als PDF speichern?", "id": "unbekannt"}
+{"text": "Wie lange hält die Batterie beim Locktopf?", "id": "unbekannt"}
+{"text": "Kann ich den Locktopf auch an einem Baum befestigen?", "id": "unbekannt"}
+{"text": "Was mache ich, wenn die Kamera ein Insekt vor der Linse hat?", "id": "unbekannt"}
+{"text": "Kann ich den Locktopf auch mit einer Batterie betreiben?", "id": "unbekannt"}
+{"text": "Wie lange dauert die Installation der Software?", "id": "unbekannt"}
+{"text": "Kann ich die Bilder auch auf mein Google Drive speichern?", "id": "unbekannt"}
+{"text": "Was mache ich, wenn die Kamera im Live-Bild grau ist?", "id": "unbekannt"}
+{"text": "Wie viele Bilder passen auf eine 64GB SD-Karte?", "id": "unbekannt"}
+{"text": "Kann ich die Kamera-Einstellungen für die Nacht anpassen?", "id": "unbekannt"}
 {"text": "Was ist das für eine App?", "id": "faq/was-ist-hornetlog"}
 {"text": "Kannst du mir sagen, was HornetLog ist?", "id": "faq/was-ist-hornetlog"}
 {"text": "Wofür ist die App eigentlich da?", "id": "faq/was-ist-hornetlog"}
@@ -5309,6 +5303,7 @@
 {"text": "Wo sind die Dateien auf Printables?", "id": "faq/wo-finde-ich-die-aufbauanleitung"}
 {"text": "Wo sind die Anleitungen als PDF dabei?", "id": "faq/wo-finde-ich-die-aufbauanleitung"}
 {"text": "Wo krieg ich die Hardware-Anleitung?", "id": "faq/wo-finde-ich-die-aufbauanleitung"}
+{"text": "Gibt es eine Anleitung auf Englisch?", "id": "faq/wo-finde-ich-die-aufbauanleitung"}
 {"text": "Wo finde ich die Dateien für den 3D-Druck?", "id": "faq/wo-finde-ich-die-aufbauanleitung"}
 {"text": "Wo sind die Unterlagen für den Aufbau?", "id": "faq/wo-finde-ich-die-aufbauanleitung"}
 {"text": "Wo finde ich die Anleitung im Forum?", "id": "faq/wo-finde-ich-die-aufbauanleitung"}
@@ -7109,3 +7104,5 @@
 {"text": "Muss ich meine E-Mail-Adresse angeben, wen es nicht geht?", "id": "problem/upgrade-auf-unterstuetzer-nicht-moeglich"}
 {"text": "Können Siemein Konto manuell freischalten?", "id": "problem/upgrade-auf-unterstuetzer-nicht-moeglich"}
 {"text": "Welhce Infos brauchen Sie von mir, wenn es nicht klappt?", "id": "problem/upgrade-auf-unterstuetzer-nicht-moeglich"}
+{"text": "Regnet es morgen in Hamburg?", "id": "unbekannt"}
+{"text": "Wie installiere ich eine App auf meinem Handy?", "id": "unbekannt"}
