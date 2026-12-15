@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { ErkennerClient, Zeitueberschreitung, type WorkerLike } from "../../poc/src/workerclient";
+import { ErkennerClient, Zeitueberschreitung, type WorkerLike } from "../src/workerclient";
 
 /** Fake worker: records what the client posts; the test answers through `antworte`. */
 class FakeWorker implements WorkerLike {

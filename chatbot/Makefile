@@ -4,7 +4,7 @@ VAULT ?= ../../hivora-obsidian/Hivora
 EXCERPT ?= .cache/excerpt
 PY ?= ../.venv/bin/python
 
-.PHONY: check excerpt knowledge test dataset dataset-streng trainset train export testset poc poc-static poc-static-check widget widget-check ralf-sync ralf-fetch dialoge dialog-entwurf
+.PHONY: check excerpt knowledge test dataset dataset-streng trainset train export testset core core-check poc poc-static poc-static-check widget widget-check ralf-sync ralf-fetch dialoge dialog-entwurf
 
 # LLM settings for the dataset targets (dataset, dataset-streng). Only these need ../tools/llm.py
 # (and its tools/llm.env.example), which is not on this branch yet: copy both from the main checkout
@@ -37,7 +37,7 @@ test: poc-static-check widget-check
 
 # Everything a fresh clone can check (README, Setup): drift checks + pytest, type check, Vitest
 # and the Neo trainer tests.
-check: test
+check: test core-check
 	npx tsc -p tsconfig.json
 	npx vitest run
 	$(NODE) --test trainer-neo/train.test.mjs
@@ -87,6 +87,21 @@ dialog-entwurf:
 # Test set for the PoC page: rows plus their calibration/measurement half (Python split).
 testset:
 	$(PY) -m pipeline.testexport data/test/fragen.de.jsonl $(ARTEFAKTE)/test.de.json
+
+# Shared core (hybrid recognizer behind starteKern, see core/README.md) -> core/dist (gitignored,
+# an intermediate: later tasks copy it into the website artifacts).
+core:
+	$(NODE) core/build.mjs
+
+# Builds the core into a temp dir and checks the shipped shape: the files exist and no fetch
+# bypasses the HTTP cache (that the hybrid skips the training vectors is core/test/hybrid-laden.test.ts).
+core-check:
+	@tmp=$$(mktemp -d) && trap 'rm -rf "$$tmp"' EXIT && \
+	$(NODE) core/build.mjs $$tmp >/dev/null && \
+	for f in kern.js worker-hybrid.js kern.d.ts THIRD-PARTY-NOTICES.txt; do \
+		test -s $$tmp/$$f || { echo "core-check: $$f missing"; exit 1; }; done && \
+	if grep -l 'no-store' $$tmp/kern.js $$tmp/worker-hybrid.js; then \
+		echo "core-check: forbidden string in the files above"; exit 1; fi
 
 # Build the PoC page bundles (poc/public/*.js, committed because RTD has no Node).
 poc: testset

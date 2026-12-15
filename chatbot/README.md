@@ -3,7 +3,7 @@
 Client-side support chatbot for the Hivora documentation. This directory holds the knowledge
 pipeline (`pipeline/`, Python), the training data and test set (`data/`), the Neo trainer
 (`trainer-neo/`), the PoC page that compares four recognizers (`poc/`), the docs widget
-(`widget/`) and their tests (`tests/` for pytest, `poc/test/` and `widget/test/` for Vitest,
+(`widget/`), the shared recognizer core (`core/`, see `core/README.md`) and their tests (`tests/` for pytest, `core/test/`, `poc/test/` and `widget/test/` for Vitest,
 `poc/e2e/` and `widget/e2e/` for Playwright). The files served by the docs live in
 `../docs/_static_chatbot/` (see "Shipping" below).
 
@@ -217,7 +217,7 @@ compare against the Python tokenizer.
 
 ### Hybrid
 
-`pipeline/hybrid.py` (reference) and `poc/src/hybrid.ts` (parity via `tests/fixtures/hybrid.json`):
+`pipeline/hybrid.py` (reference) and `core/src/hybrid.ts` (parity via `tests/fixtures/hybrid.json`):
 multinomial logistic regression (scikit-learn, `C = 10`) over
 - char 3/4/5-grams of every `normalize()`d word padded with spaces, TF-IDF with sublinear tf, smooth
   idf and L2 norm, vocabulary = grams in >= 2 training documents (14204), and
@@ -351,12 +351,13 @@ links `_static/chatbot/loader.js` only when the build runs with `HIVORA_CHATBOT=
     npx playwright test -c playwright.widget.config.ts   # e2e against ../docs/_build/html (Chromium)
 
 - `widget/src/loader.ts` (~2 KB) only draws the button. The first click loads `widget.css`/`widget.js`,
-  which load `worker-hybrid.js` (`poc/src/worker.ts` built for the hybrid, unchanged) and the
+  which load `worker-hybrid.js` (`core/src/worker.ts`) and the
   artifacts, all relative to the loader's URL. No other origin is contacted.
-- `widget/src/logik.ts` holds the tested logic: `stufe` (same rule as `pipeline/stufen.py`; the
-  thresholds `hoch`/`tief` come from `poc/ergebnisse/offline/stufen-hybrid.json` via
-  `artefakte/stufen.json`, never from code), link building, the design 7.2 framing and the Markdown
+- `widget/src/logik.ts` holds the widget logic: link building, the design 7.2 framing and the Markdown
   subset renderer (no raw HTML; links only to docs.hivora.eu, hivora.eu, the forum and mail).
+  The tiers come from `core/src/stufen.ts` (`stufe`, same rule as `pipeline/stufen.py`; the
+  thresholds `hoch`/`tief` come from `poc/ergebnisse/offline/stufen-hybrid.json` via
+  `artefakte/stufen.json`, never from code).
 - Answers are entry texts verbatim. An open problem (`geloest: false`) gets the preface "Das ist ein
   bekanntes Problem, das Hivora-Team ist dran." and its `**Lösung…**` paragraphs are left out; a
   user report would be shown as "Andere Nutzer berichten: …". Below each answer: a link to the entry's
@@ -367,7 +368,7 @@ links `_static/chatbot/loader.js` only when the build runs with `HIVORA_CHATBOT=
   `build-finished` hook in `docs/conf.py` copies it into that build's output only, and the panel
   labels it "Entwurf".
 - State is held in memory only (a page change starts a new conversation).
-- The recognizer worker is driven by `poc/src/workerclient.ts` (also used by the PoC dialog page):
+- The recognizer worker is driven by `core/src/workerclient.ts` (also used by the PoC dialog page):
   every request carries an id that the worker echoes, an error reply rejects its request, a request
   without reply rejects after 10 s and a start after 60 s, and a failed or stuck worker is dropped
   so the next question or reopening the panel starts again. The panel then shows a short error

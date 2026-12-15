@@ -14,21 +14,28 @@ export class EmbeddingErkenner implements Erkenner {
   private tok!: Tokenizer;
   private vocab!: Int8Array;
   private skala!: Skala;
-  private trainVecs!: Float32Array; // dequantized, L2-normalized rows
+  private trainVecs = new Float32Array(0); // dequantized, L2-normalized rows
   private ids: string[] = [];
 
-  async laden(basis: string): Promise<void> {
-    const [tokJson, skala, ids, vocab, train] = await Promise.all([
+  /**
+   * `trainVektoren: false` loads only what `einbetten` needs (tokenizer, scale, vocabulary);
+   * the hybrid uses it and skips the training sentences (about 0.5 MB gzip). Then `alleScores`,
+   * `bewerte`, `trainVektor` and `erkenne` have no data.
+   */
+  async laden(basis: string, opt: { trainVektoren?: boolean } = {}): Promise<void> {
+    const mitTrain = opt.trainVektoren ?? true;
+    const [tokJson, skala, vocab, ids, train] = await Promise.all([
       holeJson(`${basis}emb/tokenizer.json`),
       holeJson<Skala>(`${basis}emb/scale.json`),
-      holeJson<string[]>(`${basis}emb/train-ids.json`),
       holeBuffer(`${basis}emb/vocab-emb.i8.bin`),
-      holeBuffer(`${basis}emb/train-vecs.i8.bin`),
+      mitTrain ? holeJson<string[]>(`${basis}emb/train-ids.json`) : Promise.resolve([] as string[]),
+      mitTrain ? holeBuffer(`${basis}emb/train-vecs.i8.bin`) : Promise.resolve(null),
     ]);
     this.tok = new Tokenizer(tokJson, {});
     this.skala = skala;
     this.ids = ids;
     this.vocab = new Int8Array(vocab);
+    if (!train) return;
     const q = new Int8Array(train);
     const d = skala.dims;
     const out = new Float32Array(q.length);

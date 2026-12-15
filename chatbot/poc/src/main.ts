@@ -1,7 +1,7 @@
 // Test page: runs each variant in its own worker, measures load and recognition time, computes
 // the metrics on the measurement half (threshold calibrated on the calibration half).
 import { auswerten, bewerte, kalibriere, type Zeile } from "./auswertung";
-import type { Treffer } from "./erkenner";
+import type { Treffer } from "../../core/src/erkenner";
 import { richteDialogEin } from "./dialogseite";
 
 type Frage = {

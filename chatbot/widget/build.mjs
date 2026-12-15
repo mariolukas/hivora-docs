@@ -1,7 +1,7 @@
 // Bundle the docs chat widget into <out> (default docs/_static_chatbot/chatbot, served as
 // _static/chatbot/ by a HIVORA_CHATBOT=1 build; committed, RTD has no Node):
 // loader.js (on every page of a HIVORA_CHATBOT=1 build), widget.js + widget.css (first click),
-// worker-hybrid.js (poc/src/worker.ts built for the hybrid recognizer, reused unchanged), and
+// worker-hybrid.js (core/src/worker.ts, the shared hybrid worker), and
 // THIRD-PARTY-NOTICES.txt for the bundled packages and the base model.
 // Usage: node widget/build.mjs [<out>]
 import { build } from "esbuild";
@@ -20,8 +20,7 @@ results.push(await build({ ...common, entryPoints: [join(here, "src/widget.ts")]
 results.push(await build({ ...common, entryPoints: [join(here, "src/widget.css")], outfile: join(out, "widget.css") }));
 results.push(await build({
   ...common,
-  entryPoints: [join(here, "../poc/src/worker.ts")],
+  entryPoints: [join(here, "../core/src/worker.ts")],
   outfile: join(out, "worker-hybrid.js"),
-  define: { __VARIANTE__: JSON.stringify("hybrid") },
 }));
 writeNotices(out, bundledPackages(results));

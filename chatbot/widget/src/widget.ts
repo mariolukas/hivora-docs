@@ -1,11 +1,13 @@
 // Chat panel of the docs widget (design 9.3), loaded by loader.ts on the first click.
 // Answers are knowledge entries shown verbatim (design 7.1/7.2); nothing is generated. Free text
-// goes to the hybrid recognizer (poc/src/worker.ts built for "hybrid") and is tiered with the
+// goes to the hybrid recognizer (core/src/worker.ts) and is tiered with the
 // calibrated thresholds from artefakte/stufen.json. Dialogs run on poc/src/dialog.ts like the PoC
 // page. State lives in memory only; only same-origin static files are fetched.
 import { antworte, starte, type Ausgabe, type Dialog, type Zustand } from "../../poc/src/dialog";
-import { ErkennerClient, Zeitueberschreitung, type WorkerLike } from "../../poc/src/workerclient";
-import { denkzeit, markdown, quelleLink, rahmen, stufe, suchLink, type Block, type Denkart, type Eintrag, type Inline, type Schwellen } from "./logik";
+import { ErkennerClient, Zeitueberschreitung, type WorkerLike } from "../../core/src/workerclient";
+import { denkzeit, type Denkart } from "../../core/src/denkzeit";
+import { stufe, type Schwellen } from "../../core/src/stufen";
+import { markdown, quelleLink, rahmen, suchLink, type Block, type Eintrag, type Inline } from "./logik";
 
 type Quelle = { dialog: Dialog; entwurf: boolean };
 
@@ -23,8 +25,8 @@ const DIALOG_NAMEN: Record<string, string> = { "dialog/locktopf-wird-offline-ang
 /** Prefix that turns a docs-relative path into one relative to this page (Sphinx data-content_root). */
 const root = (): string => document.documentElement.dataset.content_root ?? new URL("../../", BASIS).href;
 
-// -- Hybrid recognizer in its worker (protocol of poc/src/worker.ts) ---------------------------
-// Replies are matched by request id; an error reply or a timeout rejects (poc/src/workerclient.ts).
+// -- Hybrid recognizer in its worker (protocol of core/src/worker.ts) ---------------------------
+// Replies are matched by request id; an error reply or a timeout rejects (core/src/workerclient.ts).
 const hybrid = new ErkennerClient(() => new Worker(`${BASIS}worker-hybrid.js`) as unknown as WorkerLike, ARTEFAKTE);
 
 async function json<T>(name: string, optional = false): Promise<T | null> {

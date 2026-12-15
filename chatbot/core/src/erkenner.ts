@@ -30,8 +30,17 @@ let geladen = 0;
 /** Bytes fetched so far in this realm (decoded body sizes; one worker per variant). */
 export const bytesGeladen = (): number => geladen;
 
+let cacheModus: RequestCache = "default";
+/**
+ * Cache mode of the artifact fetches (default: normal HTTP caching; artifact folders are
+ * versioned). Only the PoC measurement harness sets "no-store" to measure cold loads.
+ */
+export function setzeCacheModus(modus: RequestCache): void {
+  cacheModus = modus;
+}
+
 async function hole(url: string): Promise<Response> {
-  const r = await fetch(url, { cache: "no-store" });
+  const r = await fetch(url, { cache: cacheModus });
   if (!r.ok) throw new Error(`${url}: HTTP ${r.status}`);
   return r;
 }

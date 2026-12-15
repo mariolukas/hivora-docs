@@ -1,6 +1,6 @@
 import MiniSearch from "minisearch";
-import { type Erkenner, type Treffer, MAX_TREFFER, holeJson, klemme, vorbereiten } from "./erkenner";
-import { normalize } from "./normalize";
+import { type Erkenner, type Treffer, MAX_TREFFER, holeJson, klemme, vorbereiten } from "../../core/src/erkenner";
+import { normalize } from "../../core/src/normalize";
 
 export type Eintrag = { id: string; titel: string; text: string };
 

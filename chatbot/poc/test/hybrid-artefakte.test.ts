@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
-import { HybridErkenner } from "../src/hybrid";
+import { HybridErkenner } from "../../core/src/hybrid";
 
 // End-to-end parity on the shipped artifacts: tokenizer, LDA-baked int8 vocab, einbetten, ew and
 // the int8 hybrid weights, against pipeline/hybrid.py aus_artefakten (tests/fixtures/hybrid-artefakte.json).

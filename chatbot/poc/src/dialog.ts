@@ -1,6 +1,6 @@
 // Interpreter for guided dialogs (design section 7.3; extracted by pipeline/dialogs.py).
 // A dialog never carries answer text: steps point at knowledge entries by id (`eintrag`).
-import { normalize } from "./normalize";
+import { normalize } from "../../core/src/normalize";
 
 export type Option = { antwort: string; wert?: string; weiter: string };
 export type Schritt = {

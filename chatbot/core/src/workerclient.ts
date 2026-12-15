@@ -78,6 +78,11 @@ export class ErkennerClient {
     });
   }
 
+  /** Terminates the worker and rejects the start and every pending request. */
+  beende(): void {
+    if (this.w) this.verwerfe(this.w, new Error("worker beendet"));
+  }
+
   /** Removes a pending request (unknown or already settled ids give undefined). */
   private erledige(id: number): Offen | undefined {
     const o = this.offen.get(id);

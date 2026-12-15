@@ -2,7 +2,7 @@
 // field. Free text that matches no option goes to the hybrid recognizer (in its worker); the
 // dialog state stays where it was. Answers are always knowledge entries shown verbatim by id.
 import { antworte, starte, type Ausgabe, type Dialog, type Zustand } from "./dialog";
-import { ErkennerClient, type WorkerLike } from "./workerclient";
+import { ErkennerClient, type WorkerLike } from "../../core/src/workerclient";
 
 /**
  * Calibrated threshold of the hybrid recognizer: `varianten.hybrid.schwelle` in

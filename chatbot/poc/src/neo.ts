@@ -1,7 +1,7 @@
 import { containerBootstrap } from "@nlpjs-neo/core";
 import { LangDe } from "@nlpjs-neo/lang-de";
 import { Nlp } from "@nlpjs-neo/nlp";
-import { type Erkenner, type Treffer, holeBuffer, top5, vorbereiten } from "./erkenner";
+import { type Erkenner, type Treffer, holeBuffer, top5, vorbereiten } from "../../core/src/erkenner";
 import { UNBEKANNT } from "./auswertung";
 
 type Sparse = { n: number; i: number[]; v: number[] };

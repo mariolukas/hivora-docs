@@ -7,7 +7,7 @@ import { normalize } from "./normalize";
  * multinomial logistic regression over char n-gram TF-IDF (sublinear tf, L2) and the embedding
  * variant's sentence vector times `ew`; score = softmax probability.
  * Artifacts: hybrid/modell.json + hybrid/gewichte.i8.bin (int8, klassen x (grams + dims), row k
- * times skala[k]); the embedding part reuses emb/*.
+ * times skala[k]); the embedding part reuses the tokenizer and vocabulary of emb/* (not its training sentences).
  */
 export type ModellMeta = {
   klassen: string[]; grams: string[]; idf: number[]; ns: number[]; ew: number;
@@ -78,7 +78,7 @@ export class HybridErkenner implements Erkenner {
     const [meta, w] = await Promise.all([
       holeJson<ModellMeta>(`${basis}hybrid/modell.json`),
       holeBuffer(`${basis}hybrid/gewichte.i8.bin`),
-      this.emb.laden(basis),
+      this.emb.laden(basis, { trainVektoren: false }),
     ]);
     this.modell = new HybridModell(meta, new Int8Array(w));
   }

@@ -4,16 +4,19 @@
 //           {typ:"erkenne", text, id?} -> {typ:"treffer", treffer, id?} (one untimed call, for the
 //           dialog page and the docs widget; `id` is echoed so callers can match replies)
 //           any failure -> {typ:"fehler", meldung, id?} (`id` of the failed request, if it had one)
-import { bytesGeladen, type Erkenner } from "./erkenner";
+import { bytesGeladen, setzeCacheModus, type Erkenner } from "../../core/src/erkenner";
 
 declare const __VARIANTE__: "minisearch" | "neo" | "embedding" | "hybrid";
 
 async function erzeuge(): Promise<Erkenner> {
   if (__VARIANTE__ === "minisearch") return new (await import("./minisearch")).MiniSearchErkenner();
   if (__VARIANTE__ === "neo") return new (await import("./neo")).NeoErkenner();
-  if (__VARIANTE__ === "hybrid") return new (await import("./hybrid")).HybridErkenner();
-  return new (await import("./embedding")).EmbeddingErkenner();
+  if (__VARIANTE__ === "hybrid") return new (await import("../../core/src/hybrid")).HybridErkenner();
+  return new (await import("../../core/src/embedding")).EmbeddingErkenner();
 }
+
+// The harness measures cold loads, so it bypasses the HTTP cache (the core default is normal caching).
+setzeCacheModus("no-store");
 
 const WIEDERHOLUNGEN = 10;
 let erkenner: Erkenner | null = null;

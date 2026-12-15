@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { EmbeddingErkenner } from "../src/embedding";
 
-const ART = new URL("../public/artefakte/", import.meta.url);
+const ART = new URL("../../poc/public/artefakte/", import.meta.url);
 const train: { text: string; id: string }[] = JSON.parse(readFileSync(new URL("train.de.json", ART), "utf8"));
 
 const cosine = (a: Float32Array, b: Float32Array) => {

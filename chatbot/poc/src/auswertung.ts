@@ -1,4 +1,4 @@
-import type { Treffer } from "./erkenner";
+import type { Treffer } from "../../core/src/erkenner";
 
 export const UNBEKANNT = "unbekannt";
 

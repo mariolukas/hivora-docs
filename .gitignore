@@ -15,3 +15,6 @@ chatbot/.cache/
 chatbot/poc/public/artefakte/*.entwurf.json
 # Never commit draft dialogs next to the widget (the preview build copies them into its output only)
 docs/_static_chatbot/**/*.entwurf.json
+
+# Shared core build output (intermediate, copied into website artifacts later)
+chatbot/core/dist/
