@@ -8,7 +8,10 @@
  *
  * Screenshot points (docs/_assets/cloud/<lang>/):
  *   sichtungen-liste            /my/sightings
- *   sichtungen-bild             image dialog of the newest sighting ("Bild ansehen")
+ *   sichtungen-bild             image dialog of the newest sighting ("Bild ansehen"), EN only.
+ *                               The DE image is a real sighting screenshot supplied by the
+ *                               maintainer (docs/_assets/cloud/de/sichtungen-bild.webp); the flow
+ *                               must not overwrite it.
  *   sichtungen-einzelsichtungen /dashboard/sightings (club view), member
  */
 import { test } from '@playwright/test'
@@ -33,6 +36,11 @@ for (const lang of LANGS) test.describe(`Sichtungen (${lang})`, () => {
         const viewImage = page.locator('main').getByRole('button', { name: TEXT[lang].viewImage }).first()
         await shot(page, 'sichtungen-liste', { lang, ...mainArea(page), highlight: viewImage })
 
+        if (lang === 'de') {
+            // DE keeps the hand-picked real sighting screenshot (see header).
+            expectShots(lang, SHOTS.slice(0, 1), since)
+            return
+        }
         await viewImage.click()
         const dialog = page.getByRole('dialog')
         await dialog.waitFor()

@@ -63,7 +63,7 @@ One spec per guide in `generators/cloud/flows/`, each looping over `de` and `en`
 | `konto.spec.ts` | anonymous, neu-demo, docs-demo | `konto-registrieren`, `konto-anmelden`, `konto-nutzung-waehlen`, `konto-einstellungen`, `konto-sicherheit`, `konto-sprache` |
 | `ueberblick.spec.ts` | docs-demo | `ueberblick-dashboard`, `ueberblick-benutzermenue` |
 | `locktoepfe.spec.ts` | demo | `locktoepfe-liste`, `locktoepfe-hinzufuegen`, `locktoepfe-uebernehmen`, `locktoepfe-anpassen`, `locktoepfe-offline-betrieb`, `locktoepfe-statistik` |
-| `sichtungen.spec.ts` | demo, docs-demo | `sichtungen-liste`, `sichtungen-bild`, `sichtungen-einzelsichtungen` |
+| `sichtungen.spec.ts` | demo, docs-demo | `sichtungen-liste`, `sichtungen-bild` (EN only; DE is a real sighting screenshot, keep it), `sichtungen-einzelsichtungen` |
 | `verein.spec.ts` | demo | `verein-mitglieder`, `verein-mitglied-hinzufuegen` |
 | `nester.spec.ts` | docs-demo, demo | `nester-liste`, `nester-filter`, `nester-uebersicht`, `nester-neststatus`, `nester-bearbeitungsstatus`, `nester-abgeschlossen`, `nester-anlegen` |
 | `meldeformulare.spec.ts` | demo | `meldeformulare-liste`, `-typ`, `-allgemein`, `-inhalt`, `-domains`, `-design`, `-status` |

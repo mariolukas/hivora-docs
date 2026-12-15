@@ -78,7 +78,7 @@ Augen-Symbol eines Locktopfs direkt zu dessen Sichtungen.
 4. Schließ den Dialog mit dem Kreuz oben rechts.
 
 ```{image} /_assets/cloud/sichtungen-bild.webp
-:alt: Dialog mit einem Sichtungsbild in der Hivora Cloud: ein Demo-Beispielbild mit dem Rahmen und der Beschriftung „Erkennung Asiatische Hornisse“, rechts die Schaltflächen zum Blättern und Zoomen.
+:alt: Dialog „Sichtung Nr. 14933“ in der Hivora Cloud: Foto einer Asiatischen Hornisse auf Steinboden, ein Rahmen um die Hornisse mit der Beschriftung „Erkennung Asiatische Hornisse, Vespa velutina, 78,1 % bestätigt“, rechts die Schaltflächen zum Blättern und Zoomen.
 :width: 80%
 ```
 
