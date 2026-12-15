@@ -1,0 +1,152 @@
+{
+ "regel": {
+  "hoch": "evaluate.kalibriere on kalibrierung",
+  "tief": "smallest value with unknown share >= 0.8 on kalibrierung"
+ },
+ "hoch": 0.38,
+ "tief": 0.23,
+ "kalibrierung": {
+  "hoch": 0.38,
+  "tief": 0.23,
+  "bekannt_n": 72,
+  "unbekannt_n": 18,
+  "bekannt": {
+   "direkt_richtig": 51,
+   "direkt_falsch": 1,
+   "vorschlag_richtig": 10,
+   "vorschlag_falsch": 0,
+   "unbekannt": 10
+  },
+  "unbekannt": {
+   "unbekannt": 15,
+   "vorschlag": 3,
+   "direkt": 0
+  },
+  "bekannt_roh": {
+   "top1": 63,
+   "top3": 71,
+   "unbekannt_top1": 4,
+   "unbekannt_top3": 9
+  },
+  "anteil_bekannt": {
+   "direkt_richtig": 0.7083333333333334,
+   "direkt_falsch": 0.013888888888888888,
+   "vorschlag_richtig": 0.1388888888888889,
+   "vorschlag_falsch": 0.0,
+   "unbekannt": 0.1388888888888889
+  },
+  "anteil_unbekannt": {
+   "unbekannt": 0.8333333333333334,
+   "vorschlag": 0.16666666666666666,
+   "direkt": 0.0
+  }
+ },
+ "messung": {
+  "hoch": 0.38,
+  "tief": 0.23,
+  "bekannt_n": 56,
+  "unbekannt_n": 18,
+  "bekannt": {
+   "direkt_richtig": 39,
+   "direkt_falsch": 1,
+   "vorschlag_richtig": 4,
+   "vorschlag_falsch": 0,
+   "unbekannt": 12
+  },
+  "unbekannt": {
+   "unbekannt": 15,
+   "vorschlag": 0,
+   "direkt": 3
+  },
+  "bekannt_roh": {
+   "top1": 47,
+   "top3": 53,
+   "unbekannt_top1": 5,
+   "unbekannt_top3": 9
+  },
+  "anteil_bekannt": {
+   "direkt_richtig": 0.6964285714285714,
+   "direkt_falsch": 0.017857142857142856,
+   "vorschlag_richtig": 0.07142857142857142,
+   "vorschlag_falsch": 0.0,
+   "unbekannt": 0.21428571428571427
+  },
+  "anteil_unbekannt": {
+   "unbekannt": 0.8333333333333334,
+   "vorschlag": 0.0,
+   "direkt": 0.16666666666666666
+  }
+ },
+ "messung_nur_hoch": {
+  "hoch": 0.38,
+  "tief": 0.38,
+  "bekannt_n": 56,
+  "unbekannt_n": 18,
+  "bekannt": {
+   "direkt_richtig": 39,
+   "direkt_falsch": 1,
+   "vorschlag_richtig": 0,
+   "vorschlag_falsch": 0,
+   "unbekannt": 16
+  },
+  "unbekannt": {
+   "unbekannt": 15,
+   "vorschlag": 0,
+   "direkt": 3
+  },
+  "bekannt_roh": {
+   "top1": 47,
+   "top3": 53,
+   "unbekannt_top1": 8,
+   "unbekannt_top3": 13
+  },
+  "anteil_bekannt": {
+   "direkt_richtig": 0.6964285714285714,
+   "direkt_falsch": 0.017857142857142856,
+   "vorschlag_richtig": 0.0,
+   "vorschlag_falsch": 0.0,
+   "unbekannt": 0.2857142857142857
+  },
+  "anteil_unbekannt": {
+   "unbekannt": 0.8333333333333334,
+   "vorschlag": 0.0,
+   "direkt": 0.16666666666666666
+  }
+ },
+ "messung_nur_tief": {
+  "hoch": 0.23,
+  "tief": 0.23,
+  "bekannt_n": 56,
+  "unbekannt_n": 18,
+  "bekannt": {
+   "direkt_richtig": 42,
+   "direkt_falsch": 2,
+   "vorschlag_richtig": 0,
+   "vorschlag_falsch": 0,
+   "unbekannt": 12
+  },
+  "unbekannt": {
+   "unbekannt": 15,
+   "vorschlag": 0,
+   "direkt": 3
+  },
+  "bekannt_roh": {
+   "top1": 47,
+   "top3": 53,
+   "unbekannt_top1": 5,
+   "unbekannt_top3": 9
+  },
+  "anteil_bekannt": {
+   "direkt_richtig": 0.75,
+   "direkt_falsch": 0.03571428571428571,
+   "vorschlag_richtig": 0.0,
+   "vorschlag_falsch": 0.0,
+   "unbekannt": 0.21428571428571427
+  },
+  "anteil_unbekannt": {
+   "unbekannt": 0.8333333333333334,
+   "vorschlag": 0.0,
+   "direkt": 0.16666666666666666
+  }
+ }
+}
