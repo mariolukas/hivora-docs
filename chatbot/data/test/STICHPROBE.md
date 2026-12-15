@@ -14,7 +14,7 @@
 | 8 | und was ist dann mit meinen töpfen? *(vorher: „Ich bekomme nächste Woche ein neues Handy.“)* | folgefrage | Ich habe ein neues Handy. Was passiert mit meinen Daten? (`faq/ich-habe-ein-neues-handy-was-passiert-mit-meinen-daten`) |
 | 9 | Unser Stand ist weit draußen, kann man die Daten nicht per LoRaWAN übertragen? | direkt | Kann der Locktopf Bilder per LoRa senden? (`faq/kann-der-locktopf-bilder-per-lora-senden`) |
 | 10 | WLAN klappt, aber auf der Speicherkarte ist kein einziges Foto drauf, er macht einfach keine Aufnahmen | umgangssprache | Keine Bilder, keine Aufnahmen auf der SD-Karte (`problem/keine-bilder-keine-aufnahmen-auf-der-sd-karte`) |
-| 11 | is hivora sense opensource | tippfehler | Ist Hivora Sense Open Source? (`faq/ist-hivora-sense-open-source`) |
+| 11 | kan man sich den kwellcode vom kamera topf irgentwo anguken oder is der geheim? | tippfehler | Ist Hivora Sense Open Source? (`faq/ist-hivora-sense-open-source`) |
 | 12 | Kann ich ein Foto aus meiner Galerie nehmen, das ich gestern mit dem Handy gemacht habe? | direkt | Kann ich eigene Fotos in die App hochladen, zum Beispiel aus einer selbst gebauten Kamera? (`faq/kann-ich-eigene-fotos-in-die-app-hochladen-zum-beispiel-aus-einer-selbst-gebauten-kamera`) |
 | 13 | beim abholn komt imer bloß ein einziges foto rüber | tippfehler | Nur ein Bild wird synchronisiert (`problem/nur-ein-bild-wird-synchronisiert`); auch richtig: Welche SD-Karte brauche ich? (`faq/welche-sd-karte-brauche-ich`) |
 | 14 | mailadrese vom konto änden | tippfehler | Wie ändere ich meine E-Mail-Adresse? (`faq/wie-aendere-ich-meine-e-mail-adresse`) |

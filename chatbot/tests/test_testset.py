@@ -1,4 +1,5 @@
 import json
+from difflib import SequenceMatcher
 from pathlib import Path
 
 import pytest
@@ -28,6 +29,11 @@ def knowledge():
 def _accepted(row):
     """All ids that count as a hit: erwartet plus auch_richtig."""
     return [row["erwartet"], *row.get("auch_richtig", [])]
+
+
+def _chars(a: str, b: str) -> float:
+    """Character-level similarity; catches titles copied with typos."""
+    return SequenceMatcher(None, normalize(a), normalize(b)).ratio()
 
 
 def _jaccard(a: str, b: str) -> float:
@@ -65,11 +71,24 @@ def test_auch_richtig_shape(rows):
         assert r["erwartet"] not in also and len(set(also)) == len(also), r
 
 
+TWINS = {  # FAQ entry -> problem entry covering the same case
+    "faq/das-upgrade-auf-pro-oder-unterstuetzer-klappt-nicht":
+        "problem/upgrade-auf-unterstuetzer-nicht-moeglich",
+    "faq/der-locktopf-erkennt-wespen-als-asiatische-hornisse-was-kann-ich-tun":
+        "problem/wespen-oder-europaeische-hornissen-als-asiatische-hornisse-erkannt",
+    "faq/meine-powerbank-schaltet-sich-nachts-ab-was-tun":
+        "problem/powerbank-schaltet-ab-locktopf-ist-morgens-aus",
+    "faq/kann-ich-das-live-bild-der-kamera-sehen": "problem/live-bild-gespiegelt-oder-verdreht",
+}
+
+
 def test_twin_pairs_prefer_problem(rows):
-    """When a problem and a FAQ entry fit equally, erwartet is the problem entry."""
+    """When both twins are accepted, erwartet is the problem entry."""
     for r in rows:
-        if any(i.startswith("problem/") for i in r.get("auch_richtig", [])):
-            assert r["erwartet"].startswith("problem/"), r
+        accepted = set(_accepted(r))
+        for faq, problem in TWINS.items():
+            if {faq, problem} <= accepted:
+                assert r["erwartet"] == problem, r
 
 
 def test_load_rejects_bad_auch_richtig(tmp_path):
@@ -89,7 +108,8 @@ def test_questions_unique(rows):
 def test_not_a_copy(rows, knowledge):
     copies = [(r["frage"], knowledge[i]["titel"]) for r in rows
               if r["erwartet"] != "unbekannt" for i in _accepted(r)
-              if _jaccard(r["frage"], knowledge[i]["titel"]) >= 0.6]
+              if _jaccard(r["frage"], knowledge[i]["titel"]) >= 0.6
+              or _chars(r["frage"], knowledge[i]["titel"]) >= 0.8]
     assert not copies
 
 

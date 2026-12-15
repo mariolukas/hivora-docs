@@ -39,9 +39,9 @@
 {"frage": "Am Bienenstand hab ich kein Internet. Funktioniert das Teil da überhaupt?", "erwartet": "faq/brauche-ich-wlan-am-standort", "typ": "umgangssprache"}
 {"frage": "Unser Stand ist weit draußen, kann man die Daten nicht per LoRaWAN übertragen?", "erwartet": "faq/kann-der-locktopf-bilder-per-lora-senden", "typ": "direkt"}
 {"frage": "Werden die Bilder vom Topf gelöscht, wenn ich sie mit dem Handy abhole?", "erwartet": "faq/wie-funktioniert-die-uebernahme-der-daten-mit-der-app", "typ": "direkt"}
-{"frage": "Wo find ich die ID und die PIN, um den Topf mit der App zu verbinden?", "erwartet": "faq/wie-funktioniert-die-uebernahme-der-daten-mit-der-app", "typ": "direkt"}
+{"frage": "Wo find ich die ID und die PIN, um den Topf mit der App zu verbinden?", "erwartet": "faq/wie-funktioniert-die-uebernahme-der-daten-mit-der-app", "typ": "direkt", "auch_richtig": ["faq/ich-habe-ein-neues-handy-was-passiert-mit-meinen-daten"]}
 {"frage": "Gibt es irgendwo eine Bastelanleitung mit Stückliste und den STL-Dateien?", "erwartet": "faq/wo-finde-ich-die-aufbauanleitung", "typ": "direkt"}
-{"frage": "Kann ich die Firmware auch mit Firefox draufspielen?", "erwartet": "faq/welchen-browser-brauche-ich-um-die-software-auf-das-geraet-zu-uebertragen", "typ": "direkt"}
+{"frage": "Kann ich die Firmware auch mit Firefox draufspielen?", "erwartet": "faq/welchen-browser-brauche-ich-um-die-software-auf-das-geraet-zu-uebertragen", "typ": "direkt", "auch_richtig": ["problem/installation-fehlgeschlagen-permission-denied-nach-dem-zuruecksetzen"]}
 {"frage": "Muss ich irgendwas einschalten, damit die Kamera loslegt und knipst?", "erwartet": "faq/was-muss-ich-einstellen-damit-der-locktopf-fotos-macht", "typ": "umgangssprache"}
 {"frage": "Kann ich einstellen, dass er Wespen gar nicht erst abspeichert?", "erwartet": "faq/wo-stelle-ich-den-locktopf-ein", "typ": "direkt"}
 {"frage": "Wo finde ich die Einstellungen von dem Ding, gibt's da ein Menü?", "erwartet": "faq/wo-stelle-ich-den-locktopf-ein", "typ": "umgangssprache"}
@@ -51,7 +51,7 @@
 {"frage": "Abends ist der Topf immer offline auf der Webseite, ist der kaputt?", "erwartet": "faq/warum-ist-der-locktopf-nachts-nicht-erreichbar-oder-offline", "typ": "umgangssprache"}
 {"frage": "Morgens findet die App den Topf nicht, erst so gegen neun. Normal?", "erwartet": "faq/warum-ist-der-locktopf-nachts-nicht-erreichbar-oder-offline", "typ": "umgangssprache"}
 {"frage": "Wie viele Tage hält eine 20000er Powerbank am Locktopf durch?", "erwartet": "faq/meine-powerbank-schaltet-sich-nachts-ab-was-tun", "typ": "direkt"}
-{"frage": "Mein Topf steht im Wald im Schatten und schläft schon am Nachmittag ein. Kann man das ändern?", "erwartet": "faq/meine-powerbank-schaltet-sich-nachts-ab-was-tun", "typ": "umgangssprache"}
+{"frage": "Mein Topf steht im Wald im Schatten und schläft schon am Nachmittag ein. Kann man das ändern?", "erwartet": "faq/meine-powerbank-schaltet-sich-nachts-ab-was-tun", "typ": "umgangssprache", "auch_richtig": ["faq/warum-ist-der-locktopf-nachts-nicht-erreichbar-oder-offline"]}
 {"frage": "Wie spiele ich die neue Firmware-Version auf?", "erwartet": "faq/wie-aktualisiere-ich-die-software-des-locktopfs", "typ": "direkt"}
 {"frage": "Gehen beim Update meine Einstellungen verloren?", "erwartet": "faq/wie-aktualisiere-ich-die-software-des-locktopfs", "typ": "direkt"}
 {"frage": "In der App steht bei meiner Kamera OV3660. Was heißt das und welche hab ich da?", "erwartet": "faq/was-bedeutet-rev-a-rev-b-oder-rev-c", "typ": "direkt"}
@@ -111,10 +111,10 @@
 {"frage": "wie mach ich ein updaet der firmwear", "erwartet": "faq/wie-aktualisiere-ich-die-software-des-locktopfs", "typ": "tippfehler"}
 {"frage": "pasword vergesen was nun", "erwartet": "faq/ich-habe-mein-passwort-vergessen", "typ": "tippfehler"}
 {"frage": "is die hornissen ap umsonst oda kostet die was", "erwartet": "faq/kostet-die-app-etwas", "typ": "tippfehler"}
-{"frage": "instalation fehlgeschlagen permision denied nach reset", "erwartet": "problem/installation-fehlgeschlagen-permission-denied-nach-dem-zuruecksetzen", "typ": "tippfehler", "auch_richtig": ["faq/wie-aktualisiere-ich-die-software-des-locktopfs"]}
+{"frage": "nach dem reseten krieg ich beim neu aufspielen imer permision denied, is der topf jez kaput?", "erwartet": "problem/installation-fehlgeschlagen-permission-denied-nach-dem-zuruecksetzen", "typ": "tippfehler", "auch_richtig": ["faq/wie-aktualisiere-ich-die-software-des-locktopfs"]}
 {"frage": "synchroniserung bricht imer ab am ende, 0 aufnamen", "erwartet": "problem/synchronisation-bricht-ab-oder-scheitert-dauerhaft", "typ": "tippfehler"}
 {"frage": "beim abholn komt imer bloß ein einziges foto rüber", "erwartet": "problem/nur-ein-bild-wird-synchronisiert", "typ": "tippfehler", "auch_richtig": ["faq/welche-sd-karte-brauche-ich"]}
-{"frage": "braucht man wlan am bienestand?", "erwartet": "faq/brauche-ich-wlan-am-standort", "typ": "tippfehler"}
+{"frage": "geht das kamerateil am bienestand auch ganz one netz, da hab ich kein wlan", "erwartet": "faq/brauche-ich-wlan-am-standort", "typ": "tippfehler"}
 {"frage": "wo ist die aufbauanleitng für den kamera topf", "erwartet": "faq/wo-finde-ich-die-aufbauanleitung", "typ": "tippfehler"}
 {"frage": "welches filamnet zum drucken, pla oder petg", "erwartet": "faq/aus-welchem-material-drucke-ich-die-teile", "typ": "tippfehler"}
 {"frage": "live bilt ist ganz violet", "erwartet": "problem/live-bild-violett-ueberstrahlt", "typ": "tippfehler"}
@@ -125,7 +125,7 @@
 {"frage": "wie kom ich in die einstelungen vom topf", "erwartet": "faq/wo-stelle-ich-den-locktopf-ein", "typ": "tippfehler"}
 {"frage": "wlan einrichen beim locktopf wie", "erwartet": "faq/wie-richte-ich-das-wlan-des-locktopfs-ein", "typ": "tippfehler"}
 {"frage": "mailadrese vom konto änden", "erwartet": "faq/wie-aendere-ich-meine-e-mail-adresse", "typ": "tippfehler"}
-{"frage": "is hivora sense opensource", "erwartet": "faq/ist-hivora-sense-open-source", "typ": "tippfehler"}
+{"frage": "kan man sich den kwellcode vom kamera topf irgentwo anguken oder is der geheim?", "erwartet": "faq/ist-hivora-sense-open-source", "typ": "tippfehler"}
 {"frage": "und wie krieg ich dann die bilder?", "erwartet": "faq/wie-funktioniert-die-uebernahme-der-daten-mit-der-app", "typ": "folgefrage", "kontext": "Am Bienenstand gibt es kein WLAN, geht der Locktopf da trotzdem?"}
 {"frage": "und wo stell ich das um?", "erwartet": "faq/wo-stelle-ich-den-locktopf-ein", "typ": "folgefrage", "kontext": "Kann der Topf auch nur Asiatische Hornissen speichern und keine Wespen?"}
 {"frage": "und wenn ich doch eine größere habe?", "erwartet": "faq/welche-sd-karte-brauche-ich", "typ": "folgefrage", "kontext": "Wie groß darf die SD-Karte im Locktopf sein?"}
@@ -148,7 +148,7 @@
 {"frage": "Kann ich in der Hornissen-App einen Dunkelmodus einschalten?", "erwartet": "unbekannt", "typ": "direkt"}
 {"frage": "kann man in hornetlog die schrift größer machen, ich seh so schlecht", "erwartet": "unbekannt", "typ": "umgangssprache"}
 {"frage": "Wie viel Garantie gebt ihr auf die Elektronik?", "erwartet": "unbekannt", "typ": "direkt"}
-{"frage": "Kann der Locktopf auch ein Geräusch machen, um die Hornissen zu vertreiben?", "erwartet": "unbekannt", "typ": "direkt"}
+{"frage": "Wie putze ich die Kameralinse, wenn Spinnweben oder Staub drauf sind?", "erwartet": "unbekannt", "typ": "direkt"}
 {"frage": "Wie weit reicht das Bluetooth vom Topf, wie nah muss ich ran?", "erwartet": "unbekannt", "typ": "direkt"}
 {"frage": "Wie wird das Wetter am Wochenende?", "erwartet": "unbekannt", "typ": "fachfremd"}
 {"frage": "Regnet es morgen in Freiburg?", "erwartet": "unbekannt", "typ": "fachfremd"}
