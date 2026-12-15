@@ -44,8 +44,16 @@ test("button first, widget on click, tiers, no foreign requests", async ({ page,
   await expect(page.getByLabel("Deine Frage")).toBeFocused();
 
   await frage(page, "powerbank geht aus");
+  // Pseudo-thinking: indicator first (sending blocked, input usable), then the answer replaces it.
+  const denkt = panel.locator("[data-denkt]");
+  await expect(denkt).toBeVisible();
+  await expect(denkt).toContainText("Ich schaue nach");
+  await expect(panel.getByRole("button", { name: "Senden" })).toBeDisabled();
+  await expect(page.getByLabel("Deine Frage")).toBeEnabled();
   const antwort = panel.locator("[data-eintrag]").last();
   await expect(antwort).toBeVisible({ timeout: 60_000 });
+  await expect(denkt).toHaveCount(0);
+  await expect(panel.getByRole("button", { name: "Senden" })).toBeEnabled();
   const id = (await antwort.getAttribute("data-eintrag"))!;
   expect(id).toContain("powerbank");
   const ersterSatz = wissen.get(id)!.text.replace(/\*\*[^*]+\*\*\s*/g, "").split(/[.\n]/)[0].trim();
@@ -107,4 +115,16 @@ test("narrow screens get a full-width sheet", async ({ page }) => {
   const box = (await panel.boundingBox())!;
   expect(box.width).toBe(390);
   expect(box.x).toBe(0);
+});
+
+test("reduced motion: static dots", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto(PAGE);
+  const panel = await oeffne(page);
+  await frage(page, "Wie wird das Wetter morgen?");
+  const punkt = panel.locator("[data-denkt] .hv-punkte span").first();
+  await expect(punkt).toBeVisible();
+  expect(await punkt.evaluate((e) => getComputedStyle(e).animationName)).toBe("none");
+  await expect(panel.locator("[data-unbekannt]")).toBeVisible();
+  await expect(panel.locator("[data-denkt]")).toHaveCount(0);
 });

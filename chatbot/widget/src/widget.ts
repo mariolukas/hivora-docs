@@ -5,7 +5,7 @@
 // page. State lives in memory only; only same-origin static files are fetched.
 import { antworte, starte, type Ausgabe, type Dialog, type Zustand } from "../../poc/src/dialog";
 import type { Treffer } from "../../poc/src/erkenner";
-import { markdown, quelleLink, rahmen, stufe, suchLink, type Block, type Eintrag, type Inline, type Schwellen } from "./logik";
+import { denkzeit, markdown, quelleLink, rahmen, stufe, suchLink, type Block, type Denkart, type Eintrag, type Inline, type Schwellen } from "./logik";
 
 type Quelle = { dialog: Dialog; entwurf: boolean };
 
@@ -139,6 +139,48 @@ function zeigeEintrag(id: string): void {
     el("a", { class: "hv-quelle", href: link.href }, `${link.text} →`));
 }
 
+const reduziert = (): boolean => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const pause = (ms: number) => new Promise((ok) => setTimeout(ok, ms));
+const eintragLaenge = (id: string): number => { const e = wissen.get(id); return e ? rahmen(e).text.length : 0; };
+type Gedanke = { art: Denkart; laenge: number; zeige: () => void };
+
+/**
+ * Pseudo-thinking: typing indicator, then `arbeit` (recognition etc.), then only the rest of
+ * `denkzeit` (time already spent counts), then the answer. Sending is blocked meanwhile (serial
+ * guard); the input stays usable.
+ */
+async function denke(arbeit: () => Promise<Gedanke> | Gedanke): Promise<void> {
+  beschaeftigt = true;
+  senden.disabled = true;
+  const t0 = performance.now();
+  const anzeige = blase("bot", { class: "hv-blase hv-bot hv-denkt", "data-denkt": "" },
+    el("span", { class: "hv-punkte", "aria-hidden": "true" }, el("span"), el("span"), el("span")),
+    el("span", { class: "hv-sr" }, "Ich schaue nach …"));
+  try {
+    const g = await arbeit();
+    await pause(denkzeit(g.laenge, g.art, Math.random, { reduziert: reduziert(), vergangen: performance.now() - t0 }));
+    anzeige.remove();
+    g.zeige();
+  } catch (e) {
+    anzeige.remove();
+    blase("bot", { "data-fehler": "" }, `Da ist etwas schiefgegangen (${(e as Error).message}).`);
+  } finally {
+    beschaeftigt = false;
+    senden.disabled = false;
+    if (!panel.contains(document.activeElement)) feld.focus();
+  }
+}
+
+/** A dialog turn is a short "next question" pause unless it also shows an entry. */
+const dialogGedanke = (a: Ausgabe, zeige: () => void): Gedanke =>
+  (a.eintrag ? { art: "antwort", laenge: eintragLaenge(a.eintrag), zeige } : { art: "dialog", laenge: 0, zeige });
+
+function waehleEintrag(id: string, titel: string): void {
+  if (beschaeftigt) return;
+  blase("du", {}, titel);
+  void denke(() => ({ art: "antwort", laenge: eintragLaenge(id), zeige: () => zeigeEintrag(id) }));
+}
+
 function startKnoepfe(): void {
   const liste: { text: string; los: () => void; marke?: string }[] = [];
   for (const q of dialoge.slice(0, 1)) {
@@ -147,7 +189,7 @@ function startKnoepfe(): void {
   }
   for (const id of HAEUFIG) {
     const e = wissen.get(id);
-    if (e) liste.push({ text: e.titel, los: () => { blase("du", {}, e.titel); zeigeEintrag(id); } });
+    if (e) liste.push({ text: e.titel, los: () => waehleEintrag(id, e.titel) });
   }
   knoepfe(liste);
 }
@@ -168,15 +210,20 @@ function zeigeDialog(a: Ausgabe): void {
 }
 
 function beginneDialog(q: Quelle): void {
-  aktiv = q;
+  if (beschaeftigt) return;
   const titel = (q.dialog.titel ?? q.dialog.id).replace(/^Dialog:\s*/, "");
   blase("du", {}, `${DIALOG_NAMEN[q.dialog.id] ?? titel} – geführte Fehlersuche`);
-  const kopf = el("p", { class: "hv-dialogkopf" }, `Geführte Fehlersuche: ${titel}`);
-  if (q.entwurf) kopf.append(" ", el("span", { class: "hv-marke", "data-entwurf": "" }, "Entwurf"));
-  blase("bot", { "data-dialog": q.dialog.id }, kopf);
-  const r = starte(q.dialog, zustand?.angaben ?? {});
-  zustand = r.zustand;
-  zeigeDialog(r.ausgabe);
+  void denke(() => {
+    const r = starte(q.dialog, zustand?.angaben ?? {});
+    return dialogGedanke(r.ausgabe, () => {
+      aktiv = q;
+      const kopf = el("p", { class: "hv-dialogkopf" }, `Geführte Fehlersuche: ${titel}`);
+      if (q.entwurf) kopf.append(" ", el("span", { class: "hv-marke", "data-entwurf": "" }, "Entwurf"));
+      blase("bot", { "data-dialog": q.dialog.id }, kopf);
+      zustand = r.zustand;
+      zeigeDialog(r.ausgabe);
+    });
+  });
 }
 
 function vorschlag(ids: string[]): void {
@@ -185,7 +232,7 @@ function vorschlag(ids: string[]): void {
     const e = wissen.get(id);
     if (!e) continue;
     const b = el("button", { type: "button", class: "hv-chip" }, e.titel);
-    b.addEventListener("click", () => { if (beschaeftigt) return; blase("du", {}, e.titel); zeigeEintrag(id); });
+    b.addEventListener("click", () => waehleEintrag(id, e.titel));
     liste.append(b);
   }
   blase("bot", { "data-vorschlag": "" }, el("p", {}, "Meintest du …?"), liste);
@@ -203,32 +250,30 @@ async function eingabe(text: string): Promise<void> {
   blase("du", {}, t);
   if (aktiv && zustand) {
     const r = antworte(aktiv.dialog, zustand, t);
-    if (r) { zustand = r.zustand; zeigeDialog(r.ausgabe); return; }
+    if (r) { await denke(() => dialogGedanke(r.ausgabe, () => { zustand = r.zustand; zeigeDialog(r.ausgabe); })); return; }
   }
-  beschaeftigt = true;
-  feld.disabled = true;
-  const tippt = blase("bot", { class: "hv-blase hv-bot hv-tippt", "aria-hidden": "true" }, "…");
-  try {
+  await denke(async () => {
     await start;
     const s = stufe(await hybrid.erkenne(t), schwellen!);
-    tippt.remove();
-    // Outside a dialog the topic chips give way to the conversation; they return after "weiß ich nicht".
-    if (!aktiv) { if (s.stufe === "unbekannt") startKnoepfe(); else knoepfe([]); }
-    if (s.stufe === "direkt") zeigeEintrag(s.ids[0]);
-    else if (s.stufe === "vorschlag") vorschlag(s.ids);
-    else unbekannt(t);
-  } catch (e) {
-    tippt.remove();
-    blase("bot", { "data-fehler": "" }, `Da ist etwas schiefgegangen (${(e as Error).message}).`);
-  } finally {
-    beschaeftigt = false;
-    feld.disabled = false;
-    feld.focus();
-  }
-  if (aktiv && zustand && offeneFrage?.frage) {
-    blase("bot", { "data-frage": "" }, `Zurück zu meiner Frage: ${offeneFrage.frage}`);
-    knoepfe((offeneFrage.optionen ?? []).map((o) => ({ text: o, los: () => void eingabe(o) })));
-  }
+    const laenge = s.stufe === "direkt" ? eintragLaenge(s.ids[0])
+      : s.ids.reduce((n, id) => n + (wissen.get(id)?.titel.length ?? 0), 0);
+    return {
+      art: s.stufe === "unbekannt" ? "unbekannt" : "antwort",
+      laenge,
+      zeige: () => {
+        // Outside a dialog the topic chips give way to the conversation; they return after "weiß ich nicht".
+        if (!aktiv) { if (s.stufe === "unbekannt") startKnoepfe(); else knoepfe([]); }
+        if (s.stufe === "direkt") zeigeEintrag(s.ids[0]);
+        else if (s.stufe === "vorschlag") vorschlag(s.ids);
+        else unbekannt(t);
+        // The dialog stays at its step: repeat the open question.
+        if (aktiv && zustand && offeneFrage?.frage) {
+          blase("bot", { "data-frage": "" }, `Zurück zu meiner Frage: ${offeneFrage.frage}`);
+          knoepfe((offeneFrage.optionen ?? []).map((o) => ({ text: o, los: () => void eingabe(o) })));
+        }
+      },
+    };
+  });
 }
 
 async function laden(): Promise<void> {
@@ -272,6 +317,7 @@ function zu(): void {
 
 form.addEventListener("submit", (ev) => {
   ev.preventDefault();
+  if (beschaeftigt) return; // keep the draft until the answer is there
   const t = feld.value;
   feld.value = "";
   void eingabe(t);
