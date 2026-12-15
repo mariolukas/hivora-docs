@@ -11,7 +11,7 @@ from pathlib import Path
 
 import numpy as np
 
-from .embed import effective_matrix, embed_texts, quantize
+from .embed import effective_matrix, embed_texts, lda_projektion, quantize
 from .knowledge import assert_public
 
 NEO_LIMIT = 500_000          # bytes, raw model.neo.de.json
@@ -33,12 +33,15 @@ def _write_text(path: Path, text: str) -> None:
 
 
 def export(out: Path, knowledge: Path, train: Path, model, vault_commit: str | None = None,
-           docs_commit: str | None = None) -> dict:
+           docs_commit: str | None = None, projektion: np.ndarray | None = None,
+           hybrid: dict | None = None) -> dict:
     """Write all artifacts into `out` and return the manifest.
 
     `model` needs `.tokenizer` (a `tokenizers.Tokenizer`) and `.embedding` (Model2Vec StaticModel
     or anything with the same attributes). The Neo model (`model.neo.de.json`), if already
     present in `out`, is listed in the manifest. Raises ValueError on non-public markers.
+    `projektion` (dims x k, e.g. from `embed.lda_projektion`) is baked into the vocabulary;
+    `hybrid` (parameters of the hybrid recognizer) is written to hybrid.json.
     """
     out = Path(out)
     entries = json.loads(Path(knowledge).read_text(encoding="utf-8"))
@@ -50,6 +53,8 @@ def export(out: Path, knowledge: Path, train: Path, model, vault_commit: str | N
     _write_text(out / "train.de.json", json.dumps(rows, ensure_ascii=False))
 
     matrix = effective_matrix(model)
+    if projektion is not None:
+        matrix = (matrix @ projektion).astype(np.float32)
     vocab_q, vocab_scale = quantize(matrix)
     # Train vectors come from the dequantized matrix so they match what the browser computes.
     deq = vocab_q.astype(np.float32) * vocab_scale
@@ -65,6 +70,9 @@ def export(out: Path, knowledge: Path, train: Path, model, vault_commit: str | N
                                                 "dims": int(matrix.shape[1]), "rows": int(matrix.shape[0]),
                                                 "train_rows": len(rows)}))
     _write_text(emb / "train-ids.json", json.dumps([r["id"] for r in rows], ensure_ascii=False))
+
+    if hybrid is not None:
+        _write_text(out / "hybrid.json", json.dumps(hybrid))
 
     files = sorted(p for p in out.rglob("*") if p.is_file() and p.name != "manifest.json")
     sizes = {p.relative_to(out).as_posix(): p.stat().st_size for p in files}
@@ -96,8 +104,20 @@ def main() -> None:
     ap.add_argument("--knowledge", type=Path, required=True)
     ap.add_argument("--train", type=Path, required=True)
     ap.add_argument("--model", type=Path, required=True, help="saved distilled StaticModel directory")
+    ap.add_argument("--lda", type=float, default=None, metavar="SHRINKAGE",
+                    help="bake an LDA projection fitted on the training rows into the vocabulary")
+    ap.add_argument("--hybrid", type=Path, default=None, help="hybrid parameters (JSON) -> hybrid.json")
     a = ap.parse_args()
-    m = export(a.out, a.knowledge, a.train, StaticModel.from_pretrained(a.model))
+    model = StaticModel.from_pretrained(a.model)
+    proj = None
+    if a.lda is not None:
+        rows = [json.loads(x) for x in a.train.read_text(encoding="utf-8").splitlines() if x.strip()]
+        base = effective_matrix(model)
+        q, s = quantize(base)
+        x = embed_texts(model.tokenizer, q.astype(np.float32) * s, [r["text"] for r in rows])
+        proj = lda_projektion(x, [r["id"] for r in rows], shrinkage=a.lda)
+    hyb = json.loads(a.hybrid.read_text(encoding="utf-8")) if a.hybrid else None
+    m = export(a.out, a.knowledge, a.train, model, projektion=proj, hybrid=hyb)
     print(json.dumps({k: m[k] for k in ("eintraege", "trainzeilen", "vault_commit", "docs_commit")}))
     for k, v in m["groessen"].items():
         print(f"{k:28s} {v:>10d} raw {m['groessen_gzip'][k]:>10d} gzip")

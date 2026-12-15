@@ -84,3 +84,31 @@ def test_train_ids_covered_by_knowledge():
     ids = {e["id"] for e in json.loads(CACHE.read_text(encoding="utf-8"))}
     train_ids = {json.loads(line)["id"] for line in TRAIN.read_text(encoding="utf-8").splitlines() if line}
     assert train_ids - {"unbekannt"} <= ids
+
+
+def test_lda_projection_separates_classes():
+    from pipeline.embed import lda_projektion
+    rng = np.random.default_rng(3)
+    # class signal in dim 0 is small next to large noise in dims 1..7
+    n = 200
+    y = np.array(["a", "b"] * (n // 2))
+    x = rng.normal(size=(n, 8)) * np.array([0.1] + [3.0] * 7)
+    x[:, 0] += np.where(y == "a", 0.5, -0.5)
+    w = lda_projektion(x.astype(np.float32), list(y), shrinkage=0.001)
+    assert w.shape == (8, 1)
+    z = (x @ w)[:, 0]
+    acc = max(((z > 0) == (y == "a")).mean(), ((z < 0) == (y == "a")).mean())
+    assert acc > 0.95
+
+
+def test_export_applies_projection_and_writes_hybrid_params(tmp_path):
+    k, t = _write_inputs(tmp_path)
+    out = tmp_path / "out"
+    proj = np.eye(8, 3, dtype=np.float32)
+    export(out, knowledge=k, train=t, model=FakeModel(), vault_commit="a", docs_commit="b",
+           projektion=proj, hybrid={"a": 0.5, "t1": 0.05, "t2": 0.05, "ns": [3, 4, 5], "titelGewicht": 2})
+    scale = json.loads((out / "emb/scale.json").read_text())
+    assert scale["dims"] == 3
+    assert (out / "emb/vocab-emb.i8.bin").stat().st_size == 6 * 3
+    assert json.loads((out / "hybrid.json").read_text())["a"] == 0.5
+    assert "hybrid.json" in json.loads((out / "manifest.json").read_text())["groessen"]

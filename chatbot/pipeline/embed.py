@@ -66,3 +66,35 @@ def embed_texts(tokenizer, matrix: np.ndarray, texts: list[str]) -> np.ndarray:
             out[i] = matrix[enc.ids].mean(axis=0)
     norms = np.linalg.norm(out, axis=1, keepdims=True)
     return out / np.where(norms == 0, 1.0, norms)
+
+
+def lda_projektion(x: np.ndarray, ids: list[str], shrinkage: float = 0.3,
+                   dims: int | None = None) -> np.ndarray:
+    """Linear discriminant projection (dims x k, k <= classes - 1) fitted on sentence vectors.
+
+    Within-class scatter is shrunk towards a scaled identity, (1 - s) Sw + s tr(Sw)/d I, then the
+    generalized eigenproblem Sb v = l Sw v is solved through whitening. Because a sentence vector is
+    the mean of its token rows, `matrix @ W` bakes the projection into the vocabulary and the browser
+    contract (mean, L2-normalize, cosine) stays unchanged.
+    """
+    x = np.asarray(x, dtype=np.float64)
+    y = np.asarray(ids)
+    classes = sorted(set(ids))
+    d = x.shape[1]
+    mu = x.mean(axis=0)
+    sw = np.zeros((d, d))
+    sb = np.zeros((d, d))
+    for c in classes:
+        xc = x[y == c]
+        mc = xc.mean(axis=0)
+        sw += (xc - mc).T @ (xc - mc)
+        sb += len(xc) * np.outer(mc - mu, mc - mu)
+    sw /= len(x)
+    sb /= len(x)
+    sw = (1 - shrinkage) * sw + shrinkage * np.trace(sw) / d * np.eye(d)
+    evals, evecs = np.linalg.eigh(sw)
+    whiten = evecs / np.sqrt(evals)  # sw^-1/2 (up to rotation)
+    lb, vb = np.linalg.eigh(whiten.T @ sb @ whiten)
+    order = np.argsort(lb)[::-1]
+    k = min(dims or len(classes) - 1, len(classes) - 1, d)
+    return (whiten @ vb[:, order[:k]]).astype(np.float32)
