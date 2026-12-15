@@ -76,3 +76,19 @@ def test_shared_fixture_matches_python():
         assert hybrid.top(p) == [tuple(x) for x in c["out"]] or (
             [i for i, _ in hybrid.top(p)] == [i for i, _ in c["out"]]
             and [s for _, s in hybrid.top(p)] == pytest.approx([s for _, s in c["out"]], abs=1e-9))
+
+
+ART = Path(__file__).resolve().parent.parent / "poc" / "public" / "artefakte"
+
+
+@pytest.mark.skipif(not (ART / "hybrid" / "modell.json").exists(), reason="no exported artifacts")
+def test_artifact_fixture_matches_shipped_model():
+    """tests/fixtures/hybrid-artefakte.json = Python full path on the shipped artifacts (10
+    calibration questions); poc/test/hybrid-artefakte.test.ts checks the browser path against it."""
+    cases = json.loads((Path(__file__).parent / "fixtures" / "hybrid-artefakte.json").read_text(encoding="utf-8"))
+    erk = hybrid.aus_artefakten(ART)
+    assert len(cases) == 10
+    for c in cases:
+        out = erk(c["q"])
+        assert [i for i, _ in out] == [i for i, _ in c["out"]], c["q"]
+        assert [s for _, s in out] == pytest.approx([s for _, s in c["out"]], abs=1e-9)

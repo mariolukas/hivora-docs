@@ -132,3 +132,24 @@ def lade(out: Path) -> HybridModell:
     d = Path(out) / "hybrid"
     meta = json.loads((d / "modell.json").read_text(encoding="utf-8"))
     return HybridModell.aus_json(meta, np.frombuffer((d / "gewichte.i8.bin").read_bytes(), dtype=np.int8))
+
+
+def aus_artefakten(basis: Path):
+    """The full browser path in Python: emb/tokenizer.json, int8 vocab x scale, mean, L2,
+    then the hybrid model. Returns text -> top 5 (id, score)."""
+    from tokenizers import Tokenizer
+
+    from .embed import embed_texts
+
+    basis = Path(basis)
+    sc = json.loads((basis / "emb/scale.json").read_text(encoding="utf-8"))
+    tok = Tokenizer.from_file(str(basis / "emb/tokenizer.json"))
+    vocab = np.frombuffer((basis / "emb/vocab-emb.i8.bin").read_bytes(), dtype=np.int8)
+    mat = vocab.reshape(sc["rows"], sc["dims"]).astype(np.float32) * np.float32(sc["vocab"])
+    m = lade(basis)
+
+    def erkenne(text: str) -> list[tuple[str, float]]:
+        t = text[:500]
+        v = embed_texts(tok, mat, [t])[0]
+        return top(m.wahrscheinlichkeiten(t, v if np.any(v) else None))
+    return erkenne

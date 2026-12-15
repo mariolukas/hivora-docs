@@ -2,8 +2,10 @@
 
 `train.de.jsonl`: one row per line, `{"text": ..., "id": ...}`; `id` is a knowledge-base entry id
 or `unbekannt` for questions the bot cannot answer. It is `streng.de.jsonl` (round 2) followed by
-`runde1.de.jsonl` (round 1), deduplicated after `normalize()` (`make trainset`): 7111 rows,
-230 `unbekannt`, 74 / 80 / 84 rows per entry (min / median / max). Never edited by hand.
+`runde1.de.jsonl` (round 1), deduplicated after `normalize()`, minus negatives that are too close
+to a test question (`pipeline/leakcheck.py`, cosine >= 0.80, report in `leakcheck.json`)
+(`make trainset`): 7108 rows, 226 `unbekannt`, 74 / 80 / 84 rows per entry (min / median / max).
+Never edited by hand.
 
 ## Round 2 (`streng.de.jsonl`, `stats-streng.json`)
 
@@ -11,18 +13,22 @@ or `unbekannt` for questions the bot cannot answer. It is `streng.de.jsonl` (rou
 - Prompt: stand-alone questions that name the device or feature, cover the situations of the entry
   text, mix registers; the six most similar other entry titles are listed as "not meant"
 - Per entry: title, 40 questions, 8 typo variants; seed 15
-- Negatives: the 118 round-1 off-topic questions plus 112 in-domain questions that no entry answers
-- Leak guard as in round 1 (dropped 2)
-- Run on 2026-12-15, duration 1385 s
+- Negatives: the 118 round-1 off-topic questions plus 114 in-domain questions that no entry answers,
+  from a category-free prompt (neutral product description + answered titles). The first 112
+  in-domain negatives came from a prompt whose topic list mirrored the test unknowns. They were
+  discarded (see chatbot/README.md, "Contamination and fix").
+- Leak guard: Jaccard >= 0.8 to a test question drops any row (2); negatives also need Jaccard
+  < 0.5 (dropped 3, highest kept 0.4)
+- Run on 2026-12-15: 1385 s for the questions, 34 s for regenerating the in-domain negatives
 
 | Item | Count |
 | --- | --- |
 | Rows total | 4298 |
 | Rows per entry (min / median / max) | 44 / 47 / 49 |
 | `unbekannt` rows | 230 |
-| Texts generated (incl. titles, negatives) | 3755 |
+| Texts generated (incl. titles, negatives) | 3758 |
 | Dropped as duplicates | 143 |
-| Dropped by the leak guard | 2 |
+| Dropped by the leak guard | 2 (+ 3 negatives) |
 
 ## Round 1 (`runde1.de.jsonl`, `stats-runde1.json`)
 

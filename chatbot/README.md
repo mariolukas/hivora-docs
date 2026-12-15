@@ -85,11 +85,28 @@ uses a stricter prompt (`STRENG_SYSTEM` in `pipeline/dataset.py`): every questio
 names the device or feature (with lay words such as Topf, Kameratopf, Ding), covers the situations
 of the entry text and mixes registers; the prompt lists the six most similar other entry titles
 (token overlap) as "not meant". Per entry: title, 40 questions, 8 typo variants. Negatives: the
-118 round-1 off-topic questions plus 112 in-domain questions no entry answers (`LUECKEN_SYSTEM`).
+118 round-1 off-topic questions plus 114 in-domain questions no entry answers (`LUECKEN_SYSTEM`).
+
+Contamination and fix (fix round 1): the first `LUECKEN_SYSTEM` named topic categories ("Sprachen,
+Grenzen, Preise von Zubehör, Pflege, Datenexport, Funktionen, die es nicht gibt") that mirror the
+in-domain unknowns of the test set. Its 112 negatives contained near-paraphrases of test unknowns
+labelled `unbekannt` (e.g. CSV export, French manual, warranty), and the Jaccard-0.8 guard did not
+catch them, so the first round-2 unknown rate (0.889, kept in `poc/ergebnisse/runde2-verworfen/`)
+was flattered. All of them were removed. The prompt now gives only a neutral product
+description and the answered entry titles, with no topics and no examples. It was written without
+looking at the test unknowns. Two extra guards apply to negatives: token Jaccard to every test
+question must stay below 0.5 (`LEAK_JACCARD_UNBEKANNT`, dropped 3), and `pipeline/leakcheck.py`
+drops negatives whose cosine to any test question under the full `gbert-large-paraphrase-cosine`
+is >= 0.80. This dropped 6, and the highest cosine was 0.856. The cut was first set to 0.85 and
+lowered to 0.80 after reading the nearest pairs ("Kann man den Locktopf auch im Winter draußen
+lassen?" sat at 0.831 to a test unknown). Lowering it can only make the unknown rate less
+flattering. The nearest pairs are listed in `data/train/leakcheck.json`. Neutral generation still
+produces natural product questions, so some topical closeness to test unknowns remains.
 Requests go out without Gemma's thinking (`chat_template_kwargs.enable_thinking = false`) and with
 `max_tokens = 2500`: with thinking on, ~85 % of the tokens were hidden reasoning and one request
 looped for 18k tokens. A truncated answer keeps its complete string literals.
-`data/train/train.de.jsonl` = round 2 + round 1, deduplicated after `normalize()` (7111 rows).
+`data/train/train.de.jsonl` = round 2 + round 1, deduplicated after `normalize()`, minus the
+leak-checked negatives (7108 rows, 226 `unbekannt`).
 
 `pipeline/filter.py` (drop rows whose k nearest neighbours under the full
 `gbert-large-paraphrase-cosine` belong to another entry) was tried and is not used: it changed
@@ -98,8 +115,14 @@ round-1 results by noise only and removed in-domain negatives, which lowered unk
 ### Offline evaluation
 
 `pipeline/evaluate.py` reproduces `poc/src/auswertung.ts` (same cases in `tests/test_evaluate.py`).
-Experiments used the calibration half only (threshold calibrated and scored on that half, so the
-numbers are optimistic); measurement-half numbers come only from the browser run.
+Experiments used the calibration half only: 90 rows without follow-ups (72 known, 18 unknown).
+Offline, the threshold is calibrated AND scored on that same half, so offline numbers are
+optimistic. About 40 configurations (data sets, n-gram ranges, mixing weights, temperatures, C,
+LDA shrinkage, embedding dims, filters) were compared on these 90 rows, so the chosen
+configuration carries selection bias on top of the ±5-point sampling noise. Measurement-half
+numbers come only from the browser run. The measurement-half error analysis in the reports was
+written after the final run and was not used for tuning. The fix round retrained the frozen
+configuration once and did no new model selection.
 
 ### Neo (NLP.js Neo 5.1.2)
 
@@ -136,7 +159,9 @@ Round 2 bakes a supervised projection into the vocabulary: `embed.lda_projektion
 discriminant analysis (shrinkage 0.3, `LDA` in the Makefile) on the training sentence vectors and
 `export` stores `matrix @ W` (512 -> 86 dims). A sentence vector is the mean of its token rows,
 so the browser contract below is unchanged. On the calibration half this raised 1-NN top-1 without
-a threshold from 0.47 (256 dims, round-1 data) to 0.71 (512 dims + LDA, round-1 data).
+a threshold from 0.47 (256 dims, round-1 data) to 0.71 (512 dims + LDA, round-1 data). That figure
+comes from 72 known calibration rows, after the configuration (dims, shrinkage) was chosen on the
+same rows. Treat it as an optimistic estimate, not a measurement.
 
 Browser contract: tokenize with `emb/tokenizer.json` (`@huggingface/tokenizers`, no special
 tokens; its own normalizer applies), take the rows of `vocab-emb.i8.bin` (int8, row-major,
@@ -161,23 +186,32 @@ Training documents are the training rows plus one "titel text" document per entr
 an ordinary class. The score is the softmax probability. Parameters: `data/hybrid-parameter.json`.
 `hybrid/gewichte.i8.bin` holds int8 weights (87 x 14290, one scale per class in `modell.json`).
 Chosen on the calibration half among char-TF-IDF centroids, mixtures of softmax experts and
-logistic regression variants (see the round-2 report).
+logistic regression variants (see the round-2 report and the selection-bias note above). Frozen
+since; the fix round only retrained it on the cleaned data.
 
-### Sizes (run of 2026-12-15, round 2: 86 entries, 7111 training rows, dims 512 -> LDA 86)
+Parity: `tests/fixtures/hybrid.json` (toy model) and `tests/fixtures/hybrid-artefakte.json`
+(10 calibration questions on the shipped artifacts, full path: tokenizer, LDA-baked int8 vocab,
+mean, L2, `ew`, int8 weights; `hybrid.aus_artefakten`). `poc/test/hybrid-artefakte.test.ts` runs
+`HybridErkenner` on the real files. Max probability deviation is 9e-9 (tolerance 1e-3).
+`tests/test_hybrid.py` fails if the artifacts change without regenerating that fixture.
+
+### Sizes (fix round 1 of round 2: 86 entries, 7108 training rows, dims 512 -> LDA 86)
 
 | File | Raw bytes | Gzip bytes |
 | --- | --- | --- |
-| `model.neo.de.json` | 478113 (gate < 500000) | 136184 |
-| `emb/vocab-emb.i8.bin` | 2674514 | 1905100 |
-| `emb/train-vecs.i8.bin` | 611546 | 494359 |
+| `model.neo.de.json` | 484850 (gate < 500000) | 137859 |
+| `emb/vocab-emb.i8.bin` | 2674514 | 1884296 |
+| `emb/train-vecs.i8.bin` | 611288 | 491878 |
 | `emb/tokenizer.json` | 478407 | 198855 |
-| `emb/train-ids.json` | 368745 | 5839 |
-| `hybrid/gewichte.i8.bin` | 1243230 | 375829 |
-| `hybrid/modell.json` | 395937 | 68159 |
+| `emb/train-ids.json` | 368733 | 5846 |
+| `hybrid/gewichte.i8.bin` | 1232529 | 375230 |
+| `hybrid/modell.json` | 392531 | 67883 |
 | `knowledge.de.json` | 60688 | 17137 |
-| `train.de.json` | 915611 | 112394 |
+| `train.de.json` | 916184 | 112514 |
 
-`emb/*` gzip sum: 2.6 MB (gate < 15 MB).
+`emb/*` gzip sum: 2.6 MB (gate < 15 MB). `manifest.json` `docs_commit` is the commit the inputs
+were exported from: `make export` uses `git describe --dirty`, so an uncommitted tree is marked
+`-dirty`. Pass `DOCS_COMMIT=<sha>` when only freshly built outputs are uncommitted.
 
 ### Sizes, round 1 (86 entries, 3038 training rows, dims 256)
 
