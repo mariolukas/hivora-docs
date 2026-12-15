@@ -32,3 +32,97 @@ letters (`café` stays `café`). Combining marks that remain after NFC count as
 separators. In TypeScript use `/[^\p{L}\p{N}]+/gu`.
 
 Generation (`make dataset`) needs `tools/llm.py` from the main checkout until it lands on main; the tests do not.
+
+## Variants and artifacts
+
+Three intent-recognition variants are compared in the PoC page. Two ship a model, the third
+is built in the browser:
+
+| Variant | Artifact | Built by |
+| --- | --- | --- |
+| NLP.js Neo | `model.neo.de.json` | `make train` (`trainer-neo/train.mjs`) |
+| Model2Vec static embeddings | `emb/*` | `make train` (distill) + `make export` |
+| MiniSearch baseline | none | indexed in the browser from `knowledge.de.json` and `train.de.json` |
+
+    make train      # Neo model + distilled embedding model (.cache/emb-model)
+    make export     # writes poc/public/artefakte/ incl. manifest.json
+
+`poc/public/artefakte/` is committed. `export.py` runs `assert_public` on every text artifact
+(`sources:`, `[^`, `mailbox:`, `repo:`, `freigabe: intern` are rejected) and fails if a size
+gate is violated. Its only inputs are the public excerpt (via `knowledge.de.json`) and the
+generated training data.
+
+`manifest.json` has `erzeugt`, `eintraege`, `trainzeilen`, `groessen` (bytes per file),
+`groessen_gzip`, `vault_commit` and `docs_commit`. The excerpt carries no provenance and
+R.A.L.F. has no vault checkout or `.git`, so pass `VAULT_COMMIT=<sha> DOCS_COMMIT=<sha>` to
+`make export` there. On the Mac the defaults are `git -C ../../hivora-obsidian rev-parse
+--short HEAD` and this repo's HEAD; `"unbekannt"` if unresolvable.
+
+### Training on R.A.L.F.
+
+    make ralf-sync
+    ssh ralf   # then, in ~/hivora-docs-chatbot/chatbot:
+      export PATH=$HOME/.local/share/fnm/node-versions/v22.24.0/installation/bin:$PATH
+      export HF_HOME=$HOME/.cache/hf-chatbot OMP_NUM_THREADS=8   # ~/.cache/huggingface has a root-owned lock dir
+      npm ci
+      make train
+      make export VAULT_COMMIT=<sha> DOCS_COMMIT=<sha>
+    make ralf-fetch
+
+The distillation needs `torch` and `transformers` (`requirements-train.txt`, CPU build is
+enough); the tests do not.
+
+### Neo (NLP.js Neo 5.1.2)
+
+API used (verified against `@nlpjs-neo/nlp@5.1.2` type definitions; the README only shows
+`addDocument`/`train`/`process`):
+
+- `containerBootstrap()` from `@nlpjs-neo/core`, `container.use(Nlp)`, `container.use(LangDe)`,
+  `container.get('nlp')`; `nlp.settings.autoSave = false`, `autoLoad = false`
+- `nlp.addLanguage('de')`, `nlp.addDocument('de', text, id)`, `await nlp.train()`
+- `nlp.export(true)` (minified JSON string), `nlp.import(string)` on a fresh container,
+  `await nlp.process('de', text)` -> `{ intent, score, classifications }`
+
+Neo sees `"unbekannt"` as an ordinary intent, so the PoC can read both an `unbekannt` top hit
+and a below-threshold score as "unknown". The raw export is about 2.4 MB, over the 500 KB
+gate, so `compact()` in `train.mjs` removes what `process()` does not read for classification
+(stored training sentences, the `stemDict` exact-match shortcut, `featuresToIntent`), zeroes
+perceptron weights below 0.75 and rounds floats to one decimal. Top-1 on
+`data/test/fragen.de.jsonl` is identical before and after (0.390; counting `None` as
+`unbekannt`).
+
+### Static embeddings (Model2Vec)
+
+Base model: `deutsche-telekom/gbert-large-paraphrase-cosine` (WordPiece, 31102 tokens,
+checked by `embed.check_base`, which rejects non-WordPiece tokenizers and vocabularies above
+64k). Distilled with `model2vec.distill(pca_dims=256)`.
+
+Browser contract: tokenize with `emb/tokenizer.json` (`@huggingface/tokenizers`, no special
+tokens; its own normalizer applies), take the rows of `vocab-emb.i8.bin` (int8, row-major,
+`rows x dims` from `scale.json`, multiply by `scale.vocab`) per token id, average, L2-normalize.
+Model2Vec's token mapping and per-token weights are already baked into those rows. The shared
+`normalize()` is deliberately NOT applied: the vocabulary contains real umlauts and mixed case.
+`train-vecs.i8.bin` holds the pre-embedded training sentences (int8, `scale.train`), row `i`
+belongs to `train-ids.json[i]`. Train vectors are computed from the dequantized vocabulary
+matrix so they match what the browser computes.
+
+`tools/tokenizer_parity.mjs` prints the ids the browser tokenizer gives for a sentence, to
+compare against the Python tokenizer.
+
+### Sizes (run of 2026-12-15, 86 entries, 3038 training rows, dims 256)
+
+| File | Raw bytes | Gzip bytes |
+| --- | --- | --- |
+| `model.neo.de.json` | 490995 (gate < 500000) | 74512 |
+| `emb/vocab-emb.i8.bin` | 7961344 | 5567085 |
+| `emb/train-vecs.i8.bin` | 777728 | 546531 |
+| `emb/tokenizer.json` | 478407 | 198855 |
+| `emb/train-ids.json` | 156966 | 2842 |
+| `emb/scale.json` | 109 | 105 |
+| `knowledge.de.json` | 60688 | 17137 |
+| `train.de.json` | 358544 | 42430 |
+
+`emb/*` gzip sum: 6.3 MB (gate < 15 MB), so no fallback (smaller vocabulary or `dims=128`) was
+needed. Browser tokenizer parity (`@huggingface/tokenizers` 0.2.0 vs Python `tokenizers`)
+holds for German sentences with umlauts, hyphens and digits. 1-NN top-1 of the embedding
+variant on the test set, without a threshold: 0.384 (Neo: 0.390).

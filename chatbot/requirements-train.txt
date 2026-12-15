@@ -1,0 +1,4 @@
+-r requirements.txt
+# Distillation needs torch + transformers (CPU build is enough):
+#   uv pip install --extra-index-url https://download.pytorch.org/whl/cpu torch
+model2vec[distill]

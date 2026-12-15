@@ -1,0 +1,21 @@
+{
+  "name": "hivora-chatbot",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test:neo": "node --test trainer-neo/train.test.mjs"
+  },
+  "dependencies": {
+    "@huggingface/tokenizers": "0.2.0",
+    "@nlpjs-neo/core": "6.1.1",
+    "@nlpjs-neo/lang-de": "5.1.2",
+    "@nlpjs-neo/nlp": "5.1.2",
+    "minisearch": "7.2.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0",
+    "esbuild": "0.28.2",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  }
+}

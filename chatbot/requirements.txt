@@ -1,3 +1,5 @@
 pyyaml
 numpy
 model2vec
+tokenizers
+huggingface_hub

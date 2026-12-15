@@ -1,0 +1,86 @@
+import json
+from pathlib import Path
+
+import numpy as np
+import pytest
+from tokenizers import Tokenizer, models, normalizers, pre_tokenizers
+
+from pipeline.embed import embed_texts, quantize
+from pipeline.export import export
+
+CACHE = Path(__file__).resolve().parent.parent / ".cache" / "knowledge.de.json"
+TRAIN = Path(__file__).resolve().parent.parent / "data" / "train" / "train.de.jsonl"
+
+
+class FakeModel:
+    """Duck-typed stand-in for a model2vec StaticModel (tokenizer + embedding matrix)."""
+
+    def __init__(self):
+        vocab = {"[UNK]": 0, "powerbank": 1, "geht": 2, "aus": 3, "app": 4, "sync": 5}
+        tok = Tokenizer(models.WordPiece(vocab, unk_token="[UNK]"))
+        tok.normalizer = normalizers.BertNormalizer(lowercase=True)
+        tok.pre_tokenizer = pre_tokenizers.BertPreTokenizer()
+        self.tokenizer = tok
+        rng = np.random.default_rng(0)
+        self.embedding = rng.normal(size=(len(vocab), 8)).astype(np.float32)
+
+
+def _write_inputs(tmp_path: Path, text: str = "Lade die Powerbank."):
+    knowledge = [{"id": "faq/a", "art": "faq", "produkt": "sense", "titel": "A", "text": text,
+                  "quelle": "/x#a", "geloest": None}]
+    train = [{"text": "powerbank geht aus", "id": "faq/a"}, {"text": "app sync", "id": "unbekannt"}]
+    k = tmp_path / "knowledge.json"
+    k.write_text(json.dumps(knowledge, ensure_ascii=False), encoding="utf-8")
+    t = tmp_path / "train.jsonl"
+    t.write_text("\n".join(json.dumps(r) for r in train), encoding="utf-8")
+    return k, t
+
+
+def test_quantize_roundtrip():
+    rng = np.random.default_rng(1)
+    m = rng.normal(size=(100, 256)).astype(np.float32)
+    q, scale = quantize(m)
+    assert q.dtype == np.int8
+    deq = q.astype(np.float32) * scale
+    cos = (m * deq).sum(1) / (np.linalg.norm(m, axis=1) * np.linalg.norm(deq, axis=1))
+    assert (cos >= 0.99).all()
+
+
+def test_embed_texts_unit_norm():
+    vecs = embed_texts(FakeModel().tokenizer, FakeModel().embedding, ["Powerbank geht aus", "app sync"])
+    assert vecs.shape == (2, 8)
+    assert np.allclose(np.linalg.norm(vecs, axis=1), 1.0, atol=1e-5)
+
+
+def test_export_manifest_sizes(tmp_path):
+    k, t = _write_inputs(tmp_path)
+    out = tmp_path / "out"
+    export(out, knowledge=k, train=t, model=FakeModel(), vault_commit="abc1234", docs_commit="def5678")
+    man = json.loads((out / "manifest.json").read_text(encoding="utf-8"))
+    assert man["eintraege"] == 1 and man["trainzeilen"] == 2
+    assert man["vault_commit"] == "abc1234" and man["docs_commit"] == "def5678"
+    assert "erzeugt" in man
+    for name in ("knowledge.de.json", "train.de.json", "emb/tokenizer.json", "emb/vocab-emb.i8.bin",
+                 "emb/scale.json", "emb/train-vecs.i8.bin", "emb/train-ids.json"):
+        assert name in man["groessen"], name
+    for name, size in man["groessen"].items():
+        assert (out / name).stat().st_size == size
+    assert man["groessen"]["emb/vocab-emb.i8.bin"] == 6 * 8
+    assert man["groessen"]["emb/train-vecs.i8.bin"] == 2 * 8
+    assert json.loads((out / "emb/train-ids.json").read_text()) == ["faq/a", "unbekannt"]
+    scale = json.loads((out / "emb/scale.json").read_text())
+    assert scale["dims"] == 8 and scale["vocab"] > 0 and scale["train"] > 0
+
+
+def test_export_public(tmp_path):
+    k, t = _write_inputs(tmp_path, text="Lade die Powerbank.[^1]")
+    with pytest.raises(ValueError):
+        export(tmp_path / "out", knowledge=k, train=t, model=FakeModel(),
+               vault_commit="x", docs_commit="y")
+
+
+@pytest.mark.skipif(not CACHE.exists(), reason="chatbot/.cache/knowledge.de.json missing (run make knowledge)")
+def test_train_ids_covered_by_knowledge():
+    ids = {e["id"] for e in json.loads(CACHE.read_text(encoding="utf-8"))}
+    train_ids = {json.loads(line)["id"] for line in TRAIN.read_text(encoding="utf-8").splitlines() if line}
+    assert train_ids - {"unbekannt"} <= ids
