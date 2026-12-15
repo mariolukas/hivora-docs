@@ -8,12 +8,13 @@ Stand: 15.12.2026 · Branch `chatbot-poc` (lokal, nicht gepusht) · Grundlage:
 - **Das Tor aus §11 ist nicht bestanden.** Keine Variante erreicht Top-1 ≥ 85 %. Die beste
   Variante, das **Hybrid-Modell** (Zeichen-n-Gramme plus Embedding mit kleinem
   Klassifikationskopf), kommt auf **69,6 %** Top-1 bei **83,3 %** richtig erkannten
-  „unbekannt“-Fragen. Alle anderen Schwellen erfüllt es: Größe, Latenz, drei Browser und
-  +26,8 Punkte über MiniSearch.
+  „unbekannt“-Fragen. Größe, drei Browser und +26,8 Punkte über MiniSearch erfüllt es. Die
+  Latenz ist voraussichtlich erfüllt, unter Drosselung aber noch nicht belegt: Die
+  4×-Drosselung erreichte die Worker nicht, und die Handy-Messung fehlt noch.
 - Der Abstand zur 85-%-Marke ist kein Messrauschen. Das 95-%-Intervall für 39 von 56 reicht
   bis etwa 80 %.
 - **Technisch ist der Nachweis erbracht.** Das Modell wird auf R.A.L.F. trainiert, als
-  statische Dateien ausgeliefert und läuft im Browser ohne Backend, unter 1 ms je Frage, in
+  statische Dateien ausgeliefert und läuft im Browser ohne Backend, auf dem Desktop unter 1 ms je Frage, in
   Chromium, Firefox und WebKit. Der Dialog-YAML-Block übersteht `hivora-excerpt`
   byteidentisch.
 - **Ausstehend:** der Lauf vom RTD-Branch-Build und die Messung auf dem Android-Handy. Beides
@@ -95,12 +96,23 @@ Quelle: `chatbot/poc/ergebnisse/runde1/chromium.json`,
 - **Auswahlverzerrung.** Für Runde 2 wurden etwa 40 Konfigurationen auf denselben
   90 Kalibrierfragen verglichen, unter anderem Datensätze, n-Gramme, Gewichte und Dimensionen.
   Die gewählte Konfiguration ist auf diesen 90 Fragen also optimistisch ausgewählt.
-- **Die Messhälfte wurde nur für die Endläufe benutzt.** Sie ist die ehrliche Zahl. Sie
-  liegt mit 0,696 nahe am Kalibrierwert von 0,708, was gegen starke Überanpassung spricht.
+- **Die Messhälfte wurde dreimal angesehen.** Runde 1, die verworfene Runde 2 und der
+  Endstand wurden alle auf derselben Messhälfte gemessen (`messungN` 74 in
+  `runde1/chromium.json` und `runde2-verworfen/chromium.json`). Runde 2 zeigte dort bereits
+  71,4 % für das Hybrid. Das endgültige Hybrid wurde also entworfen, nachdem Messergebnisse
+  bekannt waren. Dass die Konfiguration danach eingefroren und nicht mehr auf der Messhälfte
+  ausgewählt wurde, hebt diese Vorbelastung nicht auf. Die Messzahlen sind deshalb eher
+  etwas zu günstig als zu streng.
+- **Kalibrier- und Messwerte im Vergleich.** Bei Top-1 liegen sie nahe beieinander (0,708
+  gegenüber 0,696). Bei „unbekannt“ fällt der Wert aber von 100 % auf der Kalibrierhälfte auf
+  83,3 % auf der Messhälfte. Die Schwelle ist also auf der Kalibrierhälfte zu günstig
+  ausgefallen. Gegen Überanpassung bei der Rangfolge spricht das wenig; bei der Trennung von
+  „unbekannt“ ist sie wahrscheinlich.
 - **Die Bereinigung hat Punkte gekostet.** Sie kostete das Hybrid 5,6 Punkte bei „unbekannt“
   und 1,8 Punkte bei Top-1. Auch nach der Bereinigung liegen manche Negativbeispiele
-  thematisch nahe an unbekannten Testfragen (Kosinus bis 0,78, Liste in
-  `chatbot/data/train/leakcheck.json`).
+  thematisch nahe an Testfragen. Der höchste behaltene Kosinus ist 0,78, gegen eine bekannte
+  Frage (WLAN); gegen eine unbekannte Testfrage sind es 0,74 (0,7365). Die Liste steht in
+  `chatbot/data/train/leakcheck.json`.
 - **Die Embedding-Variante springt stark, auf 53,6 %.** Das liegt vor allem an ihrer neu
   kalibrierten, niedrigeren Schwelle (0,75 → 0,67). Es ist also ebenso Kalibrierrauschen wie
   ein Modellfortschritt.
@@ -111,22 +123,22 @@ Messhälfte, n = 74 (56 bekannt / 18 unbekannt). Folgefragen n = 3.
 
 | Browser | Variante | Top-1 | Top-3 | unb. | Schwelle | Laden ms | Bytes (roh) | Median / p95 ms | Folgefr. |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Chromium 4× | MiniSearch | 42,9 | 60,7 | 0,0 | 0,50 | 28 | 60 688 | 0,17 / 0,30 | 33 |
-| Chromium 4× | Neo | 46,4 | 55,4 | 72,2 | 0,76 | 21 | 484 850 | 0,02 / 0,03 | 33 |
-| Chromium 4× | Embedding | 53,6 | 62,5 | 88,9 | 0,67 | 20 | 4 133 049 | 0,38 / 0,40 | 0 |
-| Chromium 4× | Hybrid | 69,6 | 75,0 | 83,3 | 0,38 | 24 | 5 758 109 | 0,04 / 0,06 | 0 |
-| Chromium | MiniSearch | 42,9 | 60,7 | 0,0 | 0,50 | 9 | 60 688 | 0,17 / 0,29 | 33 |
-| Chromium | Neo | 46,4 | 55,4 | 72,2 | 0,76 | 18 | 484 850 | 0,02 / 0,04 | 33 |
-| Chromium | Embedding | 53,6 | 62,5 | 88,9 | 0,67 | 18 | 4 133 049 | 0,37 / 0,38 | 0 |
-| Chromium | Hybrid | 69,6 | 75,0 | 83,3 | 0,38 | 21 | 5 758 109 | 0,04 / 0,06 | 0 |
-| Firefox | MiniSearch | 42,9 | 60,7 | 0,0 | 0,50 | 38 | 60 688 | 0,30 / 0,40 | 33 |
-| Firefox | Neo | 46,4 | 55,4 | 72,2 | 0,76 | 28 | 484 850 | 0,10 / 0,10 | 33 |
-| Firefox | Embedding | 53,6 | 62,5 | 88,9 | 0,67 | 19 | 4 133 049 | 0,40 / 0,50 | 0 |
-| Firefox | Hybrid | 69,6 | 75,0 | 83,3 | 0,38 | 21 | 5 758 109 | 0,00 / 0,10 | 0 |
-| WebKit | MiniSearch | 42,9 | 60,7 | 0,0 | 0,50 | 17 | 60 688 | 0,20 / 0,30 | 33 |
-| WebKit | Neo | 46,4 | 55,4 | 72,2 | 0,76 | 22 | 484 850 | 0,00 / 0,10 | 33 |
-| WebKit | Embedding | 53,6 | 62,5 | 88,9 | 0,67 | 16 | 4 133 049 | 0,30 / 0,40 | 0 |
-| WebKit | Hybrid | 69,6 | 75,0 | 83,3 | 0,38 | 18 | 5 758 109 | 0,00 / 0,10 | 0 |
+| Chromium 4× | MiniSearch | 42,9 | 60,7 | 0,0 | 0,50 | 28 | 60 688 | 0,17 / 0,30 | 33 % |
+| Chromium 4× | Neo | 46,4 | 55,4 | 72,2 | 0,76 | 21 | 484 850 | 0,02 / 0,03 | 33 % |
+| Chromium 4× | Embedding | 53,6 | 62,5 | 88,9 | 0,67 | 20 | 4 133 049 | 0,38 / 0,40 | 0 % |
+| Chromium 4× | Hybrid | 69,6 | 75,0 | 83,3 | 0,38 | 24 | 5 758 109 | 0,04 / 0,06 | 0 % |
+| Chromium | MiniSearch | 42,9 | 60,7 | 0,0 | 0,50 | 9 | 60 688 | 0,17 / 0,29 | 33 % |
+| Chromium | Neo | 46,4 | 55,4 | 72,2 | 0,76 | 18 | 484 850 | 0,02 / 0,04 | 33 % |
+| Chromium | Embedding | 53,6 | 62,5 | 88,9 | 0,67 | 18 | 4 133 049 | 0,37 / 0,38 | 0 % |
+| Chromium | Hybrid | 69,6 | 75,0 | 83,3 | 0,38 | 21 | 5 758 109 | 0,04 / 0,06 | 0 % |
+| Firefox | MiniSearch | 42,9 | 60,7 | 0,0 | 0,50 | 38 | 60 688 | 0,30 / 0,40 | 33 % |
+| Firefox | Neo | 46,4 | 55,4 | 72,2 | 0,76 | 28 | 484 850 | 0,10 / 0,10 | 33 % |
+| Firefox | Embedding | 53,6 | 62,5 | 88,9 | 0,67 | 19 | 4 133 049 | 0,40 / 0,50 | 0 % |
+| Firefox | Hybrid | 69,6 | 75,0 | 83,3 | 0,38 | 21 | 5 758 109 | 0,00 / 0,10 | 0 % |
+| WebKit | MiniSearch | 42,9 | 60,7 | 0,0 | 0,50 | 17 | 60 688 | 0,20 / 0,30 | 33 % |
+| WebKit | Neo | 46,4 | 55,4 | 72,2 | 0,76 | 22 | 484 850 | 0,00 / 0,10 | 33 % |
+| WebKit | Embedding | 53,6 | 62,5 | 88,9 | 0,67 | 16 | 4 133 049 | 0,30 / 0,40 | 0 % |
+| WebKit | Hybrid | 69,6 | 75,0 | 83,3 | 0,38 | 18 | 5 758 109 | 0,00 / 0,10 | 0 % |
 
 Quelle: `chatbot/poc/ergebnisse/{chromium,chromium-unthrottled,firefox,webkit}.json`.
 
@@ -158,7 +170,7 @@ Komprimierte Größen, die für das Tor zählen:
 | Top-1 ≥ 85 % | ✗ 42,9 | ✗ 46,4 | ✗ 53,6 | ✗ **69,6** |
 | „unbekannt“ ≥ 80 % | ✗ 0,0 | ✗ 72,2 | ✓ 88,9 | ✓ 83,3 |
 | ≥ 10 Punkte über MiniSearch (Top-1) | – | ✗ +3,6 | ✓ +10,7 | ✓ +26,8 |
-| Median < 50 ms bei 4× Drosselung | ✓ 0,17 | ✓ 0,02 | ✓ 0,38 | ✓ 0,04 |
+| Median < 50 ms bei 4× Drosselung | (✓) 0,17 | (✓) 0,02 | (✓) 0,38 | (✓) 0,04 |
 | Neo < 500 KB komprimiert | – | ✓ 223 KB | – | – |
 | Embeddings < 15 MB gzip | – | – | ✓ 2,6 MB | ✓ 3,1 MB |
 | Läuft in Chromium, Firefox, WebKit | ✓ | ✓ | ✓ | ✓ |
@@ -173,7 +185,8 @@ lehnt `Emulation.setCPUThrottlingRate` für Worker ab (`drosselungArbeiter: fals
 `chatbot/poc/ergebnisse/chromium.json`). Die Worker-Zeiten von „Chromium 4×“ sind deshalb
 ungedrosselt.
 
-Ich halte das Tor trotzdem für eingehalten, aus zwei Gründen:
+„(✓)“ heißt deshalb: voraussichtlich erfüllt, unter Drosselung noch nicht belegt. Ich halte
+das Tor für voraussichtlich eingehalten, aus zwei Gründen:
 
 - **Der Abstand ist groß.** Die langsamste Variante braucht 0,4 ms, das Hybrid 0,04 ms. Selbst
   ein 20- bis 100-mal langsameres Gerät bliebe unter 50 ms.
@@ -269,6 +282,10 @@ liefert wie der Browser:
 - **untere Schwelle** = der kleinste Wert, bei dem auf der Kalibrierhälfte noch mindestens
   80 % der unbekannten Fragen in „weiß ich nicht“ landen. Das ergibt **0,23**. So wird das
   Vorschlagsband so breit wie möglich, ohne die 80-%-Marke für „unbekannt“ zu reißen.
+  - Das Beispiel im Auftrag sprach vom „höchsten Wert“. Ich habe den kleinsten genommen, weil
+    nur er das Band maximal breit macht; ein höherer Wert ist nur strenger.
+  - **Die untere Schwelle ist wacklig.** Sie hängt an 18 unbekannten Kalibrierfragen; eine
+    einzige Frage mehr oder weniger über der Grenze verschiebt sie deutlich.
 
 | Messhälfte | Anteil | Anzahl |
 | --- | --- | --- |
@@ -346,7 +363,7 @@ Ich empfehle **(a)**, mit einer kurzen Vorstufe aus (d).
 
 Warum:
 
-- Der technische Teil ist gelöst. Größe, Tempo, Browser und Auslieferung funktionieren.
+- Der technische Teil ist weitgehend gelöst. Größe, Browser und lokale Auslieferung funktionieren; Tempo auf schwacher Hardware und der RTD-Lauf sind noch zu belegen.
 - Die Qualität ist nah genug, um nützlich zu sein: 77 % geholfen und 91 % richtige direkte
   Antworten.
 - Die Schwächen sind benennbar und angehbar. Es ist kein Grundsatzproblem.
@@ -362,7 +379,7 @@ Das Risiko liegt woanders:
 
 | Option | Inhalt | Kosten | Risiko |
 | --- | --- | --- | --- |
-| **(a) Weiter mit Hybrid + drei Stufen** | Plan 2 (Phasen 1–5) mit neu festgelegtem Qualitätsziel; Pilot als Beta, 👍/👎 lokal mitzählen | 17–25 PT laut Design §13 (Phasen 1–5); dazu ~1 PT größerer Testsatz | Jede ~6. unbekannte Frage mit Hivora-Bezug bekommt eine falsche, aber geprüfte Antwort; jede ~5. bekannte Frage endet mit „weiß ich nicht“ |
+| **(a) Weiter mit Hybrid + drei Stufen** | Plan 2 (Phasen 1–5) mit neu festgelegtem Qualitätsziel; Pilot als Beta, Daumen hoch/runter lokal mitzählen | 17–25 PT laut Design §13 (Phasen 1–5); dazu ~1 PT größerer Testsatz | Jede ~6. unbekannte Frage mit Hivora-Bezug bekommt eine falsche, aber geprüfte Antwort; jede ~5. bekannte Frage endet mit „weiß ich nicht“ |
 | **(b) Nur Textsuche als v1** | MiniSearch über Einträge und Abschnitte, als Suchergebnisliste statt Chat | ca. 3–5 PT (meine Schätzung: Widget schlank, keine Pipeline für Training) | 42,9 % Top-1 und **0 %** „unbekannt“: Sie liefert immer etwas. Als Chat wirkt das falsch. Gegenüber der vorhandenen Sphinx-Suche bringt sie wenig, nur die Vault-Einträge kommen dazu |
 | **(c) Pausieren** | Branch bleibt lokal, nichts geht live | 0 | Trainingsdaten hängen an Eintrags-IDs und veralten mit dem Vault; ein Neustart braucht mindestens neue Daten |
 | **(d) Noch eine Verbesserungsrunde** | gezielte Hebel, s. u., dann neue Messung | 1–3 PT je Hebel | Wieder Auswahl auf kleiner Stichprobe; Ausgang offen. 85 % Top-1 bei ≥ 80 % unbekannt halte ich ohne die beiden ersten Hebel für unwahrscheinlich |
