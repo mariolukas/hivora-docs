@@ -2,7 +2,7 @@
 // field. Free text that matches no option goes to the hybrid recognizer (in its worker); the
 // dialog state stays where it was. Answers are always knowledge entries shown verbatim by id.
 import { antworte, starte, type Ausgabe, type Dialog, type Zustand } from "./dialog";
-import type { Treffer } from "./erkenner";
+import { ErkennerClient, type WorkerLike } from "./workerclient";
 
 /**
  * Calibrated threshold of the hybrid recognizer: `varianten.hybrid.schwelle` in
@@ -26,39 +26,8 @@ async function json<T>(url: string): Promise<T | null> {
   return r.ok ? ((await r.json()) as T) : null;
 }
 
-/** One hybrid worker, loaded on first use; requests are answered in order. */
-class Hybrid {
-  private w: Worker | null = null;
-  private bereit: Promise<void> | null = null;
-  private warten: ((t: Treffer[]) => void)[] = [];
-
-  laden(): Promise<void> {
-    if (this.bereit) return this.bereit;
-    this.bereit = new Promise((resolve, reject) => {
-      const w = new Worker("worker-hybrid.js");
-      this.w = w;
-      w.onerror = (e) => reject(new Error(`worker hybrid: ${e.message}`));
-      w.onmessage = (ev) => {
-        const m = ev.data;
-        if (m.typ === "geladen") resolve();
-        else if (m.typ === "treffer") this.warten.shift()?.(m.treffer);
-        else if (m.typ === "fehler") reject(new Error(m.meldung));
-      };
-      w.postMessage({ typ: "laden", basis: BASIS });
-    });
-    return this.bereit;
-  }
-
-  async erkenne(text: string): Promise<Treffer[]> {
-    await this.laden();
-    return new Promise((resolve) => {
-      this.warten.push(resolve);
-      this.w!.postMessage({ typ: "erkenne", text });
-    });
-  }
-}
-
-const hybrid = new Hybrid();
+/** One hybrid worker, loaded on first use; replies are matched by request id (workerclient.ts). */
+const hybrid = new ErkennerClient(() => new Worker("worker-hybrid.js") as unknown as WorkerLike, BASIS);
 let wissen = new Map<string, Eintrag>();
 let quelle: Quelle | null = null;
 let zustand: Zustand | null = null;

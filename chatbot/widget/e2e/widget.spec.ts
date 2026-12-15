@@ -128,3 +128,38 @@ test("reduced motion: static dots", async ({ page }) => {
   await expect(panel.locator("[data-unbekannt]")).toBeVisible();
   await expect(panel.locator("[data-denkt]")).toHaveCount(0);
 });
+
+/** A worker that loads fine and answers every recognition with an error reply. */
+const FEHLER_WORKER = `self.onmessage = (ev) => {
+  const m = ev.data;
+  if (m.typ === "laden") postMessage({ typ: "geladen", bytes: 0 });
+  else if (m.typ === "erkenne") postMessage({ typ: "fehler", id: m.id, meldung: "kaputt" });
+};`;
+
+test("a worker error shows a short error bubble and releases sending", async ({ page }) => {
+  await page.context().route("**/worker-hybrid.js", (r) => r.fulfill({ contentType: "text/javascript", body: FEHLER_WORKER }));
+  await page.goto(PAGE);
+  const panel = await oeffne(page);
+  await frage(page, "powerbank geht aus");
+  const fehler = panel.locator("[data-fehler]");
+  await expect(fehler).toHaveText("Da ist etwas schiefgegangen. Versuch es bitte noch einmal.", { timeout: 15_000 });
+  await expect(panel.locator("[data-denkt]")).toHaveCount(0);
+  await expect(panel.getByRole("button", { name: "Senden" })).toBeEnabled();
+  await frage(page, "noch einmal");
+  await expect(fehler).toHaveCount(2, { timeout: 15_000 });
+});
+
+test("a failed start is retried when the panel is opened again", async ({ page }) => {
+  let versuche = 0;
+  await page.route("**/artefakte/stufen.json", (r) => (++versuche === 1 ? r.fulfill({ status: 503, body: "" }) : r.fallback()));
+  await page.goto(PAGE);
+  await page.getByRole("button", { name: "Chat öffnen" }).click();
+  const panel = page.getByRole("dialog", { name: "Hivora-Assistent (Vorschau)" });
+  await expect(panel.locator("[data-fehler]")).toContainText("Ich konnte mein Wissen gerade nicht laden");
+  await panel.getByRole("button", { name: "Chat schließen" }).click();
+  await page.getByRole("button", { name: "Chat öffnen" }).click();
+  await expect(panel.locator(".hv-chip").first()).toBeVisible({ timeout: 60_000 });
+  expect(versuche).toBe(2);
+  await frage(page, "powerbank geht aus");
+  await expect(panel.locator("[data-eintrag]").last()).toBeVisible({ timeout: 60_000 });
+});

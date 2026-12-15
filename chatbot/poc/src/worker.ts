@@ -1,7 +1,9 @@
 // Runs one recognizer variant (chosen at build time via __VARIANTE__) off the main thread.
 // Protocol: {typ:"laden", basis} -> {typ:"geladen", bytes}
 //           {typ:"lauf", fragen} -> {typ:"ergebnis", laeufe:[{treffer, ms}]}
-//           {typ:"erkenne", text} -> {typ:"treffer", treffer} (one untimed call, for the dialog page)
+//           {typ:"erkenne", text, id?} -> {typ:"treffer", treffer, id?} (one untimed call, for the
+//           dialog page and the docs widget; `id` is echoed so callers can match replies)
+//           any failure -> {typ:"fehler", meldung, id?} (`id` of the failed request, if it had one)
 import { bytesGeladen, type Erkenner } from "./erkenner";
 
 declare const __VARIANTE__: "minisearch" | "neo" | "embedding" | "hybrid";
@@ -36,9 +38,11 @@ self.onmessage = async (ev: MessageEvent) => {
       }
       post({ typ: "ergebnis", laeufe });
     } else if (m.typ === "erkenne" && erkenner) {
-      post({ typ: "treffer", treffer: await erkenner.erkenne(m.text) });
+      post({ typ: "treffer", id: m.id, treffer: await erkenner.erkenne(m.text) });
+    } else if (m.typ === "erkenne") {
+      post({ typ: "fehler", id: m.id, meldung: "not loaded" });
     }
   } catch (e) {
-    post({ typ: "fehler", meldung: String((e as Error)?.stack ?? e) });
+    post({ typ: "fehler", id: m?.id, meldung: String((e as Error)?.stack ?? e) });
   }
 };

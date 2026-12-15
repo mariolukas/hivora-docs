@@ -4,7 +4,7 @@
 // calibrated thresholds from artefakte/stufen.json. Dialogs run on poc/src/dialog.ts like the PoC
 // page. State lives in memory only; only same-origin static files are fetched.
 import { antworte, starte, type Ausgabe, type Dialog, type Zustand } from "../../poc/src/dialog";
-import type { Treffer } from "../../poc/src/erkenner";
+import { ErkennerClient, Zeitueberschreitung, type WorkerLike } from "../../poc/src/workerclient";
 import { denkzeit, markdown, quelleLink, rahmen, stufe, suchLink, type Block, type Denkart, type Eintrag, type Inline, type Schwellen } from "./logik";
 
 type Quelle = { dialog: Dialog; entwurf: boolean };
@@ -24,32 +24,8 @@ const DIALOG_NAMEN: Record<string, string> = { "dialog/locktopf-wird-offline-ang
 const root = (): string => document.documentElement.dataset.content_root ?? new URL("../../", BASIS).href;
 
 // -- Hybrid recognizer in its worker (protocol of poc/src/worker.ts) ---------------------------
-class Hybrid {
-  private w: Worker | null = null;
-  private bereit: Promise<void> | null = null;
-  private warten: ((t: Treffer[]) => void)[] = [];
-
-  laden(): Promise<void> {
-    this.bereit ??= new Promise((ok, fehler) => {
-      const w = new Worker(`${BASIS}worker-hybrid.js`);
-      this.w = w;
-      w.onerror = (e) => fehler(new Error(`worker: ${e.message}`));
-      w.onmessage = (ev) => {
-        const m = ev.data;
-        if (m.typ === "geladen") ok();
-        else if (m.typ === "treffer") this.warten.shift()?.(m.treffer);
-        else if (m.typ === "fehler") fehler(new Error(m.meldung));
-      };
-      w.postMessage({ typ: "laden", basis: ARTEFAKTE });
-    });
-    return this.bereit;
-  }
-
-  async erkenne(text: string): Promise<Treffer[]> {
-    await this.laden();
-    return new Promise((ok) => { this.warten.push(ok); this.w!.postMessage({ typ: "erkenne", text }); });
-  }
-}
+// Replies are matched by request id; an error reply or a timeout rejects (poc/src/workerclient.ts).
+const hybrid = new ErkennerClient(() => new Worker(`${BASIS}worker-hybrid.js`) as unknown as WorkerLike, ARTEFAKTE);
 
 async function json<T>(name: string, optional = false): Promise<T | null> {
   const r = await fetch(`${ARTEFAKTE}${name}`);
@@ -101,7 +77,6 @@ const panel = el("div", { class: "hv-chat-panel", id: "hv-chat-panel", role: "di
   verlauf, chips, form);
 document.body.appendChild(panel);
 
-const hybrid = new Hybrid();
 let wissen = new Map<string, Eintrag>();
 let schwellen: Schwellen | null = null;
 let dialoge: Quelle[] = [];
@@ -163,7 +138,10 @@ async function denke(arbeit: () => Promise<Gedanke> | Gedanke): Promise<void> {
     g.zeige();
   } catch (e) {
     anzeige.remove();
-    blase("bot", { "data-fehler": "" }, `Da ist etwas schiefgegangen (${(e as Error).message}).`);
+    console.error("Hivora-Assistent:", e);
+    blase("bot", { "data-fehler": "" }, e instanceof Zeitueberschreitung
+      ? "Das dauert gerade zu lange. Versuch es bitte gleich noch einmal."
+      : "Da ist etwas schiefgegangen. Versuch es bitte noch einmal.");
   } finally {
     beschaeftigt = false;
     senden.disabled = false;
@@ -253,7 +231,7 @@ async function eingabe(text: string): Promise<void> {
     if (r) { await denke(() => dialogGedanke(r.ausgabe, () => { zustand = r.zustand; zeigeDialog(r.ausgabe); })); return; }
   }
   await denke(async () => {
-    await start;
+    await bereit();
     const s = stufe(await hybrid.erkenne(t), schwellen!);
     const laenge = s.stufe === "direkt" ? eintragLaenge(s.ids[0])
       : s.ids.reduce((n, id) => n + (wissen.get(id)?.titel.length ?? 0), 0);
@@ -292,19 +270,35 @@ async function laden(): Promise<void> {
   await hybrid.laden();
 }
 
+/**
+ * Loads knowledge, thresholds, dialogs and the worker once. A failed start is forgotten, so the
+ * next question or reopening the panel tries again.
+ */
+function bereit(): Promise<void> {
+  if (start) return start;
+  const lade = blase("bot", { "data-laedt": "" }, "Einen Moment, ich lade mein Wissen …");
+  const p = laden().then(() => { lade.remove(); startKnoepfe(); }, (e) => {
+    if (start === p) start = null;
+    console.error("Hivora-Assistent:", e);
+    lade.removeAttribute("data-laedt");
+    lade.setAttribute("data-fehler", "");
+    lade.textContent = "Ich konnte mein Wissen gerade nicht laden. Schließ den Chat und öffne ihn noch einmal.";
+    throw e;
+  });
+  start = p;
+  return p;
+}
+
+let gegruesst = false;
 function oeffnen(): void {
   panel.hidden = false;
   knopf.setAttribute("aria-expanded", "true");
   knopf.setAttribute("aria-label", "Chat schließen");
-  if (!start) {
+  if (!gegruesst) {
+    gegruesst = true;
     blase("bot", { "data-gruss": "" }, "Hallo! Ich bin der automatische Hivora-Assistent und antworte mit Texten aus der Dokumentation. Frag einfach – oder wähle ein Thema:");
-    const lade = blase("bot", { "data-laedt": "" }, "Einen Moment, ich lade mein Wissen …");
-    start = laden().then(() => { lade.remove(); startKnoepfe(); }, (e) => {
-      lade.textContent = `Der Assistent konnte nicht geladen werden (${(e as Error).message}).`;
-      throw e;
-    });
-    start.catch(() => undefined);
   }
+  if (!start) bereit().catch(() => undefined);
   feld.focus();
 }
 
