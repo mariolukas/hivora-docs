@@ -1,0 +1,10 @@
+[
+  {"in": "Lockstoff ÜBERPRÜFEN!", "out": "lockstoff ueberpruefen"},
+  {"in": "  Was   kostet’s? ", "out": "was kostet s"},
+  {"in": "Größe der Straße", "out": "groesse der strasse"},
+  {"in": "Live-Bild (Rev. B)", "out": "live bild rev b"},
+  {"in": "Ärger, Öl & Übung", "out": "aerger oel uebung"},
+  {"in": "Nachtmodus: 45 Minuten", "out": "nachtmodus 45 minuten"},
+  {"in": "Locktopf „offline“", "out": "locktopf offline"},
+  {"in": "", "out": ""}
+]

@@ -1,0 +1,3 @@
+pyyaml
+numpy
+model2vec

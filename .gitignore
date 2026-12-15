@@ -9,3 +9,5 @@ node_modules/
 *.mo
 test-results/
 playwright-report/
+chatbot/.cache/
+chatbot/node_modules/
