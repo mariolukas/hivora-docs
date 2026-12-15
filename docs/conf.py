@@ -37,6 +37,7 @@ source_suffix = {".md": "markdown"}
 exclude_patterns = [
     "_build",
     "_assets",
+    "_static_chatbot",
     "locale",
     "sense/konfiguration.md",
     "hilfe/glossar.md",
@@ -60,6 +61,14 @@ figure_language_filename = "{path}{language}/{basename}{ext}"
 html_theme = "shibuya"
 html_title = "Hivora"
 html_static_path = ["_static"]
+# Chatbot files (widget and PoC page, see chatbot/README.md) live outside _static/ so the
+# default build (docs.hivora.eu, de and en) ships none of them. They are copied to
+# _static/chatbot/ and _static/chatbot-poc/ only for a local build with HIVORA_CHATBOT=1 or the
+# Read the Docs branch build "chatbot-poc" (PoC page for the phone test; the widget loader
+# stays off there unless HIVORA_CHATBOT=1, see _chatbot_loader below).
+if (os.environ.get("HIVORA_CHATBOT") == "1"
+        or os.environ.get("READTHEDOCS_VERSION_NAME") == "chatbot-poc"):
+    html_static_path.append("_static_chatbot")
 html_css_files = ["hivora-shibuya.css"]
 html_logo = "_static/hivora-logo.svg"
 html_favicon = "_static/hivora-logo.svg"
@@ -88,7 +97,7 @@ def _default_baseurl(app, config):
 # build runs with HIVORA_CHATBOT=1 and in German. Read the Docs never sets the
 # variable, so docs.hivora.eu shows no button. With HIVORA_CHATBOT_ENTWURF=1 the
 # gitignored draft dialogs (make -C chatbot dialog-entwurf) are copied into this
-# build's output only, never into docs/_static.
+# build's output only, never into docs/_static_chatbot.
 _CHATBOT_ENTWURF = (
     Path(__file__).parent.parent / "chatbot" / "poc" / "public" / "artefakte" / "dialoge.entwurf.json"
 )

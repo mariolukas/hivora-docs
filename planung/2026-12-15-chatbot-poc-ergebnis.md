@@ -106,7 +106,7 @@ Quelle: `chatbot/poc/ergebnisse/runde1/chromium.json`,
 - **Kalibrier- und Messwerte im Vergleich.** Bei Top-1 liegen sie nahe beieinander (0,708
   gegenüber 0,696). Bei „unbekannt“ fällt der Wert aber von 100 % auf der Kalibrierhälfte auf
   83,3 % auf der Messhälfte. Die Schwelle ist also auf der Kalibrierhälfte zu günstig
-  ausgefallen. Gegen Überanpassung bei der Rangfolge spricht das wenig; bei der Trennung von
+  ausgefallen. Für Überanpassung bei der Rangfolge spricht das wenig; bei der Trennung von
   „unbekannt“ ist sie wahrscheinlich.
 - **Die Bereinigung hat Punkte gekostet.** Sie kostete das Hybrid 5,6 Punkte bei „unbekannt“
   und 1,8 Punkte bei Top-1. Auch nach der Bereinigung liegen manche Negativbeispiele
@@ -209,7 +209,8 @@ Die Werte kommen aus `chatbot/poc/ergebnisse/handy.json` (Felder wie oben, dazu
 Ebenfalls ausstehend ist der **RTD-Lauf**. Gemessen wird die Testseite unter
 `…/_static/chatbot-poc/` auf dem Branch-Build, mit `POC_URL`, ohne Fremd-Anfragen.
 - Lokal gegen den fertigen Sphinx-Build lief sie bereits: Build ohne Warnungen, 16 von
-  16 Playwright-Tests grün (`task-9-report.md`).
+  16 Playwright-Tests grün (4 Browser-Projekte mit je 3 Dialog-Tests und 1 PoC-Lauf aus
+  `chatbot/poc/e2e/`, per `POC_URL` gegen `docs/_build/html/_static/chatbot-poc/`).
 - Die Ergebnisse vom RTD-Build kommen nach `chatbot/poc/ergebnisse/rtd-*.json`.
 
 ## 6. Die zehn häufigsten Verwechslungen (Hybrid, Messhälfte)
@@ -256,8 +257,8 @@ Was die Verwechslungen zeigen:
 **YAML-Durchlauf (Task 8): bestanden.** Der YAML-Block der Dialogseite bleibt nach
 `hivora-excerpt` byteidentisch, und die ausgelesenen Schritte sind vorher und nachher gleich.
 Das gilt für die Beispielseite und für den echten Entwurf „Locktopf offline“.
-Quelle: `chatbot/tests/test_dialogs.py::test_excerpt_keeps_yaml_block`, Ergebnis in
-`task-8-report.md`; hivora-agentur braucht keine Änderung. Der Auszug verwirft nur das
+Quelle: `chatbot/tests/test_dialogs.py::test_excerpt_keeps_yaml_block`, grün für beide Fälle
+(`[fixture]` und `[vault-draft]`); hivora-agentur braucht keine Änderung. Der Auszug verwirft nur das
 Frontmatter-Feld `grundlage:`, das Dialoge nicht brauchen.
 
 ## 7. Zusatzanalyse: dreistufige Antwort (offline, nicht Teil des Tors)

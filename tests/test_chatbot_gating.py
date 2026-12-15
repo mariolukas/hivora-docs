@@ -1,6 +1,9 @@
-"""The docs chat widget loader is opt-in: only HIVORA_CHATBOT=1 and the German build get it.
+"""The docs chat widget is opt-in.
 
-Read the Docs builds without the variable, so docs.hivora.eu never shows the button.
+Without HIVORA_CHATBOT=1 a build ships no chatbot file at all (docs.hivora.eu, de and en): the
+widget and PoC trees live in docs/_static_chatbot/, which conf.py adds to html_static_path only
+with the variable or on the Read the Docs branch build "chatbot-poc". The loader is linked only
+with HIVORA_CHATBOT=1 and in the German build.
 """
 
 import os
@@ -18,7 +21,8 @@ ENTWURF = REPO / "chatbot" / "poc" / "public" / "artefakte" / "dialoge.entwurf.j
 
 
 def build(out: Path, env: dict[str, str], *extra: str) -> Path:
-    clean = {k: v for k, v in os.environ.items() if not k.startswith("HIVORA_CHATBOT")}
+    clean = {k: v for k, v in os.environ.items()
+             if not k.startswith("HIVORA_CHATBOT") and k != "READTHEDOCS_VERSION_NAME"}
     result = subprocess.run(
         [str(SPHINX_BUILD), "-b", "html", "-q", "-W", *extra, str(DOCS), str(out)],
         capture_output=True, text=True, env={**clean, **env},
@@ -46,11 +50,31 @@ def test_no_draft_dialogs_without_the_variable(ohne):
     assert not list(ohne.glob("**/*.entwurf.json"))
 
 
+def test_no_chatbot_files_without_the_variable(ohne):
+    assert not list((ohne / "_static").glob("chatbot*"))
+    assert not list(ohne.glob("**/_static_chatbot"))
+
+
+def test_no_chatbot_files_in_the_english_default_build(tmp_path):
+    out = build(tmp_path / "html", {}, "-D", "language=en")
+    assert not list((out / "_static").glob("chatbot*"))
+    assert "chatbot/loader.js" not in (out / "index.html").read_text(encoding="utf-8")
+
+
+def test_rtd_branch_build_ships_the_poc_page_without_the_loader(tmp_path):
+    out = build(tmp_path / "html", {"READTHEDOCS_VERSION_NAME": "chatbot-poc"})
+    assert (out / "_static/chatbot-poc/index.html").is_file()
+    for page in ("index.html", "sense/montage.html"):
+        assert "chatbot/loader.js" not in (out / page).read_text(encoding="utf-8"), page
+
+
 def test_loader_on_every_german_page_with_the_variable(mit):
     for page in ("index.html", "sense/montage.html"):
         html = (mit / page).read_text(encoding="utf-8")
         assert LOADER in html, page
     assert (mit / LOADER).is_file()
+    assert (mit / "_static/chatbot/widget.js").is_file()
+    assert (mit / "_static/chatbot-poc/index.html").is_file()
 
 
 def test_no_draft_dialogs_without_the_draft_variable(mit):
@@ -66,4 +90,4 @@ def test_no_loader_in_other_languages(tmp_path):
 def test_draft_dialogs_only_in_the_local_preview_build(tmp_path):
     out = build(tmp_path / "html", {"HIVORA_CHATBOT": "1", "HIVORA_CHATBOT_ENTWURF": "1"})
     assert (out / "_static/chatbot/artefakte/dialoge.entwurf.json").read_bytes() == ENTWURF.read_bytes()
-    assert not list((DOCS / "_static").glob("**/*.entwurf.json"))
+    assert not list((DOCS / "_static_chatbot").glob("**/*.entwurf.json"))

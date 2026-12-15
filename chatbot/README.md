@@ -1,7 +1,43 @@
 # Chatbot proof of concept
 
-Client-side support chatbot for the Hivora handbook. This directory holds the
-knowledge pipeline and its tests.
+Client-side support chatbot for the Hivora documentation. This directory holds the knowledge
+pipeline (`pipeline/`, Python), the training data and test set (`data/`), the Neo trainer
+(`trainer-neo/`), the PoC page that compares four recognizers (`poc/`), the docs widget
+(`widget/`) and their tests (`tests/` for pytest, `poc/test/` and `widget/test/` for Vitest,
+`poc/e2e/` and `widget/e2e/` for Playwright). The files served by the docs live in
+`../docs/_static_chatbot/` (see "Shipping" below).
+
+## Setup
+
+From the repository root, on a fresh clone (Python 3.13, Node 22):
+
+    python3 -m venv .venv
+    .venv/bin/pip install -r requirements-dev.txt -r chatbot/requirements.txt
+    cd chatbot
+    npm ci                                  # exact versions from package-lock.json
+    npx playwright install chromium firefox webkit   # only for the e2e runs
+    make check                              # drift checks, pytest, tsc, Vitest, node --test
+
+`make check` needs no vault, no excerpt and no trained model: tests that read the knowledge
+base use `.cache/knowledge.de.json` if `make knowledge` built one, else the committed
+`poc/public/artefakte/knowledge.de.json`. Only `tests/test_dialogs.py::test_excerpt_keeps_yaml_block`
+is skipped when `../hivora-agentur` or `uv` is missing. From the repository root, `.venv/bin/pytest`
+runs the docs tests and the chatbot tests together.
+
+- `requirements.txt`: pipeline and tests, pinned. `requirements-train.txt`: adds
+  `model2vec[distill]` (torch, transformers) for `make train` and `make trainset`.
+- `make excerpt` needs the vault next to this repo (`../../hivora-obsidian`) and
+  `../../hivora-agentur` (uv). `make dataset` and `make dataset-streng` also need
+  `../tools/llm.py` and `../tools/llm.env.example`, which are not on this branch yet: copy them
+  from the main checkout and put the LLM settings into `../.llm.env` (never commit it). No other
+  target or test needs them.
+- `@nlpjs-neo/core` is pinned to 6.1.1 in `package.json` because `@nlpjs-neo/nlp@5.1.2` depends on
+  `core@6.1.1` itself (`npm ls @nlpjs-neo/core` shows one deduplicated copy); the other Neo
+  packages are 5.1.2/5.2.1.
+- R.A.L.F. (training, see "Training on R.A.L.F." below): `make ralf-sync` mirrors this tree,
+  there use the fnm Node 22, `HF_HOME=$HOME/.cache/hf-chatbot` (the default HF cache has a
+  root-owned lock dir) and its own `.venv` with `requirements-train.txt`; `make ralf-fetch`
+  brings the results back.
 
 ## Build
 
@@ -15,8 +51,8 @@ Set `VAULT` to point at another vault, or `EXCERPT` to use an existing excerpt
 
     .venv/bin/pytest chatbot
 
-Tests that need `.cache/excerpt` or `.cache/knowledge.de.json` are skipped with
-a reason when the cache is missing.
+Without `.cache/`, the tests fall back to the committed `poc/public/artefakte/knowledge.de.json`
+(see Setup).
 
 ## Test set
 
@@ -31,7 +67,8 @@ tabs and newlines included) by one space and trim. Other accented letters stay
 letters (`café` stays `café`). Combining marks that remain after NFC count as
 separators. In TypeScript use `/[^\p{L}\p{N}]+/gu`.
 
-Generation (`make dataset`) needs `tools/llm.py` from the main checkout until it lands on main; the tests do not.
+Generation (`make dataset`, `make dataset-streng`) needs `tools/llm.py` from the main checkout
+until it lands on main (see Setup); no other target and no test does.
 
 ## Variants and artifacts
 
@@ -57,10 +94,13 @@ the Mac (the distilled model was copied from R.A.L.F. with rsync); ralf's venv h
 gate is violated. Its only inputs are the public excerpt (via `knowledge.de.json`) and the
 generated training data.
 
-`manifest.json` has `erzeugt`, `eintraege`, `trainzeilen`, `groessen` (bytes per file),
-`groessen_gzip`, `vault_commit` and `docs_commit`. The excerpt carries no provenance and
-R.A.L.F. has no vault checkout or `.git`, so pass `VAULT_COMMIT=<sha> DOCS_COMMIT=<sha>` to
-`make export` there. On the Mac the defaults are `git -C ../../hivora-obsidian rev-parse
+`manifest.json` (shipped) has `erzeugt`, `eintraege`, `trainzeilen`, `groessen` (bytes per file)
+and `groessen_gzip`, no provenance. The shipped `knowledge.de.json` has the entry fields `id`,
+`art`, `produkt`, `titel`, `text` and `geloest` (the widget needs it for open problems); the
+pipeline-only `quelle` (a vault path) is dropped by `export`. Provenance goes to the unshipped
+build record `data/build-record.json` (`erzeugt`, `eintraege`, `trainzeilen`, `vault_commit`,
+`docs_commit`). The excerpt carries no provenance and R.A.L.F. has no vault checkout or `.git`,
+so pass `VAULT_COMMIT=<sha> DOCS_COMMIT=<sha>` to `make export` there. On the Mac the defaults are `git -C ../../hivora-obsidian rev-parse
 --short HEAD` and this repo's HEAD; `"unbekannt"` if unresolvable.
 
 ### Training on R.A.L.F.
@@ -206,11 +246,11 @@ mean, L2, `ew`, int8 weights; `hybrid.aus_artefakten`). `poc/test/hybrid-artefak
 | `emb/train-ids.json` | 368733 | 5846 |
 | `hybrid/gewichte.i8.bin` | 1232529 | 375230 |
 | `hybrid/modell.json` | 392531 | 67883 |
-| `knowledge.de.json` | 60688 | 17137 |
+| `knowledge.de.json` | 52590 (60688 before `quelle` was dropped) | 16441 |
 | `train.de.json` | 916184 | 112514 |
 
-`emb/*` gzip sum: 2.6 MB (gate < 15 MB). `manifest.json` `docs_commit` is the commit the inputs
-were exported from: `make export` uses `git describe --dirty`, so an uncommitted tree is marked
+`emb/*` gzip sum: 2.6 MB (gate < 15 MB). `docs_commit` in `data/build-record.json` is the commit
+the inputs were exported from: `make export` uses `git describe --dirty`, so an uncommitted tree is marked
 `-dirty`. Pass `DOCS_COMMIT=<sha>` when only freshly built outputs are uncommitted.
 
 ### Sizes, round 1 (86 entries, 3038 training rows, dims 256)
@@ -236,7 +276,7 @@ variant on the test set, without a threshold: 0.384 (Neo: 0.390).
 `poc/public/index.html` runs the four recognizers against the test set, each in its own Web
 Worker (`poc/src/worker.ts`, one bundle per variant), and sets `window.__pocErgebnis`.
 
-    make poc                 # test.de.json (Python split) + esbuild -> poc/public/*.js (committed), then `make poc-static` copies it to docs/_static/chatbot-poc
+    make poc                 # test.de.json (Python split) + esbuild -> poc/public/*.js (committed), then `make poc-static` copies it to docs/_static_chatbot/chatbot-poc
     make poc-static-check    # fails if that copy is stale; runs as part of `make test`, skipped without a git work tree
     npx vitest run           # normalize, auswertung, erkenner, embedding parity
     npx playwright test --project=chromium --project=chromium-unthrottled --project=firefox --project=webkit
@@ -288,7 +328,7 @@ from a clean checkout).
 
 "Dialog ausprobieren" loads `dialoge.de.json` and, if it exists, `dialoge.entwurf.json`, and runs
 the first dialog with quick replies and a free-text field. Free text that matches no option goes
-to the hybrid recognizer (worker message `{typ: "erkenne", text}`): its top entry is shown if the
+to the hybrid recognizer (worker message `{typ: "erkenne", text, id}`): its top entry is shown if the
 score is >= `HYBRID_SCHWELLE` (0.38, the calibrated hybrid threshold in `poc/ergebnisse/*.json`;
 `poc/src/dialogseite.ts`), otherwise "Das weiß ich leider nicht." The dialog stays at its step.
 `poc/e2e/dialog.spec.ts` serves `tests/fixtures/dialog-beispiel.json` in place of both files.
@@ -302,11 +342,9 @@ is next to this checkout, the draft page) marked `öffentlich` into a temporary 
 A first slice of the widget in design 9.3: a floating robot button at the bottom right of every
 German docs page that opens the "Hivora-Assistent (Vorschau)" panel. It is **opt-in**: `docs/conf.py`
 links `_static/chatbot/loader.js` only when the build runs with `HIVORA_CHATBOT=1` and
-`language == "de"`. Read the Docs never sets the variable, so docs.hivora.eu shows no button; a
-build without it differs from before only by the copied `_static/chatbot/` folder
-(`tests/test_chatbot_gating.py`).
+`language == "de"`. Read the Docs never sets the variable, so docs.hivora.eu shows no button.
 
-    make widget         # esbuild -> docs/_static/chatbot/{loader,widget}.js, widget.css, worker-hybrid.js
+    make widget         # esbuild -> docs/_static_chatbot/chatbot/{loader,widget}.js, widget.css, worker-hybrid.js
                         # + artefakte/ (hybrid, emb, knowledge, dialoge.de.json) + artefakte/stufen.json
     make widget-check   # fails if that folder is stale (part of `make test`)
     HIVORA_CHATBOT=1 HIVORA_CHATBOT_ENTWURF=1 ../.venv/bin/sphinx-build -W -a -b html ../docs ../docs/_build/html
@@ -325,7 +363,25 @@ build without it differs from before only by the copied `_static/chatbot/` folde
   docs location (`links: ["docname#anker"]`, made relative via Sphinx `data-content_root`) or, as long
   as the pipeline exports no links, the docs search for the entry title.
 - Dialogs run on `poc/src/dialog.ts` exactly like the PoC page. `dialoge.entwurf.json` never enters
-  `docs/_static/chatbot/` (gitignored there as a guard); with `HIVORA_CHATBOT_ENTWURF=1` the
+  `docs/_static_chatbot/chatbot/` (gitignored there as a guard); with `HIVORA_CHATBOT_ENTWURF=1` the
   `build-finished` hook in `docs/conf.py` copies it into that build's output only, and the panel
   labels it "Entwurf".
 - State is held in memory only (a page change starts a new conversation).
+- The recognizer worker is driven by `poc/src/workerclient.ts` (also used by the PoC dialog page):
+  every request carries an id that the worker echoes, an error reply rejects its request, a request
+  without reply rejects after 10 s and a start after 60 s, and a failed or stuck worker is dropped
+  so the next question or reopening the panel starts again. The panel then shows a short error
+  bubble and sending is released (`widget/test/workerclient.test.ts`, `widget/e2e/widget.spec.ts`).
+
+### Shipping
+
+The widget and the PoC page live in `docs/_static_chatbot/chatbot/` and
+`docs/_static_chatbot/chatbot-poc/`, outside `docs/_static/`. `docs/conf.py` adds
+`_static_chatbot` to `html_static_path` only when `HIVORA_CHATBOT=1` or on the Read the Docs branch
+build `chatbot-poc` (`READTHEDOCS_VERSION_NAME`, for the phone test of the PoC page; the loader stays
+off there). Their URLs are `_static/chatbot/…` and `_static/chatbot-poc/…`. A build without
+either (docs.hivora.eu, de and en) contains no chatbot file at all (`tests/test_chatbot_gating.py`).
+Each bundle directory has a `THIRD-PARTY-NOTICES.txt` (written by `tools/notices.mjs` from the
+esbuild metafiles: the bundled npm packages with their licence texts, plus the base model
+`deutsche-telekom/gbert-large-paraphrase-cosine`, MIT per its model card); esbuild puts licence
+comments into `<bundle>.LEGAL.txt` (`legalComments: "linked"`; none at the moment).

@@ -255,7 +255,7 @@ umgestellt.
 **Files:**
 - Create: `chatbot/package.json` (Node-Abhängigkeiten aus Tech Stack, exakt gepinnt),
   `chatbot/trainer-neo/train.mjs`, `chatbot/pipeline/embed.py`, `chatbot/pipeline/export.py`
-- Test: `chatbot/tests/test_export.py`, `chatbot/trainer-neo/train.test.mjs`
+- Test: `chatbot/tests/test_artifact_export.py`, `chatbot/trainer-neo/train.test.mjs`
 - Output: `chatbot/poc/public/artefakte/` (committet): `knowledge.de.json`,
   `train.de.json`, `model.neo.de.json`, `emb/tokenizer.json`, `emb/vocab-emb.i8.bin`,
   `emb/scale.json`, `emb/train-vecs.i8.bin`, `emb/train-ids.json`, `manifest.json`

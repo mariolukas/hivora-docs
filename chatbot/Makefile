@@ -4,10 +4,11 @@ VAULT ?= ../../hivora-obsidian/Hivora
 EXCERPT ?= .cache/excerpt
 PY ?= ../.venv/bin/python
 
-.PHONY: excerpt knowledge test dataset dataset-streng trainset train export testset poc poc-static poc-static-check widget widget-check ralf-sync ralf-fetch dialoge dialog-entwurf
+.PHONY: check excerpt knowledge test dataset dataset-streng trainset train export testset poc poc-static poc-static-check widget widget-check ralf-sync ralf-fetch dialoge dialog-entwurf
 
-# LLM settings for the dataset target, see tools/llm.env.example. Values from the
-# environment win. Never commit .llm.env.
+# LLM settings for the dataset targets (dataset, dataset-streng). Only these need ../tools/llm.py
+# (and its tools/llm.env.example), which is not on this branch yet: copy both from the main checkout
+# (README, Setup). Values from the environment win. Never commit .llm.env.
 -include ../.llm.env
 export HIVORA_LLM_PROVIDER HIVORA_LLM_BASE_URL HIVORA_LLM_MODEL HIVORA_LLM_API_KEY HIVORA_LLM_TIMEOUT
 RALF ?= ralf
@@ -19,8 +20,9 @@ BASE ?= deutsche-telekom/gbert-large-paraphrase-cosine
 DIMS ?= 512
 # Shrinkage of the LDA projection baked into the embedding vocabulary (see README).
 LDA ?= 0.3
-# Provenance for manifest.json. The excerpt carries none and R.A.L.F. has no vault checkout or
-# .git, so pass VAULT_COMMIT / DOCS_COMMIT explicitly there.
+# Provenance for the unshipped build record data/build-record.json (the shipped manifest.json has
+# none). The excerpt carries none and R.A.L.F. has no vault checkout or .git, so pass
+# VAULT_COMMIT / DOCS_COMMIT explicitly there.
 VAULT_COMMIT ?= $(shell git -C ../../hivora-obsidian rev-parse --short HEAD 2>/dev/null || echo unbekannt)
 DOCS_COMMIT ?= $(shell git describe --always --dirty --abbrev=7 2>/dev/null || echo unbekannt)
 
@@ -32,6 +34,13 @@ knowledge:
 
 test: poc-static-check widget-check
 	$(PY) -m pytest tests
+
+# Everything a fresh clone can check (README, Setup): drift checks + pytest, type check, Vitest
+# and the Neo trainer tests.
+check: test
+	npx tsc -p tsconfig.json
+	npx vitest run
+	$(NODE) --test trainer-neo/train.test.mjs
 
 # Round 1 (kept as data/train/runde1.de.jsonl): paraphrases, typos and negatives via the LLM.
 dataset: knowledge
@@ -59,11 +68,12 @@ train:
 	$(NODE) trainer-neo/train.mjs data/train/train.de.jsonl $(ARTEFAKTE)/model.neo.de.json
 	$(PY) -m pipeline.train_emb $(BASE) .cache/emb-model $(DIMS)
 
-# Write all static artifacts + manifest.json (asserts that nothing non-public is shipped).
+# Write all static artifacts + manifest.json (asserts that nothing non-public is shipped) and the
+# unshipped build record data/build-record.json.
 export: knowledge
 	VAULT_COMMIT=$(VAULT_COMMIT) DOCS_COMMIT=$(DOCS_COMMIT) $(PY) -m pipeline.export $(ARTEFAKTE) \
 		--knowledge .cache/knowledge.de.json --train data/train/train.de.jsonl --model .cache/emb-model \
-		--lda $(LDA) --hybrid data/hybrid-parameter.json
+		--lda $(LDA) --hybrid data/hybrid-parameter.json --record data/build-record.json
 
 # Guided dialogs (design 7.3). The committed artifact comes from the public excerpt only.
 dialoge:
@@ -83,10 +93,11 @@ poc: testset
 	$(NODE) poc/build.mjs
 	$(MAKE) poc-static
 
-# Ship the PoC page inside the Sphinx output (docs/_static/ is copied verbatim, RTD has no Node).
+# Ship the PoC page inside the Sphinx output (RTD has no Node). docs/_static_chatbot/ is copied to
+# _static/ only by a HIVORA_CHATBOT=1 build or the RTD branch build chatbot-poc (docs/conf.py).
 # Wipes the target first; leaves out local draft dialogs; fails if non-public front matter leaked.
 # Built .js may contain the regex `[^` and is not scanned.
-POC_STATIC ?= ../docs/_static/chatbot-poc
+POC_STATIC ?= ../docs/_static_chatbot/chatbot-poc
 POC_SELECT = git ls-files -co --exclude-standard poc/public | grep -v '\.entwurf\.json$$' | sed 's|^poc/public/||'
 poc-static:
 	rm -rf $(POC_STATIC)
@@ -105,13 +116,13 @@ poc-static-check:
 		diff -rq $$tmp $(POC_STATIC); \
 		echo "poc-static-check: $(POC_STATIC) is out of date, run: make -C chatbot poc-static"; exit 1; fi
 
-# Docs chat widget (design 9.3): bundles + the hybrid artifacts into docs/_static/chatbot/
+# Docs chat widget (design 9.3): bundles + the hybrid artifacts into docs/_static_chatbot/chatbot/
 # (committed, RTD has no Node). Same selection as poc-static (never *.entwurf.json), limited to
 # what the widget loads; stufen.json carries the two calibrated tier thresholds. The loader is
 # only linked into a build with HIVORA_CHATBOT=1 (docs/conf.py); draft dialogs reach a local
 # build output via HIVORA_CHATBOT_ENTWURF=1, never this folder. Stale files are not removed
 # here; widget-check reports them.
-WIDGET_STATIC ?= ../docs/_static/chatbot
+WIDGET_STATIC ?= ../docs/_static_chatbot/chatbot
 STUFEN ?= poc/ergebnisse/offline/stufen-hybrid.json
 WIDGET_SELECT = $(POC_SELECT) | grep -E '^artefakte/(hybrid/|emb/|knowledge\.de\.json$$|dialoge\.de\.json$$)'
 STUFEN_PY = import json, sys; s = json.load(open(sys.argv[1])); \

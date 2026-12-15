@@ -1,5 +1,5 @@
 -r requirements.txt
-# Distillation needs torch + transformers (CPU build is enough):
+# Distillation (make train) and the leak check (make trainset) need torch + transformers, pulled in
+# by model2vec[distill] (CPU build is enough):
 #   uv pip install --extra-index-url https://download.pytorch.org/whl/cpu torch
-model2vec[distill]
-scikit-learn==1.10.0
+model2vec[distill]==0.13.0
