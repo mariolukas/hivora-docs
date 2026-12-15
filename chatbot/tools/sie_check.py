@@ -56,20 +56,32 @@ def _body(text: str) -> str:
     return text
 
 
+QUOTED = re.compile(r'„[^“”"]{0,400}[“”"]|“[^“”]{0,400}”|"[^"\n]{0,400}"')
+
+
+def _blank(match: re.Match) -> str:
+    return re.sub(r"[^\n]", " ", match.group())
+
+
 def _lines(text: str):
-    """Yield (line_number, line, continued) for prose lines (no code, no quotes)."""
-    offset = len(text.splitlines()) - len(_body(text).splitlines())
+    """Yield (line_number, line, continued) for prose lines.
+
+    Code, `>` quotes and quoted text („...“, "...": verbatim UI strings) are blanked.
+    """
+    body = _body(text)
+    offset = len(text.splitlines()) - len(body.splitlines())
     in_code = False
-    previous = ""
-    for number, line in enumerate(_body(text).splitlines(), start=offset + 1):
+    kept = []
+    for line in body.splitlines():
         if line.lstrip().startswith(("```", "~~~")):
             in_code = not in_code
-            previous = ""
-            continue
-        if in_code or line.lstrip().startswith(">"):
-            previous = ""
-            continue
-        line = re.sub(r"`[^`]*`", lambda m: " " * len(m.group()), line)
+            line = ""
+        elif in_code or line.lstrip().startswith(">"):
+            line = ""
+        kept.append(re.sub(r"`[^`]*`", lambda m: " " * len(m.group()), line))
+    masked = QUOTED.sub(_blank, "\n".join(kept)).split("\n")
+    previous = ""
+    for number, line in enumerate(masked, start=offset + 1):
         yield number, line, bool(previous.strip()) and not _ends_sentence(previous)
         previous = line
 

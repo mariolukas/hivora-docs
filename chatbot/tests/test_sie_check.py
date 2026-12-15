@@ -36,3 +36,14 @@ def test_wrapped_line_start_is_mid_sentence():
 
 def test_pronoun_after_footnote_is_sentence_start():
     assert sie_formen("Das gilt.[^a] Sie richtet sich an alle.") == []
+
+
+def test_quoted_ui_strings_ignored():
+    assert sie_formen("Klicke auf „Senden Sie uns Ihre Daten“.") == []
+    assert sie_formen('Klicke auf „Senden Sie uns Ihre Daten".') == []
+    assert sie_formen('Es erscheint "Bitte melden Sie sich".') == []
+    assert sie_formen("Es erscheint: „Bitte prüfen Sie\nIhre Mails.“") == []
+
+
+def test_text_outside_quotes_still_flagged():
+    assert sie_formen("Klicke auf „Senden“, dann melden Sie sich.") == ["Sie"]
