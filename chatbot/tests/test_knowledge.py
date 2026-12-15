@@ -8,6 +8,9 @@ from pipeline.knowledge import Entry, assert_public, extract_entries, write_know
 HERE = Path(__file__).parent
 FIXTURE = HERE / "fixtures" / "excerpt"
 CACHE = HERE.parent / ".cache"
+COMMITTED = HERE.parent / "poc" / "public" / "artefakte" / "knowledge.de.json"
+# The local build (make knowledge) if present, else the committed shipped copy (same entries).
+KNOWLEDGE = CACHE / "knowledge.de.json" if (CACHE / "knowledge.de.json").exists() else COMMITTED
 
 
 @pytest.fixture(scope="module")
@@ -74,17 +77,19 @@ def test_write_knowledge(tmp_path):
     assert json.loads(out.read_text("utf-8"))[0]["id"] == "faq/a"
 
 
-@pytest.mark.skipif(not (CACHE / "excerpt").exists(), reason=".cache/excerpt missing; run make excerpt")
 def test_real_excerpt_is_public():
-    es = extract_entries(CACHE / "excerpt")
+    """The local excerpt (make excerpt) if present; without it, the entries built from it."""
+    if (CACHE / "excerpt").exists():
+        es = [(e.titel, e.text) for e in extract_entries(CACHE / "excerpt")]
+    else:
+        es = [(e["titel"], e["text"]) for e in json.loads(COMMITTED.read_text("utf-8"))]
     assert es
-    for e in es:
-        assert_public(e.titel + "\n" + e.text)
+    for titel, text in es:
+        assert_public(titel + "\n" + text)
 
 
-@pytest.mark.skipif(not (CACHE / "knowledge.de.json").exists(), reason=".cache/knowledge.de.json missing; run make knowledge")
 def test_real_knowledge_counts():
-    data = json.loads((CACHE / "knowledge.de.json").read_text("utf-8"))
+    data = json.loads(KNOWLEDGE.read_text("utf-8"))
     assert sum(d["art"] == "faq" for d in data) >= 60
     assert sum(d["art"] == "problem" for d in data) >= 10
 

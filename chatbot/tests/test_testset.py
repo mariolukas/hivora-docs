@@ -9,11 +9,9 @@ from pipeline.testset import TYPES, load_testset, split
 
 CHATBOT = Path(__file__).resolve().parent.parent
 TESTSET = CHATBOT / "data" / "test" / "fragen.de.jsonl"
-KNOWLEDGE = CHATBOT / ".cache" / "knowledge.de.json"
-
-needs_cache = pytest.mark.skipif(
-    not KNOWLEDGE.exists(),
-    reason=f"{KNOWLEDGE} missing; run `make -C chatbot excerpt knowledge`")
+# The local build (make knowledge) if present, else the committed shipped copy (same entries).
+_CACHE = CHATBOT / ".cache" / "knowledge.de.json"
+KNOWLEDGE = _CACHE if _CACHE.exists() else CHATBOT / "poc" / "public" / "artefakte" / "knowledge.de.json"
 
 
 @pytest.fixture(scope="module")
@@ -41,7 +39,6 @@ def _jaccard(a: str, b: str) -> float:
     return len(ta & tb) / len(ta | tb) if ta | tb else 0.0
 
 
-@needs_cache
 def test_expected_ids_exist(rows, knowledge):
     missing = [i for r in rows if r["erwartet"] != "unbekannt"
                for i in _accepted(r) if i not in knowledge]
@@ -104,7 +101,6 @@ def test_questions_unique(rows):
     assert len(qs) == len(set(qs))
 
 
-@needs_cache
 def test_not_a_copy(rows, knowledge):
     copies = [(r["frage"], knowledge[i]["titel"]) for r in rows
               if r["erwartet"] != "unbekannt" for i in _accepted(r)

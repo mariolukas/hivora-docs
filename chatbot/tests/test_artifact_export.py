@@ -8,7 +8,10 @@ from tokenizers import Tokenizer, models, normalizers, pre_tokenizers
 from pipeline.embed import embed_texts, quantize
 from pipeline.export import export
 
-CACHE = Path(__file__).resolve().parent.parent / ".cache" / "knowledge.de.json"
+CHATBOT = Path(__file__).resolve().parent.parent
+# The local build (make knowledge) if present, else the committed shipped copy (same entries).
+_CACHE = CHATBOT / ".cache" / "knowledge.de.json"
+KNOWLEDGE = _CACHE if _CACHE.exists() else CHATBOT / "poc" / "public" / "artefakte" / "knowledge.de.json"
 TRAIN = Path(__file__).resolve().parent.parent / "data" / "train" / "train.de.jsonl"
 
 
@@ -55,11 +58,17 @@ def test_embed_texts_unit_norm():
 def test_export_manifest_sizes(tmp_path):
     k, t = _write_inputs(tmp_path)
     out = tmp_path / "out"
-    export(out, knowledge=k, train=t, model=FakeModel(), vault_commit="abc1234", docs_commit="def5678")
+    record = tmp_path / "build-record.json"
+    export(out, knowledge=k, train=t, model=FakeModel(), vault_commit="abc1234", docs_commit="def5678",
+           record=record)
     man = json.loads((out / "manifest.json").read_text(encoding="utf-8"))
     assert man["eintraege"] == 1 and man["trainzeilen"] == 2
-    assert man["vault_commit"] == "abc1234" and man["docs_commit"] == "def5678"
     assert "erzeugt" in man
+    # Provenance stays in the unshipped build record, never in the shipped manifest.
+    assert "vault_commit" not in man and "docs_commit" not in man
+    rec = json.loads(record.read_text(encoding="utf-8"))
+    assert rec["vault_commit"] == "abc1234" and rec["docs_commit"] == "def5678"
+    assert rec["erzeugt"] == man["erzeugt"] and not (out / record.name).exists()
     for name in ("knowledge.de.json", "train.de.json", "emb/tokenizer.json", "emb/vocab-emb.i8.bin",
                  "emb/scale.json", "emb/train-vecs.i8.bin", "emb/train-ids.json"):
         assert name in man["groessen"], name
@@ -72,6 +81,21 @@ def test_export_manifest_sizes(tmp_path):
     assert scale["dims"] == 8 and scale["vocab"] > 0 and scale["train"] > 0
 
 
+def test_shipped_knowledge_has_no_vault_paths(tmp_path):
+    k, t = _write_inputs(tmp_path)
+    out = tmp_path / "out"
+    export(out, knowledge=k, train=t, model=FakeModel())
+    shipped = json.loads((out / "knowledge.de.json").read_text(encoding="utf-8"))
+    assert list(shipped[0]) == ["id", "art", "produkt", "titel", "text", "geloest"]
+
+
+def test_committed_artifacts_carry_no_provenance():
+    art = CHATBOT / "poc" / "public" / "artefakte"
+    man = json.loads((art / "manifest.json").read_text(encoding="utf-8"))
+    assert "vault_commit" not in man and "docs_commit" not in man
+    assert all("quelle" not in e for e in json.loads((art / "knowledge.de.json").read_text(encoding="utf-8")))
+
+
 def test_export_public(tmp_path):
     k, t = _write_inputs(tmp_path, text="Lade die Powerbank.[^1]")
     with pytest.raises(ValueError):
@@ -79,9 +103,8 @@ def test_export_public(tmp_path):
                vault_commit="x", docs_commit="y")
 
 
-@pytest.mark.skipif(not CACHE.exists(), reason="chatbot/.cache/knowledge.de.json missing (run make knowledge)")
 def test_train_ids_covered_by_knowledge():
-    ids = {e["id"] for e in json.loads(CACHE.read_text(encoding="utf-8"))}
+    ids = {e["id"] for e in json.loads(KNOWLEDGE.read_text(encoding="utf-8"))}
     train_ids = {json.loads(line)["id"] for line in TRAIN.read_text(encoding="utf-8").splitlines() if line}
     assert train_ids - {"unbekannt"} <= ids
 
