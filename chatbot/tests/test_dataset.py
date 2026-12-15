@@ -191,3 +191,29 @@ def test_vereinige_keeps_first_occurrence_after_normalize():
     a = [{"text": "Wie lange hält's?", "id": "faq/x"}, {"text": "Wetter?", "id": "unbekannt"}]
     b = [{"text": "wie lange hält s", "id": "faq/y"}, {"text": "Neu", "id": "faq/y"}]
     assert dataset.vereinige([a, b]) == [a[0], a[1], b[1]]
+
+
+def test_luecken_prompt_is_category_free():
+    for word in ("Sprachen", "Preise", "Zubehör", "Pflege", "Datenexport", "Garantie", "zum Beispiel"):
+        assert word not in dataset.LUECKEN_SYSTEM
+    assert dataset.LUECKEN_KEY != "unbekannt/luecken"  # round-2 gap questions are discarded
+
+
+def test_unknown_leak_guard_is_stricter_for_negatives():
+    # Jaccard 0.6 to a test question: allowed for an entry row, dropped for an unbekannt row
+    testset = [{"frage": "kann ich fotos als csv exportieren", "erwartet": "unbekannt", "typ": "direkt"}]
+
+    def complete(system, user, config=None):
+        if "fachfremde" in user:
+            return '["Kann ich die Fotos als CSV laden?", "Wie wird das Wetter?"]'
+        return '["Kann ich Fotos als CSV sehen?"]'
+
+    stats = {}
+    rows = dataset.build_dataset([entry()], testset, n_para=1, n_typo=0, n_neg=2, complete=complete,
+                                 stats=stats)
+    texts = [r["text"] for r in rows]
+    assert "Kann ich Fotos als CSV sehen?" in texts
+    assert "Kann ich die Fotos als CSV laden?" not in texts
+    assert "Wie wird das Wetter?" in texts
+    assert stats["leak_unbekannt"] == 1
+    assert stats["max_jaccard_unbekannt"] < dataset.LEAK_JACCARD_UNBEKANNT

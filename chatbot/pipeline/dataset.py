@@ -13,6 +13,7 @@ MAX_LEN = 200
 MAX_TOKENS = 2500  # a looping model is cut off here instead of decoding for minutes
 _STRING = re.compile(r'"(?:[^"\\]|\\.)*"')
 LEAK_JACCARD = 0.8
+LEAK_JACCARD_UNBEKANNT = 0.5  # stricter for negatives: they must not paraphrase a test question
 _BATCH = 30
 _UMLAUT = {"ä": "ae", "ö": "oe", "ü": "ue", "Ä": "Ae", "Ö": "Oe", "Ü": "Ue", "ß": "ss"}
 
@@ -64,14 +65,17 @@ STRENG_SYSTEM = (
     "6. Erfinde nichts, was dem Eintrag widerspricht.\n"
     "Antworte nur mit einer JSON-Liste von Strings, ohne weiteren Text."
 )
+# Category-free on purpose: the first version listed topics that mirrored the test unknowns
+# (fix round 1). Only a neutral product description and the answered titles are given.
 LUECKEN_SYSTEM = (
-    "Du erzeugst Trainingsdaten für den Support-Chatbot von Hivora (App HornetLog zum Melden "
-    "der Asiatischen Hornisse, Kamera-Locktopf Hivora Sense, Webseite hivora.eu). Der Chatbot "
-    "kennt nur die aufgelisteten Einträge. Schreibe realistische Nutzerfragen zu Hivora, zur App, "
-    "zum Locktopf oder zur Webseite, die KEINER dieser Einträge beantwortet (zum Beispiel "
-    "Sprachen, Grenzen, Preise von Zubehör, Pflege, Zubehör, Datenexport, Funktionen, die es "
-    "nicht gibt). Jede Frage ist für sich allein verständlich. Mische ganze Sätze, Umgangssprache "
-    "und kurze Fragen. Antworte nur mit einer JSON-Liste von Strings, ohne weiteren Text."
+    "Du erzeugst Trainingsdaten für den Support-Chatbot von Hivora. Hivora besteht aus drei "
+    "Teilen: HornetLog, einer kostenlosen Handy-App, mit der man Sichtungen der Asiatischen "
+    "Hornisse meldet; Hivora Sense, einem selbst gebauten Locktopf mit Kamera, der Hornissen "
+    "fotografiert und erkennt; und der Webseite hivora.eu mit Benutzerkonto. Der Chatbot kennt "
+    "nur die Einträge, deren Titel du bekommst; was diese Einträge beantworten, ist abgedeckt. "
+    "Schreibe realistische Nutzerfragen zu Hivora, auf die keiner dieser Einträge eine Antwort "
+    "gibt. Jede Frage ist für sich allein verständlich. Mische ganze Sätze, Umgangssprache und "
+    "kurze Fragen. Antworte nur mit einer JSON-Liste von Strings, ohne weiteren Text."
 )
 
 
@@ -168,7 +172,8 @@ def fragen_streng(entry: Entry, n: int, nachbar_titel: list[str], complete=None,
 
 def luecken(entries, n: int, complete=None, avoid: list[str] = ()) -> list[str]:
     """In-domain questions that no entry answers (labelled unbekannt)."""
-    user = ("Einträge:\n" + "".join(f"- {e.titel}\n" for e in entries)
+    user = ("Diese Einträge sind schon beantwortet, vermeide ihre Themen:\n"
+            + "".join(f"- {e.titel}\n" for e in entries)
             + f"\nSchreibe {n} Fragen, die von diesen Einträgen nicht beantwortet werden, "
             "als JSON-Liste von Strings.")
     if avoid:
@@ -265,7 +270,7 @@ def _gather(n: int, ask, tries: int = 4) -> list[str]:
     return got[:n]
 
 
-LUECKEN_KEY = "unbekannt/luecken"
+LUECKEN_KEY = "unbekannt/luecken-neutral"  # "unbekannt/luecken" (round 2) was discarded
 
 
 def build_dataset(entries, testset, n_para=30, n_typo=5, n_neg=150, seed=15,
@@ -286,7 +291,8 @@ def build_dataset(entries, testset, n_para=30, n_typo=5, n_neg=150, seed=15,
     rng = random.Random(seed)
     done = _load_checkpoint(checkpoint)
     stats = {} if stats is None else stats
-    stats.update(generated=0, dup=0, leak=0, per_entry={}, negatives=0, luecken=0, failed=[])
+    stats.update(generated=0, dup=0, leak=0, leak_unbekannt=0, max_jaccard_unbekannt=0.0,
+                 per_entry={}, negatives=0, luecken=0, failed=[])
     test_tokens = [_tokens(t["frage"]) for t in testset]
     seen: set[str] = set()
     rows: list[dict] = []
@@ -297,9 +303,15 @@ def build_dataset(entries, testset, n_para=30, n_typo=5, n_neg=150, seed=15,
             stats["dup"] += 1
             return False
         tok = _tokens(text)
-        if any(_jaccard(tok, t) >= LEAK_JACCARD for t in test_tokens):
+        best = max((_jaccard(tok, t) for t in test_tokens), default=0.0)
+        if best >= LEAK_JACCARD:
             stats["leak"] += 1
             return False
+        if label == UNKNOWN:
+            if best >= LEAK_JACCARD_UNBEKANNT:
+                stats["leak_unbekannt"] += 1
+                return False
+            stats["max_jaccard_unbekannt"] = max(stats["max_jaccard_unbekannt"], round(best, 3))
         seen.add(key)
         rows.append({"text": text, "id": label})
         return True

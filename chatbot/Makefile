@@ -22,7 +22,7 @@ LDA ?= 0.3
 # Provenance for manifest.json. The excerpt carries none and R.A.L.F. has no vault checkout or
 # .git, so pass VAULT_COMMIT / DOCS_COMMIT explicitly there.
 VAULT_COMMIT ?= $(shell git -C ../../hivora-obsidian rev-parse --short HEAD 2>/dev/null || echo unbekannt)
-DOCS_COMMIT ?= $(shell git rev-parse --short HEAD 2>/dev/null || echo unbekannt)
+DOCS_COMMIT ?= $(shell git describe --always --dirty --abbrev=7 2>/dev/null || echo unbekannt)
 
 excerpt:
 	uv run --project ../../hivora-agentur hivora-excerpt --vault $(VAULT) --out .cache/excerpt

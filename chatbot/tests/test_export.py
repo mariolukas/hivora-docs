@@ -114,3 +114,15 @@ def test_export_applies_projection_and_trains_hybrid(tmp_path):
     assert meta["klassen"] == ["faq/a", "unbekannt"] and meta["dims"] == 3
     groessen = json.loads((out / "manifest.json").read_text())["groessen"]
     assert groessen["hybrid/gewichte.i8.bin"] == 2 * (len(meta["grams"]) + 3)
+
+
+def test_git_head_marks_dirty_tree(tmp_path):
+    import subprocess
+    from pipeline.export import _git_head
+    run = lambda *a: subprocess.run(["git", *a], cwd=tmp_path, check=True, capture_output=True)  # noqa: E731
+    run("init", "-q")
+    run("-c", "user.email=x@y", "-c", "user.name=x", "commit", "-q", "--allow-empty", "-m", "x")
+    clean = _git_head(tmp_path)
+    assert clean and not clean.endswith("-dirty")
+    (tmp_path / "f").write_text("x")
+    assert _git_head(tmp_path) == clean + "-dirty"

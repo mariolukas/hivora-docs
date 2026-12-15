@@ -19,9 +19,13 @@ EMB_GZIP_LIMIT = 15_000_000  # bytes, gzip sum of emb/*
 
 
 def _git_head(cwd: Path) -> str:
+    """Short HEAD; "-dirty" if the tree has uncommitted changes (the artifacts are usually
+    committed after the export, so a clean HEAD alone would claim the wrong commit)."""
     try:
-        return subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=cwd, check=True,
-                              capture_output=True, text=True).stdout.strip() or "unbekannt"
+        git = lambda *a: subprocess.run(["git", *a], cwd=cwd, check=True, capture_output=True,  # noqa: E731
+                                        text=True).stdout.strip()
+        head = git("rev-parse", "--short", "HEAD")
+        return (head + "-dirty" if git("status", "--porcelain") else head) or "unbekannt"
     except (OSError, subprocess.CalledProcessError):
         return "unbekannt"
 
