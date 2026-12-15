@@ -65,8 +65,8 @@ Der Aufbau folgt diesen Seiten:
 3. {doc}`/sense/kamera-vorbereiten`: Antenne, Platinen und SD-Karte der Kamera
    zusammenstecken.
 4. {doc}`/sense/montage`: Hivora Sense Schritt für Schritt zusammenbauen.
-5. {doc}`/sense/lockstoff`: Den Lockstoff anmischen und einfüllen.
-6. {doc}`/sense/software`: Firmware installieren und Hivora Sense einrichten.
+5. {doc}`/sense/software`: Firmware installieren und Hivora Sense einrichten.
+6. {doc}`/sense/lockstoff`: Den Lockstoff anmischen und einfüllen.
 
 Hilfe bei Problemen findest du unter {doc}`/sense/fehlersuche`.
 

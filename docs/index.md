@@ -44,8 +44,8 @@ sense/material
 sense/3d-druck
 sense/kamera-vorbereiten
 sense/montage
-sense/lockstoff
 sense/software
+sense/lockstoff
 sense/fehlersuche
 ```
 
