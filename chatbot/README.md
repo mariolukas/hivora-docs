@@ -126,3 +126,26 @@ compare against the Python tokenizer.
 needed. Browser tokenizer parity (`@huggingface/tokenizers` 0.2.0 vs Python `tokenizers`)
 holds for German sentences with umlauts, hyphens and digits. 1-NN top-1 of the embedding
 variant on the test set, without a threshold: 0.384 (Neo: 0.390).
+
+## PoC page
+
+`poc/public/index.html` runs the three recognizers against the test set, each in its own Web
+Worker (`poc/src/worker.ts`, one bundle per variant), and sets `window.__pocErgebnis`.
+
+    make poc                 # test.de.json (Python split) + esbuild -> poc/public/*.js (committed)
+    npx vitest run           # normalize, auswertung, erkenner, embedding parity
+    npx playwright test --project=chromium --project=chromium-unthrottled --project=firefox --project=webkit
+
+`make testset` adds `"haelfte": "kalibrierung" | "messung"` to every test row using
+`pipeline/testset.py` (the page never reimplements the hash). The threshold is calibrated on the
+calibration half; `top1`, `top3` and `unbekanntRichtig` are computed on the measurement half and
+exclude `typ == "folgefrage"` (reported as `folgefrageTop1`, without context). A known row is a hit
+only if the best score is >= the threshold; an unknown row is right if there is no hit, the best
+score is below the threshold, or the top id is `unbekannt`. Results land in `poc/ergebnisse/<project>.json`
+(incl. `fehler`: misses of the measurement half with their top 3).
+
+The 4x CPU throttle (project `chromium`) reaches the page only: CDP refuses
+`Emulation.setCPUThrottlingRate` on worker targets, so worker timings of `chromium` and
+`chromium-unthrottled` are the same. `bytes` are decoded body sizes (the dev server does not compress;
+see `manifest.json` for gzip sizes). Timings are the mean of 10 repeated runs per question, because
+timer resolution is 0.1 to 1 ms.

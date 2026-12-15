@@ -1,0 +1,2835 @@
+{
+ "browser": "chromium-unthrottled",
+ "varianten": {
+  "minisearch": {
+   "ladezeitMs": 8.800000011920929,
+   "bytes": 60688,
+   "medianMs": 0.1600000023841858,
+   "p95Ms": 0.2899999976158142,
+   "top1": 0.42857142857142855,
+   "top3": 0.6071428571428571,
+   "unbekanntRichtig": 0,
+   "schwelle": 0.5,
+   "folgefrageTop1": 0.3333333333333333,
+   "folgefrageN": 3,
+   "messungN": 74,
+   "kalibrierN": 90,
+   "fehler": [
+    {
+     "frage": "wo kann ich hornetlog runterladen? hab ein samsung",
+     "erwartet": "faq/wo-bekomme-ich-die-app",
+     "typ": "umgangssprache",
+     "top": [
+      {
+       "id": "faq/kann-ich-auch-ein-nest-melden",
+       "score": 1
+      },
+      {
+       "id": "faq/wo-finde-ich-hilfe-oder-kann-vorschlaege-machen",
+       "score": 0.9430270880147478
+      },
+      {
+       "id": "faq/kann-ich-das-live-bild-der-kamera-sehen",
+       "score": 0.9196750487943233
+      }
+     ]
+    },
+    {
+     "frage": "wie geht das melden in der app genau, schritt für schritt?",
+     "erwartet": "faq/wie-melde-ich-eine-sichtung",
+     "typ": "umgangssprache",
+     "top": [
+      {
+       "id": "faq/welche-sd-karte-brauche-ich",
+       "score": 1
+      },
+      {
+       "id": "faq/wie-richte-ich-das-wlan-des-locktopfs-ein",
+       "score": 0.83999702297126
+      },
+      {
+       "id": "faq/wie-funktioniert-die-uebernahme-der-daten-mit-der-app",
+       "score": 0.8337684738824775
+      }
+     ]
+    },
+    {
+     "frage": "Mein Vater hat kein Smartphone. Kann er eine Hornisse trotzdem irgendwo melden?",
+     "erwartet": "faq/kann-ich-ohne-app-melden",
+     "typ": "direkt",
+     "top": [
+      {
+       "id": "faq/kann-ich-auch-ein-nest-melden",
+       "score": 1
+      },
+      {
+       "id": "faq/meine-bilder-sind-unscharf-oder-die-hornisse-ist-zu-klein-im-bild-was-hilft",
+       "score": 0.9585652487136124
+      },
+      {
+       "id": "problem/nur-ein-bild-wird-synchronisiert",
+       "score": 0.8282357826258245
+      }
+     ]
+    },
+    {
+     "frage": "Kann ich mir einen Bereich um meine Bienenstände einrichten und gewarnt werden, wenn da eine gemeldet wird?",
+     "erwartet": "faq/was-sind-beobachtungszonen",
+     "typ": "direkt",
+     "top": [
+      {
+       "id": "faq/kann-ich-auch-ein-nest-melden",
+       "score": 1
+      },
+      {
+       "id": "faq/eine-sichtung-ist-als-verifiziert-markiert-zeigt-aber-keine-asiatische-hornisse-was-kann-ich-tun",
+       "score": 0.6314669954745467
+      },
+      {
+       "id": "problem/nur-ein-bild-wird-synchronisiert",
+       "score": 0.5789533146899295
+      }
+     ]
+    },
+    {
+     "frage": "Was wird mir auf der Landkarte in der App angezeigt?",
+     "erwartet": "faq/was-sehe-ich-auf-der-karte",
+     "typ": "direkt",
+     "top": [
+      {
+       "id": "faq/wie-funktioniert-die-uebernahme-der-daten-mit-der-app",
+       "score": 1
+      },
+      {
+       "id": "problem/locktoepfe-erscheinen-nicht-in-der-app-android",
+       "score": 0.9058484542712806
+      },
+      {
+       "id": "problem/installation-fehlgeschlagen-permission-denied-nach-dem-zuruecksetzen",
+       "score": 0.6583928921239032
+      }
+     ]
+    },
+    {
+     "frage": "Da ist eine Meldung bestätigt, aber auf dem Bild ist eindeutig eine Mittlere Wespe. Wem sag ich das?",
+     "erwartet": "faq/eine-sichtung-ist-als-verifiziert-markiert-zeigt-aber-keine-asiatische-hornisse-was-kann-ich-tun",
+     "typ": "direkt",
+     "top": [
+      {
+       "id": "faq/meine-bilder-sind-unscharf-oder-die-hornisse-ist-zu-klein-im-bild-was-hilft",
+       "score": 1
+      },
+      {
+       "id": "faq/eine-sichtung-ist-als-verifiziert-markiert-zeigt-aber-keine-asiatische-hornisse-was-kann-ich-tun",
+       "score": 0.9208799593611376
+      },
+      {
+       "id": "problem/locktopf-ist-im-wlan-aber-auf-hivora-eu-kommt-nichts-an",
+       "score": 0.882234326609658
+      }
+     ]
+    },
+    {
+     "frage": "Ist die Firmware frei, also kann ich mir den Quellcode irgendwo anschauen?",
+     "erwartet": "faq/ist-hivora-sense-open-source",
+     "typ": "direkt",
+     "top": [
+      {
+       "id": "faq/eine-sichtung-ist-als-verifiziert-markiert-zeigt-aber-keine-asiatische-hornisse-was-kann-ich-tun",
+       "score": 1
+      },
+      {
+       "id": "faq/wie-aktualisiere-ich-die-software-des-locktopfs",
+       "score": 0.9014446275913578
+      },
+      {
+       "id": "faq/welche-sd-karte-brauche-ich",
+       "score": 0.8516585390274276
+      }
+     ]
+    },
+    {
+     "frage": "Wie oft muss ich da hin, oder läuft das von allein?",
+     "erwartet": "faq/muss-ich-regelmaessig-zum-locktopf",
+     "typ": "umgangssprache",
+     "top": [
+      {
+       "id": "faq/wie-erreiche-ich-das-hivora-team",
+       "score": 1
+      },
+      {
+       "id": "faq/wie-richte-ich-das-wlan-des-locktopfs-ein",
+       "score": 0.8968224251050311
+      },
+      {
+       "id": "faq/meine-bilder-sind-unscharf-oder-die-hornisse-ist-zu-klein-im-bild-was-hilft",
+       "score": 0.816669456270519
+      }
+     ]
+    },
+    {
+     "frage": "Zeigt mir der Locktopf, in welcher Richtung das Nest liegt?",
+     "erwartet": "faq/findet-hivora-sense-das-nest",
+     "typ": "direkt",
+     "top": [
+      {
+       "id": "faq/kann-ich-auch-ein-nest-melden",
+       "score": 1
+      },
+      {
+       "id": "problem/keine-bilder-keine-aufnahmen-auf-der-sd-karte",
+       "score": 0.71949010151132
+      },
+      {
+       "id": "faq/kann-ich-das-live-bild-der-kamera-sehen",
+       "score": 0.6938985282395644
+      }
+     ]
+    },
+    {
+     "frage": "Wie groß darf die Speicherkarte sein? Hab noch eine 128er rumliegen",
+     "erwartet": "faq/welche-sd-karte-brauche-ich",
+     "typ": "umgangssprache",
+     "top": [
+      {
+       "id": "faq/meine-bilder-sind-unscharf-oder-die-hornisse-ist-zu-klein-im-bild-was-hilft",
+       "score": 1
+      },
+      {
+       "id": "problem/nur-ein-bild-wird-synchronisiert",
+       "score": 0.6730032856113956
+      },
+      {
+       "id": "faq/wie-funktioniert-die-uebernahme-der-daten-mit-der-app",
+       "score": 0.5878831193055043
+      }
+     ]
+    },
+    {
+     "frage": "Kann ich mich auf die KI verlassen und muss mir die Fotos gar nicht mehr selbst ansehen?",
+     "erwartet": "faq/ersetzt-die-ki-die-eigene-kontrolle",
+     "typ": "direkt",
+     "top": [
+      {
+       "id": "faq/kann-ich-eigene-fotos-in-die-app-hochladen-zum-beispiel-aus-einer-selbst-gebauten-kamera",
+       "score": 1
+      },
+      {
+       "id": "faq/kann-ich-auch-ein-nest-melden",
+       "score": 0.5320315080698468
+      },
+      {
+       "id": "faq/wie-wechsle-ich-zwischen-betrieb-mit-wlan-und-ohne-internet",
+       "score": 0.5093214002356705
+      }
+     ]
+    },
+    {
+     "frage": "Am Bienenstand hab ich kein Internet. Funktioniert das Teil da überhaupt?",
+     "erwartet": "faq/brauche-ich-wlan-am-standort",
+     "typ": "umgangssprache",
+     "top": [
+      {
+       "id": "faq/kann-ich-das-live-bild-der-kamera-sehen",
+       "score": 1
+      },
+      {
+       "id": "faq/wie-funktioniert-die-uebernahme-der-daten-mit-der-app",
+       "score": 0.8851442826791203
+      },
+      {
+       "id": "faq/wie-wechsle-ich-zwischen-betrieb-mit-wlan-und-ohne-internet",
+       "score": 0.8586111834360447
+      }
+     ]
+    },
+    {
+     "frage": "Gibt es irgendwo eine Bastelanleitung mit Stückliste und den STL-Dateien?",
+     "erwartet": "faq/wo-finde-ich-die-aufbauanleitung",
+     "typ": "direkt",
+     "top": [
+      {
+       "id": "faq/wie-wechsle-ich-zwischen-betrieb-mit-wlan-und-ohne-internet",
+       "score": 1
+      },
+      {
+       "id": "faq/meine-bilder-sind-unscharf-oder-die-hornisse-ist-zu-klein-im-bild-was-hilft",
+       "score": 0.9337818105616986
+      },
+      {
+       "id": "faq/wo-stelle-ich-den-locktopf-ein",
+       "score": 0.8434833410796005
+      }
+     ]
+    },
+    {
+     "frage": "Kann ich einstellen, dass er Wespen gar nicht erst abspeichert?",
+     "erwartet": "faq/wo-stelle-ich-den-locktopf-ein",
+     "typ": "direkt",
+     "top": [
+      {
+       "id": "faq/der-locktopf-erkennt-wespen-als-asiatische-hornisse-was-kann-ich-tun",
+       "score": 1
+      },
+      {
+       "id": "faq/welche-sd-karte-brauche-ich",
+       "score": 0.9546116429453648
+      },
+      {
+       "id": "faq/kann-ich-das-live-bild-der-kamera-sehen",
+       "score": 0.9143977583528737
+      }
+     ]
+    },
+    {
+     "frage": "Gehen beim Update meine Einstellungen verloren?",
+     "erwartet": "faq/wie-aktualisiere-ich-die-software-des-locktopfs",
+     "typ": "direkt",
+     "top": [
+      {
+       "id": "faq/meine-powerbank-schaltet-sich-nachts-ab-was-tun",
+       "score": 1
+      },
+      {
+       "id": "faq/meine-bilder-sind-unscharf-oder-die-hornisse-ist-zu-klein-im-bild-was-hilft",
+       "score": 0.9735474530563267
+      },
+      {
+       "id": "problem/installation-fehlgeschlagen-permission-denied-nach-dem-zuruecksetzen",
+       "score": 0.9653909651280237
+      }
+     ]
+    },
+    {
+     "frage": "Ich hab zu viele Fehlalarme mit Wespen. Welche Einstellung macht ihn strenger?",
+     "erwartet": "faq/der-locktopf-erkennt-wespen-als-asiatische-hornisse-was-kann-ich-tun",
+     "typ": "direkt",
+     "top": [
+      {
+       "id": "faq/meine-powerbank-schaltet-sich-nachts-ab-was-tun",
+       "score": 1
+      },
+      {
+       "id": "faq/welche-sd-karte-brauche-ich",
+       "score": 0.9702732233346836
+      },
+      {
+       "id": "faq/der-locktopf-erkennt-wespen-als-asiatische-hornisse-was-kann-ich-tun",
+       "score": 0.9397117737742904
+      }
+     ]
+    },
+    {
+     "frage": "Ich hätte eine Idee, was man an der App besser machen könnte. Wo schreib ich das hin?",
+     "erwartet": "faq/wo-finde-ich-hilfe-oder-kann-vorschlaege-machen",
+     "typ": "direkt",
+     "top": [
+      {
+       "id": "faq/meine-powerbank-schaltet-sich-nachts-ab-was-tun",
+       "score": 1
+      },
+      {
+       "id": "faq/wie-richte-ich-das-wlan-des-locktopfs-ein",
+       "score": 0.9470809857706387
+      },
+      {
+       "id": "problem/locktoepfe-erscheinen-nicht-in-der-app-android",
+       "score": 0.9166964360116758
+      }
+     ]
+    },
+    {
+     "frage": "Unser Imkerverein will einen Bastelnachmittag machen und die Töpfe zusammen bauen. Dürfen wir das?",
+     "erwartet": "faq/darf-ich-selbst-einen-workshop-zum-bau-anbieten",
+     "typ": "direkt",
+     "top": [
+      {
+       "id": "faq/wie-aktualisiere-ich-die-software-des-locktopfs",
+       "score": 1
+      },
+      {
+       "id": "faq/wie-richte-ich-das-wlan-des-locktopfs-ein",
+       "score": 0.9191579609744698
+      },
+      {
+       "id": "faq/wie-funktioniert-die-uebernahme-der-daten-mit-der-app",
+       "score": 0.9061754752602426
+      }
+     ]
+    },
+    {
+     "frage": "Darf ich die Firmware vom Board runterladen und für mein eigenes Projekt nehmen?",
+     "erwartet": "faq/darf-ich-die-software-des-locktopfs-auslesen-oder-weiterverwenden",
+     "typ": "direkt",
+     "top": [
+      {
+       "id": "faq/kann-ich-eigene-fotos-in-die-app-hochladen-zum-beispiel-aus-einer-selbst-gebauten-kamera",
+       "score": 1
+      },
+      {
+       "id": "faq/darf-ich-die-software-des-locktopfs-auslesen-oder-weiterverwenden",
+       "score": 0.9100553934774922
+      },
+      {
+       "id": "faq/meine-bilder-sind-unscharf-oder-die-hornisse-ist-zu-klein-im-bild-was-hilft",
+       "score": 0.8003643710392896
+      }
+     ]
+    },
+    {
+     "frage": "Ich hab eine neue Mailadresse. Wie trag ich die im Konto ein?",
+     "erwartet": "faq/wie-aendere-ich-meine-e-mail-adresse",
+     "typ": "direkt",
+     "top": [
+      {
+       "id": "faq/wie-richte-ich-das-wlan-des-locktopfs-ein",
+       "score": 1
+      },
+      {
+       "id": "faq/wie-aktualisiere-ich-die-software-des-locktopfs",
+       "score": 0.914974321767787
+      },
+      {
+       "id": "faq/meine-bilder-sind-unscharf-oder-die-hornisse-ist-zu-klein-im-bild-was-hilft",
+       "score": 0.8856204195849319
+      }
+     ]
+    },
+    {
+     "frage": "Die Übertragung aufs Handy hört kurz vor Schluss auf und dann steht da 0 Aufnahmen",
+     "erwartet": "problem/synchronisation-bricht-ab-oder-scheitert-dauerhaft",
+     "typ": "umgangssprache",
+     "top": [
+      {
+       "id": "faq/der-locktopf-erkennt-wespen-als-asiatische-hornisse-was-kann-ich-tun",
+       "score": 1
+      },
+      {
+       "id": "problem/bilder-sehr-dunkel-vor-allem-wenn-der-locktopf-im-schatten-steht",
+       "score": 0.9534582095232828
+      },
+      {
+       "id": "problem/keine-bilder-keine-aufnahmen-auf-der-sd-karte",
+       "score": 0.8870691371439856
+      }
+     ]
+    },
+    {
+     "frage": "Ich hab die Kamera ohne Halter etwas verschoben, seitdem ist im Live-Bild kein Kasten mehr um die Tiere",
+     "erwartet": "problem/kein-erkennungsrahmen-mehr-im-live-bild",
+     "typ": "direkt",
+     "top": [
+      {
+       "id": "faq/meine-bilder-sind-unscharf-oder-die-hornisse-ist-zu-klein-im-bild-was-hilft",
+       "score": 1
+      },
+      {
+       "id": "problem/kein-erkennungsrahmen-mehr-im-live-bild",
+       "score": 0.972650236366454
+      },
+      {
+       "id": "faq/kann-ich-das-live-bild-der-kamera-sehen",
+       "score": 0.5097801172969271
+      }
+     ]
+    },
+    {
+     "frage": "WLAN-Daten sind gespeichert, aber auf der Webseite in meinem Konto taucht nichts auf",
+     "erwartet": "problem/locktopf-ist-im-wlan-aber-auf-hivora-eu-kommt-nichts-an",
+     "typ": "umgangssprache",
+     "top": [
+      {
+       "id": "problem/keine-bilder-keine-aufnahmen-auf-der-sd-karte",
+       "score": 1
+      },
+      {
+       "id": "problem/locktopf-ist-im-wlan-aber-auf-hivora-eu-kommt-nichts-an",
+       "score": 0.9844499669149297
+      },
+      {
+       "id": "problem/locktoepfe-erscheinen-nicht-in-der-app-android",
+       "score": 0.7754652834481668
+      }
+     ]
+    },
+    {
+     "frage": "Das Kamerabild ist seitenverkehrt, kann man das irgendwie umdrehen?",
+     "erwartet": "problem/live-bild-gespiegelt-oder-verdreht",
+     "typ": "direkt",
+     "top": [
+      {
+       "id": "faq/warum-ist-der-locktopf-nachts-nicht-erreichbar-oder-offline",
+       "score": 1
+      },
+      {
+       "id": "faq/meine-bilder-sind-unscharf-oder-die-hornisse-ist-zu-klein-im-bild-was-hilft",
+       "score": 0.9036617973335083
+      },
+      {
+       "id": "faq/kann-ich-das-live-bild-der-kamera-sehen",
+       "score": 0.773739443302292
+      }
+     ]
+    },
+    {
+     "frage": "Ist Ihre App wirklich gratis, oder kommen da später versteckte Kosten?",
+     "erwartet": "faq/kostet-die-app-etwas",
+     "typ": "direkt",
+     "top": [
+      {
+       "id": "faq/wie-funktioniert-die-uebernahme-der-daten-mit-der-app",
+       "score": 1
+      },
+      {
+       "id": "faq/kostet-die-app-etwas",
+       "score": 0.8518220360445634
+      },
+      {
+       "id": "faq/das-upgrade-auf-pro-oder-unterstuetzer-klappt-nicht",
+       "score": 0.8175836566465537
+      }
+     ]
+    },
+    {
+     "frage": "wie meld ich ne hornise mit der ap",
+     "erwartet": "faq/wie-melde-ich-eine-sichtung",
+     "typ": "tippfehler",
+     "top": [
+      {
+       "id": "faq/kann-ich-auch-ein-nest-melden",
+       "score": 1
+      },
+      {
+       "id": "faq/wie-richte-ich-das-wlan-des-locktopfs-ein",
+       "score": 0.8992873792087148
+      },
+      {
+       "id": "faq/wie-funktioniert-die-uebernahme-der-daten-mit-der-app",
+       "score": 0.8804967414720652
+      }
+     ]
+    },
+    {
+     "frage": "pasword vergesen was nun",
+     "erwartet": "faq/ich-habe-mein-passwort-vergessen",
+     "typ": "tippfehler",
+     "top": [
+      {
+       "id": "faq/meine-powerbank-schaltet-sich-nachts-ab-was-tun",
+       "score": 1
+      },
+      {
+       "id": "faq/der-locktopf-erkennt-wespen-als-asiatische-hornisse-was-kann-ich-tun",
+       "score": 0.8087339314265459
+      },
+      {
+       "id": "faq/ich-habe-mein-passwort-vergessen",
+       "score": 0.7463007016848316
+      }
+     ]
+    },
+    {
+     "frage": "geht das kamerateil am bienestand auch ganz one netz, da hab ich kein wlan",
+     "erwartet": "faq/brauche-ich-wlan-am-standort",
+     "typ": "tippfehler",
+     "top": [
+      {
+       "id": "faq/meine-powerbank-schaltet-sich-nachts-ab-was-tun",
+       "score": 1
+      },
+      {
+       "id": "faq/brauche-ich-wlan-am-standort",
+       "score": 0.887583330441997
+      },
+      {
+       "id": "faq/wie-richte-ich-das-wlan-des-locktopfs-ein",
+       "score": 0.886747861989406
+      }
+     ]
+    },
+    {
+     "frage": "wespn werden als asiatische horniss erkant, welche einstelung hilft",
+     "erwartet": "faq/der-locktopf-erkennt-wespen-als-asiatische-hornisse-was-kann-ich-tun",
+     "typ": "tippfehler",
+     "top": [
+      {
+       "id": "problem/wespen-oder-europaeische-hornissen-als-asiatische-hornisse-erkannt",
+       "score": 1
+      },
+      {
+       "id": "faq/der-locktopf-erkennt-wespen-als-asiatische-hornisse-was-kann-ich-tun",
+       "score": 0.47363851070487406
+      },
+      {
+       "id": "faq/eine-sichtung-ist-als-verifiziert-markiert-zeigt-aber-keine-asiatische-hornisse-was-kann-ich-tun",
+       "score": 0.21851656851405327
+      }
+     ]
+    },
+    {
+     "frage": "wie kom ich in die einstelungen vom topf",
+     "erwartet": "faq/wo-stelle-ich-den-locktopf-ein",
+     "typ": "tippfehler",
+     "top": [
+      {
+       "id": "problem/installation-fehlgeschlagen-permission-denied-nach-dem-zuruecksetzen",
+       "score": 1
+      },
+      {
+       "id": "problem/nur-ein-bild-wird-synchronisiert",
+       "score": 0.8875315814701916
+      },
+      {
+       "id": "faq/kann-ich-das-live-bild-der-kamera-sehen",
+       "score": 0.8534751050508842
+      }
+     ]
+    },
+    {
+     "frage": "mailadrese vom konto änden",
+     "erwartet": "faq/wie-aendere-ich-meine-e-mail-adresse",
+     "typ": "tippfehler",
+     "top": [
+      {
+       "id": "problem/upgrade-auf-unterstuetzer-nicht-moeglich",
+       "score": 1
+      },
+      {
+       "id": "faq/wie-loesche-ich-mein-konto",
+       "score": 0.9860516321820968
+      },
+      {
+       "id": "faq/das-upgrade-auf-pro-oder-unterstuetzer-klappt-nicht",
+       "score": 0.41144596994172017
+      }
+     ]
+    },
+    {
+     "frage": "kan man sich den kwellcode vom kamera topf irgentwo anguken oder is der geheim?",
+     "erwartet": "faq/ist-hivora-sense-open-source",
+     "typ": "tippfehler",
+     "top": [
+      {
+       "id": "faq/kann-ich-das-live-bild-der-kamera-sehen",
+       "score": 1
+      },
+      {
+       "id": "faq/meine-powerbank-schaltet-sich-nachts-ab-was-tun",
+       "score": 0.8753665905590119
+      },
+      {
+       "id": "faq/meine-bilder-sind-unscharf-oder-die-hornisse-ist-zu-klein-im-bild-was-hilft",
+       "score": 0.8101925796966466
+      }
+     ]
+    },
+    {
+     "frage": "und wenn ich doch eine größere habe?",
+     "erwartet": "faq/welche-sd-karte-brauche-ich",
+     "typ": "folgefrage",
+     "top": [
+      {
+       "id": "faq/meine-bilder-sind-unscharf-oder-die-hornisse-ist-zu-klein-im-bild-was-hilft",
+       "score": 1
+      },
+      {
+       "id": "faq/eine-sichtung-ist-als-verifiziert-markiert-zeigt-aber-keine-asiatische-hornisse-was-kann-ich-tun",
+       "score": 0.6194253180288616
+      },
+      {
+       "id": "faq/ich-habe-ein-neues-handy-was-passiert-mit-meinen-daten",
+       "score": 0.6056818188429145
+      }
+     ]
+    },
+    {
+     "frage": "geht das auch ohne kabel?",
+     "erwartet": "faq/wie-aktualisiere-ich-die-software-des-locktopfs",
+     "typ": "folgefrage",
+     "top": [
+      {
+       "id": "faq/wie-richte-ich-das-wlan-des-locktopfs-ein",
+       "score": 1
+      },
+      {
+       "id": "faq/kann-ich-auch-ein-nest-melden",
+       "score": 0.8329553326208342
+      },
+      {
+       "id": "faq/welche-sd-karte-brauche-ich",
+       "score": 0.7511832165747537
+      }
+     ]
+    },
+    {
+     "frage": "Gibt es für hivora.eu eine Schnittstelle, damit ich die Daten in mein eigenes Programm holen kann?",
+     "erwartet": "unbekannt",
+     "typ": "direkt",
+     "top": [
+      {
+       "id": "faq/kann-ich-auch-ein-nest-melden",
+       "score": 1
+      },
+      {
+       "id": "faq/meine-bilder-sind-unscharf-oder-die-hornisse-ist-zu-klein-im-bild-was-hilft",
+       "score": 0.9221328301095184
+      },
+      {
+       "id": "faq/wie-loesche-ich-mein-konto",
+       "score": 0.8605181363919867
+      }
+     ]
+    },
+    {
+     "frage": "In welcher Höhe soll ich den Locktopf aufhängen?",
+     "erwartet": "unbekannt",
+     "typ": "direkt",
+     "top": [
+      {
+       "id": "problem/installation-fehlgeschlagen-permission-denied-nach-dem-zuruecksetzen",
+       "score": 1
+      },
+      {
+       "id": "faq/welche-sd-karte-brauche-ich",
+       "score": 0.9102611674172875
+      },
+      {
+       "id": "problem/locktoepfe-erscheinen-nicht-in-der-app-android",
+       "score": 0.8624874900896028
+      }
+     ]
+    },
+    {
+     "frage": "Hält das Gehäuse einen richtigen Platzregen aus?",
+     "erwartet": "unbekannt",
+     "typ": "direkt",
+     "top": [
+      {
+       "id": "faq/meine-powerbank-schaltet-sich-nachts-ab-was-tun",
+       "score": 1
+      },
+      {
+       "id": "faq/was-bedeutet-rev-a-rev-b-oder-rev-c",
+       "score": 0.9944603828204754
+      },
+      {
+       "id": "faq/aus-welchem-material-drucke-ich-die-teile",
+       "score": 0.9740307226867386
+      }
+     ]
+    },
+    {
+     "frage": "Darf ich den Topf in einem Naturschutzgebiet aufstellen?",
+     "erwartet": "unbekannt",
+     "typ": "direkt",
+     "top": [
+      {
+       "id": "faq/darf-ich-die-software-des-locktopfs-auslesen-oder-weiterverwenden",
+       "score": 1
+      },
+      {
+       "id": "problem/installation-fehlgeschlagen-permission-denied-nach-dem-zuruecksetzen",
+       "score": 0.9141999224216768
+      },
+      {
+       "id": "faq/brauche-ich-den-kuehlkoerper",
+       "score": 0.7433750068895028
+      }
+     ]
+    },
+    {
+     "frage": "Kann ich meinen Locktopf mit einem Imkerkollegen teilen, sodass wir beide die Bilder sehen?",
+     "erwartet": "unbekannt",
+     "typ": "direkt",
+     "top": [
+      {
+       "id": "faq/wie-sehe-ich-die-bilder-wenn-der-locktopf-ohne-internet-laeuft",
+       "score": 1
+      },
+      {
+       "id": "faq/wie-funktioniert-die-uebernahme-der-daten-mit-der-app",
+       "score": 0.9162957161788957
+      },
+      {
+       "id": "faq/meine-bilder-sind-unscharf-oder-die-hornisse-ist-zu-klein-im-bild-was-hilft",
+       "score": 0.7729214141291341
+      }
+     ]
+    },
+    {
+     "frage": "kann man in hornetlog die schrift größer machen, ich seh so schlecht",
+     "erwartet": "unbekannt",
+     "typ": "umgangssprache",
+     "top": [
+      {
+       "id": "faq/welche-sd-karte-brauche-ich",
+       "score": 1
+      },
+      {
+       "id": "faq/kann-ich-eigene-fotos-in-die-app-hochladen-zum-beispiel-aus-einer-selbst-gebauten-kamera",
+       "score": 0.7583017133893752
+      },
+      {
+       "id": "faq/kann-ich-das-live-bild-der-kamera-sehen",
+       "score": 0.7141368440602962
+      }
+     ]
+    },
+    {
+     "frage": "Wie viel Garantie gebt ihr auf die Elektronik?",
+     "erwartet": "unbekannt",
+     "typ": "direkt",
+     "top": [
+      {
+       "id": "faq/wie-funktioniert-die-uebernahme-der-daten-mit-der-app",
+       "score": 1
+      },
+      {
+       "id": "faq/kann-ich-eigene-fotos-in-die-app-hochladen-zum-beispiel-aus-einer-selbst-gebauten-kamera",
+       "score": 0.5235911562431109
+      },
+      {
+       "id": "faq/meine-bilder-sind-unscharf-oder-die-hornisse-ist-zu-klein-im-bild-was-hilft",
+       "score": 0.5216790854284203
+      }
+     ]
+    },
+    {
+     "frage": "Wie weit reicht das Bluetooth vom Topf, wie nah muss ich ran?",
+     "erwartet": "unbekannt",
+     "typ": "direkt",
+     "top": [
+      {
+       "id": "faq/wie-richte-ich-das-wlan-des-locktopfs-ein",
+       "score": 1
+      },
+      {
+       "id": "problem/nur-ein-bild-wird-synchronisiert",
+       "score": 0.8073689946616179
+      },
+      {
+       "id": "faq/meine-bilder-sind-unscharf-oder-die-hornisse-ist-zu-klein-im-bild-was-hilft",
+       "score": 0.7485243748707235
+      }
+     ]
+    },
+    {
+     "frage": "Regnet es morgen in Freiburg?",
+     "erwartet": "unbekannt",
+     "typ": "fachfremd",
+     "top": [
+      {
+       "id": "problem/dach-und-halter-verformen-sich-in-der-sonne",
+       "score": 1
+      },
+      {
+       "id": "faq/warum-ist-der-locktopf-nachts-nicht-erreichbar-oder-offline",
+       "score": 0.7417450010264264
+      },
+      {
+       "id": "faq/wie-wechsle-ich-zwischen-betrieb-mit-wlan-und-ohne-internet",
+       "score": 0.6721025892572255
+      }
+     ]
+    },
+    {
+     "frage": "Wie lange lebt eine Wespenkönigin?",
+     "erwartet": "unbekannt",
+     "typ": "fachfremd",
+     "top": [
+      {
+       "id": "faq/welche-sd-karte-brauche-ich",
+       "score": 1
+      },
+      {
+       "id": "faq/wie-melde-ich-eine-sichtung",
+       "score": 0.9739063938054581
+      },
+      {
+       "id": "faq/eine-sichtung-ist-als-verifiziert-markiert-zeigt-aber-keine-asiatische-hornisse-was-kann-ich-tun",
+       "score": 0.9062331282293489
+      }
+     ]
+    },
+    {
+     "frage": "wie mach ich am besten einen ableger im mai",
+     "erwartet": "unbekannt",
+     "typ": "fachfremd",
+     "top": [
+      {
+       "id": "problem/nur-ein-bild-wird-synchronisiert",
+       "score": 1
+      },
+      {
+       "id": "faq/welche-sd-karte-brauche-ich",
+       "score": 0.8241908850859568
+      },
+      {
+       "id": "faq/meine-bilder-sind-unscharf-oder-die-hornisse-ist-zu-klein-im-bild-was-hilft",
+       "score": 0.8172555118685061
+      }
+     ]
+    },
+    {
+     "frage": "Ab welchem Wassergehalt darf ich den Honig schleudern?",
+     "erwartet": "unbekannt",
+     "typ": "fachfremd",
+     "top": [
+      {
+       "id": "faq/darf-ich-die-software-des-locktopfs-auslesen-oder-weiterverwenden",
+       "score": 1
+      },
+      {
+       "id": "faq/welche-sd-karte-brauche-ich",
+       "score": 0.8763415754468035
+      },
+      {
+       "id": "faq/meine-powerbank-schaltet-sich-nachts-ab-was-tun",
+       "score": 0.8735306093300552
+      }
+     ]
+    },
+    {
+     "frage": "Welche Stockwaage könnt ihr empfehlen?",
+     "erwartet": "unbekannt",
+     "typ": "fachfremd",
+     "top": [
+      {
+       "id": "faq/welche-sd-karte-brauche-ich",
+       "score": 1
+      },
+      {
+       "id": "faq/welche-daten-werden-bei-einer-meldung-erfasst",
+       "score": 0.9339733037060542
+      },
+      {
+       "id": "faq/wie-funktioniert-die-uebernahme-der-daten-mit-der-app",
+       "score": 0.4519119167820885
+      }
+     ]
+    },
+    {
+     "frage": "Wo bekomme ich günstig Mittelwände?",
+     "erwartet": "unbekannt",
+     "typ": "fachfremd",
+     "top": [
+      {
+       "id": "faq/wo-bekomme-ich-die-app",
+       "score": 1
+      },
+      {
+       "id": "faq/wo-finde-ich-die-aufbauanleitung",
+       "score": 0.3807924393190469
+      },
+      {
+       "id": "faq/ich-bekomme-beim-anmelden-einen-code-per-e-mail",
+       "score": 0.3501594613184154
+      }
+     ]
+    },
+    {
+     "frage": "Wie viel kostet eine 32-GB-SD-Karte im Elektromarkt?",
+     "erwartet": "unbekannt",
+     "typ": "fachfremd",
+     "top": [
+      {
+       "id": "faq/welche-sd-karte-brauche-ich",
+       "score": 1
+      },
+      {
+       "id": "problem/nur-ein-bild-wird-synchronisiert",
+       "score": 0.655089488133584
+      },
+      {
+       "id": "problem/keine-bilder-keine-aufnahmen-auf-der-sd-karte",
+       "score": 0.48554918544040027
+      }
+     ]
+    },
+    {
+     "frage": "Was ist ein gutes Rezept für Honigkuchen?",
+     "erwartet": "unbekannt",
+     "typ": "fachfremd",
+     "top": [
+      {
+       "id": "faq/wie-richte-ich-das-wlan-des-locktopfs-ein",
+       "score": 1
+      },
+      {
+       "id": "faq/meine-bilder-sind-unscharf-oder-die-hornisse-ist-zu-klein-im-bild-was-hilft",
+       "score": 0.839844649146972
+      },
+      {
+       "id": "faq/ich-habe-ein-neues-handy-was-passiert-mit-meinen-daten",
+       "score": 0.7657682908258661
+      }
+     ]
+    },
+    {
+     "frage": "Kannst du mir einen Witz über Bienen erzählen?",
+     "erwartet": "unbekannt",
+     "typ": "fachfremd",
+     "top": [
+      {
+       "id": "faq/eine-sichtung-ist-als-verifiziert-markiert-zeigt-aber-keine-asiatische-hornisse-was-kann-ich-tun",
+       "score": 1
+      },
+      {
+       "id": "faq/kann-ich-hivora-sense-fertig-kaufen",
+       "score": 0.8770217462800385
+      },
+      {
+       "id": "faq/kann-der-locktopf-bilder-per-lora-senden",
+       "score": 0.8023192185750687
+      }
+     ]
+    },
+    {
+     "frage": "Ist ein Hornissenstich gefährlicher als ein Bienenstich?",
+     "erwartet": "unbekannt",
+     "typ": "fachfremd",
+     "top": [
+      {
+       "id": "faq/wie-richte-ich-das-wlan-des-locktopfs-ein",
+       "score": 1
+      },
+      {
+       "id": "faq/heisst-eine-sichtung-dass-ein-nest-in-der-naehe-ist",
+       "score": 0.8200774654597666
+      },
+      {
+       "id": "problem/nur-ein-bild-wird-synchronisiert",
+       "score": 0.7252422043235487
+      }
+     ]
+    }
+   ]
+  },
+  "neo": {
+   "ladezeitMs": 11.5,
+   "bytes": 490995,
+   "medianMs": 0.019999998807907104,
+   "p95Ms": 0.030000001192092896,
+   "top1": 0.23214285714285715,
+   "top3": 0.25,
+   "unbekanntRichtig": 0.7222222222222222,
+   "schwelle": 0.94,
+   "folgefrageTop1": 0,
+   "folgefrageN": 3,
+   "messungN": 74,
+   "kalibrierN": 90,
+   "fehler": [
+    {
+     "frage": "wo kann ich hornetlog runterladen? hab ein samsung",
+     "erwartet": "faq/wo-bekomme-ich-die-app",
+     "typ": "umgangssprache",
+     "top": [
+      {
+       "id": "faq/wo-finde-ich-die-aufbauanleitung",
+       "score": 1
+      }
+     ]
+    },
+    {
+     "frage": "wie geht das melden in der app genau, schritt für schritt?",
+     "erwartet": "faq/wie-melde-ich-eine-sichtung",
+     "typ": "umgangssprache",
+     "top": [
+      {
+       "id": "faq/wie-melde-ich-eine-sichtung",
+       "score": 0.6940659752347187
+      },
+      {
+       "id": "problem/synchronisation-und-live-bild-in-der-app-gehen-nicht-obwohl-der-locktopf-im-wlan-ist",
+       "score": 0.232637083502015
+      },
+      {
+       "id": "faq/eine-sichtung-ist-als-verifiziert-markiert-zeigt-aber-keine-asiatische-hornisse-was-kann-ich-tun",
+       "score": 0.05468787852533765
+      }
+     ]
+    },
+    {
+     "frage": "Kann ich ein Foto aus meiner Galerie nehmen, das ich gestern mit dem Handy gemacht habe?",
+     "erwartet": "faq/kann-ich-eigene-fotos-in-die-app-hochladen-zum-beispiel-aus-einer-selbst-gebauten-kamera",
+     "typ": "direkt",
+     "top": [
+      {
+       "id": "faq/wie-wechsle-ich-zwischen-betrieb-mit-wlan-und-ohne-internet",
+       "score": 0.9968360767057131
+      },
+      {
+       "id": "faq/kann-ich-eigene-fotos-in-die-app-hochladen-zum-beispiel-aus-einer-selbst-gebauten-kamera",
+       "score": 0.0031639232942869476
+      }
+     ]
+    },
+    {
+     "frage": "Mein Vater hat kein Smartphone. Kann er eine Hornisse trotzdem irgendwo melden?",
+     "erwartet": "faq/kann-ich-ohne-app-melden",
+     "typ": "direkt",
+     "top": [
+      {
+       "id": "faq/warum-ist-der-locktopf-nachts-nicht-erreichbar-oder-offline",
+       "score": 0.9411764451317747
+      },
+      {
+       "id": "faq/was-ist-hivora-sense",
+       "score": 0.05882355486822538
+      }
+     ]
+    },
+    {
+     "frage": "Kann ich mir einen Bereich um meine Bienenstände einrichten und gewarnt werden, wenn da eine gemeldet wird?",
+     "erwartet": "faq/was-sind-beobachtungszonen",
+     "typ": "direkt",
+     "top": [
+      {
+       "id": "faq/meine-bilder-sind-unscharf-oder-die-hornisse-ist-zu-klein-im-bild-was-hilft",
+       "score": 0.973828839233019
+      },
+      {
+       "id": "faq/wo-stelle-ich-den-locktopf-ein",
+       "score": 0.02617116076698092
+      }
+     ]
+    },
+    {
+     "frage": "Was wird mir auf der Landkarte in der App angezeigt?",
+     "erwartet": "faq/was-sehe-ich-auf-der-karte",
+     "typ": "direkt",
+     "top": [
+      {
+       "id": "faq/was-macht-die-ki-in-der-app",
+       "score": 0.5671558882170439
+      },
+      {
+       "id": "faq/kostet-die-app-etwas",
+       "score": 0.2680697792846385
+      },
+      {
+       "id": "problem/locktoepfe-erscheinen-nicht-in-der-app-android",
+       "score": 0.1417890121978527
+      }
+     ]
+    },
+    {
+     "frage": "Wie oft muss ich da hin, oder läuft das von allein?",
+     "erwartet": "faq/muss-ich-regelmaessig-zum-locktopf",
+     "typ": "umgangssprache",
+     "top": [
+      {
+       "id": "faq/muss-ich-regelmaessig-zum-locktopf",
+       "score": 0.4368492482120548
+      },
+      {
+       "id": "faq/der-kamera-clip-passt-nicht-wie-auf-dem-bild",
+       "score": 0.4257198173699514
+      },
+      {
+       "id": "faq/was-muss-ich-einstellen-damit-der-locktopf-fotos-macht",
+       "score": 0.09829828201437726
+      }
+     ]
+    },
+    {
+     "frage": "Wie groß darf die Speicherkarte sein? Hab noch eine 128er rumliegen",
+     "erwartet": "faq/welche-sd-karte-brauche-ich",
+     "typ": "umgangssprache",
+     "top": [
+      {
+       "id": "unbekannt",
+       "score": 1
+      }
+     ]
+    },
+    {
+     "frage": "Was passiert, wenn die Micro-SD voll ist? Löscht er dann die alten Fotos?",
+     "erwartet": "faq/welche-sd-karte-brauche-ich",
+     "typ": "direkt",
+     "top": [
+      {
+       "id": "faq/ist-die-erkennung-zuverlaessig",
+       "score": 0.5586206657055852
+      },
+      {
+       "id": "faq/warum-ist-der-locktopf-nachts-nicht-erreichbar-oder-offline",
+       "score": 0.4413793342944149
+      }
+     ]
+    },
+    {
+     "frage": "Gibt es irgendwo eine Bastelanleitung mit Stückliste und den STL-Dateien?",
+     "erwartet": "faq/wo-finde-ich-die-aufbauanleitung",
+     "typ": "direkt",
+     "top": [
+      {
+       "id": "problem/locktoepfe-erscheinen-nicht-in-der-app-android",
+       "score": 0.8661114695878852
+      },
+      {
+       "id": "faq/kann-der-locktopf-bilder-per-lora-senden",
+       "score": 0.06278027138355895
+      },
+      {
+       "id": "problem/autarke-stromversorgung-mit-solar",
+       "score": 0.05413197280588914
+      }
+     ]
+    },
+    {
+     "frage": "Kann ich einstellen, dass er Wespen gar nicht erst abspeichert?",
+     "erwartet": "faq/wo-stelle-ich-den-locktopf-ein",
+     "typ": "direkt",
+     "top": [
+      {
+       "id": "faq/warum-ist-der-locktopf-nachts-nicht-erreichbar-oder-offline",
+       "score": 0.6799652389764261
+      },
+      {
+       "id": "faq/kann-ich-ohne-app-melden",
+       "score": 0.14657416525372868
+      },
+      {
+       "id": "faq/das-upgrade-auf-pro-oder-unterstuetzer-klappt-nicht",
+       "score": 0.08673030202054471
+      }
+     ]
+    },
+    {
+     "frage": "Wie bring ich den Topf in mein WLAN daheim?",
+     "erwartet": "faq/wie-richte-ich-das-wlan-des-locktopfs-ein",
+     "typ": "direkt",
+     "top": [
+      {
+       "id": "problem/installation-fehlgeschlagen-permission-denied-nach-dem-zuruecksetzen",
+       "score": 1
+      }
+     ]
+    },
+    {
+     "frage": "Wie viele Tage hält eine 20000er Powerbank am Locktopf durch?",
+     "erwartet": "faq/meine-powerbank-schaltet-sich-nachts-ab-was-tun",
+     "typ": "direkt",
+     "top": [
+      {
+       "id": "unbekannt",
+       "score": 1
+      }
+     ]
+    },
+    {
+     "frage": "Mein Topf steht im Wald im Schatten und schläft schon am Nachmittag ein. Kann man das ändern?",
+     "erwartet": "faq/meine-powerbank-schaltet-sich-nachts-ab-was-tun",
+     "typ": "umgangssprache",
+     "top": [
+      {
+       "id": "unbekannt",
+       "score": 1
+      }
+     ]
+    },
+    {
+     "frage": "Wie spiele ich die neue Firmware-Version auf?",
+     "erwartet": "faq/wie-aktualisiere-ich-die-software-des-locktopfs",
+     "typ": "direkt",
+     "top": [
+      {
+       "id": "unbekannt",
+       "score": 0.7281896425865668
+      },
+      {
+       "id": "faq/ich-habe-ein-neues-handy-was-passiert-mit-meinen-daten",
+       "score": 0.26676749175151876
+      },
+      {
+       "id": "faq/wie-aendere-ich-meine-e-mail-adresse",
+       "score": 0.004538578085780017
+      }
+     ]
+    },
+    {
+     "frage": "In der App steht bei meiner Kamera OV3660. Was heißt das und welche hab ich da?",
+     "erwartet": "faq/was-bedeutet-rev-a-rev-b-oder-rev-c",
+     "typ": "direkt",
+     "top": [
+      {
+       "id": "faq/kann-ich-das-live-bild-der-kamera-sehen",
+       "score": 0.5811304326510426
+      },
+      {
+       "id": "problem/locktoepfe-erscheinen-nicht-in-der-app-android",
+       "score": 0.29421881642594955
+      },
+      {
+       "id": "faq/welche-daten-werden-bei-einer-meldung-erfasst",
+       "score": 0.12379109117397015
+      }
+     ]
+    },
+    {
+     "frage": "Ich hab zu viele Fehlalarme mit Wespen. Welche Einstellung macht ihn strenger?",
+     "erwartet": "faq/der-locktopf-erkennt-wespen-als-asiatische-hornisse-was-kann-ich-tun",
+     "typ": "direkt",
+     "top": [
+      {
+       "id": "faq/wo-stelle-ich-den-locktopf-ein",
+       "score": 0.7854226272530369
+      },
+      {
+       "id": "problem/mehr-fehlerkennungen-mit-wespen-seit-1-7-0",
+       "score": 0.19635559876287056
+      },
+      {
+       "id": "faq/wie-wechsle-ich-zwischen-betrieb-mit-wlan-und-ohne-internet",
+       "score": 0.015394248490167113
+      }
+     ]
+    },
+    {
+     "frage": "Ich hätte eine Idee, was man an der App besser machen könnte. Wo schreib ich das hin?",
+     "erwartet": "faq/wo-finde-ich-hilfe-oder-kann-vorschlaege-machen",
+     "typ": "direkt",
+     "top": [
+      {
+       "id": "faq/aus-welchem-material-drucke-ich-die-teile",
+       "score": 0.5322245839146403
+      },
+      {
+       "id": "faq/ich-bekomme-beim-anmelden-einen-code-per-e-mail",
+       "score": 0.4677754160853597
+      }
+     ]
+    },
+    {
+     "frage": "Unser Imkerverein will einen Bastelnachmittag machen und die Töpfe zusammen bauen. Dürfen wir das?",
+     "erwartet": "faq/darf-ich-selbst-einen-workshop-zum-bau-anbieten",
+     "typ": "direkt",
+     "top": [
+      {
+       "id": "unbekannt",
+       "score": 0.8272890932427317
+      },
+      {
+       "id": "problem/synchronisation-bricht-ab-oder-scheitert-dauerhaft",
+       "score": 0.09192096378949721
+      },
+      {
+       "id": "faq/darf-ich-selbst-einen-workshop-zum-bau-anbieten",
+       "score": 0.08078994296777096
+      }
+     ]
+    },
+    {
+     "frage": "Darf ich die Firmware vom Board runterladen und für mein eigenes Projekt nehmen?",
+     "erwartet": "faq/darf-ich-die-software-des-locktopfs-auslesen-oder-weiterverwenden",
+     "typ": "direkt",
+     "top": [
+      {
+       "id": "faq/funktionieren-andere-esp32-boards-oder-kameramodule",
+       "score": 0.9555149332625017
+      },
+      {
+       "id": "faq/darf-ich-selbst-einen-workshop-zum-bau-anbieten",
+       "score": 0.036867751758512056
+      },
+      {
+       "id": "unbekannt",
+       "score": 0.0048750850734791745
+      }
+     ]
+    },
+    {
+     "frage": "Ich hab eine neue Mailadresse. Wie trag ich die im Konto ein?",
+     "erwartet": "faq/wie-aendere-ich-meine-e-mail-adresse",
+     "typ": "direkt",
+     "top": [
+      {
+       "id": "faq/wie-loesche-ich-mein-konto",
+       "score": 0.8273505251966164
+      },
+      {
+       "id": "faq/wofuer-wird-mein-standort-genutzt",
+       "score": 0.1709400814874774
+      },
+      {
+       "id": "faq/wo-finde-ich-die-aufbauanleitung",
+       "score": 0.0017093933159061476
+      }
+     ]
+    },
+    {
+     "frage": "Die Übertragung aufs Handy hört kurz vor Schluss auf und dann steht da 0 Aufnahmen",
+     "erwartet": "problem/synchronisation-bricht-ab-oder-scheitert-dauerhaft",
+     "typ": "umgangssprache",
+     "top": [
+      {
+       "id": "faq/was-muss-ich-einstellen-damit-der-locktopf-fotos-macht",
+       "score": 0.6667709317254638
+      },
+      {
+       "id": "problem/synchronisation-bricht-ab-oder-scheitert-dauerhaft",
+       "score": 0.3128030264807535
+      },
+      {
+       "id": "faq/darf-ich-selbst-einen-workshop-zum-bau-anbieten",
+       "score": 0.018017455642638184
+      }
+     ]
+    },
+    {
+     "frage": "Im Browser am Rechner läuft das Livebild, nur in der Handy-App klappt weder Abholen noch die Live-Ansicht. Alle hängen am selben Router",
+     "erwartet": "problem/synchronisation-und-live-bild-in-der-app-gehen-nicht-obwohl-der-locktopf-im-wlan-ist",
+     "typ": "umgangssprache",
+     "top": [
+      {
+       "id": "faq/kann-ich-das-live-bild-der-kamera-sehen",
+       "score": 0.7237629378189496
+      },
+      {
+       "id": "problem/nur-ein-bild-wird-synchronisiert",
+       "score": 0.19620346839083402
+      },
+      {
+       "id": "faq/ist-hornetlog-der-offizielle-meldeweg",
+       "score": 0.05383358785192634
+      }
+     ]
+    },
+    {
+     "frage": "Es kommt beim Abholen immer nur genau ein Foto an, obwohl ständig was am Topf ist",
+     "erwartet": "problem/nur-ein-bild-wird-synchronisiert",
+     "typ": "direkt",
+     "top": [
+      {
+       "id": "faq/was-ist-hivora-sense",
+       "score": 0.6499573154549504
+      },
+      {
+       "id": "faq/ich-bekomme-beim-anmelden-einen-code-per-e-mail",
+       "score": 0.11720940480934738
+      },
+      {
+       "id": "problem/synchronisation-bricht-ab-oder-scheitert-dauerhaft",
+       "score": 0.10976947116163184
+      }
+     ]
+    },
+    {
+     "frage": "Ich hab die Kamera ohne Halter etwas verschoben, seitdem ist im Live-Bild kein Kasten mehr um die Tiere",
+     "erwartet": "problem/kein-erkennungsrahmen-mehr-im-live-bild",
+     "typ": "direkt",
+     "top": [
+      {
+       "id": "problem/unscharfe-bilder-hornisse-zu-klein-schlechte-erkennung-rev-b",
+       "score": 0.7589507190440248
+      },
+      {
+       "id": "problem/kein-erkennungsrahmen-mehr-im-live-bild",
+       "score": 0.23635434583100445
+      },
+      {
+       "id": "problem/live-bild-violett-ueberstrahlt",
+       "score": 0.004694935124970758
+      }
+     ]
+    },
+    {
+     "frage": "WLAN klappt, aber auf der Speicherkarte ist kein einziges Foto drauf, er macht einfach keine Aufnahmen",
+     "erwartet": "problem/keine-bilder-keine-aufnahmen-auf-der-sd-karte",
+     "typ": "umgangssprache",
+     "top": [
+      {
+       "id": "problem/keine-bilder-keine-aufnahmen-auf-der-sd-karte",
+       "score": 0.8412594557027129
+      },
+      {
+       "id": "faq/warum-ist-der-locktopf-nachts-nicht-erreichbar-oder-offline",
+       "score": 0.15874054429728715
+      }
+     ]
+    },
+    {
+     "frage": "WLAN-Daten sind gespeichert, aber auf der Webseite in meinem Konto taucht nichts auf",
+     "erwartet": "problem/locktopf-ist-im-wlan-aber-auf-hivora-eu-kommt-nichts-an",
+     "typ": "umgangssprache",
+     "top": [
+      {
+       "id": "problem/locktoepfe-erscheinen-nicht-in-der-app-android",
+       "score": 0.9764275582389895
+      },
+      {
+       "id": "problem/bilder-sehr-dunkel-vor-allem-wenn-der-locktopf-im-schatten-steht",
+       "score": 0.01316805667577282
+      },
+      {
+       "id": "faq/was-passiert-mit-meiner-meldung",
+       "score": 0.0104043850852377
+      }
+     ]
+    },
+    {
+     "frage": "Seit dem Update auf 1.7 meldet er bei mir deutlich öfter normale Wespen als Velutina",
+     "erwartet": "problem/mehr-fehlerkennungen-mit-wespen-seit-1-7-0",
+     "typ": "direkt",
+     "top": [
+      {
+       "id": "problem/mehr-fehlerkennungen-mit-wespen-seit-1-7-0",
+       "score": 0.5024259833785468
+      },
+      {
+       "id": "faq/der-locktopf-erkennt-wespen-als-asiatische-hornisse-was-kann-ich-tun",
+       "score": 0.37737773847275147
+      },
+      {
+       "id": "faq/warum-ist-der-locktopf-nachts-nicht-erreichbar-oder-offline",
+       "score": 0.120086006483925
+      }
+     ]
+    },
+    {
+     "frage": "Das schwarze Dach hat sich in der Hitze verbogen und die Kamera schaut jetzt schief",
+     "erwartet": "problem/dach-und-halter-verformen-sich-in-der-sonne",
+     "typ": "umgangssprache",
+     "top": [
+      {
+       "id": "problem/dach-und-halter-verformen-sich-in-der-sonne",
+       "score": 0.8204866863386387
+      },
+      {
+       "id": "faq/kann-ich-das-live-bild-der-kamera-sehen",
+       "score": 0.10075521048600233
+      },
+      {
+       "id": "faq/was-macht-die-ki-in-der-app",
+       "score": 0.0436945551236952
+      }
+     ]
+    },
+    {
+     "frage": "Das Kamerabild ist seitenverkehrt, kann man das irgendwie umdrehen?",
+     "erwartet": "problem/live-bild-gespiegelt-oder-verdreht",
+     "typ": "direkt",
+     "top": [
+      {
+       "id": "faq/ist-hornetlog-der-offizielle-meldeweg",
+       "score": 0.5806645563917171
+      },
+      {
+       "id": "faq/was-ist-hivora-sense",
+       "score": 0.21812691301212953
+      },
+      {
+       "id": "problem/dach-und-halter-verformen-sich-in-der-sonne",
+       "score": 0.10211483238349697
+      }
+     ]
+    },
+    {
+     "frage": "Guten Tag, ich bin Imker im Ruhestand und möchte gerne wissen, ob ich Ihr Kamerasystem für den Lockstoffbehälter irgendwo komplett kaufen kann.",
+     "erwartet": "faq/kann-ich-hivora-sense-fertig-kaufen",
+     "typ": "direkt",
+     "top": [
+      {
+       "id": "problem/autarke-stromversorgung-mit-solar",
+       "score": 0.6016606416014254
+      },
+      {
+       "id": "faq/eine-sichtung-ist-als-verifiziert-markiert-zeigt-aber-keine-asiatische-hornisse-was-kann-ich-tun",
+       "score": 0.33632874761763054
+      },
+      {
+       "id": "faq/brauche-ich-den-kuehlkoerper",
+       "score": 0.027799672966022447
+      }
+     ]
+    },
+    {
+     "frage": "Ist Ihre App wirklich gratis, oder kommen da später versteckte Kosten?",
+     "erwartet": "faq/kostet-die-app-etwas",
+     "typ": "direkt",
+     "top": [
+      {
+       "id": "faq/kostet-die-app-etwas",
+       "score": 0.6371056219790384
+      },
+      {
+       "id": "faq/warum-ist-der-locktopf-nachts-nicht-erreichbar-oder-offline",
+       "score": 0.19457314047288451
+      },
+      {
+       "id": "faq/was-muss-ich-einstellen-damit-der-locktopf-fotos-macht",
+       "score": 0.15927645596081894
+      }
+     ]
+    },
+    {
+     "frage": "welhce sd karte soll ich nehmen fur den loktopf",
+     "erwartet": "faq/welche-sd-karte-brauche-ich",
+     "typ": "tippfehler",
+     "top": [
+      {
+       "id": "faq/welche-sd-karte-brauche-ich",
+       "score": 0.7961432304122035
+      },
+      {
+       "id": "faq/wie-funktioniert-die-uebernahme-der-daten-mit-der-app",
+       "score": 0.13498621099046978
+      },
+      {
+       "id": "problem/nur-ein-bild-wird-synchronisiert",
+       "score": 0.06887055859732617
+      }
+     ]
+    },
+    {
+     "frage": "locktof nachts imer ofline warum",
+     "erwartet": "faq/warum-ist-der-locktopf-nachts-nicht-erreichbar-oder-offline",
+     "typ": "tippfehler",
+     "top": [
+      {
+       "id": "faq/warum-ist-der-locktopf-nachts-nicht-erreichbar-oder-offline",
+       "score": 0.6109380491727673
+      },
+      {
+       "id": "faq/meine-powerbank-schaltet-sich-nachts-ab-was-tun",
+       "score": 0.25482263827171975
+      },
+      {
+       "id": "problem/lockstoff-becher-zu-klein-zu-leicht-schnell-leer",
+       "score": 0.1342393125555131
+      }
+     ]
+    },
+    {
+     "frage": "pawerbank geht nachts aus was kan ich einstelen",
+     "erwartet": "problem/powerbank-schaltet-ab-locktopf-ist-morgens-aus",
+     "typ": "tippfehler",
+     "top": [
+      {
+       "id": "faq/kann-ich-auch-ein-nest-melden",
+       "score": 0.30239254540355426
+      },
+      {
+       "id": "faq/warum-ist-der-locktopf-nachts-nicht-erreichbar-oder-offline",
+       "score": 0.20795109552297542
+      },
+      {
+       "id": "faq/was-sehe-ich-auf-der-karte",
+       "score": 0.20795102844496538
+      }
+     ]
+    },
+    {
+     "frage": "pasword vergesen was nun",
+     "erwartet": "faq/ich-habe-mein-passwort-vergessen",
+     "typ": "tippfehler",
+     "top": [
+      {
+       "id": "faq/was-sehe-ich-auf-der-karte",
+       "score": 0.32588448363798095
+      },
+      {
+       "id": "faq/aus-welchem-material-drucke-ich-die-teile",
+       "score": 0.2556531235197391
+      },
+      {
+       "id": "faq/was-brauche-ich-fuer-die-registrierung",
+       "score": 0.2394254175528034
+      }
+     ]
+    },
+    {
+     "frage": "beim abholn komt imer bloß ein einziges foto rüber",
+     "erwartet": "problem/nur-ein-bild-wird-synchronisiert",
+     "typ": "tippfehler",
+     "top": [
+      {
+       "id": "faq/was-macht-die-ki-in-der-app",
+       "score": 0.9934687953555879
+      },
+      {
+       "id": "problem/fehlermeldung-bei-der-installation-der-geraetesoftware",
+       "score": 0.006531204644412183
+      }
+     ]
+    },
+    {
+     "frage": "kann ich mit pasky einlogen",
+     "erwartet": "faq/kann-ich-mich-ohne-passwort-anmelden",
+     "typ": "tippfehler",
+     "top": [
+      {
+       "id": "problem/autarke-stromversorgung-mit-solar",
+       "score": 0.8929986466737327
+      },
+      {
+       "id": "faq/funktionieren-andere-esp32-boards-oder-kameramodule",
+       "score": 0.10700135332626728
+      }
+     ]
+    },
+    {
+     "frage": "wespn werden als asiatische horniss erkant, welche einstelung hilft",
+     "erwartet": "faq/der-locktopf-erkennt-wespen-als-asiatische-hornisse-was-kann-ich-tun",
+     "typ": "tippfehler",
+     "top": [
+      {
+       "id": "problem/dach-und-halter-verformen-sich-in-der-sonne",
+       "score": 0.5762561628899745
+      },
+      {
+       "id": "faq/was-sind-beobachtungszonen",
+       "score": 0.34859932142929934
+      },
+      {
+       "id": "faq/was-macht-die-ki-in-der-app",
+       "score": 0.07514451568072184
+      }
+     ]
+    },
+    {
+     "frage": "bilder ganz dunkl im schaten",
+     "erwartet": "problem/bilder-sehr-dunkel-vor-allem-wenn-der-locktopf-im-schatten-steht",
+     "typ": "tippfehler",
+     "top": [
+      {
+       "id": "faq/ist-die-erkennung-zuverlaessig",
+       "score": 1
+      }
+     ]
+    },
+    {
+     "frage": "wie kom ich in die einstelungen vom topf",
+     "erwartet": "faq/wo-stelle-ich-den-locktopf-ein",
+     "typ": "tippfehler",
+     "top": [
+      {
+       "id": "faq/wie-richte-ich-das-wlan-des-locktopfs-ein",
+       "score": 0.5577659255720794
+      },
+      {
+       "id": "problem/locktoepfe-erscheinen-nicht-in-der-app-android",
+       "score": 0.22111703876450173
+      },
+      {
+       "id": "faq/wie-aendere-ich-den-standort-meines-locktopfs",
+       "score": 0.22111703566341884
+      }
+     ]
+    },
+    {
+     "frage": "mailadrese vom konto änden",
+     "erwartet": "faq/wie-aendere-ich-meine-e-mail-adresse",
+     "typ": "tippfehler",
+     "top": [
+      {
+       "id": "faq/funktionieren-andere-esp32-boards-oder-kameramodule",
+       "score": 0.6380032962381511
+      },
+      {
+       "id": "faq/brauche-ich-ein-benutzerkonto",
+       "score": 0.26216449510158557
+      },
+      {
+       "id": "problem/live-bild-gespiegelt-oder-verdreht",
+       "score": 0.050755020025624584
+      }
+     ]
+    },
+    {
+     "frage": "kan man sich den kwellcode vom kamera topf irgentwo anguken oder is der geheim?",
+     "erwartet": "faq/ist-hivora-sense-open-source",
+     "typ": "tippfehler",
+     "top": [
+      {
+       "id": "faq/was-macht-die-ki-in-der-app",
+       "score": 1
+      }
+     ]
+    },
+    {
+     "frage": "und wenn ich doch eine größere habe?",
+     "erwartet": "faq/welche-sd-karte-brauche-ich",
+     "typ": "folgefrage",
+     "top": [
+      {
+       "id": "faq/kann-ich-ohne-app-melden",
+       "score": 0.9110320026232798
+      },
+      {
+       "id": "problem/nach-einigen-minuten-an-der-powerbank-weder-synchronisation-noch-live-bild",
+       "score": 0.08896799737672029
+      }
+     ]
+    },
+    {
+     "frage": "geht das auch ohne kabel?",
+     "erwartet": "faq/wie-aktualisiere-ich-die-software-des-locktopfs",
+     "typ": "folgefrage",
+     "top": [
+      {
+       "id": "faq/muss-ich-programmieren-koennen",
+       "score": 0.6562551796831492
+      },
+      {
+       "id": "faq/kann-ich-ohne-app-melden",
+       "score": 0.26917978522794495
+      },
+      {
+       "id": "faq/kann-ich-mich-ohne-passwort-anmelden",
+       "score": 0.07456503508890584
+      }
+     ]
+    },
+    {
+     "frage": "und was ist dann mit meinen töpfen?",
+     "erwartet": "faq/ich-habe-ein-neues-handy-was-passiert-mit-meinen-daten",
+     "typ": "folgefrage",
+     "top": [
+      {
+       "id": "faq/was-brauche-ich-fuer-die-registrierung",
+       "score": 1
+      }
+     ]
+    },
+    {
+     "frage": "Gibt es für hivora.eu eine Schnittstelle, damit ich die Daten in mein eigenes Programm holen kann?",
+     "erwartet": "unbekannt",
+     "typ": "direkt",
+     "top": [
+      {
+       "id": "faq/darf-ich-die-software-des-locktopfs-auslesen-oder-weiterverwenden",
+       "score": 1
+      }
+     ]
+    },
+    {
+     "frage": "In welcher Höhe soll ich den Locktopf aufhängen?",
+     "erwartet": "unbekannt",
+     "typ": "direkt",
+     "top": [
+      {
+       "id": "problem/nur-ein-bild-wird-synchronisiert",
+       "score": 1
+      },
+      {
+       "id": "problem/installation-fehlgeschlagen-permission-denied-nach-dem-zuruecksetzen",
+       "score": 2.807081782659125e-17
+      }
+     ]
+    },
+    {
+     "frage": "Darf ich den Topf in einem Naturschutzgebiet aufstellen?",
+     "erwartet": "unbekannt",
+     "typ": "direkt",
+     "top": [
+      {
+       "id": "problem/locktoepfe-erscheinen-nicht-in-der-app-android",
+       "score": 0.9411764639884127
+      },
+      {
+       "id": "faq/darf-ich-die-software-des-locktopfs-auslesen-oder-weiterverwenden",
+       "score": 0.05882353601158726
+      }
+     ]
+    },
+    {
+     "frage": "Wie viel Garantie gebt ihr auf die Elektronik?",
+     "erwartet": "unbekannt",
+     "typ": "direkt",
+     "top": [
+      {
+       "id": "faq/wofuer-wird-mein-standort-genutzt",
+       "score": 1
+      }
+     ]
+    },
+    {
+     "frage": "Ab welchem Wassergehalt darf ich den Honig schleudern?",
+     "erwartet": "unbekannt",
+     "typ": "fachfremd",
+     "top": [
+      {
+       "id": "faq/wo-stelle-ich-den-locktopf-ein",
+       "score": 0.9615384333232431
+      },
+      {
+       "id": "problem/installation-fehlgeschlagen-permission-denied-nach-dem-zuruecksetzen",
+       "score": 0.038461566676756945
+      }
+     ]
+    }
+   ]
+  },
+  "embedding": {
+   "ladezeitMs": 22,
+   "bytes": 9374554,
+   "medianMs": 0.4600000023841858,
+   "p95Ms": 0.4800000011920929,
+   "top1": 0.23214285714285715,
+   "top3": 0.30357142857142855,
+   "unbekanntRichtig": 0.7777777777777778,
+   "schwelle": 0.75,
+   "folgefrageTop1": 0,
+   "folgefrageN": 3,
+   "messungN": 74,
+   "kalibrierN": 90,
+   "fehler": [
+    {
+     "frage": "wo kann ich hornetlog runterladen? hab ein samsung",
+     "erwartet": "faq/wo-bekomme-ich-die-app",
+     "typ": "umgangssprache",
+     "top": [
+      {
+       "id": "problem/mehr-fehlerkennungen-mit-wespen-seit-1-7-0",
+       "score": 0.5947442711920805
+      },
+      {
+       "id": "faq/ist-hornetlog-der-offizielle-meldeweg",
+       "score": 0.5930430081087417
+      },
+      {
+       "id": "faq/der-locktopf-erkennt-wespen-als-asiatische-hornisse-was-kann-ich-tun",
+       "score": 0.5899490290415057
+      }
+     ]
+    },
+    {
+     "frage": "Mein Vater hat kein Smartphone. Kann er eine Hornisse trotzdem irgendwo melden?",
+     "erwartet": "faq/kann-ich-ohne-app-melden",
+     "typ": "direkt",
+     "top": [
+      {
+       "id": "problem/unscharfe-bilder-hornisse-zu-klein-schlechte-erkennung-rev-b",
+       "score": 0.6908531729884526
+      },
+      {
+       "id": "faq/kann-ich-ohne-app-melden",
+       "score": 0.6826889944489692
+      },
+      {
+       "id": "faq/was-ist-hornetlog",
+       "score": 0.6722228625242749
+      }
+     ]
+    },
+    {
+     "frage": "Kann ich mir einen Bereich um meine Bienenstände einrichten und gewarnt werden, wenn da eine gemeldet wird?",
+     "erwartet": "faq/was-sind-beobachtungszonen",
+     "typ": "direkt",
+     "top": [
+      {
+       "id": "faq/was-sind-beobachtungszonen",
+       "score": 0.7074765695285157
+      },
+      {
+       "id": "faq/heisst-eine-sichtung-dass-ein-nest-in-der-naehe-ist",
+       "score": 0.686028828853992
+      },
+      {
+       "id": "faq/eine-sichtung-ist-als-verifiziert-markiert-zeigt-aber-keine-asiatische-hornisse-was-kann-ich-tun",
+       "score": 0.6831407847594061
+      }
+     ]
+    },
+    {
+     "frage": "Was wird mir auf der Landkarte in der App angezeigt?",
+     "erwartet": "faq/was-sehe-ich-auf-der-karte",
+     "typ": "direkt",
+     "top": [
+      {
+       "id": "faq/was-passiert-mit-meiner-meldung",
+       "score": 0.786555553073976
+      },
+      {
+       "id": "faq/was-sehe-ich-auf-der-karte",
+       "score": 0.7618248780871724
+      },
+      {
+       "id": "faq/was-ist-hornetlog",
+       "score": 0.6917817397863577
+      }
+     ]
+    },
+    {
+     "frage": "Da ist eine Meldung bestätigt, aber auf dem Bild ist eindeutig eine Mittlere Wespe. Wem sag ich das?",
+     "erwartet": "faq/eine-sichtung-ist-als-verifiziert-markiert-zeigt-aber-keine-asiatische-hornisse-was-kann-ich-tun",
+     "typ": "direkt",
+     "top": [
+      {
+       "id": "faq/kann-ich-das-live-bild-der-kamera-sehen",
+       "score": 0.725237459929025
+      },
+      {
+       "id": "faq/wie-aktualisiere-ich-die-software-des-locktopfs",
+       "score": 0.7122860649575506
+      },
+      {
+       "id": "faq/eine-sichtung-ist-als-verifiziert-markiert-zeigt-aber-keine-asiatische-hornisse-was-kann-ich-tun",
+       "score": 0.7048851683158642
+      }
+     ]
+    },
+    {
+     "frage": "Ist die Firmware frei, also kann ich mir den Quellcode irgendwo anschauen?",
+     "erwartet": "faq/ist-hivora-sense-open-source",
+     "typ": "direkt",
+     "top": [
+      {
+       "id": "faq/was-sehe-ich-auf-der-karte",
+       "score": 0.7002486908162948
+      },
+      {
+       "id": "faq/wie-sehe-ich-die-bilder-wenn-der-locktopf-ohne-internet-laeuft",
+       "score": 0.6637398760080383
+      },
+      {
+       "id": "faq/was-bedeutet-rev-a-rev-b-oder-rev-c",
+       "score": 0.662155993855312
+      }
+     ]
+    },
+    {
+     "frage": "Wie oft muss ich da hin, oder läuft das von allein?",
+     "erwartet": "faq/muss-ich-regelmaessig-zum-locktopf",
+     "typ": "umgangssprache",
+     "top": [
+      {
+       "id": "faq/brauche-ich-den-kuehlkoerper",
+       "score": 0.7742475179557337
+      },
+      {
+       "id": "faq/was-muss-ich-einstellen-damit-der-locktopf-fotos-macht",
+       "score": 0.7375288099144288
+      },
+      {
+       "id": "faq/ersetzt-die-ki-die-eigene-kontrolle",
+       "score": 0.733543545262309
+      }
+     ]
+    },
+    {
+     "frage": "Wie groß darf die Speicherkarte sein? Hab noch eine 128er rumliegen",
+     "erwartet": "faq/welche-sd-karte-brauche-ich",
+     "typ": "umgangssprache",
+     "top": [
+      {
+       "id": "problem/nur-ein-bild-wird-synchronisiert",
+       "score": 0.6670370523542607
+      },
+      {
+       "id": "faq/wie-aendere-ich-den-standort-meines-locktopfs",
+       "score": 0.6383596539936849
+      },
+      {
+       "id": "faq/welche-sd-karte-brauche-ich",
+       "score": 0.6153963713289504
+      }
+     ]
+    },
+    {
+     "frage": "Was passiert, wenn die Micro-SD voll ist? Löscht er dann die alten Fotos?",
+     "erwartet": "faq/welche-sd-karte-brauche-ich",
+     "typ": "direkt",
+     "top": [
+      {
+       "id": "problem/keine-bilder-keine-aufnahmen-auf-der-sd-karte",
+       "score": 0.6800975804369542
+      },
+      {
+       "id": "faq/welche-sd-karte-brauche-ich",
+       "score": 0.6511363088185405
+      },
+      {
+       "id": "faq/was-passiert-mit-meiner-meldung",
+       "score": 0.6501734655145073
+      }
+     ]
+    },
+    {
+     "frage": "Kann ich mich auf die KI verlassen und muss mir die Fotos gar nicht mehr selbst ansehen?",
+     "erwartet": "faq/ersetzt-die-ki-die-eigene-kontrolle",
+     "typ": "direkt",
+     "top": [
+      {
+       "id": "faq/wie-sehe-ich-die-bilder-wenn-der-locktopf-ohne-internet-laeuft",
+       "score": 0.8276371376329886
+      },
+      {
+       "id": "faq/ersetzt-die-ki-die-eigene-kontrolle",
+       "score": 0.800420377114437
+      },
+      {
+       "id": "faq/muss-ich-regelmaessig-zum-locktopf",
+       "score": 0.77417186675946
+      }
+     ]
+    },
+    {
+     "frage": "Gibt es irgendwo eine Bastelanleitung mit Stückliste und den STL-Dateien?",
+     "erwartet": "faq/wo-finde-ich-die-aufbauanleitung",
+     "typ": "direkt",
+     "top": [
+      {
+       "id": "faq/wo-bekomme-ich-die-app",
+       "score": 0.577796851236638
+      },
+      {
+       "id": "faq/kann-ich-hivora-sense-fertig-kaufen",
+       "score": 0.5727597738966076
+      },
+      {
+       "id": "faq/was-speichert-der-locktopf",
+       "score": 0.5588862815951252
+      }
+     ]
+    },
+    {
+     "frage": "Wie bring ich den Topf in mein WLAN daheim?",
+     "erwartet": "faq/wie-richte-ich-das-wlan-des-locktopfs-ein",
+     "typ": "direkt",
+     "top": [
+      {
+       "id": "faq/wie-richte-ich-das-wlan-des-locktopfs-ein",
+       "score": 0.6583336550593919
+      },
+      {
+       "id": "faq/wie-funktioniert-die-uebernahme-der-daten-mit-der-app",
+       "score": 0.652464818348216
+      },
+      {
+       "id": "unbekannt",
+       "score": 0.6294098331086142
+      }
+     ]
+    },
+    {
+     "frage": "Ich will den Topf jetzt doch ohne Internet laufen lassen, wo schalte ich das um?",
+     "erwartet": "faq/wie-wechsle-ich-zwischen-betrieb-mit-wlan-und-ohne-internet",
+     "typ": "direkt",
+     "top": [
+      {
+       "id": "faq/der-locktopf-erkennt-wespen-als-asiatische-hornisse-was-kann-ich-tun",
+       "score": 0.7484738564983965
+      },
+      {
+       "id": "faq/wie-sehe-ich-die-bilder-wenn-der-locktopf-ohne-internet-laeuft",
+       "score": 0.7484572694487458
+      },
+      {
+       "id": "faq/brauche-ich-wlan-am-standort",
+       "score": 0.7405331613546154
+      }
+     ]
+    },
+    {
+     "frage": "Abends ist der Topf immer offline auf der Webseite, ist der kaputt?",
+     "erwartet": "faq/warum-ist-der-locktopf-nachts-nicht-erreichbar-oder-offline",
+     "typ": "umgangssprache",
+     "top": [
+      {
+       "id": "faq/warum-ist-der-locktopf-nachts-nicht-erreichbar-oder-offline",
+       "score": 0.7172608395912623
+      },
+      {
+       "id": "problem/locktopf-ist-im-wlan-aber-auf-hivora-eu-kommt-nichts-an",
+       "score": 0.64008572168516
+      },
+      {
+       "id": "faq/wie-wechsle-ich-zwischen-betrieb-mit-wlan-und-ohne-internet",
+       "score": 0.636928420319129
+      }
+     ]
+    },
+    {
+     "frage": "Mein Topf steht im Wald im Schatten und schläft schon am Nachmittag ein. Kann man das ändern?",
+     "erwartet": "faq/meine-powerbank-schaltet-sich-nachts-ab-was-tun",
+     "typ": "umgangssprache",
+     "top": [
+      {
+       "id": "faq/meine-powerbank-schaltet-sich-nachts-ab-was-tun",
+       "score": 0.6702609336983668
+      },
+      {
+       "id": "problem/bilder-sehr-dunkel-vor-allem-wenn-der-locktopf-im-schatten-steht",
+       "score": 0.6350231819587923
+      },
+      {
+       "id": "faq/warum-ist-der-locktopf-nachts-nicht-erreichbar-oder-offline",
+       "score": 0.6090437330202798
+      }
+     ]
+    },
+    {
+     "frage": "Wie spiele ich die neue Firmware-Version auf?",
+     "erwartet": "faq/wie-aktualisiere-ich-die-software-des-locktopfs",
+     "typ": "direkt",
+     "top": [
+      {
+       "id": "problem/wespen-oder-europaeische-hornissen-als-asiatische-hornisse-erkannt",
+       "score": 0.6274859790930967
+      },
+      {
+       "id": "faq/wo-bekomme-ich-die-app",
+       "score": 0.6180632037569236
+      },
+      {
+       "id": "faq/der-locktopf-erkennt-wespen-als-asiatische-hornisse-was-kann-ich-tun",
+       "score": 0.6058646979908398
+      }
+     ]
+    },
+    {
+     "frage": "Ich hab zu viele Fehlalarme mit Wespen. Welche Einstellung macht ihn strenger?",
+     "erwartet": "faq/der-locktopf-erkennt-wespen-als-asiatische-hornisse-was-kann-ich-tun",
+     "typ": "direkt",
+     "top": [
+      {
+       "id": "problem/live-bild-gespiegelt-oder-verdreht",
+       "score": 0.736661568236189
+      },
+      {
+       "id": "faq/was-ist-hivora-sense",
+       "score": 0.7310910234954753
+      },
+      {
+       "id": "faq/wie-aendere-ich-den-standort-meines-locktopfs",
+       "score": 0.7187255813436992
+      }
+     ]
+    },
+    {
+     "frage": "Kann ich das Gehäuse mit PLA drucken oder lieber was anderes?",
+     "erwartet": "faq/aus-welchem-material-drucke-ich-die-teile",
+     "typ": "direkt",
+     "top": [
+      {
+       "id": "faq/aus-welchem-material-drucke-ich-die-teile",
+       "score": 0.7429182357456432
+      },
+      {
+       "id": "faq/ist-hivora-sense-open-source",
+       "score": 0.7381137029986266
+      },
+      {
+       "id": "problem/dach-und-halter-verformen-sich-in-der-sonne",
+       "score": 0.6539680047359029
+      }
+     ]
+    },
+    {
+     "frage": "Ich hätte eine Idee, was man an der App besser machen könnte. Wo schreib ich das hin?",
+     "erwartet": "faq/wo-finde-ich-hilfe-oder-kann-vorschlaege-machen",
+     "typ": "direkt",
+     "top": [
+      {
+       "id": "problem/synchronisation-und-live-bild-in-der-app-gehen-nicht-obwohl-der-locktopf-im-wlan-ist",
+       "score": 0.7913413442910684
+      },
+      {
+       "id": "problem/locktopf-ist-im-wlan-aber-auf-hivora-eu-kommt-nichts-an",
+       "score": 0.7837327359726053
+      },
+      {
+       "id": "faq/was-ist-hornetlog",
+       "score": 0.7541404151681701
+      }
+     ]
+    },
+    {
+     "frage": "Unser Imkerverein will einen Bastelnachmittag machen und die Töpfe zusammen bauen. Dürfen wir das?",
+     "erwartet": "faq/darf-ich-selbst-einen-workshop-zum-bau-anbieten",
+     "typ": "direkt",
+     "top": [
+      {
+       "id": "faq/ich-habe-ein-neues-handy-was-passiert-mit-meinen-daten",
+       "score": 0.7078585121264949
+      },
+      {
+       "id": "problem/locktoepfe-erscheinen-nicht-in-der-app-android",
+       "score": 0.6489861970802392
+      },
+      {
+       "id": "faq/aus-welchem-material-drucke-ich-die-teile",
+       "score": 0.6274394154193959
+      }
+     ]
+    },
+    {
+     "frage": "Darf ich die Firmware vom Board runterladen und für mein eigenes Projekt nehmen?",
+     "erwartet": "faq/darf-ich-die-software-des-locktopfs-auslesen-oder-weiterverwenden",
+     "typ": "direkt",
+     "top": [
+      {
+       "id": "faq/darf-ich-selbst-einen-workshop-zum-bau-anbieten",
+       "score": 0.719223727229827
+      },
+      {
+       "id": "faq/darf-ich-die-software-des-locktopfs-auslesen-oder-weiterverwenden",
+       "score": 0.7051847877269988
+      },
+      {
+       "id": "faq/kann-ich-eigene-fotos-in-die-app-hochladen-zum-beispiel-aus-einer-selbst-gebauten-kamera",
+       "score": 0.6398366091565967
+      }
+     ]
+    },
+    {
+     "frage": "Die Übertragung aufs Handy hört kurz vor Schluss auf und dann steht da 0 Aufnahmen",
+     "erwartet": "problem/synchronisation-bricht-ab-oder-scheitert-dauerhaft",
+     "typ": "umgangssprache",
+     "top": [
+      {
+       "id": "faq/was-macht-die-ki-in-der-app",
+       "score": 0.5738804567723703
+      },
+      {
+       "id": "faq/wie-funktioniert-die-uebernahme-der-daten-mit-der-app",
+       "score": 0.539733336704675
+      },
+      {
+       "id": "faq/wie-sehe-ich-die-bilder-wenn-der-locktopf-ohne-internet-laeuft",
+       "score": 0.5309371221174767
+      }
+     ]
+    },
+    {
+     "frage": "Im Browser am Rechner läuft das Livebild, nur in der Handy-App klappt weder Abholen noch die Live-Ansicht. Alle hängen am selben Router",
+     "erwartet": "problem/synchronisation-und-live-bild-in-der-app-gehen-nicht-obwohl-der-locktopf-im-wlan-ist",
+     "typ": "umgangssprache",
+     "top": [
+      {
+       "id": "problem/synchronisation-und-live-bild-in-der-app-gehen-nicht-obwohl-der-locktopf-im-wlan-ist",
+       "score": 0.7367608774880688
+      },
+      {
+       "id": "problem/nach-einigen-minuten-an-der-powerbank-weder-synchronisation-noch-live-bild",
+       "score": 0.6513207158914401
+      },
+      {
+       "id": "problem/kein-erkennungsrahmen-mehr-im-live-bild",
+       "score": 0.6505532484564713
+      }
+     ]
+    },
+    {
+     "frage": "Es kommt beim Abholen immer nur genau ein Foto an, obwohl ständig was am Topf ist",
+     "erwartet": "problem/nur-ein-bild-wird-synchronisiert",
+     "typ": "direkt",
+     "top": [
+      {
+       "id": "problem/hunderte-gleicher-sichtungen-am-tag",
+       "score": 0.7700247726386177
+      },
+      {
+       "id": "problem/nur-ein-bild-wird-synchronisiert",
+       "score": 0.7571791229751047
+      },
+      {
+       "id": "faq/wie-sehe-ich-die-bilder-wenn-der-locktopf-ohne-internet-laeuft",
+       "score": 0.6942762719473025
+      }
+     ]
+    },
+    {
+     "frage": "Die Fotos sind so finster, man sieht fast nix. Der Topf steht unter einer Hecke",
+     "erwartet": "problem/bilder-sehr-dunkel-vor-allem-wenn-der-locktopf-im-schatten-steht",
+     "typ": "umgangssprache",
+     "top": [
+      {
+       "id": "problem/live-bild-violett-ueberstrahlt",
+       "score": 0.7076697914185003
+      },
+      {
+       "id": "problem/bilder-sehr-dunkel-vor-allem-wenn-der-locktopf-im-schatten-steht",
+       "score": 0.6919876472387305
+      },
+      {
+       "id": "faq/wie-sehe-ich-die-bilder-wenn-der-locktopf-ohne-internet-laeuft",
+       "score": 0.6891189905741584
+      }
+     ]
+    },
+    {
+     "frage": "WLAN klappt, aber auf der Speicherkarte ist kein einziges Foto drauf, er macht einfach keine Aufnahmen",
+     "erwartet": "problem/keine-bilder-keine-aufnahmen-auf-der-sd-karte",
+     "typ": "umgangssprache",
+     "top": [
+      {
+       "id": "problem/keine-bilder-keine-aufnahmen-auf-der-sd-karte",
+       "score": 0.7335159188161026
+      },
+      {
+       "id": "faq/kann-der-locktopf-bilder-per-lora-senden",
+       "score": 0.7333934078344353
+      },
+      {
+       "id": "faq/wie-wechsle-ich-zwischen-betrieb-mit-wlan-und-ohne-internet",
+       "score": 0.6847076280233974
+      }
+     ]
+    },
+    {
+     "frage": "WLAN-Daten sind gespeichert, aber auf der Webseite in meinem Konto taucht nichts auf",
+     "erwartet": "problem/locktopf-ist-im-wlan-aber-auf-hivora-eu-kommt-nichts-an",
+     "typ": "umgangssprache",
+     "top": [
+      {
+       "id": "faq/brauche-ich-wlan-am-standort",
+       "score": 0.7680070741462076
+      },
+      {
+       "id": "problem/locktopf-ist-im-wlan-aber-auf-hivora-eu-kommt-nichts-an",
+       "score": 0.7061464680969727
+      },
+      {
+       "id": "faq/wie-wechsle-ich-zwischen-betrieb-mit-wlan-und-ohne-internet",
+       "score": 0.6722534147209708
+      }
+     ]
+    },
+    {
+     "frage": "Seit dem Update auf 1.7 meldet er bei mir deutlich öfter normale Wespen als Velutina",
+     "erwartet": "problem/mehr-fehlerkennungen-mit-wespen-seit-1-7-0",
+     "typ": "direkt",
+     "top": [
+      {
+       "id": "problem/mehr-fehlerkennungen-mit-wespen-seit-1-7-0",
+       "score": 0.6984173986926125
+      },
+      {
+       "id": "problem/nach-einigen-minuten-an-der-powerbank-weder-synchronisation-noch-live-bild",
+       "score": 0.5772214099273453
+      },
+      {
+       "id": "faq/erkennt-hivora-sense-auch-andere-hornissenarten-zum-beispiel-die-orientalische-hornisse",
+       "score": 0.528365601793025
+      }
+     ]
+    },
+    {
+     "frage": "Das schwarze Dach hat sich in der Hitze verbogen und die Kamera schaut jetzt schief",
+     "erwartet": "problem/dach-und-halter-verformen-sich-in-der-sonne",
+     "typ": "umgangssprache",
+     "top": [
+      {
+       "id": "problem/live-bild-violett-ueberstrahlt",
+       "score": 0.7486257432331482
+      },
+      {
+       "id": "problem/dach-und-halter-verformen-sich-in-der-sonne",
+       "score": 0.7053474159777362
+      },
+      {
+       "id": "problem/bilder-sehr-dunkel-vor-allem-wenn-der-locktopf-im-schatten-steht",
+       "score": 0.5481185480805084
+      }
+     ]
+    },
+    {
+     "frage": "Guten Tag, ich bin Imker im Ruhestand und möchte gerne wissen, ob ich Ihr Kamerasystem für den Lockstoffbehälter irgendwo komplett kaufen kann.",
+     "erwartet": "faq/kann-ich-hivora-sense-fertig-kaufen",
+     "typ": "direkt",
+     "top": [
+      {
+       "id": "faq/welche-daten-werden-bei-einer-meldung-erfasst",
+       "score": 0.6200955327568918
+      },
+      {
+       "id": "faq/muss-ich-regelmaessig-zum-locktopf",
+       "score": 0.6048368572007955
+      },
+      {
+       "id": "faq/was-bedeutet-rev-a-rev-b-oder-rev-c",
+       "score": 0.6047186540200612
+      }
+     ]
+    },
+    {
+     "frage": "wie meld ich ne hornise mit der ap",
+     "erwartet": "faq/wie-melde-ich-eine-sichtung",
+     "typ": "tippfehler",
+     "top": [
+      {
+       "id": "faq/was-ist-hivora-sense",
+       "score": 0.7595348163173011
+      },
+      {
+       "id": "problem/mehr-fehlerkennungen-mit-wespen-seit-1-7-0",
+       "score": 0.7577962802612702
+      },
+      {
+       "id": "faq/erkennt-hivora-sense-auch-andere-hornissenarten-zum-beispiel-die-orientalische-hornisse",
+       "score": 0.747063011604689
+      }
+     ]
+    },
+    {
+     "frage": "welhce sd karte soll ich nehmen fur den loktopf",
+     "erwartet": "faq/welche-sd-karte-brauche-ich",
+     "typ": "tippfehler",
+     "top": [
+      {
+       "id": "problem/locktoepfe-erscheinen-nicht-in-der-app-android",
+       "score": 0.7281204865029421
+      },
+      {
+       "id": "faq/braucht-der-locktopf-eine-sim-karte-oder-einen-mobilfunkvertrag",
+       "score": 0.7268085993390935
+      },
+      {
+       "id": "faq/wie-loesche-ich-mein-konto",
+       "score": 0.7215822317671793
+      }
+     ]
+    },
+    {
+     "frage": "pawerbank geht nachts aus was kan ich einstelen",
+     "erwartet": "problem/powerbank-schaltet-ab-locktopf-ist-morgens-aus",
+     "typ": "tippfehler",
+     "top": [
+      {
+       "id": "faq/warum-ist-der-locktopf-nachts-nicht-erreichbar-oder-offline",
+       "score": 0.6753105409385329
+      },
+      {
+       "id": "faq/meine-powerbank-schaltet-sich-nachts-ab-was-tun",
+       "score": 0.6355321044880967
+      },
+      {
+       "id": "problem/locktopf-ist-im-wlan-aber-auf-hivora-eu-kommt-nichts-an",
+       "score": 0.6257048552497789
+      }
+     ]
+    },
+    {
+     "frage": "pasword vergesen was nun",
+     "erwartet": "faq/ich-habe-mein-passwort-vergessen",
+     "typ": "tippfehler",
+     "top": [
+      {
+       "id": "faq/was-ist-hivora-sense",
+       "score": 0.6876927607711304
+      },
+      {
+       "id": "faq/erkennt-hivora-sense-auch-andere-hornissenarten-zum-beispiel-die-orientalische-hornisse",
+       "score": 0.6691302584037825
+      },
+      {
+       "id": "faq/was-ist-hornetlog",
+       "score": 0.6395135540487545
+      }
+     ]
+    },
+    {
+     "frage": "beim abholn komt imer bloß ein einziges foto rüber",
+     "erwartet": "problem/nur-ein-bild-wird-synchronisiert",
+     "typ": "tippfehler",
+     "top": [
+      {
+       "id": "faq/wie-sehe-ich-die-bilder-wenn-der-locktopf-ohne-internet-laeuft",
+       "score": 0.7005295026136169
+      },
+      {
+       "id": "problem/kein-erkennungsrahmen-mehr-im-live-bild",
+       "score": 0.7000342515795457
+      },
+      {
+       "id": "faq/meine-bilder-sind-unscharf-oder-die-hornisse-ist-zu-klein-im-bild-was-hilft",
+       "score": 0.6973641566362295
+      }
+     ]
+    },
+    {
+     "frage": "geht das kamerateil am bienestand auch ganz one netz, da hab ich kein wlan",
+     "erwartet": "faq/brauche-ich-wlan-am-standort",
+     "typ": "tippfehler",
+     "top": [
+      {
+       "id": "problem/locktoepfe-erscheinen-nicht-in-der-app-android",
+       "score": 0.6745500950789877
+      },
+      {
+       "id": "problem/locktopf-ist-im-wlan-aber-auf-hivora-eu-kommt-nichts-an",
+       "score": 0.6402976029138446
+      },
+      {
+       "id": "faq/was-ist-hornetlog",
+       "score": 0.6369219480703594
+      }
+     ]
+    },
+    {
+     "frage": "welches filamnet zum drucken, pla oder petg",
+     "erwartet": "faq/aus-welchem-material-drucke-ich-die-teile",
+     "typ": "tippfehler",
+     "top": [
+      {
+       "id": "faq/aus-welchem-material-drucke-ich-die-teile",
+       "score": 0.641258952411471
+      },
+      {
+       "id": "faq/der-kamera-clip-passt-nicht-wie-auf-dem-bild",
+       "score": 0.60179634777614
+      },
+      {
+       "id": "problem/locktoepfe-erscheinen-nicht-in-der-app-android",
+       "score": 0.5937001635673239
+      }
+     ]
+    },
+    {
+     "frage": "kann ich mit pasky einlogen",
+     "erwartet": "faq/kann-ich-mich-ohne-passwort-anmelden",
+     "typ": "tippfehler",
+     "top": [
+      {
+       "id": "faq/was-ist-hornetlog",
+       "score": 0.6350357803532294
+      },
+      {
+       "id": "faq/ich-habe-ein-neues-handy-was-passiert-mit-meinen-daten",
+       "score": 0.6141819450024764
+      },
+      {
+       "id": "problem/locktopf-ist-im-wlan-aber-auf-hivora-eu-kommt-nichts-an",
+       "score": 0.5971426911478526
+      }
+     ]
+    },
+    {
+     "frage": "wespn werden als asiatische horniss erkant, welche einstelung hilft",
+     "erwartet": "faq/der-locktopf-erkennt-wespen-als-asiatische-hornisse-was-kann-ich-tun",
+     "typ": "tippfehler",
+     "top": [
+      {
+       "id": "problem/mehr-fehlerkennungen-mit-wespen-seit-1-7-0",
+       "score": 0.7912508286700618
+      },
+      {
+       "id": "faq/was-ist-hivora-sense",
+       "score": 0.7523389822773835
+      },
+      {
+       "id": "faq/erkennt-hivora-sense-auch-andere-hornissenarten-zum-beispiel-die-orientalische-hornisse",
+       "score": 0.7511615823705371
+      }
+     ]
+    },
+    {
+     "frage": "bilder ganz dunkl im schaten",
+     "erwartet": "problem/bilder-sehr-dunkel-vor-allem-wenn-der-locktopf-im-schatten-steht",
+     "typ": "tippfehler",
+     "top": [
+      {
+       "id": "problem/bilder-sehr-dunkel-vor-allem-wenn-der-locktopf-im-schatten-steht",
+       "score": 0.6669061800069349
+      },
+      {
+       "id": "faq/ist-die-erkennung-zuverlaessig",
+       "score": 0.5666319664895253
+      },
+      {
+       "id": "problem/unscharfe-bilder-hornisse-zu-klein-schlechte-erkennung-rev-b",
+       "score": 0.5602824353034583
+      }
+     ]
+    },
+    {
+     "frage": "wie kom ich in die einstelungen vom topf",
+     "erwartet": "faq/wo-stelle-ich-den-locktopf-ein",
+     "typ": "tippfehler",
+     "top": [
+      {
+       "id": "faq/eine-sichtung-ist-als-verifiziert-markiert-zeigt-aber-keine-asiatische-hornisse-was-kann-ich-tun",
+       "score": 0.7706944740466274
+      },
+      {
+       "id": "problem/locktopf-ist-im-wlan-aber-auf-hivora-eu-kommt-nichts-an",
+       "score": 0.7068403003464412
+      },
+      {
+       "id": "faq/wie-erreiche-ich-das-hivora-team",
+       "score": 0.7014416026150125
+      }
+     ]
+    },
+    {
+     "frage": "mailadrese vom konto änden",
+     "erwartet": "faq/wie-aendere-ich-meine-e-mail-adresse",
+     "typ": "tippfehler",
+     "top": [
+      {
+       "id": "problem/live-bild-gespiegelt-oder-verdreht",
+       "score": 0.7623280108034932
+      },
+      {
+       "id": "faq/wie-aendere-ich-den-standort-meines-locktopfs",
+       "score": 0.750638222505931
+      },
+      {
+       "id": "faq/was-ist-hornetlog",
+       "score": 0.7281262835562234
+      }
+     ]
+    },
+    {
+     "frage": "kan man sich den kwellcode vom kamera topf irgentwo anguken oder is der geheim?",
+     "erwartet": "faq/ist-hivora-sense-open-source",
+     "typ": "tippfehler",
+     "top": [
+      {
+       "id": "faq/was-ist-hivora-sense",
+       "score": 0.6843212593709939
+      },
+      {
+       "id": "faq/findet-hivora-sense-das-nest",
+       "score": 0.6780407858478178
+      },
+      {
+       "id": "problem/locktoepfe-erscheinen-nicht-in-der-app-android",
+       "score": 0.6766631731818662
+      }
+     ]
+    },
+    {
+     "frage": "und wenn ich doch eine größere habe?",
+     "erwartet": "faq/welche-sd-karte-brauche-ich",
+     "typ": "folgefrage",
+     "top": [
+      {
+       "id": "problem/live-bild-violett-ueberstrahlt",
+       "score": 0.6785817096829968
+      },
+      {
+       "id": "faq/ersetzt-die-ki-die-eigene-kontrolle",
+       "score": 0.677096324661507
+      },
+      {
+       "id": "faq/kann-ich-auch-ein-nest-melden",
+       "score": 0.6739991286886637
+      }
+     ]
+    },
+    {
+     "frage": "geht das auch ohne kabel?",
+     "erwartet": "faq/wie-aktualisiere-ich-die-software-des-locktopfs",
+     "typ": "folgefrage",
+     "top": [
+      {
+       "id": "problem/lockstoff-becher-zu-klein-zu-leicht-schnell-leer",
+       "score": 0.6646947609718467
+      },
+      {
+       "id": "faq/kann-ich-ohne-app-melden",
+       "score": 0.6505270015217357
+      },
+      {
+       "id": "problem/locktoepfe-erscheinen-nicht-in-der-app-android",
+       "score": 0.6478929719137619
+      }
+     ]
+    },
+    {
+     "frage": "und was ist dann mit meinen töpfen?",
+     "erwartet": "faq/ich-habe-ein-neues-handy-was-passiert-mit-meinen-daten",
+     "typ": "folgefrage",
+     "top": [
+      {
+       "id": "problem/locktoepfe-erscheinen-nicht-in-der-app-android",
+       "score": 0.8049589385298994
+      },
+      {
+       "id": "faq/wie-loesche-ich-mein-konto",
+       "score": 0.7983260353476157
+      },
+      {
+       "id": "faq/ich-habe-ein-neues-handy-was-passiert-mit-meinen-daten",
+       "score": 0.7872632798902265
+      }
+     ]
+    },
+    {
+     "frage": "Gibt es für hivora.eu eine Schnittstelle, damit ich die Daten in mein eigenes Programm holen kann?",
+     "erwartet": "unbekannt",
+     "typ": "direkt",
+     "top": [
+      {
+       "id": "problem/locktopf-ist-im-wlan-aber-auf-hivora-eu-kommt-nichts-an",
+       "score": 0.8011386081571834
+      },
+      {
+       "id": "faq/ich-habe-ein-neues-handy-was-passiert-mit-meinen-daten",
+       "score": 0.7519997891119437
+      },
+      {
+       "id": "problem/locktoepfe-erscheinen-nicht-in-der-app-android",
+       "score": 0.7502399556779874
+      }
+     ]
+    },
+    {
+     "frage": "In welcher Höhe soll ich den Locktopf aufhängen?",
+     "erwartet": "unbekannt",
+     "typ": "direkt",
+     "top": [
+      {
+       "id": "problem/wespen-oder-europaeische-hornissen-als-asiatische-hornisse-erkannt",
+       "score": 0.8055884302630303
+      },
+      {
+       "id": "faq/kann-ich-hivora-sense-fertig-kaufen",
+       "score": 0.8009204314661493
+      },
+      {
+       "id": "faq/wo-stelle-ich-den-locktopf-ein",
+       "score": 0.8000548526430739
+      }
+     ]
+    },
+    {
+     "frage": "Kann ich meinen Locktopf mit einem Imkerkollegen teilen, sodass wir beide die Bilder sehen?",
+     "erwartet": "unbekannt",
+     "typ": "direkt",
+     "top": [
+      {
+       "id": "faq/wie-sehe-ich-die-bilder-wenn-der-locktopf-ohne-internet-laeuft",
+       "score": 0.7856590940371931
+      },
+      {
+       "id": "problem/nur-ein-bild-wird-synchronisiert",
+       "score": 0.7272407023743249
+      },
+      {
+       "id": "faq/kann-der-locktopf-bilder-per-lora-senden",
+       "score": 0.7221611954801438
+      }
+     ]
+    },
+    {
+     "frage": "wie mach ich am besten einen ableger im mai",
+     "erwartet": "unbekannt",
+     "typ": "fachfremd",
+     "top": [
+      {
+       "id": "problem/live-bild-gespiegelt-oder-verdreht",
+       "score": 0.7558925502920374
+      },
+      {
+       "id": "faq/wie-loesche-ich-mein-konto",
+       "score": 0.7338703392677879
+      },
+      {
+       "id": "faq/was-ist-hivora-sense",
+       "score": 0.7323302079257943
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "cpuDrosselung": 1,
+ "drosselungArbeiter": false,
+ "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Safari/537.36"
+}

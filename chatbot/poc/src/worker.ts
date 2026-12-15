@@ -1,0 +1,40 @@
+// Runs one recognizer variant (chosen at build time via __VARIANTE__) off the main thread.
+// Protocol: {typ:"laden", basis} -> {typ:"geladen", bytes}
+//           {typ:"lauf", fragen} -> {typ:"ergebnis", laeufe:[{treffer, ms}]}
+import { bytesGeladen, type Erkenner } from "./erkenner";
+
+declare const __VARIANTE__: "minisearch" | "neo" | "embedding";
+
+async function erzeuge(): Promise<Erkenner> {
+  if (__VARIANTE__ === "minisearch") return new (await import("./minisearch")).MiniSearchErkenner();
+  if (__VARIANTE__ === "neo") return new (await import("./neo")).NeoErkenner();
+  return new (await import("./embedding")).EmbeddingErkenner();
+}
+
+const WIEDERHOLUNGEN = 10;
+let erkenner: Erkenner | null = null;
+const post = (m: unknown) => (self as unknown as { postMessage(m: unknown): void }).postMessage(m);
+
+self.onmessage = async (ev: MessageEvent) => {
+  const m = ev.data;
+  try {
+    if (m.typ === "laden") {
+      erkenner = await erzeuge();
+      await erkenner.laden(m.basis);
+      post({ typ: "geladen", bytes: bytesGeladen() });
+    } else if (m.typ === "lauf" && erkenner) {
+      for (const f of m.fragen.slice(0, 3)) await erkenner.erkenne(f); // warm-up, not timed
+      const laeufe = [];
+      for (const frage of m.fragen as string[]) {
+        // Timer resolution is coarse (0.1 to 1 ms), so time WIEDERHOLUNGEN runs and take the mean.
+        const t0 = performance.now();
+        let treffer = await erkenner.erkenne(frage);
+        for (let i = 1; i < WIEDERHOLUNGEN; i += 1) treffer = await erkenner.erkenne(frage);
+        laeufe.push({ treffer, ms: (performance.now() - t0) / WIEDERHOLUNGEN });
+      }
+      post({ typ: "ergebnis", laeufe });
+    }
+  } catch (e) {
+    post({ typ: "fehler", meldung: String((e as Error)?.stack ?? e) });
+  }
+};

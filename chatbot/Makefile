@@ -4,7 +4,7 @@ VAULT ?= ../../hivora-obsidian/Hivora
 EXCERPT ?= .cache/excerpt
 PY ?= ../.venv/bin/python
 
-.PHONY: excerpt knowledge test dataset train export ralf-sync ralf-fetch
+.PHONY: excerpt knowledge test dataset train export testset poc ralf-sync ralf-fetch
 
 # LLM settings for the dataset target, see tools/llm.env.example. Values from the
 # environment win. Never commit .llm.env.
@@ -45,6 +45,14 @@ train:
 export: knowledge
 	VAULT_COMMIT=$(VAULT_COMMIT) DOCS_COMMIT=$(DOCS_COMMIT) $(PY) -m pipeline.export $(ARTEFAKTE) \
 		--knowledge .cache/knowledge.de.json --train data/train/train.de.jsonl --model .cache/emb-model
+
+# Test set for the PoC page: rows plus their calibration/measurement half (Python split).
+testset:
+	$(PY) -m pipeline.testexport data/test/fragen.de.jsonl $(ARTEFAKTE)/test.de.json
+
+# Build the PoC page bundles (poc/public/*.js, committed because RTD has no Node).
+poc: testset
+	$(NODE) poc/build.mjs
 
 # Mirror the working tree to R.A.L.F. (keeps .cache/excerpt, drops other caches/venvs;
 # R.A.L.F. keeps its own .venv, node_modules, .cache/* and .llm.env).

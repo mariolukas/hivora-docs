@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hivora Chatbot Testseite</title>
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; max-width: 60rem; margin: 2rem auto; padding: 0 1rem; }
+  table { border-collapse: collapse; width: 100%; margin-top: 1rem; }
+  th, td { border: 1px solid #ccc; padding: .3rem .6rem; text-align: right; }
+  th:first-child, td:first-child { text-align: left; }
+  button { font: inherit; padding: .5rem 1rem; }
+</style>
+</head>
+<body>
+<h1>Hivora Chatbot: Testseite</h1>
+<p>Diese Seite vergleicht drei Verfahren, die Fragen zur Dokumentation erkennen. Alles läuft
+in deinem Browser, es gibt keine Anfragen an andere Server. Drück auf den Knopf und warte,
+bis die Tabelle erscheint.</p>
+<p><button id="start" type="button">Test starten</button></p>
+<p id="status" role="status">Bereit.</p>
+<div id="tabelle"></div>
+<script src="main.js"></script>
+</body>
+</html>
