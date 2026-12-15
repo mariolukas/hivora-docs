@@ -4,7 +4,7 @@ VAULT ?= ../../hivora-obsidian/Hivora
 EXCERPT ?= .cache/excerpt
 PY ?= ../.venv/bin/python
 
-.PHONY: excerpt knowledge test dataset dataset-streng trainset train export testset poc ralf-sync ralf-fetch
+.PHONY: excerpt knowledge test dataset dataset-streng trainset train export testset poc ralf-sync ralf-fetch dialoge dialog-entwurf
 
 # LLM settings for the dataset target, see tools/llm.env.example. Values from the
 # environment win. Never commit .llm.env.
@@ -64,6 +64,15 @@ export: knowledge
 	VAULT_COMMIT=$(VAULT_COMMIT) DOCS_COMMIT=$(DOCS_COMMIT) $(PY) -m pipeline.export $(ARTEFAKTE) \
 		--knowledge .cache/knowledge.de.json --train data/train/train.de.jsonl --model .cache/emb-model \
 		--lda $(LDA) --hybrid data/hybrid-parameter.json
+
+# Guided dialogs (design 7.3). The committed artifact comes from the public excerpt only.
+dialoge:
+	$(PY) -m pipeline.dialogs $(EXCERPT) $(ARTEFAKTE)/knowledge.de.json $(ARTEFAKTE)/dialoge.de.json
+
+# Local opt-in: draft dialog pages straight from the vault (any freigabe) into a gitignored file
+# that the PoC page shows labelled "Entwurf". Never ship or commit it.
+dialog-entwurf:
+	$(PY) -m pipeline.dialogs $(VAULT)/04-Anleitungen $(ARTEFAKTE)/knowledge.de.json $(ARTEFAKTE)/dialoge.entwurf.json --entwurf
 
 # Test set for the PoC page: rows plus their calibration/measurement half (Python split).
 testset:

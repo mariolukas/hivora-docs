@@ -1,6 +1,7 @@
 // Runs one recognizer variant (chosen at build time via __VARIANTE__) off the main thread.
 // Protocol: {typ:"laden", basis} -> {typ:"geladen", bytes}
 //           {typ:"lauf", fragen} -> {typ:"ergebnis", laeufe:[{treffer, ms}]}
+//           {typ:"erkenne", text} -> {typ:"treffer", treffer} (one untimed call, for the dialog page)
 import { bytesGeladen, type Erkenner } from "./erkenner";
 
 declare const __VARIANTE__: "minisearch" | "neo" | "embedding" | "hybrid";
@@ -34,6 +35,8 @@ self.onmessage = async (ev: MessageEvent) => {
         laeufe.push({ treffer, ms: (performance.now() - t0) / WIEDERHOLUNGEN });
       }
       post({ typ: "ergebnis", laeufe });
+    } else if (m.typ === "erkenne" && erkenner) {
+      post({ typ: "treffer", treffer: await erkenner.erkenne(m.text) });
     }
   } catch (e) {
     post({ typ: "fehler", meldung: String((e as Error)?.stack ?? e) });

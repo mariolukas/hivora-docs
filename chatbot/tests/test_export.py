@@ -126,3 +126,16 @@ def test_git_head_marks_dirty_tree(tmp_path):
     assert clean and not clean.endswith("-dirty")
     (tmp_path / "f").write_text("x")
     assert _git_head(tmp_path) == clean + "-dirty"
+
+
+def test_export_manifest_skips_draft_dialogs(tmp_path):
+    """dialoge.entwurf.json (make dialog-entwurf) is local only and never named in the manifest."""
+    k, t = _write_inputs(tmp_path)
+    out = tmp_path / "out"
+    out.mkdir()
+    (out / "dialoge.de.json").write_text("[]", encoding="utf-8")
+    (out / "dialoge.entwurf.json").write_text("[]", encoding="utf-8")
+    export(out, knowledge=k, train=t, model=FakeModel(), vault_commit="a", docs_commit="b")
+    man = json.loads((out / "manifest.json").read_text(encoding="utf-8"))
+    assert "dialoge.de.json" in man["groessen"]
+    assert not any("entwurf" in name for name in [*man["groessen"], *man["groessen_gzip"]])

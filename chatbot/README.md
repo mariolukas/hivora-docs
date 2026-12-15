@@ -253,3 +253,45 @@ The 4x CPU throttle (project `chromium`) reaches the page only: CDP refuses
 `chromium-unthrottled` are the same. Round-1 results are kept in `poc/ergebnisse/runde1/`. `bytes` are decoded body sizes (the dev server does not compress;
 see `manifest.json` for gzip sizes). Timings are the mean of 10 repeated runs per question, because
 timer resolution is 0.1 to 1 ms.
+
+## Dialogs
+
+Guided troubleshooting dialogs (design 7.3) are vault pages `04-Anleitungen/dialog-*.md` with
+`type: Dialog`. Their steps are the first ```` ```yaml ```` block of the page. A dialog never
+holds answer text: a step points at a knowledge entry id (`eintrag: faq/...` or `problem/...`),
+and the page shows that entry verbatim.
+
+`pipeline/dialogs.py`: `extract_dialogs(dir, entwurf=False)` -> `[{id: "dialog/<slug of title
+without "Dialog: ">", titel, start, schritte}]`; `validate_dialog(d, ids)` reports a missing
+start, `weiter` to an unknown step, an `eintrag` that is not an entry id, a step without
+`frage`/`eintrag`/`ende`, a question without options, an unreachable step, and an entry step
+that does not continue to a question (the interpreter shows one entry per turn).
+`poc/src/dialog.ts` (`starte`, `antworte`) interprets it: input is matched to an option after
+`normalize`, by `antwort` or `wert`, with the one synonym table in that file (jo/jep/klar = Ja,
+nö/nee = Nein, keine ahnung/weiss nicht = Weiß ich nicht, iphone = ios, android = samsung).
+A step with `merkt: <key>` stores the chosen `wert` and is skipped when the value is already known.
+
+### Public vs. draft
+
+    make dialoge          # public excerpt only -> poc/public/artefakte/dialoge.de.json (committed)
+    make dialog-entwurf   # vault drafts, any freigabe -> poc/public/artefakte/dialoge.entwurf.json
+
+`dialoge.de.json` is built from the public excerpt (`EXCERPT`) only, so a page with
+`freigabe: intern` never reaches it (currently `[]`: "Locktopf offline" is still a draft).
+`dialoge.entwurf.json` is an explicit local opt-in: it reads `$(VAULT)/04-Anleitungen` directly,
+is gitignored, is never listed in `manifest.json`, and the page labels its dialogs "Entwurf".
+Never ship it: anything that publishes `poc/public/` must exclude `*.entwurf.json` (or publish
+from a clean checkout).
+
+### On the PoC page
+
+"Dialog ausprobieren" loads `dialoge.de.json` and, if it exists, `dialoge.entwurf.json`, and runs
+the first dialog with quick replies and a free-text field. Free text that matches no option goes
+to the hybrid recognizer (worker message `{typ: "erkenne", text}`): its top entry is shown if the
+score is >= `HYBRID_SCHWELLE` (0.38, the calibrated hybrid threshold in `poc/ergebnisse/*.json`;
+`poc/src/dialogseite.ts`), otherwise "Das weiß ich leider nicht." The dialog stays at its step.
+`poc/e2e/dialog.spec.ts` serves `tests/fixtures/dialog-beispiel.json` in place of both files.
+
+`tests/test_dialogs.py::test_excerpt_keeps_yaml_block` puts the fixture page (and, if the vault
+is next to this checkout, the draft page) marked `öffentlich` into a temporary vault, runs
+`hivora-excerpt` from `../hivora-agentur` on it and compares the yaml block byte for byte.

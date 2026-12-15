@@ -85,7 +85,9 @@ def export(out: Path, knowledge: Path, train: Path, model, vault_commit: str | N
         assert_public(json.dumps(meta, ensure_ascii=False))
         hyb.exportiere(m, out)
 
-    files = sorted(p for p in out.rglob("*") if p.is_file() and p.name != "manifest.json")
+    # Draft dialogs (make dialog-entwurf, gitignored) are local only and never listed.
+    files = sorted(p for p in out.rglob("*")
+                   if p.is_file() and p.name != "manifest.json" and not p.name.endswith(".entwurf.json"))
     sizes = {p.relative_to(out).as_posix(): p.stat().st_size for p in files}
     gz = {p.relative_to(out).as_posix(): len(gzip.compress(p.read_bytes(), 9)) for p in files}
     manifest = {

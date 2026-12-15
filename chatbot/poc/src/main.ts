@@ -2,6 +2,7 @@
 // the metrics on the measurement half (threshold calibrated on the calibration half).
 import { auswerten, bewerte, kalibriere, type Zeile } from "./auswertung";
 import type { Treffer } from "./erkenner";
+import { richteDialogEin } from "./dialogseite";
 
 type Frage = {
   frage: string; erwartet: string; typ: string; haelfte: "kalibrierung" | "messung";
@@ -123,3 +124,4 @@ async function start(): Promise<void> {
 }
 
 document.getElementById("start")!.addEventListener("click", () => { void start(); });
+richteDialogEin();

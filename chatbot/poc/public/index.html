@@ -10,16 +10,39 @@
   th, td { border: 1px solid #ccc; padding: .3rem .6rem; text-align: right; }
   th:first-child, td:first-child { text-align: left; }
   button { font: inherit; padding: .5rem 1rem; }
+  #dialog-verlauf { display: flex; flex-direction: column; gap: .5rem; margin: 1rem 0; }
+  .blase { padding: .5rem .8rem; border-radius: .6rem; max-width: 85%; }
+  .blase.bot { background: #f0f0f0; align-self: flex-start; }
+  .blase.du { background: #dbeafe; align-self: flex-end; }
+  .eintrag-text { white-space: pre-wrap; margin-top: .3rem; }
+  #dialog-optionen, #dialog-wahl { display: flex; flex-wrap: wrap; gap: .5rem; margin: .5rem 0; }
+  #dialog-form { display: flex; gap: .5rem; }
+  #dialog-eingabe { flex: 1; font: inherit; padding: .4rem; }
+  .entwurf { background: #fde68a; padding: .1rem .5rem; border-radius: .3rem; font-size: .8em; }
 </style>
 </head>
 <body>
 <h1>Hivora Chatbot: Testseite</h1>
 <p>Diese Seite vergleicht vier Verfahren, die Fragen zur Dokumentation erkennen. Alles läuft
 in deinem Browser, es gibt keine Anfragen an andere Server. Drück auf den Knopf und warte,
-bis die Tabelle erscheint.</p>
-<p><button id="start" type="button">Test starten</button></p>
+bis die Tabelle erscheint. Mit „Dialog ausprobieren“ führst du einen geführten Dialog;
+was zu keiner Antwort passt, geht an den besten Erkenner.</p>
+<p><button id="start" type="button">Test starten</button>
+<button id="dialog-start" type="button">Dialog ausprobieren</button></p>
 <p id="status" role="status">Bereit.</p>
 <div id="tabelle"></div>
+<p id="dialog-status" role="status"></p>
+<section id="dialog" hidden>
+<div id="dialog-wahl"></div>
+<h2><span id="dialog-titel"></span> <span id="dialog-entwurf" class="entwurf" hidden>Entwurf</span></h2>
+<div id="dialog-verlauf" aria-live="polite"></div>
+<div id="dialog-optionen"></div>
+<form id="dialog-form">
+<label for="dialog-eingabe">Deine Antwort</label>
+<input id="dialog-eingabe" autocomplete="off">
+<button type="submit">Senden</button>
+</form>
+</section>
 <script src="main.js"></script>
 </body>
 </html>
